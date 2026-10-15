@@ -1,0 +1,23 @@
+# Module ledger
+
+`modules.csv` has one row per Opencast module (229). It is the shared plan and progress record for humans and agents.
+
+**Generated columns** (refreshed by `python3 -I tools/make-ledger.py ../opencast` from `ai-rewrite/`):
+`module`, `kind` (api / impl / remote / workflowoperation / ffmpeg / other), `layer` (dependency depth; layer 0 has no
+internal dependencies), `loc`, `main_files`, `test_files`, `ds_files` (files using OSGi DS), `osgi_api_files`
+(`BundleContext` / `ServiceTracker` / …), `config_files` (ConfigAdmin / `@Designate`), `javax_files`, `rest_resources`,
+`jpa_entities`, `internal_deps`.
+
+**Edited columns** (kept when the file is regenerated):
+- `action`: `copy` (jakarta rename only), `adapt` (keep logic, replace wiring), `rewrite`, `defer` (auth / identity
+  layer, later), `drop` (replaced by Quarkus), `ui-assets` (packaging, not a code port). A trailing `?` means the value
+  is a **seeded proposal that no human has reviewed yet**; remove the `?` when reviewed.
+- `status`: `todo` → `in-progress` → `in-review` → `done`, or `blocked`.
+- `owner`: the agent / person working on it, to avoid duplicate work.
+- `notes`: decisions, deviations from the reference, OSGi dynamics found, links to proposals.
+
+**Seeding heuristics (rough):** `copy` = no OSGi usage in any file; `adapt` = everything else; the `drop`, `defer` and
+`ui-assets` lists are named explicitly in `tools/make-ledger.py`. Note that `adapt` is a broad bucket: most modules in it
+only use `@Component` and `@Reference` as thin wiring around logic that is kept.
+
+Current seed: 150 adapt, 53 copy, 13 defer, 7 ui-assets, 6 drop (all proposed).
