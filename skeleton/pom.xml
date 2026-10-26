@@ -46,6 +46,7 @@
     <module>modules/content-impl</module>
     <module>modules/workflow-definition-api</module>
     <module>modules/workflow-definition-impl</module>
+    <module>modules/workflow-service-api</module>
     <module>modules/persistence</module>
     <module>modules/serviceregistry-impl</module>
     <module>modules/common</module>

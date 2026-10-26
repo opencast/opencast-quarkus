@@ -3,9 +3,10 @@ package org.opencastproject.workflowdefinition.impl;
 import org.opencastproject.content.ContentChange;
 import org.opencastproject.content.ContentEntry;
 import org.opencastproject.content.ContentSources;
-import org.opencastproject.workflowdefinition.WorkflowDefinition;
+import org.opencastproject.workflow.api.WorkflowDefinition;
+import org.opencastproject.workflow.api.WorkflowIdentifier;
+import org.opencastproject.workflow.api.YamlWorkflowParser;
 import org.opencastproject.workflowdefinition.WorkflowDefinitionService;
-import org.opencastproject.workflowdefinition.WorkflowIdentifier;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.event.Observes;
@@ -64,15 +65,15 @@ public class WorkflowDefinitionServiceImpl implements WorkflowDefinitionService 
           .orElseThrow(() -> new IllegalStateException("file vanished"));
       WorkflowDefinition definition;
       try (InputStream in = entry.open()) {
-        definition = YamlWorkflowParser.parse(in);
+        definition = YamlWorkflowParser.parseWorkflowDefinition(in);
       }
-      if (definition.operations().isEmpty()) {
+      if (definition.getOperations().isEmpty()) {
         if (config.requireOperations()) {
           throw new IllegalArgumentException("no operations");
         }
-        logger.warnf("Workflow '%s' has no operations", definition.id());
+        logger.warnf("Workflow '%s' has no operations", definition.getId());
       }
-      WorkflowIdentifier id = definition.identifier();
+      WorkflowIdentifier id = new WorkflowIdentifier(definition.getId(), definition.getOrganization());
       for (var other : byFile.entrySet()) {
         if (other.getValue().equals(id)) {
           throw new IllegalArgumentException("identifier already registered by file " + other.getKey());
@@ -110,14 +111,15 @@ public class WorkflowDefinitionServiceImpl implements WorkflowDefinitionService 
   @Override
   public synchronized List<WorkflowDefinition> list(String organization) {
     Map<String, WorkflowDefinition> byId = new HashMap<>();
-    installed.values().stream().filter(d -> d.organization() == null).forEach(d -> byId.put(d.id(), d));
+    installed.values().stream().filter(d -> d.getOrganization() == null).forEach(d -> byId.put(d.getId(), d));
     if (organization != null) {
-      installed.values().stream().filter(d -> organization.equals(d.organization())).forEach(d -> byId.put(d.id(), d));
+      installed.values().stream().filter(d -> organization.equals(d.getOrganization()))
+          .forEach(d -> byId.put(d.getId(), d));
     }
     List<WorkflowDefinition> result = new ArrayList<>(byId.values());
     result.sort(Comparator
-        .comparing(WorkflowDefinition::title, Comparator.nullsFirst(String.CASE_INSENSITIVE_ORDER))
-        .thenComparing(WorkflowDefinition::id));
+        .comparing(WorkflowDefinition::getTitle, Comparator.nullsFirst(String.CASE_INSENSITIVE_ORDER))
+        .thenComparing(WorkflowDefinition::getId));
     return result;
   }
 

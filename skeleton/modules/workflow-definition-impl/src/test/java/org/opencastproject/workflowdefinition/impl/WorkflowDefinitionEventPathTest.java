@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.opencastproject.content.ContentChange;
 import org.opencastproject.content.ContentSources;
-import org.opencastproject.workflowdefinition.WorkflowDefinition;
+import org.opencastproject.workflow.api.WorkflowDefinition;
 import org.opencastproject.workflowdefinition.WorkflowDefinitionService;
 
 import io.quarkus.test.common.WithTestResource;
@@ -57,8 +57,8 @@ class WorkflowDefinitionEventPathTest {
   @Test
   void addChangeRemoveReachTheService() throws IOException {
     // loaded at startup through the same events
-    assertEquals("Simple", service.get("simple", null).orElseThrow().title());
-    assertEquals(2, service.get("simple", null).orElseThrow().operations().size());
+    assertEquals("Simple", service.get("simple", null).orElseThrow().getTitle());
+    assertEquals(2, service.get("simple", null).orElseThrow().getOperations().size());
 
     // added
     WorkflowContentSupport.copyFixture("other.yaml", dir().resolve("other.yaml"));
@@ -71,13 +71,13 @@ class WorkflowDefinitionEventPathTest {
         java.nio.file.attribute.FileTime.fromMillis(System.currentTimeMillis() + 5000));
     assertEquals(1, sources.refresh("workflows"));
     WorkflowDefinition changed = service.get("simple", null).orElseThrow();
-    assertEquals("Simple, edited", changed.title());
-    assertEquals(1, changed.operations().size());
+    assertEquals("Simple, edited", changed.getTitle());
+    assertEquals(1, changed.getOperations().size());
 
     // a second file with an existing id is refused and reported, the first stays
     WorkflowContentSupport.copyFixture("duplicate.yaml", dir().resolve("duplicate.yaml"));
     sources.refresh("workflows");
-    assertEquals("another one", service.get("other", null).orElseThrow().title());
+    assertEquals("another one", service.get("other", null).orElseThrow().getTitle());
     assertTrue(service.failures().containsKey("duplicate.yaml"));
 
     // an invalid file is reported, nothing else is affected
@@ -103,6 +103,6 @@ class WorkflowDefinitionEventPathTest {
   }
 
   private List<String> titles() {
-    return service.list(null).stream().map(WorkflowDefinition::title).toList();
+    return service.list(null).stream().map(WorkflowDefinition::getTitle).toList();
   }
 }

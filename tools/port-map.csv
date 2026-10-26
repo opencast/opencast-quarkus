@@ -18,13 +18,9 @@ file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/jpa/Incident
 file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/jpa/IncidentTextDto.java,serviceregistry:org/opencastproject/serviceregistry/impl/IncidentTextDto.java,,
 file,serviceregistry-impl,,org/opencastproject/serviceregistry/tmp/ServiceState.java,common:org/opencastproject/serviceregistry/api/ServiceState.java,,
 file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/ServiceRegistryRepository.java,serviceregistry:org/opencastproject/serviceregistry/impl/ServiceRegistryJpaImpl.java,,best guess: the new repository replaces the JPA-backed registry implementation
-module,workflow-definition-api,workflow-service-api,,,org.opencastproject.workflow.api=>org.opencastproject.workflowdefinition,
-file,workflow-definition-api,,org/opencastproject/workflowdefinition/WorkflowDefinition.java,workflow-service-api:org/opencastproject/workflow/api/WorkflowDefinition.java,,
-file,workflow-definition-api,,org/opencastproject/workflowdefinition/WorkflowOperationDefinition.java,workflow-service-api:org/opencastproject/workflow/api/WorkflowOperationDefinition.java,,
-file,workflow-definition-api,,org/opencastproject/workflowdefinition/WorkflowStateMapping.java,workflow-service-api:org/opencastproject/workflow/api/WorkflowStateMapping.java,,
-file,workflow-definition-api,,org/opencastproject/workflowdefinition/WorkflowIdentifier.java,workflow-service-api:org/opencastproject/workflow/api/WorkflowIdentifier.java,,
+new,workflow-definition-api,,,,,only WorkflowDefinitionService (ADR-0004), types live in workflow-service-api
 module,workflow-definition-impl,workflow-service-impl workflow-service-api,,,org.opencastproject.workflow.api=>org.opencastproject.workflowdefinition,
-file,workflow-definition-impl,,org/opencastproject/workflowdefinition/impl/YamlWorkflowParser.java,workflow-service-api:org/opencastproject/workflow/api/YamlWorkflowParser.java,,
+module,workflow-service-api,workflow-service-api,,,,types and entities; WorkflowServiceDatabaseImpl is left for workflow-service-impl
 file,workflow-definition-impl,,org/opencastproject/workflowdefinition/impl/WorkflowDefinitionServiceImpl.java,workflow-service-impl:org/opencastproject/workflow/impl/WorkflowDefinitionScanner.java,,"the scanner is replaced by a ContentChange driven service (see its Javadoc)"
 new,security-stub,,,,,new for ADR-0008 (no original)
 new,content-api,,,,,new for ADR-0004 (no original)
