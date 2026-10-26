@@ -75,6 +75,7 @@
     <module>modules/distribution-service-api</module>
     <module>modules/composer-service-api</module>
     <module>modules/authorization-xacml</module>
+    <module>modules/working-file-repository-service-impl</module>
   </modules>
 
   <profiles>

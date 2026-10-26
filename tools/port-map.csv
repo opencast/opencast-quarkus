@@ -49,3 +49,5 @@ module,dublincore,dublincore,,,,
 module,mpeg7,mpeg7,,,,golden test added
 module,authorization-xacml,authorization-xacml,,,,"rewrite of XACMLUtils (jboss-xacml dropped, tasks/proposals/xacml.md); service is a CDI port"
 new,authorization-xacml,,,,,XACMLAuthorizationConfig is new for ADR-0004 (old key merge.mode)
+module,working-file-repository-service-impl,working-file-repository-service-impl,,,,
+file,working-file-repository-service-impl,,org/opencastproject/workingfilerepository/impl/WorkingFileRepositoryReadEndpoint.java,working-file-repository-service-impl:org/opencastproject/workingfilerepository/impl/WorkingFileRepositoryRestEndpoint.java,javax.ws.rs=>jakarta.ws.rs,read half of the old endpoint; writes in WorkingFileRepositoryInternalEndpoint
