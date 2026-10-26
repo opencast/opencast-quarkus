@@ -52,6 +52,11 @@
     <module>modules/security-stub</module>
     <module>modules/mtls-spike</module>
     <module>modules/common-jpa-impl</module>
+    <module>modules/asset-manager-api</module>
+    <module>modules/inspection-service-api</module>
+    <module>modules/working-file-repository-service-api</module>
+    <module>modules/workspace-api</module>
+    <module>modules/metadata-api</module>
   </modules>
 
   <profiles>

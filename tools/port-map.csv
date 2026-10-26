@@ -34,3 +34,8 @@ new,example-api,,,,,sample module, no original
 new,example-impl,,,,,sample module, no original
 new,example-remote,,,,,sample module, no original
 new,build-tools,,,,,new build tooling, no original
+module,asset-manager-api,asset-manager-api,,,,
+module,inspection-service-api,inspection-service-api,,,,
+module,working-file-repository-service-api,working-file-repository-service-api,,,,
+module,workspace-api,workspace-api,,,,
+module,metadata-api,metadata-api,,,,
