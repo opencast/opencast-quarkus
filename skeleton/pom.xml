@@ -69,6 +69,7 @@
     <!-- <module>modules/search-service-api</module> -->
     <!-- <module>modules/series-service-api</module> -->
     <!-- <module>modules/scheduler-api</module> -->
+    <module>modules/publication-service-api</module>
   </modules>
 
   <profiles>
