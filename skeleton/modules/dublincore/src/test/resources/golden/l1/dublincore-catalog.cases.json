@@ -1,0 +1,695 @@
+{
+  "schema": 1,
+  "suite": "dublincore-catalog",
+  "cases": [
+    {
+      "id": "xml-roundtrip-checksum-dublincore1-1",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-1.xml"
+      }
+    },
+    {
+      "id": "xml-values-checksum-dublincore1-1",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-1.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-checksum-dublincore1-1",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-1.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-checksum-dublincore1-2",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-2.xml"
+      }
+    },
+    {
+      "id": "xml-values-checksum-dublincore1-2",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-2.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-checksum-dublincore1-2",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-2.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-checksum-dublincore1-3",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-3.xml"
+      }
+    },
+    {
+      "id": "xml-values-checksum-dublincore1-3",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-3.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-checksum-dublincore1-3",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-3.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-checksum-dublincore1-4",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-4.xml"
+      }
+    },
+    {
+      "id": "xml-values-checksum-dublincore1-4",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-4.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-checksum-dublincore1-4",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-4.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-checksum-dublincore1-5",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-5.xml"
+      }
+    },
+    {
+      "id": "xml-values-checksum-dublincore1-5",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-5.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-checksum-dublincore1-5",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-5.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-checksum-dublincore1-6",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-6.xml"
+      }
+    },
+    {
+      "id": "xml-values-checksum-dublincore1-6",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-6.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-checksum-dublincore1-6",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-6.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-checksum-dublincore1-7",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-7.xml"
+      }
+    },
+    {
+      "id": "xml-values-checksum-dublincore1-7",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-7.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-checksum-dublincore1-7",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-7.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-checksum-dublincore1-8",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-8.xml"
+      }
+    },
+    {
+      "id": "xml-values-checksum-dublincore1-8",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-8.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-checksum-dublincore1-8",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-8.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-checksum-dublincore1-9",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-9.xml"
+      }
+    },
+    {
+      "id": "xml-values-checksum-dublincore1-9",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-9.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-checksum-dublincore1-9",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-9.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-checksum-dublincore1-A",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-A.xml"
+      }
+    },
+    {
+      "id": "xml-values-checksum-dublincore1-A",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-A.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-checksum-dublincore1-A",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore1-A.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-checksum-dublincore2-1",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore2-1.xml"
+      }
+    },
+    {
+      "id": "xml-values-checksum-dublincore2-1",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore2-1.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-checksum-dublincore2-1",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore2-1.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-checksum-dublincore2-3",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore2-3.xml"
+      }
+    },
+    {
+      "id": "xml-values-checksum-dublincore2-3",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore2-3.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-checksum-dublincore2-3",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore2-3.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-checksum-dublincore2-4",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore2-4.xml"
+      }
+    },
+    {
+      "id": "xml-values-checksum-dublincore2-4",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore2-4.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-checksum-dublincore2-4",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/dublincore2-4.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-dublincore-defect",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-defect.xml"
+      }
+    },
+    {
+      "id": "xml-values-dublincore-defect",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-defect.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-dublincore-defect",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-defect.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-dublincore-extended",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-extended.xml"
+      }
+    },
+    {
+      "id": "xml-values-dublincore-extended",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-extended.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-dublincore-extended",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-extended.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-dublincore-no-default-ns",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-no-default-ns.xml"
+      }
+    },
+    {
+      "id": "xml-values-dublincore-no-default-ns",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-no-default-ns.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-dublincore-no-default-ns",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-no-default-ns.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-dublincore-non-oc",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-non-oc.xml"
+      }
+    },
+    {
+      "id": "xml-values-dublincore-non-oc",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-non-oc.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-dublincore-non-oc",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-non-oc.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-dublincore-non-oc2",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-non-oc2.xml"
+      }
+    },
+    {
+      "id": "xml-values-dublincore-non-oc2",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-non-oc2.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-dublincore-non-oc2",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-non-oc2.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-dublincore",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore.xml"
+      }
+    },
+    {
+      "id": "xml-values-dublincore",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-dublincore",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-dublincore2",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore2.xml"
+      }
+    },
+    {
+      "id": "xml-values-dublincore2",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore2.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-dublincore2",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore2.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-series-dublincore",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "series-dublincore.xml"
+      }
+    },
+    {
+      "id": "xml-values-series-dublincore",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "series-dublincore.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-series-dublincore",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "series-dublincore.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-sorting-dublincore1-1",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "sorting/dublincore1-1.xml"
+      }
+    },
+    {
+      "id": "xml-values-sorting-dublincore1-1",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "sorting/dublincore1-1.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-sorting-dublincore1-1",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "sorting/dublincore1-1.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-sorting-dublincore1-2",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "sorting/dublincore1-2.xml"
+      }
+    },
+    {
+      "id": "xml-values-sorting-dublincore1-2",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "sorting/dublincore1-2.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-sorting-dublincore1-2",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "sorting/dublincore1-2.xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-sorting-dublincore2-1",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "sorting/dublincore2-1.xml"
+      }
+    },
+    {
+      "id": "xml-values-sorting-dublincore2-1",
+      "op": "xml-values",
+      "input": {
+        "kind": "xml",
+        "file": "sorting/dublincore2-1.xml"
+      }
+    },
+    {
+      "id": "xml-to-json-sorting-dublincore2-1",
+      "op": "xml-to-json",
+      "input": {
+        "kind": "xml",
+        "file": "sorting/dublincore2-1.xml"
+      }
+    },
+    {
+      "id": "json-to-xml-list-first",
+      "op": "json-to-xml",
+      "input": {
+        "kind": "json",
+        "value": {
+          "http://purl.org/dc/terms/": {
+            "title": [
+              {
+                "value": "T",
+                "lang": "en"
+              },
+              {
+                "value": "U",
+                "lang": "de"
+              }
+            ],
+            "created": [
+              {
+                "value": "2007-12-05T13:40:00Z",
+                "type": "dcterms:W3CDTF"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "json-values-simple",
+      "op": "json-values",
+      "input": {
+        "kind": "json",
+        "value": {
+          "http://purl.org/dc/terms/": {
+            "title": [
+              {
+                "value": "T",
+                "lang": "en"
+              }
+            ],
+            "temporal": [
+              {
+                "value": "start=2007-12-05T13:40:00Z; end=2007-12-05T14:40:00Z; scheme=W3C-DTF;",
+                "type": "dcterms:Period"
+              }
+            ]
+          },
+          "http://www.opencastproject.org/matterhorn/": {
+            "agentTimezone": [
+              {
+                "value": "Europe/Berlin"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "autodetect-xml",
+      "op": "autodetect",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore.xml"
+      }
+    },
+    {
+      "id": "list-parse-dublincore-list",
+      "op": "list-parse",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-list.xml"
+      }
+    },
+    {
+      "id": "list-parse-matterhorn-inlined-list-records-response",
+      "op": "list-parse",
+      "input": {
+        "kind": "xml",
+        "file": "matterhorn-inlined-list-records-response.xml"
+      }
+    },
+    {
+      "id": "list-parse-json-file",
+      "op": "list-parse",
+      "input": {
+        "kind": "text",
+        "file": "dublincore-list.json"
+      }
+    },
+    {
+      "id": "xml-roundtrip-not-xml",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "text",
+        "value": "this is not xml"
+      }
+    },
+    {
+      "id": "xml-roundtrip-wrong-root",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": "<a xmlns=\"urn:x\"><b>c</b></a>"
+      }
+    },
+    {
+      "id": "xml-roundtrip-doctype",
+      "op": "xml-roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": "<!DOCTYPE d [<!ENTITY e SYSTEM \"file:///etc/passwd\">]><d>&e;</d>"
+      }
+    }
+  ]
+}

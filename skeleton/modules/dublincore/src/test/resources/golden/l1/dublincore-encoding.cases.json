@@ -1,0 +1,505 @@
+{
+  "schema": 1,
+  "suite": "dublincore-encoding",
+  "cases": [
+    {
+      "id": "decode-date-2007-12-05T13:40:00Z",
+      "op": "decode-date",
+      "input": {
+        "kind": "text",
+        "value": "2007-12-05T13:40:00Z"
+      }
+    },
+    {
+      "id": "decode-date-2007-12-05T13:40:00.123Z",
+      "op": "decode-date",
+      "input": {
+        "kind": "text",
+        "value": "2007-12-05T13:40:00.123Z"
+      }
+    },
+    {
+      "id": "decode-date-2007-12-05",
+      "op": "decode-date",
+      "input": {
+        "kind": "text",
+        "value": "2007-12-05"
+      }
+    },
+    {
+      "id": "decode-date-2007-12",
+      "op": "decode-date",
+      "input": {
+        "kind": "text",
+        "value": "2007-12"
+      }
+    },
+    {
+      "id": "decode-date-2007",
+      "op": "decode-date",
+      "input": {
+        "kind": "text",
+        "value": "2007"
+      }
+    },
+    {
+      "id": "decode-date-2007-12-05T13:40Z",
+      "op": "decode-date",
+      "input": {
+        "kind": "text",
+        "value": "2007-12-05T13:40Z"
+      }
+    },
+    {
+      "id": "decode-date-2007-12-05T13:40:00+01:00",
+      "op": "decode-date",
+      "input": {
+        "kind": "text",
+        "value": "2007-12-05T13:40:00+01:00"
+      }
+    },
+    {
+      "id": "decode-date-2007-12-05T13:40:00",
+      "op": "decode-date",
+      "input": {
+        "kind": "text",
+        "value": "2007-12-05T13:40:00"
+      }
+    },
+    {
+      "id": "decode-date-yesterday",
+      "op": "decode-date",
+      "input": {
+        "kind": "text",
+        "value": "yesterday"
+      }
+    },
+    {
+      "id": "decode-date-empty",
+      "op": "decode-date",
+      "input": {
+        "kind": "text",
+        "value": ""
+      }
+    },
+    {
+      "id": "decode-date-1999-13-45",
+      "op": "decode-date",
+      "input": {
+        "kind": "text",
+        "value": "1999-13-45"
+      }
+    },
+    {
+      "id": "decode-duration-PT1H",
+      "op": "decode-duration",
+      "input": {
+        "kind": "text",
+        "value": "PT1H"
+      }
+    },
+    {
+      "id": "decode-duration-PT30M15S",
+      "op": "decode-duration",
+      "input": {
+        "kind": "text",
+        "value": "PT30M15S"
+      }
+    },
+    {
+      "id": "decode-duration-P1D",
+      "op": "decode-duration",
+      "input": {
+        "kind": "text",
+        "value": "P1D"
+      }
+    },
+    {
+      "id": "decode-duration-PT0S",
+      "op": "decode-duration",
+      "input": {
+        "kind": "text",
+        "value": "PT0S"
+      }
+    },
+    {
+      "id": "decode-duration-PT1.5S",
+      "op": "decode-duration",
+      "input": {
+        "kind": "text",
+        "value": "PT1.5S"
+      }
+    },
+    {
+      "id": "decode-duration-00:30:00",
+      "op": "decode-duration",
+      "input": {
+        "kind": "text",
+        "value": "00:30:00"
+      }
+    },
+    {
+      "id": "decode-duration-1004400000",
+      "op": "decode-duration",
+      "input": {
+        "kind": "text",
+        "value": "1004400000"
+      }
+    },
+    {
+      "id": "decode-duration-PT",
+      "op": "decode-duration",
+      "input": {
+        "kind": "text",
+        "value": "PT"
+      }
+    },
+    {
+      "id": "decode-duration-abc",
+      "op": "decode-duration",
+      "input": {
+        "kind": "text",
+        "value": "abc"
+      }
+    },
+    {
+      "id": "decode-duration-P1Y2M3DT4H5M6S",
+      "op": "decode-duration",
+      "input": {
+        "kind": "text",
+        "value": "P1Y2M3DT4H5M6S"
+      }
+    },
+    {
+      "id": "decode-duration-empty",
+      "op": "decode-duration",
+      "input": {
+        "kind": "text",
+        "value": ""
+      }
+    },
+    {
+      "id": "decode-period-0",
+      "op": "decode-period",
+      "input": {
+        "kind": "text",
+        "value": "start=2007-12-05T13:40:00Z; end=2007-12-05T14:40:00Z; scheme=W3C-DTF;"
+      }
+    },
+    {
+      "id": "decode-mandatory-period-0",
+      "op": "decode-mandatory-period",
+      "input": {
+        "kind": "text",
+        "value": "start=2007-12-05T13:40:00Z; end=2007-12-05T14:40:00Z; scheme=W3C-DTF;"
+      }
+    },
+    {
+      "id": "decode-period-1",
+      "op": "decode-period",
+      "input": {
+        "kind": "text",
+        "value": "start=2007-12-05T13:40:00Z; end=2007-12-05T14:40:00Z; name=Lecture; scheme=W3C-DTF"
+      }
+    },
+    {
+      "id": "decode-mandatory-period-1",
+      "op": "decode-mandatory-period",
+      "input": {
+        "kind": "text",
+        "value": "start=2007-12-05T13:40:00Z; end=2007-12-05T14:40:00Z; name=Lecture; scheme=W3C-DTF"
+      }
+    },
+    {
+      "id": "decode-period-2",
+      "op": "decode-period",
+      "input": {
+        "kind": "text",
+        "value": "start=2007-12-05"
+      }
+    },
+    {
+      "id": "decode-mandatory-period-2",
+      "op": "decode-mandatory-period",
+      "input": {
+        "kind": "text",
+        "value": "start=2007-12-05"
+      }
+    },
+    {
+      "id": "decode-period-3",
+      "op": "decode-period",
+      "input": {
+        "kind": "text",
+        "value": "end=2007-12-05T14:40:00Z"
+      }
+    },
+    {
+      "id": "decode-mandatory-period-3",
+      "op": "decode-mandatory-period",
+      "input": {
+        "kind": "text",
+        "value": "end=2007-12-05T14:40:00Z"
+      }
+    },
+    {
+      "id": "decode-period-4",
+      "op": "decode-period",
+      "input": {
+        "kind": "text",
+        "value": "scheme=W3C-DTF; start=2007"
+      }
+    },
+    {
+      "id": "decode-mandatory-period-4",
+      "op": "decode-mandatory-period",
+      "input": {
+        "kind": "text",
+        "value": "scheme=W3C-DTF; start=2007"
+      }
+    },
+    {
+      "id": "decode-period-5",
+      "op": "decode-period",
+      "input": {
+        "kind": "text",
+        "value": "name=only"
+      }
+    },
+    {
+      "id": "decode-mandatory-period-5",
+      "op": "decode-mandatory-period",
+      "input": {
+        "kind": "text",
+        "value": "name=only"
+      }
+    },
+    {
+      "id": "decode-period-6",
+      "op": "decode-period",
+      "input": {
+        "kind": "text",
+        "value": "start=junk"
+      }
+    },
+    {
+      "id": "decode-mandatory-period-6",
+      "op": "decode-mandatory-period",
+      "input": {
+        "kind": "text",
+        "value": "start=junk"
+      }
+    },
+    {
+      "id": "decode-period-7",
+      "op": "decode-period",
+      "input": {
+        "kind": "text",
+        "value": ""
+      }
+    },
+    {
+      "id": "decode-mandatory-period-7",
+      "op": "decode-mandatory-period",
+      "input": {
+        "kind": "text",
+        "value": ""
+      }
+    },
+    {
+      "id": "encode-date-Year",
+      "op": "encode-date",
+      "input": {
+        "kind": "json",
+        "value": {
+          "millis": 1196862012345,
+          "precision": "Year"
+        }
+      }
+    },
+    {
+      "id": "encode-period-Year",
+      "op": "encode-period",
+      "input": {
+        "kind": "json",
+        "value": {
+          "start": 1196862012345,
+          "end": 1196865612345,
+          "name": "N",
+          "precision": "Year"
+        }
+      }
+    },
+    {
+      "id": "encode-date-Month",
+      "op": "encode-date",
+      "input": {
+        "kind": "json",
+        "value": {
+          "millis": 1196862012345,
+          "precision": "Month"
+        }
+      }
+    },
+    {
+      "id": "encode-period-Month",
+      "op": "encode-period",
+      "input": {
+        "kind": "json",
+        "value": {
+          "start": 1196862012345,
+          "end": 1196865612345,
+          "name": "N",
+          "precision": "Month"
+        }
+      }
+    },
+    {
+      "id": "encode-date-Day",
+      "op": "encode-date",
+      "input": {
+        "kind": "json",
+        "value": {
+          "millis": 1196862012345,
+          "precision": "Day"
+        }
+      }
+    },
+    {
+      "id": "encode-period-Day",
+      "op": "encode-period",
+      "input": {
+        "kind": "json",
+        "value": {
+          "start": 1196862012345,
+          "end": 1196865612345,
+          "name": "N",
+          "precision": "Day"
+        }
+      }
+    },
+    {
+      "id": "encode-date-Minute",
+      "op": "encode-date",
+      "input": {
+        "kind": "json",
+        "value": {
+          "millis": 1196862012345,
+          "precision": "Minute"
+        }
+      }
+    },
+    {
+      "id": "encode-period-Minute",
+      "op": "encode-period",
+      "input": {
+        "kind": "json",
+        "value": {
+          "start": 1196862012345,
+          "end": 1196865612345,
+          "name": "N",
+          "precision": "Minute"
+        }
+      }
+    },
+    {
+      "id": "encode-date-Second",
+      "op": "encode-date",
+      "input": {
+        "kind": "json",
+        "value": {
+          "millis": 1196862012345,
+          "precision": "Second"
+        }
+      }
+    },
+    {
+      "id": "encode-period-Second",
+      "op": "encode-period",
+      "input": {
+        "kind": "json",
+        "value": {
+          "start": 1196862012345,
+          "end": 1196865612345,
+          "name": "N",
+          "precision": "Second"
+        }
+      }
+    },
+    {
+      "id": "encode-date-Fraction",
+      "op": "encode-date",
+      "input": {
+        "kind": "json",
+        "value": {
+          "millis": 1196862012345,
+          "precision": "Fraction"
+        }
+      }
+    },
+    {
+      "id": "encode-period-Fraction",
+      "op": "encode-period",
+      "input": {
+        "kind": "json",
+        "value": {
+          "start": 1196862012345,
+          "end": 1196865612345,
+          "name": "N",
+          "precision": "Fraction"
+        }
+      }
+    },
+    {
+      "id": "encode-period-open-end",
+      "op": "encode-period",
+      "input": {
+        "kind": "json",
+        "value": {
+          "start": 1196862012345,
+          "precision": "Minute"
+        }
+      }
+    },
+    {
+      "id": "encode-duration-0",
+      "op": "encode-duration",
+      "input": {
+        "kind": "text",
+        "value": "0"
+      }
+    },
+    {
+      "id": "encode-duration-1000",
+      "op": "encode-duration",
+      "input": {
+        "kind": "text",
+        "value": "1000"
+      }
+    },
+    {
+      "id": "encode-duration-3600000",
+      "op": "encode-duration",
+      "input": {
+        "kind": "text",
+        "value": "3600000"
+      }
+    },
+    {
+      "id": "encode-duration-1004400000",
+      "op": "encode-duration",
+      "input": {
+        "kind": "text",
+        "value": "1004400000"
+      }
+    },
+    {
+      "id": "encode-duration-90061001",
+      "op": "encode-duration",
+      "input": {
+        "kind": "text",
+        "value": "90061001"
+      }
+    }
+  ]
+}

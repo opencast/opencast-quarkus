@@ -1,0 +1,434 @@
+{
+  "schema": 1,
+  "level": "L1",
+  "suite": "dublincore-metadata-service",
+  "subject": "StaticMetadataServiceDublinCoreImpl#getMetadata, DublinCoreCatalogService#getMetadata",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "recorder": "org.opencastproject.golden.Recorder"
+  },
+  "cases": [
+    {
+      "id": "static-dublincore",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\"\n            xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n            xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:oc=\"http://www.opencastproject.org/matterhorn/\">\n  <dcterms:title>Land and Vegetation: Key players on the Climate Scene</dcterms:title>\n  <dcterms:title xml:lang=\"de\">Land und Vegetation: Key Player in der Klima-Szene</dcterms:title>\n  <dcterms:title xml:lang=\"ga\">Talamh agus Fásra: Príomh-imreoirí ar an Radharc Aeráide</dcterms:title>\n  <dcterms:subject>climate, land, vegetation</dcterms:subject>\n  <dcterms:description xml:lang=\"en\">\n    Introduction lecture from the Institute for Atmospheric and Climate Science.\n  </dcterms:description>\n  <dcterms:publisher>\n    ETH Zurich, Switzerland\n  </dcterms:publisher>\n  <dcterms:identifier>\n    10.0000/5819\n  </dcterms:identifier>\n  <dcterms:spatial></dcterms:spatial>\n  <dcterms:created>2007-12-05</dcterms:created>\n  <dcterms:language>eng</dcterms:language>\n  <dcterms:type>MovingImage/LectureRecording</dcterms:type>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n  </dcterms:modified>\n  <dcterms:format xsi:type=\"dcterms:IMT\">\n    video/x-dv\n  </dcterms:format>\n  <oc:promoted>\n    true\n  </oc:promoted>\n</dublincore>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "id": "10.0000/5819",
+          "language": "eng",
+          "type": "MovingImage/LectureRecording",
+          "titles": [
+            {
+              "value": "Land and Vegetation: Key players on the Climate Scene",
+              "name": "title",
+              "language": "__"
+            },
+            {
+              "value": "Land und Vegetation: Key Player in der Klima-Szene",
+              "name": "title",
+              "language": "de"
+            },
+            {
+              "value": "Talamh agus Fásra: Príomh-imreoirí ar an Radharc Aeráide",
+              "name": "title",
+              "language": "ga"
+            }
+          ],
+          "subjects": [
+            {
+              "value": "climate, land, vegetation",
+              "name": "subject",
+              "language": "__"
+            }
+          ],
+          "creators": [],
+          "publishers": [
+            {
+              "value": "ETH Zurich, Switzerland",
+              "name": "publisher",
+              "language": "__"
+            }
+          ],
+          "contributors": [],
+          "description": [
+            {
+              "value": "Introduction lecture from the Institute for Atmospheric and Climate Science.",
+              "name": "description",
+              "language": "en"
+            }
+          ],
+          "rightsHolders": [],
+          "spatials": [],
+          "accessRights": [],
+          "licenses": []
+        }
+      }
+    },
+    {
+      "id": "mediapackage-metadata-dublincore",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\"\n            xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n            xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:oc=\"http://www.opencastproject.org/matterhorn/\">\n  <dcterms:title>Land and Vegetation: Key players on the Climate Scene</dcterms:title>\n  <dcterms:title xml:lang=\"de\">Land und Vegetation: Key Player in der Klima-Szene</dcterms:title>\n  <dcterms:title xml:lang=\"ga\">Talamh agus Fásra: Príomh-imreoirí ar an Radharc Aeráide</dcterms:title>\n  <dcterms:subject>climate, land, vegetation</dcterms:subject>\n  <dcterms:description xml:lang=\"en\">\n    Introduction lecture from the Institute for Atmospheric and Climate Science.\n  </dcterms:description>\n  <dcterms:publisher>\n    ETH Zurich, Switzerland\n  </dcterms:publisher>\n  <dcterms:identifier>\n    10.0000/5819\n  </dcterms:identifier>\n  <dcterms:spatial></dcterms:spatial>\n  <dcterms:created>2007-12-05</dcterms:created>\n  <dcterms:language>eng</dcterms:language>\n  <dcterms:type>MovingImage/LectureRecording</dcterms:type>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n  </dcterms:modified>\n  <dcterms:format xsi:type=\"dcterms:IMT\">\n    video/x-dv\n  </dcterms:format>\n  <oc:promoted>\n    true\n  </oc:promoted>\n</dublincore>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "title": "Land and Vegetation: Key players on the Climate Scene",
+          "language": "eng",
+          "date": "1196812800000",
+          "creators": [],
+          "contributors": [],
+          "subjects": [
+            "climate, land, vegetation"
+          ]
+        }
+      }
+    },
+    {
+      "id": "static-dublincore2",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\">\n  <dcterms:title>Cl[1020] Me[1009] Ch[193] - RI-IC-011 v1 </dcterms:title>\n</dublincore>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "titles": [
+            {
+              "value": "Cl[1020] Me[1009] Ch[193] - RI-IC-011 v1",
+              "name": "title",
+              "language": "__"
+            }
+          ],
+          "subjects": [],
+          "creators": [],
+          "publishers": [],
+          "contributors": [],
+          "description": [],
+          "rightsHolders": [],
+          "spatials": [],
+          "accessRights": [],
+          "licenses": []
+        }
+      }
+    },
+    {
+      "id": "mediapackage-metadata-dublincore2",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\">\n  <dcterms:title>Cl[1020] Me[1009] Ch[193] - RI-IC-011 v1 </dcterms:title>\n</dublincore>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "title": "Cl[1020] Me[1009] Ch[193] - RI-IC-011 v1",
+          "creators": [],
+          "contributors": [],
+          "subjects": []
+        }
+      }
+    },
+    {
+      "id": "static-dublincore-extended",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n\n<!-- This DublinCore contains properties from other namespaces than dcterms. -->\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\"\n            xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n            xmlns:dcterms=\"http://purl.org/dc/terms/\"\n            xmlns:oc=\"http://www.opencastproject.org/matterhorn/\"\n            xmlns:foo=\"http://foo.org/metadata\">\n  <dcterms:description xml:lang=\"en\">Introduction lecture from the Institute for Atmospheric and Climate Science.</dcterms:description>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n  </dcterms:modified>\n  <dcterms:contributor>Loriot</dcterms:contributor>\n  <dcterms:type>MovingImage/LectureRecording</dcterms:type>\n  <dcterms:contributor>Harald Juhnke</dcterms:contributor>\n  <dcterms:title>A title</dcterms:title>\n  <dcterms:title xml:lang=\"de\">Ein Titel</dcterms:title>\n  <dcterms:title xml:lang=\"ga\"></dcterms:title>\n  <dcterms:spatial>lab2</dcterms:spatial>\n  <oc:promoted>true</oc:promoted>\n  <foo:id>197011</foo:id>\n</dublincore>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "type": "MovingImage/LectureRecording",
+          "titles": [
+            {
+              "value": "A title",
+              "name": "title",
+              "language": "__"
+            },
+            {
+              "value": "Ein Titel",
+              "name": "title",
+              "language": "de"
+            }
+          ],
+          "subjects": [],
+          "creators": [],
+          "publishers": [],
+          "contributors": [
+            {
+              "value": "Loriot",
+              "name": "contributor",
+              "language": "__"
+            },
+            {
+              "value": "Harald Juhnke",
+              "name": "contributor",
+              "language": "__"
+            }
+          ],
+          "description": [
+            {
+              "value": "Introduction lecture from the Institute for Atmospheric and Climate Science.",
+              "name": "description",
+              "language": "en"
+            }
+          ],
+          "rightsHolders": [],
+          "spatials": [
+            {
+              "value": "lab2",
+              "name": "spatial",
+              "language": "__"
+            }
+          ],
+          "accessRights": [],
+          "licenses": []
+        }
+      }
+    },
+    {
+      "id": "mediapackage-metadata-dublincore-extended",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n\n<!-- This DublinCore contains properties from other namespaces than dcterms. -->\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\"\n            xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n            xmlns:dcterms=\"http://purl.org/dc/terms/\"\n            xmlns:oc=\"http://www.opencastproject.org/matterhorn/\"\n            xmlns:foo=\"http://foo.org/metadata\">\n  <dcterms:description xml:lang=\"en\">Introduction lecture from the Institute for Atmospheric and Climate Science.</dcterms:description>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n  </dcterms:modified>\n  <dcterms:contributor>Loriot</dcterms:contributor>\n  <dcterms:type>MovingImage/LectureRecording</dcterms:type>\n  <dcterms:contributor>Harald Juhnke</dcterms:contributor>\n  <dcterms:title>A title</dcterms:title>\n  <dcterms:title xml:lang=\"de\">Ein Titel</dcterms:title>\n  <dcterms:title xml:lang=\"ga\"></dcterms:title>\n  <dcterms:spatial>lab2</dcterms:spatial>\n  <oc:promoted>true</oc:promoted>\n  <foo:id>197011</foo:id>\n</dublincore>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "title": "A title",
+          "creators": [],
+          "contributors": [
+            "Loriot",
+            "Harald Juhnke"
+          ],
+          "subjects": []
+        }
+      }
+    },
+    {
+      "id": "static-dublincore-non-oc",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n\n<!-- A DublinCore with a non-Opencast root tag -->\n<metadata xmlns=\"http://institution.org/metadata\"\n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n          xmlns:dcterms=\"http://purl.org/dc/terms/\"\n          xmlns:oc=\"http://www.opencastproject.org/matterhorn/\"\n          xmlns:foo=\"http://foo.org/metadata\"\n          xmlns:lib=\"http://lib.org/metadata-enc\">\n  <dcterms:description xml:lang=\"en\">Introduction lecture from the Institute for Atmospheric and Climate Science.\n  </dcterms:description>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n  </dcterms:modified>\n  <dcterms:type>MovingImage/LectureRecording</dcterms:type>\n  <dcterms:contributor>Harald Juhnke</dcterms:contributor>\n  <dcterms:contributor>Loriot</dcterms:contributor>\n  <dcterms:title xsi:type=\"lib:PlainTitle\">A title</dcterms:title>\n  <dcterms:title xml:lang=\"de\">Ein Titel</dcterms:title>\n  <oc:promoted>true</oc:promoted>\n  <foo:id>197011</foo:id>\n  <foo:empty></foo:empty>\n</metadata>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "type": "MovingImage/LectureRecording",
+          "titles": [
+            {
+              "value": "A title",
+              "name": "title",
+              "language": "__"
+            },
+            {
+              "value": "Ein Titel",
+              "name": "title",
+              "language": "de"
+            }
+          ],
+          "subjects": [],
+          "creators": [],
+          "publishers": [],
+          "contributors": [
+            {
+              "value": "Harald Juhnke",
+              "name": "contributor",
+              "language": "__"
+            },
+            {
+              "value": "Loriot",
+              "name": "contributor",
+              "language": "__"
+            }
+          ],
+          "description": [
+            {
+              "value": "Introduction lecture from the Institute for Atmospheric and Climate Science.",
+              "name": "description",
+              "language": "en"
+            }
+          ],
+          "rightsHolders": [],
+          "spatials": [],
+          "accessRights": [],
+          "licenses": []
+        }
+      }
+    },
+    {
+      "id": "mediapackage-metadata-dublincore-non-oc",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n\n<!-- A DublinCore with a non-Opencast root tag -->\n<metadata xmlns=\"http://institution.org/metadata\"\n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n          xmlns:dcterms=\"http://purl.org/dc/terms/\"\n          xmlns:oc=\"http://www.opencastproject.org/matterhorn/\"\n          xmlns:foo=\"http://foo.org/metadata\"\n          xmlns:lib=\"http://lib.org/metadata-enc\">\n  <dcterms:description xml:lang=\"en\">Introduction lecture from the Institute for Atmospheric and Climate Science.\n  </dcterms:description>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n  </dcterms:modified>\n  <dcterms:type>MovingImage/LectureRecording</dcterms:type>\n  <dcterms:contributor>Harald Juhnke</dcterms:contributor>\n  <dcterms:contributor>Loriot</dcterms:contributor>\n  <dcterms:title xsi:type=\"lib:PlainTitle\">A title</dcterms:title>\n  <dcterms:title xml:lang=\"de\">Ein Titel</dcterms:title>\n  <oc:promoted>true</oc:promoted>\n  <foo:id>197011</foo:id>\n  <foo:empty></foo:empty>\n</metadata>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "title": "A title",
+          "creators": [],
+          "contributors": [
+            "Harald Juhnke",
+            "Loriot"
+          ],
+          "subjects": []
+        }
+      }
+    },
+    {
+      "id": "static-dublincore-non-oc2",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n\n<!-- A DublinCore with a non-Opencast root tag -->\n<metadata xmlns=\"http://institution.org/metadata\"\n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n          xmlns:dcterms=\"http://purl.org/dc/terms/\"\n          xmlns:oc=\"http://www.opencastproject.org/matterhorn/\"\n          xmlns:foo=\"http://foo.org/metadata\"\n          xmlns:lib=\"http://lib.org/metadata-enc\">\n  <dcterms:description xml:lang=\"en\">Introduction lecture from the Institute for Atmospheric and Climate Science.\n  </dcterms:description>\n  <!--  modifying modified value -->\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2018-01-05\n  </dcterms:modified>\n  <!--  not sending type, contributor or title fields\n  <dcterms:type>MovingImage/LectureRecording</dcterms:type>\n  <dcterms:contributor>Harald Juhnke</dcterms:contributor>\n  <dcterms:contributor>Loriot</dcterms:contributor>\n  <dcterms:title xsi:type=\"lib:PlainTitle\">A title</dcterms:title> -->\n  <!-- intentionally emptying out de title and oc:promoted -->\n  <dcterms:title xml:lang=\"de\"></dcterms:title>\n  <oc:promoted></oc:promoted>\n  <foo:id>197011</foo:id>\n  <foo:empty>Not Empty!</foo:empty>\n</metadata>\n"
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.lang.IllegalArgumentException",
+        "message": "Collection must not be empty"
+      }
+    },
+    {
+      "id": "mediapackage-metadata-dublincore-non-oc2",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n\n<!-- A DublinCore with a non-Opencast root tag -->\n<metadata xmlns=\"http://institution.org/metadata\"\n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n          xmlns:dcterms=\"http://purl.org/dc/terms/\"\n          xmlns:oc=\"http://www.opencastproject.org/matterhorn/\"\n          xmlns:foo=\"http://foo.org/metadata\"\n          xmlns:lib=\"http://lib.org/metadata-enc\">\n  <dcterms:description xml:lang=\"en\">Introduction lecture from the Institute for Atmospheric and Climate Science.\n  </dcterms:description>\n  <!--  modifying modified value -->\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2018-01-05\n  </dcterms:modified>\n  <!--  not sending type, contributor or title fields\n  <dcterms:type>MovingImage/LectureRecording</dcterms:type>\n  <dcterms:contributor>Harald Juhnke</dcterms:contributor>\n  <dcterms:contributor>Loriot</dcterms:contributor>\n  <dcterms:title xsi:type=\"lib:PlainTitle\">A title</dcterms:title> -->\n  <!-- intentionally emptying out de title and oc:promoted -->\n  <dcterms:title xml:lang=\"de\"></dcterms:title>\n  <oc:promoted></oc:promoted>\n  <foo:id>197011</foo:id>\n  <foo:empty>Not Empty!</foo:empty>\n</metadata>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "creators": [],
+          "contributors": [],
+          "subjects": []
+        }
+      }
+    },
+    {
+      "id": "static-dublincore-no-default-ns",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n<!-- test case for CERV-482 -->\n<!-- setting the default namespace to nothing must not throw an exception -->\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\">\n  <dcterms:title xmlns=\"\">Cutting Test 1</dcterms:title>\n  <dcterms:creator xmlns=\"\"></dcterms:creator>\n  <dcterms:isPartOf xmlns=\"\"></dcterms:isPartOf>\n  <dcterms:license xmlns=\"\">Creative Commons 3.0: Attribution-NonCommercial-NoDerivs</dcterms:license>\n  <dcterms:license xmlns=\"\"></dcterms:license>\n  <dcterms:recordDate xmlns=\"\">2015-01-15</dcterms:recordDate>\n  <dcterms:contributor xmlns=\"\"></dcterms:contributor>\n  <dcterms:subject xmlns=\"\"></dcterms:subject>\n  <dcterms:language xmlns=\"\"></dcterms:language>\n  <dcterms:description xmlns=\"\"></dcterms:description>\n  <dcterms:rights xmlns=\"\"></dcterms:rights>\n  <dcterms:created xmlns=\"\">2015-01-15T08:57:00Z</dcterms:created>\n</dublincore>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "titles": [
+            {
+              "value": "Cutting Test 1",
+              "name": "title",
+              "language": "__"
+            }
+          ],
+          "subjects": [],
+          "creators": [],
+          "publishers": [],
+          "contributors": [],
+          "description": [],
+          "rightsHolders": [],
+          "spatials": [],
+          "accessRights": [],
+          "licenses": [
+            {
+              "value": "Creative Commons 3.0: Attribution-NonCommercial-NoDerivs",
+              "name": "license",
+              "language": "__"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mediapackage-metadata-dublincore-no-default-ns",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n<!-- test case for CERV-482 -->\n<!-- setting the default namespace to nothing must not throw an exception -->\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\">\n  <dcterms:title xmlns=\"\">Cutting Test 1</dcterms:title>\n  <dcterms:creator xmlns=\"\"></dcterms:creator>\n  <dcterms:isPartOf xmlns=\"\"></dcterms:isPartOf>\n  <dcterms:license xmlns=\"\">Creative Commons 3.0: Attribution-NonCommercial-NoDerivs</dcterms:license>\n  <dcterms:license xmlns=\"\"></dcterms:license>\n  <dcterms:recordDate xmlns=\"\">2015-01-15</dcterms:recordDate>\n  <dcterms:contributor xmlns=\"\"></dcterms:contributor>\n  <dcterms:subject xmlns=\"\"></dcterms:subject>\n  <dcterms:language xmlns=\"\"></dcterms:language>\n  <dcterms:description xmlns=\"\"></dcterms:description>\n  <dcterms:rights xmlns=\"\"></dcterms:rights>\n  <dcterms:created xmlns=\"\">2015-01-15T08:57:00Z</dcterms:created>\n</dublincore>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "title": "Cutting Test 1",
+          "license": "Creative Commons 3.0: Attribution-NonCommercial-NoDerivs",
+          "date": "1421312220000",
+          "creators": [],
+          "contributors": [],
+          "subjects": []
+        }
+      }
+    },
+    {
+      "id": "static-dublincore-defect",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n<!--\n/**\n * Licensed to The Apereo Foundation under one or more contributor license\n * agreements. See the NOTICE file distributed with this work for additional\n * information regarding copyright ownership.\n *\n *\n * The Apereo Foundation licenses this file to you under the Educational\n * Community License, Version 2.0 (the \"License\"); you may not use this file\n * except in compliance with the License. You may obtain a copy of the License\n * at:\n *\n *   http://opensource.org/licenses/ecl2.txt\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT\n * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the\n * License for the specific language governing permissions and limitations under\n * the License.\n *\n */\n-->\n\n<!-- This dublin core should be considered malformed since it lacks a title. -->\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\"\n            xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n            xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:oc=\"http://www.opencastproject.org/matterhorn/\">\n  <dcterms:subject>climate, land, vegetation</dcterms:subject>\n  <dcterms:description xml:lang=\"en\">\n    Introduction lecture from the Institute for Atmospheric and Climate Science.\n  </dcterms:description>\n  <dcterms:publisher>\n    ETH Zurich, Switzerland\n  </dcterms:publisher>\n  <dcterms:identifier>\n    10.0000/5819\n  </dcterms:identifier>\n  <dcterms:created>2007-12-05</dcterms:created>\n  <dcterms:language>eng</dcterms:language>\n  <dcterms:type>MovingImage/LectureRecording</dcterms:type>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n  </dcterms:modified>\n  <dcterms:format xsi:type=\"dcterms:IMT\">\n    video/x-dv\n  </dcterms:format>\n  <oc:promoted>\n    true\n  </oc:promoted>\n</dublincore>\n"
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.lang.IllegalArgumentException",
+        "message": "Collection must not be empty"
+      }
+    },
+    {
+      "id": "mediapackage-metadata-dublincore-defect",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n<!--\n/**\n * Licensed to The Apereo Foundation under one or more contributor license\n * agreements. See the NOTICE file distributed with this work for additional\n * information regarding copyright ownership.\n *\n *\n * The Apereo Foundation licenses this file to you under the Educational\n * Community License, Version 2.0 (the \"License\"); you may not use this file\n * except in compliance with the License. You may obtain a copy of the License\n * at:\n *\n *   http://opensource.org/licenses/ecl2.txt\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT\n * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the\n * License for the specific language governing permissions and limitations under\n * the License.\n *\n */\n-->\n\n<!-- This dublin core should be considered malformed since it lacks a title. -->\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\"\n            xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n            xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:oc=\"http://www.opencastproject.org/matterhorn/\">\n  <dcterms:subject>climate, land, vegetation</dcterms:subject>\n  <dcterms:description xml:lang=\"en\">\n    Introduction lecture from the Institute for Atmospheric and Climate Science.\n  </dcterms:description>\n  <dcterms:publisher>\n    ETH Zurich, Switzerland\n  </dcterms:publisher>\n  <dcterms:identifier>\n    10.0000/5819\n  </dcterms:identifier>\n  <dcterms:created>2007-12-05</dcterms:created>\n  <dcterms:language>eng</dcterms:language>\n  <dcterms:type>MovingImage/LectureRecording</dcterms:type>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n  </dcterms:modified>\n  <dcterms:format xsi:type=\"dcterms:IMT\">\n    video/x-dv\n  </dcterms:format>\n  <oc:promoted>\n    true\n  </oc:promoted>\n</dublincore>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "language": "eng",
+          "date": "1196812800000",
+          "creators": [],
+          "contributors": [],
+          "subjects": [
+            "climate, land, vegetation"
+          ]
+        }
+      }
+    },
+    {
+      "id": "static-series-dublincore",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n            xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:dcterms=\"http://purl.org/dc/terms/\">\n\n  <dc:title xml:lang=\"en\">\n    Land and Vegetation: Key players on the Climate Scene\n  </dc:title>\n  <dc:subject>\n    climate, land, vegetation\n  </dc:subject>\n  <dc:description xml:lang=\"en\">\n    Introduction lecture from the Institute for Atmospheric\n    and Climate Science.\n  </dc:description>\n  <dc:publisher>\n    ETH Zurich, Switzerland\n  </dc:publisher>\n  <dc:identifier>\n    10.0000/5819\n  </dc:identifier>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n  </dcterms:modified>\n  <dc:format xsi:type=\"dcterms:IMT\">\n    video/x-dv\n  </dc:format>\n</dublincore>"
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.lang.IllegalArgumentException",
+        "message": "Collection must not be empty"
+      }
+    },
+    {
+      "id": "mediapackage-metadata-series-dublincore",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n            xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:dcterms=\"http://purl.org/dc/terms/\">\n\n  <dc:title xml:lang=\"en\">\n    Land and Vegetation: Key players on the Climate Scene\n  </dc:title>\n  <dc:subject>\n    climate, land, vegetation\n  </dc:subject>\n  <dc:description xml:lang=\"en\">\n    Introduction lecture from the Institute for Atmospheric\n    and Climate Science.\n  </dc:description>\n  <dc:publisher>\n    ETH Zurich, Switzerland\n  </dc:publisher>\n  <dc:identifier>\n    10.0000/5819\n  </dc:identifier>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n  </dcterms:modified>\n  <dc:format xsi:type=\"dcterms:IMT\">\n    video/x-dv\n  </dc:format>\n</dublincore>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "creators": [],
+          "contributors": [],
+          "subjects": []
+        }
+      }
+    }
+  ]
+}

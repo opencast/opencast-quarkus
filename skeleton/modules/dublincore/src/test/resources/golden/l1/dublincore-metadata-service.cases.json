@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "suite": "dublincore-metadata-service",
+  "cases": [
+    {
+      "id": "static-dublincore",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore.xml"
+      }
+    },
+    {
+      "id": "mediapackage-metadata-dublincore",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore.xml"
+      }
+    },
+    {
+      "id": "static-dublincore2",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore2.xml"
+      }
+    },
+    {
+      "id": "mediapackage-metadata-dublincore2",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore2.xml"
+      }
+    },
+    {
+      "id": "static-dublincore-extended",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-extended.xml"
+      }
+    },
+    {
+      "id": "mediapackage-metadata-dublincore-extended",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-extended.xml"
+      }
+    },
+    {
+      "id": "static-dublincore-non-oc",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-non-oc.xml"
+      }
+    },
+    {
+      "id": "mediapackage-metadata-dublincore-non-oc",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-non-oc.xml"
+      }
+    },
+    {
+      "id": "static-dublincore-non-oc2",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-non-oc2.xml"
+      }
+    },
+    {
+      "id": "mediapackage-metadata-dublincore-non-oc2",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-non-oc2.xml"
+      }
+    },
+    {
+      "id": "static-dublincore-no-default-ns",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-no-default-ns.xml"
+      }
+    },
+    {
+      "id": "mediapackage-metadata-dublincore-no-default-ns",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-no-default-ns.xml"
+      }
+    },
+    {
+      "id": "static-dublincore-defect",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-defect.xml"
+      }
+    },
+    {
+      "id": "mediapackage-metadata-dublincore-defect",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-defect.xml"
+      }
+    },
+    {
+      "id": "static-series-dublincore",
+      "op": "static",
+      "input": {
+        "kind": "xml",
+        "file": "series-dublincore.xml"
+      }
+    },
+    {
+      "id": "mediapackage-metadata-series-dublincore",
+      "op": "mediapackage-metadata",
+      "input": {
+        "kind": "xml",
+        "file": "series-dublincore.xml"
+      }
+    }
+  ]
+}
