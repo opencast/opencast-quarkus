@@ -1,0 +1,93 @@
+module,class,path_prefix,method,classification,client,node_to_node,reason
+admin-service,*,,,external,admin-ui,no,"/admin-ng/* namespace is the Admin UI backend (per-feature ROLE_UI_* rules in mh_default_org.xml); confirmed by admin UI source (12 endpoints not called, see unknowns-manual.md)"
+adopter-registration-impl,*,,,external,admin-ui,no,/admin-ng/adopter/** rule in mh_default_org.xml (Admin UI adopter registration dialog)
+external-api,*,,,external,external-api-client,no,documented External API; admin UI additionally calls GET /api/info/organization/properties/engageuiurl (embedding code)
+asset-manager-impl,*,,,internal,node-to-node / not called by any UI,unknown,human review 2026-10-15: internal (was: ROLE_ADMIN catch-all only; no remote proxy; moveBy*/snapshot/add/delete/episode look like operator or tooling endpoints: needs human review)
+asset-manager-impl,*,/assets/assets,,external,admin-ui,no,GET with ROLE_UI_EVENTS_DETAILS_ASSETS_VIEW: Admin UI downloads/previews archived assets
+asset-manager-impl,*,/assets/dispatch,,internal,node-to-node,yes,job dispatch endpoint (job producer)
+asset-manager-storage-aws,*,,,internal,node-to-node / not called by any UI,unknown,human review 2026-10-15: internal (was: storage-class move endpoints for operators (AWS S3 / Glacier); ROLE_ADMIN catch-all only: needs human review)
+authorization-manager,*,,,internal,node-to-node / not called by any UI,unknown,human review 2026-10-15: internal (was: ACL manager: see prefix rows; /acl-manager/apply/episode and extend/reduce have no known client)
+authorization-manager,*,/acl-manager/acl,,internal,node-to-node,no,human review 2026-10-15: internal (was external admin-ui)
+capture-admin-service-impl,*,,,external,capture-agent,no,/capture-admin/** allows ROLE_CAPTURE_AGENT (pyCA etc.); documented in architecture/capture-agent
+scheduler-impl,*,,,external,capture-agent,yes,"GET /recordings/** allows ROLE_CAPTURE_AGENT (calendars, capture/{agent}); same paths also called by scheduler-remote (node to node)"
+scheduler-impl,*,/recordings/removeOldScheduledRecordings,,internal,node-to-node / not called by any UI,unknown,human review 2026-10-15: internal (was: maintenance trigger; client unknown)
+ingest-service-impl,*,,,external,"studio, capture-agent, external-api-client",no,"UI source studio calls ingest/createMediaPackage, addDCCatalog, addAttachment, addCatalog, addTrack, ingest; plus capture agents (security rule)"
+ingest-service-impl,*,/ingest/dispatch,,internal,node-to-node,yes,job dispatch endpoint (job producer)
+ingest-download-service-impl,*,,,internal,node-to-node,yes,job producer called by ingest-download-service-remote
+serviceregistry,*,,,internal,node-to-node,yes,"registry, job lifecycle, heartbeat: called through ServiceRegistryRemote/RemoteBase and JobDispatcher (ADR-0006)"
+serviceregistry,*,/services/available,,external,capture-agent,no,GET /services/available.* allows ROLE_CAPTURE_AGENT; documented in capture-agent.md
+serviceregistry,*,/services/maintenance,,external,admin-ui,no,UI source serverSlice.ts: POST /services/maintenance
+serviceregistry,*,/services/sanitize,,external,admin-ui,no,UI source serviceSlice.ts: POST /services/sanitize
+serviceregistry,*,/services/services.,,external,ops,no,documented in admin/configuration/basic.md (health check scripts)
+serviceregistry,*,/services/health.,,external,"ops, admin-ui",no,UI source healthSlice.ts: GET /services/health.json; also docs basic.md
+serviceregistry,IncidentServiceEndpoint,,,internal,node-to-node / not called by any UI,unknown,human review 2026-10-15: internal (was: no remote proxy or documented client found; incidents are shown by Admin UI through /admin-ng: needs human review)
+serviceregistry,NopServiceEndpoint,,,internal,node-to-node,no,no-op job producer used to test job dispatch
+workflow-service-impl,*,,,internal,node-to-node / not called by any UI,yes,human review 2026-10-15: internal (was: mixed: called by workflow-service-remote (node to node); a subset is used by UIs; other endpoints may be used by third-party scripts: needs human review)
+workflow-service-impl,*,/workflow/definitions,,external,capture-agent,yes,"GET definitions.xml with ROLE_CAPTURE_AGENT (security rule); definitions.json has a legacy ROLE_UI_EVENTS_CREATE rule but the pinned Admin UI does not call it (uses /admin-ng/tasks, resources)"
+workflow-service-impl,*,/workflow/dispatch,,internal,node-to-node,yes,job dispatch endpoint (job producer)
+series-service-impl,*,,,external,"capture-agent, node-to-node, third-party",yes,GET /series/** allows ROLE_CAPTURE_AGENT and ROLE_ANONYMOUS; same paths used by series-service-remote (POST/DELETE/properties/elements); mutating endpoints may be used by third-party tools: needs human review
+search-service-impl,*,,,external,player,no,GET /search/** permitAll: Paella/Theodul players use /search/episode.json and series.json
+search-service-impl,*,/search/dispatch,,internal,node-to-node,yes,job dispatch endpoint
+search-service-impl,*,/search/updateIndex,,internal,node-to-node,no,"index maintenance trigger (POST, ROLE_ADMIN catch-all)"
+playlists,*,,,external,"player, tobira",no,/playlists/** permitAll in mh_default_org.xml (player and Tobira load playlists)
+usertracking-impl,*,,,external,player,no,GET/PUT /usertracking/** permitAll (player footprints/heartbeat)
+editor-service,*,,,external,editor,yes,"UI source editor: GET/POST /editor/{id}/edit.json, GET metadata.json, POST /editor/{id}/lock, DELETE /editor/{id}/lock/{uuid}; same paths served by editor-service-remote"
+editor-service-remote,*,,,external,editor,yes,"same /editor paths as editor-service, registered on nodes without the editor (ADR-0006 remote model)"
+studio-service,*,,,external,studio,no,UI source studio opencast.tsx: GET studio-api/series.json
+lti-service-impl,*,,,external,lti,yes,"/lti-service/** (ROLE_OAUTH_USER, ROLE_ADMIN); lti-service-remote calls the same paths"
+lti,*,,,external,lti,no,/lti-service-gui/** and /ltitools/** (ROLE_OAUTH_USER): LTI tools UI
+tobira,*,,,external,tobira,no,"/tobira/** (Tobira harvest, stats, callback, version)"
+runtime-info,*,,,external,"admin-ui, studio, player, ops",no,UI source admin userInfoSlice and studio opencast.tsx call GET /info/me.json (editor does not); /info/health ops
+runtime-info-ui,*,,,external,browser,no,welcome page static resources
+user-interface-configuration,*,,,external,"admin-ui, editor, studio, player",no,UI source admin loads /ui/config/admin-ui/terms.*.html; editor/studio load settings from ui-config
+engage-ui,*,,,external,player,no,/play/* permitAll: short link redirecting to the player
+redirect,*,,,external,browser,no,/redirect/** permitAll
+static-file-service-api,*,,,external,admin-ui,no,UI source admin FileUpload.tsx: POST /staticfiles/; GET /staticfiles/{uuid} via publication URLs
+urlsigning-service-impl,*,,,external,"ops, external-api-client",no,"/signing/** (ROLE_ADMIN), documented in stream-security docs; External API has /api/security/sign too"
+metrics-exporter,*,,,external,ops,no,"/metrics scraped by Prometheus (ROLE_METRICS); ledger proposes drop in favour of Micrometer: metric names/format would change, needs human decision"
+kernel,*,,,internal,node-to-node / not called by any UI,unknown,human review 2026-10-15: internal (was: see prefix rows)
+kernel,OsgiBundleInfoRestEndpoint,/sysinfo/bundles/version,,external,"admin-ui, ops",no,UI source userInfoSlice.ts: GET /sysinfo/bundles/version?prefix=opencast; permitAll
+kernel,OsgiBundleInfoRestEndpoint,,,internal,node-to-node / not called by any UI,unknown,"human review 2026-10-15: internal (was: bundle check/list/host: Karaf/OSGi specific, no known client; target ledger drop)"
+kernel,OrganizationEndpoint,,,internal,node-to-node / not called by any UI,unknown,human review 2026-10-15: internal (was: /org/*: no known client (maybe LTI or Admin UI); needs human review)
+userdirectory,*,,,internal,node-to-node / not called by any UI,no,"human decision 2026-10-15: internal (/users /roles /groups /user-utils; docs mention provisioning scripts, not kept as external)"
+elasticsearch-index,*,,,internal,node-to-node / not called by any UI,unknown,"human review 2026-10-15: internal (was: /index/rebuild etc: operator endpoints (documented as index rebuild in admin guide?), also /admin-ng/index/rebuild/states.json is the Admin UI one: needs human review)"
+statistics-service-impl,*,,,internal,node-to-node,yes,"called by statistics-service-remote (providers.json, timeseries, writeDuration); UIs use /admin-ng/statistics and /api/statistics"
+termination-state-impl,*,,,internal,node-to-node / not called by any UI,unknown,"human review 2026-10-15: internal (was: /termination/state: polled by autoscaling/ops tooling (AWS), not by UIs: needs human review)"
+termination-state-aws,*,,,internal,node-to-node / not called by any UI,unknown,human review 2026-10-15: internal (was: AWS autoscaling lifecycle hook calls: needs human review)
+smil-impl,*,,,internal,node-to-node / not called by any UI,unknown,"human review 2026-10-15: internal (was: /smil/*: no remote proxy, no documented client)"
+hello-world-impl,*,,,internal,node-to-node / not called by any UI,no,"human review 2026-10-15: internal (was: sample endpoint, no client; propose to drop)"
+oaipmh,*,,,internal,node-to-node,yes,"/oaipmhinfo used by oaipmh-remote (OaiPmhServerInfoRemoteImpl); the OAI-PMH protocol servlet itself is external, see extra-endpoints.csv"
+transcription-service-ibm-watson-impl,*,/transcripts/watson/results,,external,ibm-watson (callback),no,GET/POST permitAll in mh_default_org.xml: callback from IBM Watson
+transcription-service-google-speech-impl,*,/transcripts/googlespeech/results,,internal,node-to-node / not called by any UI,unknown,human review 2026-10-15: internal (was: results/status endpoints: client unknown (ROLE_ADMIN catch-all))
+transcription-service-google-speech-impl,*,/transcripts/googlespeech/status,,internal,node-to-node / not called by any UI,unknown,human review 2026-10-15: internal (was: results/status endpoints: client unknown (ROLE_ADMIN catch-all))
+working-file-repository-service-impl,*,,,internal,node-to-node,yes,"human decision 2026-10-15: writes (upload POST/PUT, DELETE, copy/move, collection management) are internal; reads are external, see GET/HEAD rows"
+caption-impl,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+composer-ffmpeg,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+cover-image-impl,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+crop-ffmpeg,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+distribution-service-aws-s3,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+distribution-service-download,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+distribution-service-streaming-wowza,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+execute-impl,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+inspection-service-ffmpeg,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+publication-service-configurable,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+publication-service-oaipmh,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+publication-service-youtube-v3,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+silencedetection-impl,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+speech-to-text-impl,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+textanalyzer-impl,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+timelinepreviews-ffmpeg,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+transcription-service-amberscript,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+transcription-service-google-speech-impl,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+transcription-service-ibm-watson-impl,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+transcription-service-microsoft-azure,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+videoeditor-ffmpeg-impl,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+videogrid-service-impl,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+videosegmenter-ffmpeg,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+waveform-ffmpeg,*,,,internal,node-to-node,yes,job producer (opencast.service.jobproducer=true); called by the matching *-remote proxy and by the job dispatcher
+series-service-remote,*,,,external,"capture-agent, node-to-node",yes,exposes a subset of the /series paths on nodes without the series service (same as series-service-impl)
+statistics-service-remote,*,,,internal,node-to-node,yes,same /statistics paths as statistics-service-impl on remote nodes
+authorization-manager,*,/acl-manager/acl/{aclId},GET,external,admin-ui,no,UI source admin/src/slices/aclSlice.ts: GET /acl-manager/acl/{id}
+external-api,BaseEndpoint,/api/info/organization/properties/engageuiurl,GET,external,"admin-ui, external-api-client",no,UI source admin embeddedCodeUtils.ts
+working-file-repository-service-impl,*,,GET,external,"player, browsers, external-api-client, node-to-node",yes,human decision 2026-10-15: URLs in mediapackages are followed by clients (incl. signed-URL downloads); also read by workspace on other nodes
+working-file-repository-service-impl,*,,HEAD,external,"player, browsers, external-api-client, node-to-node",yes,human decision 2026-10-15: URLs in mediapackages are followed by clients (incl. signed-URL downloads); also read by workspace on other nodes

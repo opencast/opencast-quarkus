@@ -1,0 +1,24 @@
+kind,module,pattern,methods,classification,client,node_to_node,source
+servlet,graphql,/graphql/*,"GET,POST,OPTIONS",external,"external-api-client, tobira?",no,GraphQLServlet; permitAll in mh_default_org.xml
+servlet,graphql,/graphql/schema.json,GET,external,external-api-client,no,SchemaServlet; permitAll
+servlet,lti,/lti/*,"GET,POST",external,lti,no,LtiServlet: LTI 1.1 launch; ROLE_OAUTH_USER; also security-lti
+servlet,runtime-info,/docs.html,GET,external,"ops, developers",no,RestDocsServlet (REST docs viewer; permitAll /docs.*). Content is generated from @RestQuery annotations; replaced by OpenAPI (ledger: drop runtime-info-openapi-ui)
+servlet,static,/static/*,"GET,HEAD",external,"player, browsers, external-api-client",no,"StaticResourceServlet: serves published media from org.opencastproject.download.directory (see formats.md published-media layout); permitAll GET/HEAD; Range, X-Accel-Redirect, ?download=1"
+static_alias,graphql-ui,/graphql-ui,GET,external,developers,no,GraphiQL UI; permitAll
+static_alias,workflow-service-impl,/workflow/samples,GET,unknown,,no,sample workflow files
+static_alias,engage-paella-player-8,/paella8/ui,GET,external,player,no,Paella 8 player assets; permitAll (ui-assets in ledger)
+static_alias,engage-ui,/engage/ui,GET,external,player,no,engage UI assets; permitAll (ui-assets in ledger)
+static_alias,lti,/ltitools,GET,external,lti,no,LTI tools UI; ROLE_OAUTH_USER
+static_alias,runtime-info-openapi-ui,/rest-docs,GET,external,developers,no,Swagger/OpenAPI UI; ROLE_ADMIN/ROLE_USER; ledger: replaced by quarkus-smallrye-openapi
+dynamic_servlet,oaipmh,/oaipmh,"GET,POST",external,oai-pmh harvesters (Tobira? external systems),no,OaiPmhServer registered at runtime at org.opencastproject.oaipmh.mountpoint (default /oaipmh); /oaipmh/{repositoryId} per repository; protocol and metadata formats: formats.md
+dynamic_servlet,kernel,/j_spring_security_check,POST,external,browsers (login form),no,Spring Security form login (login-processing-url in mh_default_org.xml); success/failure redirect behaviour
+dynamic_servlet,kernel,/j_spring_security_logout,"GET,POST",external,browsers,no,Spring Security logout
+dynamic_servlet,kernel,/login.html,GET,external,browsers,no,login form (static resource); /sso/login redirect for SSO setups
+static_path,admin,/admin-ui,GET,external,browsers,no,"Admin UI (React); module ""admin"" is an empty submodule here; pinned build is served at /admin-ui (and legacy /admin-ng/* assets)"
+static_path,editor,/editor-ui,GET,external,browsers,no,Opencast Editor app; submodule not present
+static_path,studio,/studio,GET,external,browsers,no,Opencast Studio app; submodule not present
+static_path,kernel,/i18n/languages.json,GET,unknown,admin-ui,no,permitAll rule in mh_default_org.xml; implementing class not found in this checkout (probably Admin UI bundle or LanguageServiceEndpoint)
+static_path,kernel,/{service}/docs,GET,unknown,developers,no,RestPublisher adds a docs page to every registered REST service; replaced by OpenAPI?
+static_path,kernel,/annotation/**,"GET,PUT",unknown,player (legacy),no,permitAll rule in mh_default_org.xml; no matching class in this checkout: likely legacy
+static_path,kernel,/export/**,GET,unknown,,no,permitAll rule; no matching class found
+static_path,kernel,/engage-player/**,GET,unknown,player (legacy),no,permitAll rule; no matching class found (old engage player path)
