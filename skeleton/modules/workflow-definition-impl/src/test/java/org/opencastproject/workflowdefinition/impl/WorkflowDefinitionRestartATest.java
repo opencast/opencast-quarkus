@@ -36,6 +36,6 @@ class WorkflowDefinitionRestartATest {
 
   @Test
   void startsWithVersionOne() {
-    assertEquals("Simple", service.get("simple", null).orElseThrow().title());
+    assertEquals("Simple", service.get("simple", null).orElseThrow().getTitle());
   }
 }
