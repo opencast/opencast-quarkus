@@ -49,3 +49,7 @@ module,dublincore,dublincore,,,,
 module,mpeg7,mpeg7,,,,golden test added
 module,authorization-xacml,authorization-xacml,,,,"rewrite of XACMLUtils (jboss-xacml dropped, tasks/proposals/xacml.md); service is a CDI port"
 new,authorization-xacml,,,,,XACMLAuthorizationConfig is new for ADR-0004 (old key merge.mode)
+module,shared-filesystem-utils,shared-filesystem-utils,,,,"OSGi ComponentContext replaced by SharedFilesystemConfig"
+new,shared-filesystem-utils,,,,,SharedFilesystemConfig is new for ADR-0004 (keys storage.dir, episode.rootdir[.n], download.directory/url)
+module,workspace-impl,workspace-impl,,,,"Quartz job -> Quarkus scheduler; TrustedHttpClient -> WorkspaceHttpClient"
+new,workspace-impl,,,,,"WorkspaceConfig, WorkspaceHttpClient, JdkWorkspaceHttpClient are new; tests use hand-written fakes instead of EasyMock"
