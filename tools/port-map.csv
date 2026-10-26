@@ -34,3 +34,8 @@ new,example-api,,,,,sample module, no original
 new,example-impl,,,,,sample module, no original
 new,example-remote,,,,,sample module, no original
 new,build-tools,,,,,new build tooling, no original
+module,list-providers-api,list-providers-api,,,
+module,urlsigning-service-api,urlsigning-service-api,,,
+module,urlsigning-common,urlsigning-common,,,
+module,elasticsearch-api,elasticsearch-api,,,
+module,workflow-condition-parser,workflow-condition-parser,,,
