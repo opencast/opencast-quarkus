@@ -1,0 +1,7 @@
+SERIES_2_STUDENT	read	true
+SERIES_2_INSTRUCTOR	read	true
+ SERIES_2_ADMIN\n	read	true
+SERIES_2_INSTRUCTOR	contribute	true
+ SERIES_2_ADMIN\n	contribute	true
+SERIES_2_INSTRUCTOR	write	true
+ SERIES_2_ADMIN\n	write	true

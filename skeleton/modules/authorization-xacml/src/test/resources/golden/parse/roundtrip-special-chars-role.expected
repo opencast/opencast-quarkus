@@ -1,0 +1,3 @@
+ROLE_A&B<C>D"E'F	read	true
+ROLE_CAS_user@example.org	write	true
+ROLE_Ünïcödé_€_😀	read	false

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<x:Policy PolicyId="mediapackage-1"
+	RuleCombiningAlgId="urn:oasis:names:tc:xacml:1.0:rule-combining-algorithm:permit-overrides"
+	Version="2.0"
+	xmlns:x="urn:oasis:names:tc:xacml:2.0:policy:schema:os">
+	<x:Target>
+		<x:Resources>
+			<x:Resource>
+				<x:ResourceMatch MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+					<x:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">mediapackage-1</x:AttributeValue>
+					<x:ResourceAttributeDesignator AttributeId="urn:oasis:names:tc:xacml:1.0:resource:resource-id"
+						DataType="http://www.w3.org/2001/XMLSchema#string"/>
+				</x:ResourceMatch>
+			</x:Resource>
+		</x:Resources>
+	</x:Target>
+	<x:Rule RuleId="SERIES_2_STUDENT_read_Permit" Effect="Permit">
+		<x:Target>
+			<x:Actions>
+				<x:Action>
+					<x:ActionMatch MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+						<x:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">read</x:AttributeValue>
+						<x:ActionAttributeDesignator AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
+							DataType="http://www.w3.org/2001/XMLSchema#string"/>
+					</x:ActionMatch>
+				</x:Action>
+			</x:Actions>
+		</x:Target>
+		<x:Condition>
+			<x:Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-is-in">
+				<x:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">SERIES_2_STUDENT</x:AttributeValue>
+				<x:SubjectAttributeDesignator AttributeId="urn:oasis:names:tc:xacml:2.0:subject:role"
+					DataType="http://www.w3.org/2001/XMLSchema#string"/>
+			</x:Apply>
+		</x:Condition>
+	</x:Rule>
+	<x:Rule RuleId="SERIES_2_INSTRUCTOR_read_Permit" Effect="Permit">
+		<x:Target>
+			<x:Actions>
+				<x:Action>
+					<x:ActionMatch MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+						<x:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">read</x:AttributeValue>
+						<x:ActionAttributeDesignator AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
+							DataType="http://www.w3.org/2001/XMLSchema#string"/>
+					</x:ActionMatch>
+				</x:Action>
+			</x:Actions>
+		</x:Target>
+		<x:Condition>
+			<x:Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-is-in">
+				<x:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">SERIES_2_INSTRUCTOR</x:AttributeValue>
+				<x:SubjectAttributeDesignator AttributeId="urn:oasis:names:tc:xacml:2.0:subject:role"
+					DataType="http://www.w3.org/2001/XMLSchema#string"/>
+			</x:Apply>
+		</x:Condition>
+	</x:Rule>
+	<x:Rule RuleId="SERIES_2_ADMIN_read_Permit" Effect="Permit">
+		<x:Target>
+			<x:Actions>
+				<x:Action>
+					<x:ActionMatch MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+						<x:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">read</x:AttributeValue>
+						<x:ActionAttributeDesignator AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
+							DataType="http://www.w3.org/2001/XMLSchema#string"/>
+					</x:ActionMatch>
+				</x:Action>
+			</x:Actions>
+		</x:Target>
+		<x:Condition>
+			<x:Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-is-in">
+				<x:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">SERIES_2_ADMIN</x:AttributeValue>
+				<x:SubjectAttributeDesignator AttributeId="urn:oasis:names:tc:xacml:2.0:subject:role"
+					DataType="http://www.w3.org/2001/XMLSchema#string"/>
+			</x:Apply>
+		</x:Condition>
+	</x:Rule>
+	<x:Rule RuleId="SERIES_2_INSTRUCTOR_contribute_Permit" Effect="Permit">
+		<x:Target>
+			<x:Actions>
+				<x:Action>
+					<x:ActionMatch MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+						<x:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">contribute</x:AttributeValue>
+						<x:ActionAttributeDesignator AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
+							DataType="http://www.w3.org/2001/XMLSchema#string"/>
+					</x:ActionMatch>
+				</x:Action>
+			</x:Actions>
+		</x:Target>
+		<x:Condition>
+			<x:Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-is-in">
+				<x:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">SERIES_2_INSTRUCTOR</x:AttributeValue>
+				<x:SubjectAttributeDesignator AttributeId="urn:oasis:names:tc:xacml:2.0:subject:role"
+					DataType="http://www.w3.org/2001/XMLSchema#string"/>
+			</x:Apply>
+		</x:Condition>
+	</x:Rule>
+	<x:Rule RuleId="SERIES_2_ADMIN_contribute_Permit" Effect="Permit">
+		<x:Target>
+			<x:Actions>
+				<x:Action>
+					<x:ActionMatch MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+						<x:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">contribute</x:AttributeValue>
+						<x:ActionAttributeDesignator AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
+							DataType="http://www.w3.org/2001/XMLSchema#string"/>
+					</x:ActionMatch>
+				</x:Action>
+			</x:Actions>
+		</x:Target>
+		<x:Condition>
+			<x:Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-is-in">
+				<x:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">SERIES_2_ADMIN</x:AttributeValue>
+				<x:SubjectAttributeDesignator AttributeId="urn:oasis:names:tc:xacml:2.0:subject:role"
+					DataType="http://www.w3.org/2001/XMLSchema#string"/>
+			</x:Apply>
+		</x:Condition>
+	</x:Rule>
+	<x:Rule RuleId="SERIES_2_INSTRUCTOR_write_Permit" Effect="Permit">
+		<x:Target>
+			<x:Actions>
+				<x:Action>
+					<x:ActionMatch MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+						<x:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">write</x:AttributeValue>
+						<x:ActionAttributeDesignator AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
+							DataType="http://www.w3.org/2001/XMLSchema#string"/>
+					</x:ActionMatch>
+				</x:Action>
+			</x:Actions>
+		</x:Target>
+		<x:Condition>
+			<x:Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-is-in">
+				<x:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">SERIES_2_INSTRUCTOR</x:AttributeValue>
+				<x:SubjectAttributeDesignator AttributeId="urn:oasis:names:tc:xacml:2.0:subject:role"
+					DataType="http://www.w3.org/2001/XMLSchema#string"/>
+			</x:Apply>
+		</x:Condition>
+	</x:Rule>
+	<x:Rule RuleId="SERIES_2_ADMIN_write_Permit" Effect="Permit">
+		<x:Target>
+			<x:Actions>
+				<x:Action>
+					<x:ActionMatch MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+						<x:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">write</x:AttributeValue>
+						<x:ActionAttributeDesignator AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
+							DataType="http://www.w3.org/2001/XMLSchema#string"/>
+					</x:ActionMatch>
+				</x:Action>
+			</x:Actions>
+		</x:Target>
+		<x:Condition>
+			<x:Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-is-in">
+				<x:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">SERIES_2_ADMIN</x:AttributeValue>
+				<x:SubjectAttributeDesignator AttributeId="urn:oasis:names:tc:xacml:2.0:subject:role"
+					DataType="http://www.w3.org/2001/XMLSchema#string"/>
+			</x:Apply>
+		</x:Condition>
+	</x:Rule>
+	<x:Rule RuleId="DenyRule" Effect="Deny"/>
+</x:Policy>

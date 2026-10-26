@@ -1,0 +1,4 @@
+ROLE with space	read	true
+ROLE\ttab	read	true
+ROLE\nnewline	read	true
+ROLE\rcr	read	true

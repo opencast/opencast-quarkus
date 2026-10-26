@@ -1,0 +1,243 @@
+import org.jboss.security.xacml.core.model.policy.*;
+import javax.xml.bind.*;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.w3c.dom.Document;
+
+/** One-off oracle: runs the OLD jboss-xacml based XACMLUtils code (verbatim copy) and records golden files. */
+public class GoldenGen {
+  record Ace(String role, String action, boolean allow) { }
+  static class C { static final String RULE_COMBINING_ALG="urn:oasis:names:tc:xacml:1.0:rule-combining-algorithm:permit-overrides", ACTION_IDENTIFIER="urn:oasis:names:tc:xacml:1.0:action:action-id", RESOURCE_IDENTIFIER="urn:oasis:names:tc:xacml:1.0:resource:resource-id", SUBJECT_ROLE_IDENTIFIER="urn:oasis:names:tc:xacml:2.0:subject:role", XACML_STRING_EQUAL="urn:oasis:names:tc:xacml:1.0:function:string-equal", XACML_STRING_IS_IN="urn:oasis:names:tc:xacml:1.0:function:string-is-in", W3C_STRING="http://www.w3.org/2001/XMLSchema#string"; }
+  static JAXBContext CTX;
+  static { try { CTX = JAXBContext.newInstance("org.jboss.security.xacml.core.model.policy", PolicyType.class.getClassLoader()); } catch (Exception e) { throw new RuntimeException(e);} }
+  /** Same settings as XmlSafeParser.newDocumentBuilderFactory + namespace aware. */
+  static Document safeParse(InputStream in) throws Exception {
+    DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();
+    f.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+    f.setFeature("http://xml.org/sax/features/external-general-entities", false);
+    f.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+    f.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+    f.setXIncludeAware(false); f.setExpandEntityReferences(false); f.setNamespaceAware(true);
+    return f.newDocumentBuilder().parse(in);
+  }
+static List<Ace> oldParse(InputStream xacml) throws Exception {
+
+    try {
+      @SuppressWarnings("unchecked")
+      final List<Ace> entries = new java.util.ArrayList<>();
+      final PolicyType policy = ((JAXBElement<PolicyType>) CTX
+          .createUnmarshaller()
+          .unmarshal(safeParse(xacml)))
+          .getValue();
+
+      for (Object object : policy.getCombinerParametersOrRuleCombinerParametersOrVariableDefinition()) {
+        if (!(object instanceof RuleType)) {
+          throw new Exception("Object " + object + " of policy " + policy + " is not of type RuleType");
+        }
+        RuleType rule = (RuleType) object;
+        if (rule.getTarget() == null) {
+          if (rule.getRuleId().equals("DenyRule")) {
+            
+            continue;
+          }
+          throw new Exception("Empty rule " + rule + " in policy " + policy);
+        }
+
+        String role = null;
+        String actionForAce = null;
+        try {
+          ActionType action = rule.getTarget().getActions().getAction().get(0);
+          actionForAce = (String) action.getActionMatch().get(0).getAttributeValue().getContent().get(0);
+
+          @SuppressWarnings("unchecked") JAXBElement<ApplyType> apply
+              = (JAXBElement<ApplyType>) rule.getCondition().getExpression();
+          for (JAXBElement<?> element : apply.getValue().getExpression()) {
+            if (element.getValue() instanceof AttributeValueType) {
+              role = (String) ((AttributeValueType) element.getValue()).getContent().get(0);
+              break;
+            }
+          }
+        } catch (Exception e) {
+          throw new Exception("Rule " + rule + " of policy " + policy + " could not be parsed", e);
+        }
+        if (role == null) {
+          throw new Exception("Unable to find role in rule " + rule + " of policy " + policy);
+        }
+        Ace ace = new Ace(role, actionForAce, rule.getEffect().equals(EffectType.PERMIT));
+        entries.add(ace);
+      }
+      return entries;
+    } catch (Exception e) {
+      if (false) {
+        throw e;
+      }
+      throw new Exception("XACML could not be parsed", e);
+    }
+  }
+
+  /**
+   * Builds an xml string containing the xacml for the mediapackage.
+   *
+   * @param mediapackage
+   *          the mediapackage
+   * @param accessControlList
+   *          the tuples of roles to actions
+   * @return
+   * @throws JAXBException
+   */
+  static String oldGen(String mpId, List<Ace> accessControlList) throws Exception {
+    ObjectFactory jbossXacmlObjectFactory = new ObjectFactory();
+    PolicyType policy = new PolicyType();
+    policy.setPolicyId(mpId);
+    policy.setVersion("2.0");
+    policy.setRuleCombiningAlgId(C.RULE_COMBINING_ALG);
+
+    // TODO: Add target/resources to rule
+    TargetType policyTarget = new TargetType();
+    ResourcesType resources = new ResourcesType();
+    ResourceType resource = new ResourceType();
+    ResourceMatchType resourceMatch = new ResourceMatchType();
+    resourceMatch.setMatchId(C.XACML_STRING_EQUAL);
+    AttributeValueType resourceAttributeValue = new AttributeValueType();
+    resourceAttributeValue.setDataType(C.W3C_STRING);
+    resourceAttributeValue.getContent().add(mpId);
+    AttributeDesignatorType resourceDesignator = new AttributeDesignatorType();
+    resourceDesignator.setAttributeId(C.RESOURCE_IDENTIFIER);
+    resourceDesignator.setDataType(C.W3C_STRING);
+
+    // now go back up the tree
+    resourceMatch.setResourceAttributeDesignator(resourceDesignator);
+    resourceMatch.setAttributeValue(resourceAttributeValue);
+    resource.getResourceMatch().add(resourceMatch);
+    resources.getResource().add(resource);
+    policyTarget.setResources(resources);
+    policy.setTarget(policyTarget);
+
+    // Loop over roleActions and add a rule for each
+    for (Ace ace : accessControlList) {
+      boolean allow = ace.allow();
+
+      RuleType rule = new RuleType();
+      rule.setRuleId(ace.role() + "_" + ace.action() + (allow ? "_Permit" : "_Deny"));
+      if (allow) {
+        rule.setEffect(EffectType.PERMIT);
+      } else {
+        rule.setEffect(EffectType.DENY);
+      }
+
+      TargetType target = new TargetType();
+      ActionsType actions = new ActionsType();
+      ActionType action = new ActionType();
+      ActionMatchType actionMatch = new ActionMatchType();
+      actionMatch.setMatchId(C.XACML_STRING_EQUAL);
+      AttributeValueType attributeValue = new AttributeValueType();
+      attributeValue.setDataType(C.W3C_STRING);
+      attributeValue.getContent().add(ace.action());
+      AttributeDesignatorType designator = new AttributeDesignatorType();
+      designator.setAttributeId(C.ACTION_IDENTIFIER);
+      designator.setDataType(C.W3C_STRING);
+
+      // now go back up the tree
+      actionMatch.setActionAttributeDesignator(designator);
+      actionMatch.setAttributeValue(attributeValue);
+      action.getActionMatch().add(actionMatch);
+      actions.getAction().add(action);
+      target.setActions(actions);
+      rule.setTarget(target);
+
+      ConditionType condition = new ConditionType();
+      ApplyType apply = new ApplyType();
+      apply.setFunctionId(C.XACML_STRING_IS_IN);
+
+      AttributeValueType conditionAttributeValue = new AttributeValueType();
+      conditionAttributeValue.setDataType(C.W3C_STRING);
+      conditionAttributeValue.getContent().add(ace.role());
+
+      SubjectAttributeDesignatorType subjectDesignator = new SubjectAttributeDesignatorType();
+      subjectDesignator.setDataType(C.W3C_STRING);
+      subjectDesignator.setAttributeId(C.SUBJECT_ROLE_IDENTIFIER);
+      apply.getExpression().add(jbossXacmlObjectFactory.createAttributeValue(conditionAttributeValue));
+      apply.getExpression().add(jbossXacmlObjectFactory.createSubjectAttributeDesignator(subjectDesignator));
+
+      condition.setExpression(jbossXacmlObjectFactory.createApply(apply));
+      rule.setCondition(condition);
+      policy.getCombinerParametersOrRuleCombinerParametersOrVariableDefinition().add(rule);
+    }
+
+    // Add the global deny rule
+    RuleType deny = new RuleType();
+    deny.setEffect(EffectType.DENY);
+    deny.setRuleId("DenyRule");
+    policy.getCombinerParametersOrRuleCombinerParametersOrVariableDefinition().add(deny);
+
+    // serialize to xml
+    StringWriter writer = new StringWriter();
+    CTX.createMarshaller().marshal(jbossXacmlObjectFactory.createPolicy(policy), writer);
+    return writer.getBuffer().toString();
+  }
+
+
+  
+  static String esc(String s) { return s.replace("\\","\\\\").replace("\t","\\t").replace("\n","\\n").replace("\r","\\r"); }
+  static String line(Ace a) { return esc(a.role())+"\t"+esc(a.action())+"\t"+a.allow(); }
+  static void w(Path p, String s) throws Exception { Files.createDirectories(p.getParent()); Files.writeString(p, s, StandardCharsets.UTF_8); }
+  static Path out;
+  static void gen(String name, String mp, Ace... aces) throws Exception {
+    List<Ace> l = List.of(aces);
+    StringBuilder in = new StringBuilder(esc(mp)).append("\n"); for (Ace a : l) in.append(line(a)).append("\n");
+    w(out.resolve("gen/"+name+".acl"), in.toString());
+    String x = oldGen(mp, l);
+    w(out.resolve("gen/"+name+".xacml"), x);
+    parse("roundtrip-"+name, x);
+  }
+  static void parse(String name, String x) throws Exception {
+    w(out.resolve("parse/"+name+".xacml"), x);
+    String exp;
+    try { StringBuilder b = new StringBuilder(); for (Ace a : oldParse(new ByteArrayInputStream(x.getBytes(StandardCharsets.UTF_8)))) b.append(line(a)).append("\n"); exp = b.toString(); }
+    catch (Exception e) { exp = "REJECT\n"; }
+    w(out.resolve("parse/"+name+".expected"), exp);
+  }
+  public static void main(String[] args) throws Exception {
+    out = Path.of(args[0]);
+    gen("empty", "mediapackage-1");
+    gen("single-permit", "mediapackage-1", new Ace("ROLE_ADMIN","read",true));
+    gen("multiple-aces", "mp-2", new Ace("ROLE_ADMIN","read",true), new Ace("ROLE_ADMIN","write",true), new Ace("ROLE_USER_BOB","read",true), new Ace("ROLE_ANONYMOUS","read",true));
+    gen("series-style", "series-7", new Ace("ROLE_GROUP_STUDENTS","read",true), new Ace("ROLE_GROUP_TEACHERS","read",true), new Ace("ROLE_GROUP_TEACHERS","write",true), new Ace("ROLE_GROUP_TEACHERS","contribute",true));
+    gen("episode-style", "ca9a5c75-3a1c-4c36-a0a1-f6a2f1b3d1c7", new Ace("ROLE_EPISODE_ca9a5c75_READ","read",true), new Ace("ROLE_USER_ALICE","write",true));
+    gen("deny-rule", "mp-3", new Ace("ROLE_STUDENT","read",true), new Ace("ROLE_STUDENT","comment",false), new Ace("ROLE_ANONYMOUS","read",false));
+    gen("same-role-permit-and-deny", "mp-4", new Ace("ROLE_X","read",true), new Ace("ROLE_X","read",false));
+    gen("unknown-actions", "mp-5", new Ace("ROLE_X","custom-action",true), new Ace("ROLE_X","",true), new Ace("ROLE_X","READ",false), new Ace("ROLE_X","a b",true));
+    gen("special-chars-role", "mp-6", new Ace("ROLE_A&B<C>D\"E'F","read",true), new Ace("ROLE_CAS_user@example.org","write",true), new Ace("ROLE_Ünïcödé_€_😀","read",false));
+    gen("special-chars-whitespace", "mp-7", new Ace("ROLE with space","read",true), new Ace("ROLE\ttab","read",true), new Ace("ROLE\nnewline","read",true), new Ace("ROLE\rcr","read",true));
+    gen("special-chars-action", "mp-8", new Ace("ROLE_X","a<&>\"'\n\t\r z",true));
+    gen("special-chars-mpid", "a<&>\"'b\n\u00e9\r", new Ace("ROLE_X","read",true));
+    gen("role-looks-like-xml", "mp-9", new Ace("</AttributeValue><Rule/>","read",true), new Ace("]]>","read",true), new Ace("&#x41;&amp;","read",true));
+
+    String x = Files.readString(Path.of(args[1]), StandardCharsets.UTF_8);
+    parse("opencast-test-resource", x);
+    parse("whitespace-in-role", x.replace(">SERIES_2_ADMIN<", "> SERIES_2_ADMIN\n<"));
+    parse("rule-without-target", x.replace("<Rule RuleId=\"DenyRule\" Effect=\"Deny\"/>","<Rule RuleId=\"Foo\" Effect=\"Deny\"/>"));
+    parse("no-deny-rule", x.replace("<Rule RuleId=\"DenyRule\" Effect=\"Deny\"/>",""));
+    parse("description-child", x.replace("<Target>","<Description>hi</Description><Target>"));
+    parse("unknown-child-element", x.replace("<Rule RuleId=\"DenyRule\"","<Foo/><Rule RuleId=\"DenyRule\""));
+    parse("combiner-parameters-child", x.replace("<Rule RuleId=\"DenyRule\"","<CombinerParameters/><Rule RuleId=\"DenyRule\""));
+    parse("variable-definition-child", x.replace("<Rule RuleId=\"DenyRule\"","<VariableDefinition VariableId=\"v\"/><Rule RuleId=\"DenyRule\""));
+    parse("wrong-namespace", x.replace("urn:oasis:names:tc:xacml:2.0:policy:schema:os","urn:oasis:names:tc:xacml:3.0:core:schema:wd-17"));
+    parse("prefixed-namespace", x.replace("<Policy ","<x:Policy ").replace("</Policy>","</x:Policy>").replace("xmlns=","xmlns:x=").replaceAll("<(/?)(Rule|Target|Actions|Action|ActionMatch|AttributeValue|ActionAttributeDesignator|Condition|Apply|SubjectAttributeDesignator|Resources|Resource|ResourceMatch|ResourceAttributeDesignator)([ >/])","<$1x:$2$3"));
+    parse("no-condition", x.replace("<Condition>","<Cx>").replace("</Condition>","</Cx>"));
+    parse("lowercase-effect", x.replaceFirst("Effect=\"Permit\"","Effect=\"permit\""));
+    parse("deny-effect-on-permit-rule", x.replaceFirst("Effect=\"Permit\"","Effect=\"Deny\""));
+    parse("doctype-xxe", "<!DOCTYPE p [<!ENTITY e SYSTEM \"file:///etc/hostname\">]>"+x.replace("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>","").replace(">SERIES_2_ADMIN<",">&e;<"));
+    parse("garbage", "not xml");
+    parse("empty-document", "");
+    parse("two-attribute-values-first-wins", x.replaceFirst("<Apply FunctionId=\"urn:oasis:names:tc:xacml:1.0:function:string-is-in\">","<Apply FunctionId=\"urn:oasis:names:tc:xacml:1.0:function:string-is-in\"><AttributeValue DataType=\"http://www.w3.org/2001/XMLSchema#string\">FIRST</AttributeValue>"));
+    parse("policy-without-rules", x.replaceAll("(?s)<Rule .*</Rule>","").replace("<Rule RuleId=\"DenyRule\" Effect=\"Deny\"/>",""));
+    parse("rule-without-action-target", x.replaceFirst("(?s)<Actions>.*?</Actions>","<Resources/>"));
+    parse("empty-role-value", x.replace(">SERIES_2_ADMIN<","><"));
+    parse("cdata-and-entities-in-role", x.replace(">SERIES_2_ADMIN<","><![CDATA[A<B]]>&amp;&#65;<"));
+    parse("comment-inside-value", x.replace(">SERIES_2_ADMIN<",">SERIES<!-- c -->_2_ADMIN<"));
+  }
+}
