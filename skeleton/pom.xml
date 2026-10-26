@@ -58,6 +58,7 @@
     <module>modules/workspace-api</module>
     <module>modules/metadata-api</module>
     <module>modules/list-providers-api</module>
+    <module>modules/dublincore</module>
     <module>modules/urlsigning-common</module>
     <module>modules/urlsigning-service-api</module>
     <module>modules/elasticsearch-api</module>
