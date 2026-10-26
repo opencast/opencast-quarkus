@@ -49,3 +49,5 @@ module,dublincore,dublincore,,,,
 module,mpeg7,mpeg7,,,,golden test added
 module,authorization-xacml,authorization-xacml,,,,"rewrite of XACMLUtils (jboss-xacml dropped, tasks/proposals/xacml.md); service is a CDI port"
 new,authorization-xacml,,,,,XACMLAuthorizationConfig is new for ADR-0004 (old key merge.mode)
+module,list-providers-impl,list-providers-impl,,,,
+module,smil-impl,smil-impl,,,,

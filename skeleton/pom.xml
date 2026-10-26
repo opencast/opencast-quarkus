@@ -75,6 +75,8 @@
     <module>modules/distribution-service-api</module>
     <module>modules/composer-service-api</module>
     <module>modules/authorization-xacml</module>
+    <module>modules/list-providers-impl</module>
+    <module>modules/smil-impl</module>
   </modules>
 
   <profiles>
