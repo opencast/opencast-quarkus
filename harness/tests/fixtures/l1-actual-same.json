@@ -1,0 +1,6 @@
+{"schema": 1, "level": "L1", "suite": "selftest",
+ "cases": [
+  {"id": "mp", "input": {"kind": "text", "value": ""}, "output": {"kind": "xml", "value": "<n:a  a='2' b='1' xmlns:n='urn:x'>\n  <n:c>id 11111111-2222-4333-8444-555555555555</n:c></n:a>"}},
+  {"id": "list", "input": {"kind": "text", "value": ""}, "output": {"kind": "json", "value": {"n": 1, "tags": ["b", "a"]}}},
+  {"id": "err", "input": {"kind": "text", "value": ""}, "output": {"kind": "exception", "class": "X", "message": "bad"}}
+ ]}

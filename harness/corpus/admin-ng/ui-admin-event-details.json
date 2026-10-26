@@ -1,0 +1,1454 @@
+{
+  "schema": 1,
+  "name": "ui-admin-event-details",
+  "description": "Admin UI event table and event details modal (metadata, assets, publications, workflows, access policy, comments) as recorded with headless Chrome on the reference, replayed sequentially against an event the scenario creates (newest event, so it is the first table row).",
+  "level": "L2",
+  "tags": [
+    "admin-ng",
+    "admin-ui",
+    "browser-recorded"
+  ],
+  "vars": {
+    "tag": "ocharness-ui-events"
+  },
+  "steps": [
+    {
+      "id": "create",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/event/new",
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "{\"metadata\": [{\"flavor\": \"dublincore/episode\", \"title\": \"EVENTS.EVENTS.DETAILS.CATALOG.EPISODE\", \"fields\": [{\"id\": \"title\", \"value\": \"UI event ${tag}\", \"type\": \"text\"}]}], \"processing\": {\"workflow\": \"publish-uploaded-assets\", \"configuration\": {}}, \"access\": {\"acl\": {\"ace\": [{\"action\": \"read\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}, {\"action\": \"write\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}]}}, \"source\": {\"type\": \"UPLOAD\"}, \"assets\": {\"workflow\": \"publish-uploaded-assets\", \"options\": [{\"id\": \"track_presenter\", \"type\": \"track\", \"flavorType\": \"presenter\", \"flavorSubType\": \"source\", \"multiple\": false, \"displayOrder\": 1, \"accept\": \".mp4\"}]}}"
+          },
+          {
+            "name": "track_presenter.0",
+            "content_type": "video/mp4",
+            "fixture": "clip",
+            "filename": "c.mp4"
+          }
+        ]
+      },
+      "expect": {
+        "status": 201
+      },
+      "capture": {
+        "event_id": {
+          "regex": "([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+          "kind": "id"
+        }
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "wait-processed",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "Wait for processing_state SUCCEEDED (404 until the event is indexed).",
+      "poll": {
+        "until": {
+          "json": "processing_state",
+          "equals": "SUCCEEDED"
+        },
+        "fail_if": {
+          "json": "processing_state",
+          "in": [
+            "FAILED",
+            "STOPPED"
+          ]
+        },
+        "timeout_s": 300,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "events-01",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/adopter/registration",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/adopter/registration",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-02",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/adopter/latestToU",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/adopter/latestToU",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-03",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/adopter/isUpToDate",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/adopter/isUpToDate",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-04",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/events/filters.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/resources/events/filters.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "events-05",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "limit": "10",
+          "offset": "0",
+          "sort": "date:DESC"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?limit=10&offset=0&sort=date:DESC",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "events-06",
+      "request": {
+        "method": "GET",
+        "path": "/info/me.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /info/me.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-07",
+      "request": {
+        "method": "GET",
+        "path": "/sysinfo/bundles/version",
+        "query": {
+          "prefix": "opencast"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /sysinfo/bundles/version?prefix=opencast",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-08",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/PUBLICATION.CHANNELS.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/resources/PUBLICATION.CHANNELS.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-09",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/STATS.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/resources/STATS.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "events-10",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "status:EVENTS.EVENTS.STATUS.RECORDING",
+          "limit": "1"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.RECORDING&limit=1",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "events-11",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "comments:OPEN,status:EVENTS.EVENTS.STATUS.PROCESSED",
+          "limit": "1"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?filter=comments:OPEN,status:EVENTS.EVENTS.STATUS.PROCESSED&limit=1",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "events-12",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "status:EVENTS.EVENTS.STATUS.PROCESSING_FAILURE",
+          "limit": "1"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSING_FAILURE&limit=1",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "events-13",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "startDate:2026-10-20T22:00:00.000Z/2026-10-21T21:59:59.999Z",
+          "limit": "1"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?filter=startDate:2026-10-20T22:00:00.000Z%2F2026-10-21T21:59:59.999Z&limit=1",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "events-14",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "status:EVENTS.EVENTS.STATUS.PROCESSING",
+          "limit": "1"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSING&limit=1",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "events-15",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "status:EVENTS.EVENTS.STATUS.PROCESSED",
+          "limit": "1"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSED&limit=1",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "events-16",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "status:EVENTS.EVENTS.STATUS.SCHEDULED",
+          "limit": "1"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.SCHEDULED&limit=1",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "events-17",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/metadata.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/${event_id}/metadata.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-18",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/scheduling.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/${event_id}/scheduling.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-19",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/statistics/providers.json",
+        "query": {
+          "resourceType": "episode"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/statistics/providers.json?resourceType=episode",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-20",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/eventUploadAssetOptions.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/resources/eventUploadAssetOptions.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-21",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/hasActiveTransaction",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/${event_id}/hasActiveTransaction",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-22",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/tobira/pages",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/${event_id}/tobira/pages",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-23",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/SERIES.WRITE_ONLY.json",
+        "query": {
+          "filter": "textFilter:"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/resources/SERIES.WRITE_ONLY.json?filter=textFilter:",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "events-24",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/asset/assets.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/${event_id}/asset/assets.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-25",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/workflows.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/${event_id}/workflows.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      },
+      "capture": {
+        "workflow_id": {
+          "json": "results[0].id",
+          "kind": "id"
+        }
+      }
+    },
+    {
+      "id": "events-26",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/workflows/${workflow_id}.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/${event_id}/workflows/${workflow_id}.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-27",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/workflows/${workflow_id}/operations.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/${event_id}/workflows/${workflow_id}/operations.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-28",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/workflows/${workflow_id}/errors.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/${event_id}/workflows/${workflow_id}/errors.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-29",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/ACL.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/resources/ACL.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "events-30",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/ACL.ACTIONS.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/resources/ACL.ACTIONS.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-31",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/access.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/${event_id}/access.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-32",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/comments",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/${event_id}/comments",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "events-33",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/components.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/resources/components.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wizard-01",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/adopter/registration",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/adopter/registration",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wizard-02",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/adopter/latestToU",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/adopter/latestToU",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wizard-03",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/adopter/isUpToDate",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/adopter/isUpToDate",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wizard-04",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/events/filters.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/resources/events/filters.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "wizard-05",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "limit": "10",
+          "offset": "0",
+          "sort": "date:DESC"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?limit=10&offset=0&sort=date:DESC",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "wizard-06",
+      "request": {
+        "method": "GET",
+        "path": "/info/me.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /info/me.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wizard-07",
+      "request": {
+        "method": "GET",
+        "path": "/sysinfo/bundles/version",
+        "query": {
+          "prefix": "opencast"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /sysinfo/bundles/version?prefix=opencast",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wizard-08",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/PUBLICATION.CHANNELS.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/resources/PUBLICATION.CHANNELS.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wizard-09",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/STATS.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/resources/STATS.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "wizard-10",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "status:EVENTS.EVENTS.STATUS.RECORDING",
+          "limit": "1"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.RECORDING&limit=1",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "wizard-11",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "comments:OPEN,status:EVENTS.EVENTS.STATUS.PROCESSED",
+          "limit": "1"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?filter=comments:OPEN,status:EVENTS.EVENTS.STATUS.PROCESSED&limit=1",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "wizard-12",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "status:EVENTS.EVENTS.STATUS.PROCESSING_FAILURE",
+          "limit": "1"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSING_FAILURE&limit=1",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "wizard-13",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "startDate:2026-10-20T22:00:00.000Z/2026-10-21T21:59:59.999Z",
+          "limit": "1"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?filter=startDate:2026-10-20T22:00:00.000Z%2F2026-10-21T21:59:59.999Z&limit=1",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "wizard-14",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "status:EVENTS.EVENTS.STATUS.PROCESSING",
+          "limit": "1"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSING&limit=1",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "wizard-15",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "status:EVENTS.EVENTS.STATUS.PROCESSED",
+          "limit": "1"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSED&limit=1",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "wizard-16",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "status:EVENTS.EVENTS.STATUS.SCHEDULED",
+          "limit": "1"
+        },
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.SCHEDULED&limit=1",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "wizard-17",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/new/metadata",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/event/new/metadata",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wizard-18",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/eventUploadAssetOptions.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/resources/eventUploadAssetOptions.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wizard-19",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/ACL.DEFAULTS.json",
+        "headers": {
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          503
+        ]
+      },
+      "description": "Recorded UI call: GET /admin-ng/resources/ACL.DEFAULTS.json",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/admin-ng/event/${event_id}"
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "current-acl-id",
+        "type": "json-drop",
+        "doc": "Numeric id of the managed ACL matching the event ACL.",
+        "paths": [
+          "**.current_acl"
+        ]
+      },
+      {
+        "id": "ui-event-list-ids",
+        "type": "json-epoch",
+        "doc": "Numeric workflow ids in event detail lists.",
+        "paths": [
+          "results[*].id",
+          "[*].id"
+        ]
+      }
+    ]
+  },
+  "fixtures": {
+    "clip": {
+      "duration": 2,
+      "size": "160x120",
+      "rate": 10,
+      "audio": false,
+      "type": "ffmpeg-testsrc"
+    }
+  }
+}

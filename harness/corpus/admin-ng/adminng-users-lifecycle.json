@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "name": "adminng-users-lifecycle",
+  "description": "Admin UI user management: create (urlencoded), read, update, list filtered, roles lookup, delete; own settings (PUT /users/self).",
+  "level": "L2",
+  "tags": [
+    "admin-ng",
+    "admin-ui",
+    "crud",
+    "users"
+  ],
+  "vars": {
+    "uname": {
+      "gen": "hex8",
+      "id": true,
+      "value": null
+    }
+  },
+  "steps": [
+    {
+      "id": "create",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/users",
+        "form": {
+          "username": "u${uname}",
+          "password": "secret-${uname}",
+          "name": "Harness User",
+          "email": "h@example.org",
+          "roles": "[{\"name\": \"ROLE_USER_HARNESS\", \"type\": \"INTERNAL\"}, {\"name\": \"ROLE_API_SERIES_VIEW\", \"type\": \"INTERNAL\"}]"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/users/u${uname}.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-by-name",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/users/users.json",
+        "query": {
+          "filter": "name:Harness User,role:ROLE_USER_HARNESS",
+          "sort": "name:ASC",
+          "limit": "10",
+          "offset": "0"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-by-text",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/users/users.json",
+        "query": {
+          "filter": "textFilter:u${uname}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-by-provider",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/users/users.json",
+        "query": {
+          "filter": "provider:opencast",
+          "limit": "2",
+          "sort": "username:DESC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "usersforroles",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/users/usersforroles.json",
+        "query": {
+          "roles": "[\"ROLE_ADMIN\", \"ROLE_USER_HARNESS\"]"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "roles-search",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/acl/roles.json",
+        "query": {
+          "query": "ROLE_USER_HARNESS",
+          "limit": "5",
+          "offset": "0",
+          "target": "USER"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "create-duplicate",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/users",
+        "form": {
+          "username": "u${uname}",
+          "password": "x",
+          "name": "dup"
+        }
+      },
+      "expect": {
+        "status": [
+          409,
+          400,
+          200,
+          201
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "update",
+      "request": {
+        "method": "PUT",
+        "path": "/admin-ng/users/u${uname}.json",
+        "form": {
+          "name": "Harness User 2",
+          "email": "h2@example.org",
+          "password": "new-secret",
+          "roles": "[{\"name\": \"ROLE_USER_HARNESS_2\", \"type\": \"INTERNAL\"}]"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-after-update",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/users/u${uname}.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-roles-me",
+      "request": {
+        "method": "GET",
+        "path": "/api/info/me/roles",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/admin-ng/users/u${uname}.json"
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "get-after-delete",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/users/u${uname}.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete-again",
+      "request": {
+        "method": "DELETE",
+        "path": "/admin-ng/users/u${uname}.json"
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "user-manageable",
+        "type": "json-drop",
+        "doc": "Whether the admin account is a manageable (database) user depends on how far start-up provisioning has got.",
+        "paths": [
+          "**.manageable"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "name": "adminng-00-wait-for-startup",
+  "description": "Run first: waits until the system has finished its start-up provisioning (the three default managed ACLs are created about 45 s after the container is up, well after /info/me.json answers), so that recording and replay start from the same state.",
+  "level": "L2",
+  "tags": [
+    "admin-ng",
+    "startup"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "wait-default-acls",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/acl/acls.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "private / public / authenticated",
+      "poll": {
+        "until": {
+          "json": "total",
+          "matches": "^([3-9]|[1-9][0-9]+)$"
+        },
+        "timeout_s": 300,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "wait-api",
+      "request": {
+        "method": "GET",
+        "path": "/api/version",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "poll": {
+        "until": {
+          "json": "default",
+          "exists": true
+        },
+        "timeout_s": 120,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "default-acls",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/acl/acls.json",
+        "query": {
+          "sort": "name:ASC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "version",
+      "request": {
+        "method": "GET",
+        "path": "/api/version/default",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "name": "ingest-fast-event",
+  "description": "Ingest a generated clip via /ingest/addMediaPackage/fast, wait for the event to reach SUCCEEDED, read it through the External API (P0-5 acceptance scenario).",
+  "level": "L2",
+  "tags": [
+    "ingest",
+    "workflow",
+    "external-api"
+  ],
+  "vars": {
+    "event_id": {
+      "gen": "uuid",
+      "id": true
+    },
+    "title": "Harness ingest"
+  },
+  "fixtures": {
+    "clip": {
+      "type": "ffmpeg-testsrc",
+      "duration": 5,
+      "size": "320x240",
+      "rate": 25,
+      "audio": true
+    }
+  },
+  "normalize": {
+    "rules": [
+      {
+        "id": "sort-event-sets",
+        "type": "json-sort",
+        "paths": [
+          "publication_status",
+          "contributor",
+          "presenter",
+          "subjects"
+        ],
+        "doc": "External API returns these as sets; their order is not part of the contract."
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "ingest",
+      "description": "Ingest with the fast workflow; the response is the workflow instance (XML).",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addMediaPackage/fast",
+        "multipart": [
+          {
+            "name": "flavor",
+            "value": "presenter/source"
+          },
+          {
+            "name": "title",
+            "value": "${title}"
+          },
+          {
+            "name": "identifier",
+            "value": "${event_id}"
+          },
+          {
+            "name": "BODY",
+            "fixture": "clip",
+            "filename": "clip.mp4",
+            "content_type": "video/mp4"
+          }
+        ]
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "capture": {
+        "workflow_id": {
+          "xpath": ".",
+          "attr": "id",
+          "kind": "id"
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ]
+      }
+    },
+    {
+      "id": "wait-processed",
+      "description": "Wait until the workflow finished: External API processing_state SUCCEEDED (404 while the event is not indexed yet).",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "poll": {
+        "until": {
+          "json": "processing_state",
+          "equals": "SUCCEEDED"
+        },
+        "fail_if": {
+          "json": "processing_state",
+          "in": [
+            "FAILED",
+            "STOPPED"
+          ]
+        },
+        "timeout_s": 300,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "get-event",
+      "description": "Read the processed event through the External API.",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ]
+      }
+    }
+  ]
+}

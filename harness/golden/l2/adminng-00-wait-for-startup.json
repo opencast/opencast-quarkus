@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "adminng-00-wait-for-startup",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "default-acls",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "version",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "default": "v1.12.0"
+      }
+    }
+  ]
+}

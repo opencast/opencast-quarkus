@@ -1,0 +1,751 @@
+{
+  "schema": 1,
+  "name": "ingest-step-by-step",
+  "description": "Ingest REST API step by step: create a media package with a given id, add DC catalog, catalog, attachment, track (upload and by URL), partial track, then ingest with the noop workflow and read the result. Mirrors the calls of a capture agent / Studio / an integration.",
+  "level": "L2",
+  "tags": [
+    "ingest",
+    "ingest",
+    "mediapackage",
+    "upload"
+  ],
+  "vars": {
+    "mp_id": {
+      "gen": "uuid",
+      "id": true
+    },
+    "tag": "ocharness-ingest-steps"
+  },
+  "steps": [
+    {
+      "id": "create-with-id",
+      "request": {
+        "method": "PUT",
+        "path": "/ingest/createMediaPackageWithID/${mp_id}"
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "add-dc",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addDCCatalog",
+        "form": {
+          "dublinCore": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\"><dcterms:title>Ingest steps ${tag}</dcterms:title><dcterms:creator>Harness</dcterms:creator><dcterms:subject>ingest</dcterms:subject></dublincore>",
+          "flavor": "dublincore/episode",
+          "mediaPackage": "${mp}"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "add-attachment",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addAttachment",
+        "multipart": [
+          {
+            "name": "mediaPackage",
+            "value": "${mp}"
+          },
+          {
+            "name": "flavor",
+            "value": "attachment/notes"
+          },
+          {
+            "name": "BODY",
+            "content_type": "text/plain",
+            "file": "../media/notes.txt",
+            "filename": "notes.txt"
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "add-catalog",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addCatalog",
+        "multipart": [
+          {
+            "name": "mediaPackage",
+            "value": "${mp}"
+          },
+          {
+            "name": "flavor",
+            "value": "other/xmlcatalog"
+          },
+          {
+            "name": "BODY",
+            "content_type": "text/xml",
+            "file": "../media/series-dc.xml",
+            "filename": "series.xml"
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "add-track",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addTrack",
+        "multipart": [
+          {
+            "name": "mediaPackage",
+            "value": "${mp}"
+          },
+          {
+            "name": "flavor",
+            "value": "presenter/source"
+          },
+          {
+            "name": "tags",
+            "value": "archive,engage-download"
+          },
+          {
+            "name": "BODY",
+            "content_type": "video/mp4",
+            "fixture": "clip",
+            "filename": "presenter.mp4"
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "add-track-audio",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addTrack",
+        "multipart": [
+          {
+            "name": "mediaPackage",
+            "value": "${mp}"
+          },
+          {
+            "name": "flavor",
+            "value": "audio/source"
+          },
+          {
+            "name": "BODY",
+            "content_type": "audio/mp4",
+            "fixture": "audio",
+            "filename": "audio.m4a"
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "add-attachment-url",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addAttachment",
+        "form": {
+          "flavor": "attachment/fromurl",
+          "url": "${base_url}/login.html",
+          "tags": "archive",
+          "mediaPackage": "${mp}"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "add-catalog-url",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addCatalog",
+        "form": {
+          "flavor": "other/jsoncatalog",
+          "url": "${base_url}/ui/config/ltitools/config.json",
+          "mediaPackage": "${mp}"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "add-track-url",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addTrack",
+        "form": {
+          "flavor": "presenter/url",
+          "url": "${base_url}/ui/config/paella8/default_preview_landscape.jpg",
+          "mediaPackage": "${mp}"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "add-partial-track",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addPartialTrack",
+        "multipart": [
+          {
+            "name": "mediaPackage",
+            "value": "${mp}"
+          },
+          {
+            "name": "flavor",
+            "value": "presentation/source"
+          },
+          {
+            "name": "startTime",
+            "value": "0"
+          },
+          {
+            "name": "BODY",
+            "content_type": "video/mp4",
+            "fixture": "clip",
+            "filename": "presentation.mp4"
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "track-id",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addAttachment",
+        "form": {
+          "mediaPackage": "${mp}",
+          "flavor": "attachment/idprobe",
+          "url": "${base_url}/login.html"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "track_id": {
+          "regex": "<track id=\"([0-9a-f-]{36})\"[^>]*type=\"presenter/source\"",
+          "group": 1,
+          "kind": "id"
+        }
+      }
+    },
+    {
+      "id": "wfr-element",
+      "request": {
+        "method": "GET",
+        "path": "/files/mediapackage/${mp_id}/${track_id}",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "wfr-element-named",
+      "request": {
+        "method": "GET",
+        "path": "/files/mediapackage/${mp_id}/${track_id}/presenter.mp4",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "wfr-range",
+      "request": {
+        "method": "GET",
+        "path": "/files/mediapackage/${mp_id}/${track_id}",
+        "headers": {
+          "Accept": "*/*",
+          "Range": "bytes=0-9"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          206,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "wfr-uri",
+      "request": {
+        "method": "GET",
+        "path": "/files/uri/${mp_id}/${track_id}",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "body": "text"
+      }
+    },
+    {
+      "id": "ingest",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/ingest/noop",
+        "form": {
+          "mediaPackage": "${mp}",
+          "workflowInstanceId": "",
+          "org.opencastproject.workflow.config.test": "1"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "wf_id": {
+          "xpath": ".",
+          "attr": "id",
+          "kind": "id"
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "wait-processed",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${mp_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "Wait for processing_state SUCCEEDED (404 until the event is indexed).",
+      "poll": {
+        "until": {
+          "json": "processing_state",
+          "equals": "SUCCEEDED"
+        },
+        "fail_if": {
+          "json": "processing_state",
+          "in": [
+            "FAILED",
+            "STOPPED"
+          ]
+        },
+        "timeout_s": 300,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "event",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${mp_id}",
+        "query": {
+          "withmetadata": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "event-media",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${mp_id}/media",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-assets",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${mp_id}/asset/assets.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-event-metadata",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${mp_id}/metadata.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/events/${mp_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "workflow-operation-ids",
+        "type": "json-epoch",
+        "doc": "Numeric operation instance ids of a workflow (database sequence); string ids are not touched.",
+        "paths": [
+          "operations[*].identifier",
+          "[*].id"
+        ]
+      },
+      {
+        "id": "encoded-media-noise",
+        "type": "json-drop",
+        "doc": "Sizes, checksums and bit rates of encoded media depend on the encoder build and version, not on the contract (ADR-0009: media output is not byte-identical). Durations, frame rate, dimensions and stream presence are kept.",
+        "paths": [
+          "**.size",
+          "**.checksum",
+          "**.bitrate",
+          "**.audio.bitrate",
+          "**.video.bitrate",
+          "**.framecount"
+        ]
+      },
+      {
+        "id": "sort-event-sets",
+        "type": "json-sort",
+        "doc": "Sets in event JSON.",
+        "paths": [
+          "publication_status",
+          "contributor",
+          "presenter",
+          "subjects"
+        ]
+      },
+      {
+        "id": "sort-publication-lists",
+        "type": "json-sort",
+        "doc": "Media, attachments and catalogs of a publication are sets; the reference returns them in the order of random element ids. Sorted by flavor / type and url (generated ids are masked in the sort key).",
+        "paths": [
+          "media",
+          "attachments",
+          "catalogs",
+          "metadata",
+          "**.media",
+          "**.attachments",
+          "**.catalogs",
+          "**.metadata"
+        ],
+        "by": [
+          "flavor",
+          "url",
+          "width",
+          "height"
+        ]
+      },
+      {
+        "id": "sort-searchable-acl",
+        "type": "json-sort",
+        "doc": "The searchable ACL of a series in the search service is a set.",
+        "paths": [
+          "**.searchable_acl.read",
+          "**.searchable_acl.write"
+        ]
+      },
+      {
+        "id": "sort-mediapackage-elements",
+        "type": "json-sort",
+        "doc": "Tracks / attachments / catalogs inside mediapackage JSON of the search service are sets.",
+        "paths": [
+          "**.track",
+          "**.attachment",
+          "**.catalog"
+        ],
+        "by": [
+          "type",
+          "url",
+          "video.resolution"
+        ]
+      },
+      {
+        "id": "sort-media-lists",
+        "type": "json-sort",
+        "doc": "Top-level media lists of the External API (GET /api/events/{id}/media) are sets (random element id order). Other top-level arrays have no flavor / uri and keep their order.",
+        "paths": [
+          "$"
+        ],
+        "by": [
+          "flavor",
+          "uri"
+        ]
+      },
+      {
+        "id": "sort-editor-tracks",
+        "type": "json-sort",
+        "doc": "The editor's track list is a set.",
+        "paths": [
+          "tracks"
+        ],
+        "by": [
+          "flavor.type",
+          "flavor.subtype",
+          "uri"
+        ]
+      },
+      {
+        "id": "sort-acl-entries",
+        "type": "json-sort",
+        "doc": "ACL entries are a set.",
+        "paths": [
+          "acl",
+          "**.acl"
+        ],
+        "by": [
+          "role",
+          "action"
+        ]
+      }
+    ]
+  },
+  "fixtures": {
+    "clip": {
+      "duration": 3,
+      "size": "160x120",
+      "rate": 10,
+      "audio": true,
+      "type": "ffmpeg-testsrc"
+    },
+    "audio": {
+      "duration": 2,
+      "video": false,
+      "audio": true,
+      "container": "m4a",
+      "audio_codec": "aac",
+      "type": "ffmpeg-testsrc"
+    }
+  }
+}

@@ -1,0 +1,922 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "adminng-resource-lists",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "providers-list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "providers-list-set",
+      "status": 200
+    },
+    {
+      "step": "res-SERVICES.STATUS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-EVENTS.PUBLISHER",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-ROLES",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-USERS.ROLE.ONLY",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-EVENTS.IS_PUBLISHED",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "NO": "FILTERS.EVENTS.IS_PUBLISHED.NO",
+        "YES": "FILTERS.EVENTS.IS_PUBLISHED.YES"
+      }
+    },
+    {
+      "step": "res-EVENTS.PRESENTERS_BIBLIOGRAPHIC",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-SERIES.WRITE_ONLY",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-EVENTS.SUBJECT",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-JOBS.STATUS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-SERIES.TITLE_EXTENDED",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-GROUPS.DESCRIPTION",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-PUBLICATION.CHANNELS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "api": "{\"label\":\"EVENTS.EVENTS.DETAILS.PUBLICATIONS.EXTERNAL_API\", \"order\":1}",
+        "engage-player": "{\"icon\":\"/src/img/engage_2x.png\", \"order\":3}",
+        "oaipmh-default": "{\"label\":\"Default OAI-PMH Repository\", \"order\":2}",
+        "youtube": "{\"icon\":\"/src/img/youtube_2x.png\", \"order\":4}"
+      }
+    },
+    {
+      "step": "res-USERS.NAME.AND.USERNAME",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-THEMES.NAME",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-LICENSES",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "ALLRIGHTS": "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}",
+        "CC-BY": "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}",
+        "CC-BY-NC": "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}",
+        "CC-BY-NC-ND": "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}",
+        "CC-BY-NC-SA": "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}",
+        "CC-BY-ND": "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}",
+        "CC-BY-SA": "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}",
+        "CC0": "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}"
+      }
+    },
+    {
+      "step": "res-ACL.ID",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-SERVERS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-SERVERS.STATUS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-EVENTS.CONTRIBUTORS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-USERS.EMAIL.ONLY",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-STATS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "FAILED": "{\"filters\": [{\"name\": \"status\", \"filter\": \"FILTERS.EVENTS.STATUS.LABEL\", \"value\": \"EVENTS.EVENTS.STATUS.PROCESSING_FAILURE\"}],\"description\": \"DASHBOARD.FAILED\",\"order\":10}",
+        "FINISHED": "{\"filters\": [{\"name\": \"status\", \"filter\": \"FILTERS.EVENTS.STATUS.LABEL\", \"value\": \"EVENTS.EVENTS.STATUS.PROCESSED\"}],\"description\": \"DASHBOARD.FINISHED\",\"order\":12}",
+        "FINISHED_WITH_COMMENTS": "{\"filters\": [{\"name\": \"comments\", \"filter\": \"FILTERS.EVENTS.COMMENTS.LABEL\", \"value\": \"OPEN\"},{\"name\": \"status\", \"filter\": \"FILTERS.EVENTS.STATUS.LABEL\", \"value\": \"EVENTS.EVENTS.STATUS.PROCESSED\"}],\"description\": \"DASHBOARD.FINISHED_WITH_COMMENTS\",\"order\":11}",
+        "RECORDING": "{\"filters\": [{\"name\": \"status\", \"filter\": \"FILTERS.EVENTS.STATUS.LABEL\", \"value\": \"EVENTS.EVENTS.STATUS.RECORDING\"}],\"description\": \"DASHBOARD.RECORDING\",\"order\":7}",
+        "RUNNING": "{\"filters\": [{\"name\": \"status\", \"filter\": \"FILTERS.EVENTS.STATUS.LABEL\", \"value\": \"EVENTS.EVENTS.STATUS.PROCESSING\"}],\"description\": \"DASHBOARD.RUNNING\",\"order\":8}",
+        "SCHEDULED": "{\"filters\": [{\"name\": \"status\", \"filter\": \"FILTERS.EVENTS.STATUS.LABEL\", \"value\": \"EVENTS.EVENTS.STATUS.SCHEDULED\"}], \"description\": \"DASHBOARD.SCHEDULED\",\"order\":6}",
+        "TODAY": "{\"filters\": [{\"name\": \"startDate\", \"filter\":\"FILTERS.EVENTS.START_DATE\", \"value\": {\"relativeDateSpan\": {\"from\": \"0\", \"to\": \"0\", \"unit\": \"day\"}}}],\"description\": \"DATES.TODAY\",\"order\":1}"
+      }
+    },
+    {
+      "step": "res-YES",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "true": "YES"
+      }
+    },
+    {
+      "step": "res-ACL.NAME",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-CONTRIBUTORS.NAMES.TO.USERNAMES",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-SERIES.CONTRIBUTORS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-LANGUAGES",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "ara": "LANGUAGES.ARABIC",
+        "dan": "LANGUAGES.DANISH",
+        "deu": "LANGUAGES.GERMAN",
+        "eng": "LANGUAGES.ENGLISH",
+        "fin": "LANGUAGES.FINNISH",
+        "fra": "LANGUAGES.FRENCH",
+        "gsw": "LANGUAGES.GERMAN_CH",
+        "hin": "LANGUAGES.HINDI",
+        "ita": "LANGUAGES.ITALIAN",
+        "jpx": "LANGUAGES.JAPANESE",
+        "nld": "LANGUAGES.DUTCH",
+        "nor": "LANGUAGES.NORWEGIAN",
+        "pol": "LANGUAGES.POLISH",
+        "por": "LANGUAGES.PORTUGESE",
+        "roh": "LANGUAGES.ROMANSH",
+        "rus": "LANGUAGES.RUSSIAN",
+        "slv": "LANGUAGES.SLOVENIAN",
+        "spa": "LANGUAGES.SPANISH",
+        "swa": "LANGUAGES.SWEDISH",
+        "tur": "LANGUAGES.TURKISH",
+        "ukr": "LANGUAGES.UKRAINIAN",
+        "zho": "LANGUAGES.CHINESE"
+      }
+    },
+    {
+      "step": "res-EVENTS.STATUS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "EVENTS.EVENTS.STATUS.INGESTING": "EVENTS.EVENTS.STATUS.INGESTING",
+        "EVENTS.EVENTS.STATUS.PAUSED": "EVENTS.EVENTS.STATUS.PAUSED",
+        "EVENTS.EVENTS.STATUS.PENDING": "EVENTS.EVENTS.STATUS.PENDING",
+        "EVENTS.EVENTS.STATUS.PROCESSED": "EVENTS.EVENTS.STATUS.PROCESSED",
+        "EVENTS.EVENTS.STATUS.PROCESSING": "EVENTS.EVENTS.STATUS.PROCESSING",
+        "EVENTS.EVENTS.STATUS.PROCESSING_CANCELLED": "EVENTS.EVENTS.STATUS.PROCESSING_CANCELLED",
+        "EVENTS.EVENTS.STATUS.PROCESSING_FAILURE": "EVENTS.EVENTS.STATUS.PROCESSING_FAILURE",
+        "EVENTS.EVENTS.STATUS.RECORDING": "EVENTS.EVENTS.STATUS.RECORDING",
+        "EVENTS.EVENTS.STATUS.RECORDING_FAILURE": "EVENTS.EVENTS.STATUS.RECORDING_FAILURE",
+        "EVENTS.EVENTS.STATUS.SCHEDULED": "EVENTS.EVENTS.STATUS.SCHEDULED"
+      }
+    },
+    {
+      "step": "res-THEMES",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-EVENTS.COMMENTS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-PLAYLISTS.CREATORS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-ACL.DEFAULTS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-USERS.USERNAME",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-SERVICES.NAME",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-CONTRIBUTORS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-USERS.NAME.AND.EMAIL",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-SERVERS.HOSTNAME",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-SERVICES",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-SERIES.ORGANIZERS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-NO",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "false": "NO"
+      }
+    },
+    {
+      "step": "res-USERS.USERDIRECTORY.ONLY",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-ACL.ACTIONS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {}
+    },
+    {
+      "step": "res-EVENTS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-EVENTS.NEEDS_CUTTING",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "NO": "FILTERS.EVENTS.NEEDS_CUTTING.NO",
+        "YES": "FILTERS.EVENTS.NEEDS_CUTTING.YES"
+      }
+    },
+    {
+      "step": "res-CONTRIBUTORS.USERNAMES",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-JOBS.WORKFLOW",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-YES_NO",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "false": "NO",
+        "true": "YES"
+      }
+    },
+    {
+      "step": "res-SERVERS.NODE_NAME",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-EVENTS.LOCATION",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-SERIES",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-ACL",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-GROUPS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-JOBS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-ROLES.TARGET.USER",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-comments_resolution",
+      "status": 500,
+      "body_kind": "empty"
+    },
+    {
+      "step": "res-USERS.NAME",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-USERS.EMAIL",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-USERS.NAME.ONLY",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-eventUploadAssetOptions",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "EVENTS.EVENTS.NEW.SOURCE.UPLOAD.NON_SEGMENTABLE": "{\"id\": \"track_presenter\",\"type\":\"track\", \"flavorType\": \"presenter\",\"flavorSubType\": \"source\", \"multiple\":false, \"displayOrder\":1, \"accept\": \".avi,.flv,.m4v,.mkv,.mov,.mp4,.mpeg,.mpg,.ogv,.webm,.wmv,.flac,.m4a,.mp3,.ogg,.wav,.wma,.f4v,.vob\"}",
+        "EVENTS.EVENTS.NEW.SOURCE.UPLOAD.SEGMENTABLE": "{\"id\": \"track_presentation\",\"type\":\"track\", \"flavorType\": \"presentation\",\"flavorSubType\": \"source\", \"multiple\":false, \"displayOrder\":2, \"accept\": \".avi,.flv,.m4v,.mkv,.mov,.mp4,.mpeg,.mpg,.ogv,.webm,.wmv,.flac,.m4a,.mp3,.ogg,.wav,.wma,.f4v,.vob\"}",
+        "EVENTS.EVENTS.NEW.SOURCE.UPLOAD.SUBTITLES": "{\"id\": \"track_subtitles\", \"type\":\"track\", \"flavorType\": \"captions\", \"flavorSubType\": \"source\", \"tags\": \"generator:unknown\", \"displayOrder\":3, \"accept\": \".vtt\"}",
+        "EVENTS.EVENTS.NEW.UPLOAD_ASSET.WORKFLOWDEFID": "publish-uploaded-assets"
+      }
+    },
+    {
+      "step": "res-EVENTS.PRESENTERS_TECHNICAL",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-GROUPS.NAME",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-ROLES.TARGET.ACL",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-AGENTS.STATUS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-eventCommentReasons",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.ADMINUI_NOTES": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.ADMINUI_NOTES",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.ASYNC": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.ASYNC",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.AUDIO_ISSUE": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.AUDIO_ISSUE",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CANCELLED": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CANCELLED",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CONFLICTING_METADATA": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CONFLICTING_METADATA",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CUTTING": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CUTTING",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.IMPROPER_POINT": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.IMPROPER_POINT",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.MISSING_AGREEMENT": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.MISSING_AGREEMENT",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.OTHER": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.OTHER",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.PRIVACY": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.PRIVACY",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.PROCESSING_FAILURE": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.PROCESSING_FAILURE",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.REVIEW": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.REVIEW",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.SEGMENTATION": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.SEGMENTATION",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.UNKNOWN_CREATOR": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.UNKNOWN_CREATOR",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.VIDEO_ISSUE": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.VIDEO_ISSUE",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_INPUT_FORMAT": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_INPUT_FORMAT",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_METADATA": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_METADATA",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_SERIES_PUBLICATION": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_SERIES_PUBLICATION",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_WORKFLOW": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_WORKFLOW"
+      }
+    },
+    {
+      "step": "res-THEMES.DESCRIPTION",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-GROUPS.ROLE.ONLY",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "res-comments_reason",
+      "status": 500,
+      "body_kind": "empty"
+    },
+    {
+      "step": "res-EVENTS.PROGRESS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "FAILED": "FAILED",
+        "FAILING": "FAILING",
+        "INSTANTIATED": "INSTANTIATED",
+        "PAUSED": "PAUSED",
+        "RUNNING": "RUNNING",
+        "STOPPED": "STOPPED",
+        "SUCCEEDED": "SUCCEEDED"
+      }
+    },
+    {
+      "step": "res-AGENTS.NAME",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "api-LANGUAGES",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "ara": "LANGUAGES.ARABIC",
+        "dan": "LANGUAGES.DANISH",
+        "deu": "LANGUAGES.GERMAN",
+        "eng": "LANGUAGES.ENGLISH",
+        "fin": "LANGUAGES.FINNISH",
+        "fra": "LANGUAGES.FRENCH",
+        "gsw": "LANGUAGES.GERMAN_CH",
+        "hin": "LANGUAGES.HINDI",
+        "ita": "LANGUAGES.ITALIAN",
+        "jpx": "LANGUAGES.JAPANESE",
+        "nld": "LANGUAGES.DUTCH",
+        "nor": "LANGUAGES.NORWEGIAN",
+        "pol": "LANGUAGES.POLISH",
+        "por": "LANGUAGES.PORTUGESE",
+        "roh": "LANGUAGES.ROMANSH",
+        "rus": "LANGUAGES.RUSSIAN",
+        "slv": "LANGUAGES.SLOVENIAN",
+        "spa": "LANGUAGES.SPANISH",
+        "swa": "LANGUAGES.SWEDISH",
+        "tur": "LANGUAGES.TURKISH",
+        "ukr": "LANGUAGES.UKRAINIAN",
+        "zho": "LANGUAGES.CHINESE"
+      }
+    },
+    {
+      "step": "api-LICENSES",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "ALLRIGHTS": "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}",
+        "CC-BY": "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}",
+        "CC-BY-NC": "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}",
+        "CC-BY-NC-ND": "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}",
+        "CC-BY-NC-SA": "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}",
+        "CC-BY-ND": "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}",
+        "CC-BY-SA": "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}",
+        "CC0": "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}"
+      }
+    },
+    {
+      "step": "api-YES_NO",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "false": "NO",
+        "true": "YES"
+      }
+    },
+    {
+      "step": "api-ACL.ACTIONS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {}
+    },
+    {
+      "step": "api-PUBLICATION.CHANNELS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "api": "{\"label\":\"EVENTS.EVENTS.DETAILS.PUBLICATIONS.EXTERNAL_API\", \"order\":1}",
+        "engage-player": "{\"icon\":\"/src/img/engage_2x.png\", \"order\":3}",
+        "oaipmh-default": "{\"label\":\"Default OAI-PMH Repository\", \"order\":2}",
+        "youtube": "{\"icon\":\"/src/img/youtube_2x.png\", \"order\":4}"
+      }
+    },
+    {
+      "step": "api-STATS",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "FAILED": "{\"filters\": [{\"name\": \"status\", \"filter\": \"FILTERS.EVENTS.STATUS.LABEL\", \"value\": \"EVENTS.EVENTS.STATUS.PROCESSING_FAILURE\"}],\"description\": \"DASHBOARD.FAILED\",\"order\":10}",
+        "FINISHED": "{\"filters\": [{\"name\": \"status\", \"filter\": \"FILTERS.EVENTS.STATUS.LABEL\", \"value\": \"EVENTS.EVENTS.STATUS.PROCESSED\"}],\"description\": \"DASHBOARD.FINISHED\",\"order\":12}",
+        "FINISHED_WITH_COMMENTS": "{\"filters\": [{\"name\": \"comments\", \"filter\": \"FILTERS.EVENTS.COMMENTS.LABEL\", \"value\": \"OPEN\"},{\"name\": \"status\", \"filter\": \"FILTERS.EVENTS.STATUS.LABEL\", \"value\": \"EVENTS.EVENTS.STATUS.PROCESSED\"}],\"description\": \"DASHBOARD.FINISHED_WITH_COMMENTS\",\"order\":11}",
+        "RECORDING": "{\"filters\": [{\"name\": \"status\", \"filter\": \"FILTERS.EVENTS.STATUS.LABEL\", \"value\": \"EVENTS.EVENTS.STATUS.RECORDING\"}],\"description\": \"DASHBOARD.RECORDING\",\"order\":7}",
+        "RUNNING": "{\"filters\": [{\"name\": \"status\", \"filter\": \"FILTERS.EVENTS.STATUS.LABEL\", \"value\": \"EVENTS.EVENTS.STATUS.PROCESSING\"}],\"description\": \"DASHBOARD.RUNNING\",\"order\":8}",
+        "SCHEDULED": "{\"filters\": [{\"name\": \"status\", \"filter\": \"FILTERS.EVENTS.STATUS.LABEL\", \"value\": \"EVENTS.EVENTS.STATUS.SCHEDULED\"}], \"description\": \"DASHBOARD.SCHEDULED\",\"order\":6}",
+        "TODAY": "{\"filters\": [{\"name\": \"startDate\", \"filter\":\"FILTERS.EVENTS.START_DATE\", \"value\": {\"relativeDateSpan\": {\"from\": \"0\", \"to\": \"0\", \"unit\": \"day\"}}}],\"description\": \"DATES.TODAY\",\"order\":1}"
+      }
+    },
+    {
+      "step": "api-eventCommentReasons",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.ADMINUI_NOTES": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.ADMINUI_NOTES",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.ASYNC": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.ASYNC",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.AUDIO_ISSUE": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.AUDIO_ISSUE",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CANCELLED": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CANCELLED",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CONFLICTING_METADATA": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CONFLICTING_METADATA",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CUTTING": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CUTTING",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.IMPROPER_POINT": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.IMPROPER_POINT",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.MISSING_AGREEMENT": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.MISSING_AGREEMENT",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.OTHER": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.OTHER",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.PRIVACY": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.PRIVACY",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.PROCESSING_FAILURE": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.PROCESSING_FAILURE",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.REVIEW": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.REVIEW",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.SEGMENTATION": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.SEGMENTATION",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.UNKNOWN_CREATOR": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.UNKNOWN_CREATOR",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.VIDEO_ISSUE": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.VIDEO_ISSUE",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_INPUT_FORMAT": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_INPUT_FORMAT",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_METADATA": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_METADATA",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_SERIES_PUBLICATION": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_SERIES_PUBLICATION",
+        "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_WORKFLOW": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_WORKFLOW"
+      }
+    },
+    {
+      "step": "api-comments_resolution",
+      "status": 500,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "empty"
+    },
+    {
+      "step": "api-unknown",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "res-unknown",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "api-providers",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      }
+    },
+    {
+      "step": "res-limit-offset",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "ara": "LANGUAGES.ARABIC",
+        "dan": "LANGUAGES.DANISH",
+        "deu": "LANGUAGES.GERMAN",
+        "eng": "LANGUAGES.ENGLISH",
+        "fin": "LANGUAGES.FINNISH",
+        "fra": "LANGUAGES.FRENCH",
+        "gsw": "LANGUAGES.GERMAN_CH",
+        "hin": "LANGUAGES.HINDI",
+        "ita": "LANGUAGES.ITALIAN",
+        "jpx": "LANGUAGES.JAPANESE",
+        "nld": "LANGUAGES.DUTCH",
+        "nor": "LANGUAGES.NORWEGIAN",
+        "pol": "LANGUAGES.POLISH",
+        "por": "LANGUAGES.PORTUGESE",
+        "roh": "LANGUAGES.ROMANSH",
+        "rus": "LANGUAGES.RUSSIAN",
+        "slv": "LANGUAGES.SLOVENIAN",
+        "spa": "LANGUAGES.SPANISH",
+        "swa": "LANGUAGES.SWEDISH",
+        "tur": "LANGUAGES.TURKISH",
+        "ukr": "LANGUAGES.UKRAINIAN",
+        "zho": "LANGUAGES.CHINESE"
+      }
+    },
+    {
+      "step": "api-filter-limit",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "ara": "LANGUAGES.ARABIC",
+        "dan": "LANGUAGES.DANISH",
+        "deu": "LANGUAGES.GERMAN",
+        "eng": "LANGUAGES.ENGLISH",
+        "fin": "LANGUAGES.FINNISH",
+        "fra": "LANGUAGES.FRENCH",
+        "gsw": "LANGUAGES.GERMAN_CH",
+        "hin": "LANGUAGES.HINDI",
+        "ita": "LANGUAGES.ITALIAN",
+        "jpx": "LANGUAGES.JAPANESE",
+        "nld": "LANGUAGES.DUTCH",
+        "nor": "LANGUAGES.NORWEGIAN",
+        "pol": "LANGUAGES.POLISH",
+        "por": "LANGUAGES.PORTUGESE",
+        "roh": "LANGUAGES.ROMANSH",
+        "rus": "LANGUAGES.RUSSIAN",
+        "slv": "LANGUAGES.SLOVENIAN",
+        "spa": "LANGUAGES.SPANISH",
+        "swa": "LANGUAGES.SWEDISH",
+        "tur": "LANGUAGES.TURKISH",
+        "ukr": "LANGUAGES.UKRAINIAN",
+        "zho": "LANGUAGES.CHINESE"
+      }
+    },
+    {
+      "step": "filters-events",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "filters-series",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "filters-recordings",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "filters-jobs",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "filters-services",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "filters-users",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "filters-groups",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "filters-acls",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "filters-themes",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "filters-servers",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "filters-playlists",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    }
+  ]
+}

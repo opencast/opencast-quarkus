@@ -1,0 +1,319 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "playlists-admin-lifecycle",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "create",
+      "status": 201,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "accessControlEntries": [
+          {
+            "action": "read",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          },
+          {
+            "action": "write",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          }
+        ],
+        "creator": "Harness",
+        "description": "d",
+        "entries": [],
+        "id": "<id:playlist_id>",
+        "title": "Playlist <id:ptitle>",
+        "updated": "<timestamp>"
+      }
+    },
+    {
+      "step": "list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "limit": 10,
+        "offset": 0,
+        "results": [
+          {
+            "accessControlEntries": [
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_ADMIN"
+              },
+              {
+                "action": "write",
+                "allow": true,
+                "role": "ROLE_ADMIN"
+              }
+            ],
+            "creator": "Harness",
+            "description": "d",
+            "entries": [],
+            "id": "<id:playlist_id>",
+            "title": "Playlist <id:ptitle>",
+            "updated": "<timestamp>"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "accessControlEntries": [
+          {
+            "action": "read",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          },
+          {
+            "action": "write",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          }
+        ],
+        "creator": "Harness",
+        "description": "d",
+        "entries": [],
+        "id": "<id:playlist_id>",
+        "title": "Playlist <id:ptitle>",
+        "updated": "<timestamp>"
+      }
+    },
+    {
+      "step": "update",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "accessControlEntries": [
+          {
+            "action": "read",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          },
+          {
+            "action": "write",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          }
+        ],
+        "creator": "Harness",
+        "description": "changed",
+        "entries": [],
+        "id": "<id:playlist_id>",
+        "title": "Playlist <id:ptitle>",
+        "updated": "<timestamp>"
+      }
+    },
+    {
+      "step": "get-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "accessControlEntries": [
+          {
+            "action": "read",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          },
+          {
+            "action": "write",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          }
+        ],
+        "creator": "Harness",
+        "description": "changed",
+        "entries": [],
+        "id": "<id:playlist_id>",
+        "title": "Playlist <id:ptitle>",
+        "updated": "<timestamp>"
+      }
+    },
+    {
+      "step": "service-list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "playlist": [
+          {
+            "playlist": {
+              "accessControlEntries": [
+                {
+                  "action": "read",
+                  "allow": true,
+                  "role": "ROLE_ADMIN"
+                },
+                {
+                  "action": "write",
+                  "allow": true,
+                  "role": "ROLE_ADMIN"
+                }
+              ],
+              "creator": "Harness",
+              "description": "changed",
+              "id": "<id:playlist_id>",
+              "organization": "mh_default_org",
+              "title": "Playlist <id:ptitle>",
+              "updated": "<epoch-ms>"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": "service-get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "playlist": {
+          "accessControlEntries": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "write",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            }
+          ],
+          "creator": "Harness",
+          "description": "changed",
+          "id": "<id:playlist_id>",
+          "organization": "mh_default_org",
+          "title": "Playlist <id:ptitle>",
+          "updated": "<epoch-ms>"
+        }
+      }
+    },
+    {
+      "step": "service-get-xml",
+      "status": 200,
+      "headers": {
+        "content-type": "application/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n1:playlist xmlns:n0=\"\" xmlns:n1=\"http://playlist.opencastproject.org\" id=\"<id:playlist_id>\">",
+        "<n0:organization>mh_default_org</n0:organization>",
+        "<n0:title>Playlist <id:ptitle></n0:title>",
+        "<n0:description>changed</n0:description>",
+        "<n0:creator>Harness</n0:creator>",
+        "<n0:updated><epoch-ms></n0:updated>",
+        "<n0:accessControlEntries>",
+        "<n0:allow>true</n0:allow>",
+        "<n0:role>ROLE_ADMIN</n0:role>",
+        "<n0:action>read</n0:action>",
+        "</n0:accessControlEntries>",
+        "<n0:accessControlEntries>",
+        "<n0:allow>true</n0:allow>",
+        "<n0:role>ROLE_ADMIN</n0:role>",
+        "<n0:action>write</n0:action>",
+        "</n0:accessControlEntries>",
+        "</n1:playlist>"
+      ]
+    },
+    {
+      "step": "api-get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "accessControlEntries": [
+          {
+            "action": "read",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          },
+          {
+            "action": "write",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          }
+        ],
+        "creator": "Harness",
+        "description": "changed",
+        "entries": [],
+        "id": "<id:playlist_id>",
+        "title": "Playlist <id:ptitle>",
+        "updated": "<timestamp>"
+      }
+    },
+    {
+      "step": "api-list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "delete",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "accessControlEntries": [
+          {
+            "action": "read",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          },
+          {
+            "action": "write",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          }
+        ],
+        "creator": "Harness",
+        "description": "changed",
+        "entries": [],
+        "id": "<id:playlist_id>",
+        "title": "Playlist <id:ptitle>",
+        "updated": "<timestamp>"
+      }
+    },
+    {
+      "step": "get-after-delete",
+      "status": 404,
+      "body_kind": "empty"
+    }
+  ]
+}

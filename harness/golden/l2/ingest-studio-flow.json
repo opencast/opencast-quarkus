@@ -1,0 +1,744 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "ingest-studio-flow",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "create",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n1:mediapackage xmlns:n0=\"\" xmlns:n1=\"http://mediapackage.opencastproject.org\" id=\"<id:event_id>\" start=\"<timestamp>\">",
+        "<n1:media>",
+        "</n1:media>",
+        "<n1:metadata>",
+        "</n1:metadata>",
+        "<n1:attachments>",
+        "</n1:attachments>",
+        "<n1:publications>",
+        "</n1:publications>",
+        "</n1:mediapackage>"
+      ]
+    },
+    {
+      "step": "dc-url-encoded",
+      "status": 400,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "text",
+      "body": [
+        "Content is not allowed in prolog."
+      ]
+    },
+    {
+      "step": "dc",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n1:mediapackage xmlns:n0=\"\" xmlns:n1=\"http://mediapackage.opencastproject.org\" id=\"<id:event_id>\" start=\"<timestamp>\">",
+        "<n1:media>",
+        "</n1:media>",
+        "<n1:metadata>",
+        "<n1:catalog id=\"<uuid:1>\" type=\"dublincore/episode\">",
+        "<n1:mimetype>text/xml</n1:mimetype>",
+        "<n1:tags>",
+        "</n1:tags>",
+        "<n1:url><base>/files/mediapackage/<id:event_id>/<uuid:1>/dublincore.xml</n1:url>",
+        "</n1:catalog>",
+        "</n1:metadata>",
+        "<n1:attachments>",
+        "</n1:attachments>",
+        "<n1:publications>",
+        "</n1:publications>",
+        "</n1:mediapackage>"
+      ]
+    },
+    {
+      "step": "acl",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n1:mediapackage xmlns:n0=\"\" xmlns:n1=\"http://mediapackage.opencastproject.org\" id=\"<id:event_id>\" start=\"<timestamp>\">",
+        "<n1:media>",
+        "</n1:media>",
+        "<n1:metadata>",
+        "<n1:catalog id=\"<uuid:1>\" type=\"dublincore/episode\">",
+        "<n1:mimetype>text/xml</n1:mimetype>",
+        "<n1:tags>",
+        "</n1:tags>",
+        "<n1:url><base>/files/mediapackage/<id:event_id>/<uuid:1>/dublincore.xml</n1:url>",
+        "</n1:catalog>",
+        "</n1:metadata>",
+        "<n1:attachments>",
+        "<n1:attachment id=\"<uuid:2>\" type=\"security/xacml+episode\">",
+        "<n1:mimetype>text/xml</n1:mimetype>",
+        "<n1:tags>",
+        "</n1:tags>",
+        "<n1:url><base>/files/mediapackage/<id:event_id>/<uuid:2>/acl.xml</n1:url>",
+        "</n1:attachment>",
+        "</n1:attachments>",
+        "<n1:publications>",
+        "</n1:publications>",
+        "</n1:mediapackage>"
+      ]
+    },
+    {
+      "step": "track-screen",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n1:mediapackage xmlns:n0=\"\" xmlns:n1=\"http://mediapackage.opencastproject.org\" id=\"<id:event_id>\" start=\"<timestamp>\">",
+        "<n1:media>",
+        "<n1:track id=\"<uuid:3>\" type=\"presentation/source\">",
+        "<n1:mimetype>video/webm</n1:mimetype>",
+        "<n1:tags>",
+        "</n1:tags>",
+        "<n1:url><base>/files/mediapackage/<id:event_id>/<uuid:3>/screen.webm</n1:url>",
+        "<n1:live>false</n1:live>",
+        "</n1:track>",
+        "</n1:media>",
+        "<n1:metadata>",
+        "<n1:catalog id=\"<uuid:1>\" type=\"dublincore/episode\">",
+        "<n1:mimetype>text/xml</n1:mimetype>",
+        "<n1:tags>",
+        "</n1:tags>",
+        "<n1:url><base>/files/mediapackage/<id:event_id>/<uuid:1>/dublincore.xml</n1:url>",
+        "</n1:catalog>",
+        "</n1:metadata>",
+        "<n1:attachments>",
+        "<n1:attachment id=\"<uuid:2>\" type=\"security/xacml+episode\">",
+        "<n1:mimetype>text/xml</n1:mimetype>",
+        "<n1:tags>",
+        "</n1:tags>",
+        "<n1:url><base>/files/mediapackage/<id:event_id>/<uuid:2>/acl.xml</n1:url>",
+        "</n1:attachment>",
+        "</n1:attachments>",
+        "<n1:publications>",
+        "</n1:publications>",
+        "</n1:mediapackage>"
+      ]
+    },
+    {
+      "step": "track-camera",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n1:mediapackage xmlns:n0=\"\" xmlns:n1=\"http://mediapackage.opencastproject.org\" id=\"<id:event_id>\" start=\"<timestamp>\">",
+        "<n1:media>",
+        "<n1:track id=\"<uuid:3>\" type=\"presentation/source\">",
+        "<n1:mimetype>video/webm</n1:mimetype>",
+        "<n1:tags>",
+        "</n1:tags>",
+        "<n1:url><base>/files/mediapackage/<id:event_id>/<uuid:3>/screen.webm</n1:url>",
+        "<n1:live>false</n1:live>",
+        "</n1:track>",
+        "<n1:track id=\"<uuid:4>\" type=\"presenter/source\">",
+        "<n1:mimetype>video/webm</n1:mimetype>",
+        "<n1:tags>",
+        "</n1:tags>",
+        "<n1:url><base>/files/mediapackage/<id:event_id>/<uuid:4>/camera.webm</n1:url>",
+        "<n1:live>false</n1:live>",
+        "</n1:track>",
+        "</n1:media>",
+        "<n1:metadata>",
+        "<n1:catalog id=\"<uuid:1>\" type=\"dublincore/episode\">",
+        "<n1:mimetype>text/xml</n1:mimetype>",
+        "<n1:tags>",
+        "</n1:tags>",
+        "<n1:url><base>/files/mediapackage/<id:event_id>/<uuid:1>/dublincore.xml</n1:url>",
+        "</n1:catalog>",
+        "</n1:metadata>",
+        "<n1:attachments>",
+        "<n1:attachment id=\"<uuid:2>\" type=\"security/xacml+episode\">",
+        "<n1:mimetype>text/xml</n1:mimetype>",
+        "<n1:tags>",
+        "</n1:tags>",
+        "<n1:url><base>/files/mediapackage/<id:event_id>/<uuid:2>/acl.xml</n1:url>",
+        "</n1:attachment>",
+        "</n1:attachments>",
+        "<n1:publications>",
+        "</n1:publications>",
+        "</n1:mediapackage>"
+      ]
+    },
+    {
+      "step": "ingest",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n1:workflow xmlns:n0=\"\" xmlns:n1=\"http://workflow.opencastproject.org\" id=\"<id:wf_id>\" state=\"INSTANTIATED\">",
+        "<n1:template>studio-upload</n1:template>",
+        "<n1:title>Studio Upload</n1:title>",
+        "<n1:description>A simple and fast workflow for publishing videos created by Opencast Studio.",
+        "",
+        "If straight to publishing is checked, then the uploaded media will be published to engage without cutting.</n1:description>",
+        "<n2:creator-id xmlns:n2=\"http://org.opencastproject.security\">admin</n2:creator-id>",
+        "<n2:organization-id xmlns:n2=\"http://org.opencastproject.security\">mh_default_org</n2:organization-id>",
+        "<n1:dateCreated><timestamp></n1:dateCreated>",
+        "<n3:mediapackage xmlns:n3=\"http://mediapackage.opencastproject.org\" id=\"<id:event_id>\" start=\"<timestamp>\">",
+        "<n3:title>Studio ocharness-studio</n3:title>",
+        "<n3:creators>",
+        "<n3:creator>Studio Presenter</n3:creator>",
+        "</n3:creators>",
+        "<n3:media>",
+        "<n3:track id=\"<uuid:3>\" type=\"presentation/source\">",
+        "<n3:mimetype>video/webm</n3:mimetype>",
+        "<n3:tags>",
+        "</n3:tags>",
+        "<n3:url><base>/files/mediapackage/<id:event_id>/<uuid:3>/screen.webm</n3:url>",
+        "<n3:live>false</n3:live>",
+        "</n3:track>",
+        "<n3:track id=\"<uuid:4>\" type=\"presenter/source\">",
+        "<n3:mimetype>video/webm</n3:mimetype>",
+        "<n3:tags>",
+        "</n3:tags>",
+        "<n3:url><base>/files/mediapackage/<id:event_id>/<uuid:4>/camera.webm</n3:url>",
+        "<n3:live>false</n3:live>",
+        "</n3:track>",
+        "</n3:media>",
+        "<n3:metadata>",
+        "<n3:catalog id=\"<uuid:1>\" type=\"dublincore/episode\">",
+        "<n3:mimetype>text/xml</n3:mimetype>",
+        "<n3:tags>",
+        "</n3:tags>",
+        "<n3:url><base>/files/mediapackage/<id:event_id>/<uuid:1>/dublincore.xml</n3:url>",
+        "</n3:catalog>",
+        "</n3:metadata>",
+        "<n3:attachments>",
+        "<n3:attachment id=\"<uuid:2>\" type=\"security/xacml+episode\">",
+        "<n3:mimetype>text/xml</n3:mimetype>",
+        "<n3:tags>",
+        "</n3:tags>",
+        "<n3:url><base>/files/mediapackage/<id:event_id>/<uuid:2>/acl.xml</n3:url>",
+        "</n3:attachment>",
+        "</n3:attachments>",
+        "<n3:publications>",
+        "</n3:publications>",
+        "</n3:mediapackage>",
+        "<n1:operations>",
+        "<n1:operation description=\"Applying default configuration values\" fail-on-error=\"true\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"defaults\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"straightToPublishing\">true</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Inspecting audio and video streams\" exception-handler-workflow=\"partial-error\" fail-on-error=\"true\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"inspect\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"accept-no-media\">false</n1:configuration>",
+        "<n1:configuration key=\"overwrite\">false</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Applying access control entries\" exception-handler-workflow=\"partial-error\" fail-on-error=\"true\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"series\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"attach\">*</n1:configuration>",
+        "<n1:configuration key=\"apply-acl\">true</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Tagging source material for archival\" fail-on-error=\"true\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"tag\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"source-flavors\">*/*</n1:configuration>",
+        "<n1:configuration key=\"target-tags\">+archive</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Include studio tracks normalization tasks\" fail-on-error=\"true\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"include\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"workflow-id\">partial-transcode-studio-tracks</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Archive raw recording after ingest\" fail-on-error=\"true\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"snapshot\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"source-tags\">archive</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Prepare preview versions of the recording\" fail-on-error=\"true\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"include\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"workflow-id\">partial-preview</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Archive preview information\" fail-on-error=\"true\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"snapshot\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"source-tags\">archive</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Mark the recording for cutting\" fail-on-error=\"true\" failed-attempts=\"0\" if=\"NOT ${straightToPublishing}\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"comment\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"reason\">EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CUTTING</n1:configuration>",
+        "<n1:configuration key=\"action\">create</n1:configuration>",
+        "<n1:configuration key=\"description\">Recording has not been cut yet.</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Publish the recording\" fail-on-error=\"true\" failed-attempts=\"0\" if=\"${straightToPublishing}\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"include\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"workflow-id\">partial-publish</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Archive publishing information\" fail-on-error=\"true\" failed-attempts=\"0\" if=\"${straightToPublishing}\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"snapshot\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"source-tags\">archive</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Remove temporary processing artifacts\" fail-on-error=\"false\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"cleanup\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"delete-external\">true</n1:configuration>",
+        "<n1:configuration key=\"preserve-flavors\">security/*</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "</n1:operations>",
+        "<n1:configurations>",
+        "<n1:configuration key=\"workflowDefinitionId\">studio-upload</n1:configuration>",
+        "<n1:configuration key=\"ingest_start_date\"><timestamp></n1:configuration>",
+        "</n1:configurations>",
+        "<n1:mediaPackageId><id:event_id></n1:mediaPackageId>",
+        "</n1:workflow>"
+      ]
+    },
+    {
+      "step": "event",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "archive_version": 3,
+        "contributor": [],
+        "created": "<timestamp>",
+        "creator": "Administrator",
+        "description": "",
+        "duration": 3000,
+        "has_previews": true,
+        "identifier": "<id:event_id>",
+        "is_part_of": "",
+        "language": "",
+        "license": "",
+        "location": "Opencast Studio",
+        "metadata": [
+          {
+            "fields": [
+              {
+                "id": "title",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.TITLE",
+                "readOnly": false,
+                "required": true,
+                "type": "text",
+                "value": "Studio ocharness-studio"
+              },
+              {
+                "id": "subjects",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.SUBJECT",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": []
+              },
+              {
+                "id": "description",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.DESCRIPTION",
+                "readOnly": false,
+                "required": false,
+                "type": "text_long",
+                "value": ""
+              },
+              {
+                "id": "language",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.LANGUAGE",
+                "listprovider": "LANGUAGES",
+                "readOnly": false,
+                "required": false,
+                "translatable": true,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "rightsHolder",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.RIGHTS",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "license",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.LICENSE",
+                "listprovider": "LICENSES",
+                "readOnly": false,
+                "required": false,
+                "translatable": true,
+                "type": "ordered_text",
+                "value": ""
+              },
+              {
+                "id": "isPartOf",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.SERIES",
+                "listprovider": "SERIES",
+                "readOnly": false,
+                "required": false,
+                "translatable": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "creator",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.PRESENTERS",
+                "listprovider": "CONTRIBUTORS",
+                "readOnly": false,
+                "required": false,
+                "translatable": false,
+                "type": "mixed_text",
+                "value": [
+                  "Studio Presenter"
+                ]
+              },
+              {
+                "id": "contributor",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.CONTRIBUTORS",
+                "listprovider": "CONTRIBUTORS",
+                "readOnly": false,
+                "required": false,
+                "translatable": false,
+                "type": "mixed_text",
+                "value": []
+              },
+              {
+                "id": "startDate",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.START_DATE",
+                "readOnly": false,
+                "required": false,
+                "type": "date",
+                "value": "<timestamp>"
+              },
+              {
+                "id": "duration",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.DURATION",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": "00:00:03"
+              },
+              {
+                "id": "location",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.LOCATION",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": "Opencast Studio"
+              },
+              {
+                "id": "source",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.SOURCE",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "created",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.CREATED",
+                "readOnly": true,
+                "required": false,
+                "type": "date",
+                "value": "<timestamp>"
+              },
+              {
+                "id": "publisher",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.PUBLISHER",
+                "readOnly": true,
+                "required": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "identifier",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.ID",
+                "readOnly": true,
+                "required": false,
+                "type": "text",
+                "value": "<id:event_id>"
+              }
+            ],
+            "flavor": "dublincore/episode",
+            "title": "EVENTS.EVENTS.DETAILS.CATALOG.EPISODE"
+          }
+        ],
+        "presenter": [
+          "Studio Presenter"
+        ],
+        "processing_state": "SUCCEEDED",
+        "publication_status": [
+          "engage-player",
+          "internal"
+        ],
+        "publications": [
+          {
+            "attachments": [
+              {
+                "flavor": "presentation/player+preview",
+                "id": "<uuid:5>",
+                "mediatype": "image/jpeg",
+                "ref": "track:<uuid:6>",
+                "tags": [
+                  "engage-download"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:7>/screen_3.000s-player.jpg"
+              },
+              {
+                "flavor": "presentation/search+preview",
+                "id": "<uuid:8>",
+                "mediatype": "image/jpeg",
+                "ref": "track:<uuid:6>",
+                "tags": [
+                  "engage-download"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:9>/screen_3.000s-search.jpg"
+              },
+              {
+                "flavor": "presentation/timeline+preview",
+                "id": "<uuid:10>",
+                "mediatype": "image/png",
+                "ref": "track:<uuid:6>",
+                "tags": [
+                  "engage-download"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:11>/screen_<uuid:12>_timelinepreviews.png"
+              },
+              {
+                "flavor": "presenter/player+preview",
+                "id": "<uuid:13>",
+                "mediatype": "image/jpeg",
+                "ref": "track:<uuid:14>",
+                "tags": [
+                  "engage-download"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:15>/camera_3.000s-player.jpg"
+              },
+              {
+                "flavor": "presenter/search+preview",
+                "id": "<uuid:16>",
+                "mediatype": "image/jpeg",
+                "ref": "track:<uuid:14>",
+                "tags": [
+                  "engage-download"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:17>/camera_3.000s-search.jpg"
+              },
+              {
+                "flavor": "presenter/timeline+preview",
+                "id": "<uuid:18>",
+                "mediatype": "image/png",
+                "ref": "track:<uuid:14>",
+                "tags": [
+                  "engage-download"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:19>/camera_<uuid:20>_timelinepreviews.png"
+              },
+              {
+                "flavor": "security/xacml+episode",
+                "id": "<uuid:21>",
+                "mediatype": "text/xml",
+                "ref": "",
+                "tags": [
+                  "archive"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:2>/acl.xml"
+              }
+            ],
+            "channel": "engage-player",
+            "id": "<uuid:22>",
+            "media": [
+              {
+                "description": "",
+                "duration": 3000,
+                "flavor": "presentation/delivery",
+                "framerate": 25.0,
+                "has_audio": true,
+                "has_video": true,
+                "height": 960,
+                "id": "<uuid:23>",
+                "is_live": false,
+                "is_master_playlist": false,
+                "mediatype": "video/mp4",
+                "tags": [
+                  "engage-download",
+                  "engage-streaming"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:24>/screen.mp4",
+                "width": 1280
+              },
+              {
+                "description": "",
+                "duration": 3000,
+                "flavor": "presentation/delivery",
+                "framerate": 25.0,
+                "has_audio": true,
+                "has_video": true,
+                "height": 640,
+                "id": "<uuid:25>",
+                "is_live": false,
+                "is_master_playlist": false,
+                "mediatype": "video/mp4",
+                "tags": [
+                  "engage-download",
+                  "engage-streaming"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:26>/screen.mp4",
+                "width": 854
+              },
+              {
+                "description": "",
+                "duration": 3000,
+                "flavor": "presenter/delivery",
+                "framerate": 25.0,
+                "has_audio": true,
+                "has_video": true,
+                "height": 960,
+                "id": "<uuid:27>",
+                "is_live": false,
+                "is_master_playlist": false,
+                "mediatype": "video/mp4",
+                "tags": [
+                  "engage-download",
+                  "engage-streaming"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:28>/camera.mp4",
+                "width": 1280
+              },
+              {
+                "description": "",
+                "duration": 3000,
+                "flavor": "presenter/delivery",
+                "framerate": 25.0,
+                "has_audio": true,
+                "has_video": true,
+                "height": 640,
+                "id": "<uuid:29>",
+                "is_live": false,
+                "is_master_playlist": false,
+                "mediatype": "video/mp4",
+                "tags": [
+                  "engage-download",
+                  "engage-streaming"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:30>/camera.mp4",
+                "width": 854
+              }
+            ],
+            "mediatype": "text/html",
+            "metadata": [
+              {
+                "flavor": "dublincore/episode",
+                "id": "<uuid:31>",
+                "mediatype": "text/xml",
+                "tags": [
+                  "archive"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:1>/dublincore.xml"
+              }
+            ],
+            "url": "<base>/play/<id:event_id>"
+          }
+        ],
+        "rightsholder": "",
+        "series": "",
+        "source": "",
+        "start": "<timestamp>",
+        "status": "EVENTS.EVENTS.STATUS.PROCESSED",
+        "subjects": [],
+        "title": "Studio ocharness-studio"
+      }
+    },
+    {
+      "step": "media",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "description": "",
+          "duration": 3000,
+          "element-description": "<base>/assets/assets/<id:event_id>/<uuid:32>/3/screen.mp4",
+          "flavor": "presentation/source",
+          "has_audio": false,
+          "has_video": true,
+          "identifier": "<uuid:32>",
+          "is_live": false,
+          "is_master_playlist": false,
+          "mimetype": "video/mp4",
+          "streams": {
+            "video-1": {
+              "format": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "frameheight": 120,
+              "framerate": 25.0,
+              "framewidth": 160,
+              "identifier": "video-1"
+            }
+          },
+          "tags": [
+            "archive"
+          ],
+          "uri": "<base>/assets/assets/<id:event_id>/<uuid:32>/3/screen.mp4"
+        },
+        {
+          "description": "",
+          "duration": 3000,
+          "element-description": "<base>/assets/assets/<id:event_id>/<uuid:33>/3/camera.mp4",
+          "flavor": "presenter/source",
+          "has_audio": true,
+          "has_video": true,
+          "identifier": "<uuid:33>",
+          "is_live": false,
+          "is_master_playlist": false,
+          "mimetype": "video/mp4",
+          "streams": {
+            "audio-1": {
+              "channels": 1,
+              "format": "AAC (Advanced Audio Coding)",
+              "identifier": "audio-1",
+              "samplingrate": 44100
+            },
+            "video-1": {
+              "format": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "frameheight": 120,
+              "framerate": 25.0,
+              "framewidth": 160,
+              "identifier": "video-1"
+            }
+          },
+          "tags": [
+            "archive"
+          ],
+          "uri": "<base>/assets/assets/<id:event_id>/<uuid:33>/3/camera.mp4"
+        }
+      ]
+    },
+    {
+      "step": "delete",
+      "status": 202,
+      "body_kind": "empty"
+    }
+  ]
+}

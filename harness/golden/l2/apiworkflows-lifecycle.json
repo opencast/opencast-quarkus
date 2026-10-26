@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "apiworkflows-lifecycle",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "start",
+      "status": 201,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "creator": "admin",
+        "description": "Updates the publications with the latest metadata.",
+        "event_identifier": "<id:event_id>",
+        "identifier": "<id:workflow_id>",
+        "state": "instantiated",
+        "title": "Republish metadata",
+        "workflow_definition_identifier": "republish-metadata"
+      }
+    },
+    {
+      "step": "get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "configuration": {
+          "test": "1",
+          "workflowDefinitionId": "publish-uploaded-assets"
+        },
+        "creator": "admin",
+        "description": "Updates the publications with the latest metadata.",
+        "event_identifier": "<id:event_id>",
+        "identifier": "<id:workflow_id>",
+        "operations": [
+          {
+            "completion": "",
+            "configuration": {
+              "check-availability": "false",
+              "download-source-flavors": "dublincore/*,security/*",
+              "strategy": "merge"
+            },
+            "description": "Update recording in Opencast Media Module",
+            "error_handler_workflow": "partial-error",
+            "fail_workflow_on_error": true,
+            "failed_attempts": 0,
+            "host": "",
+            "if": "",
+            "max_attempts": 1,
+            "operation": "publish-engage",
+            "retry_strategy": "none",
+            "start": "",
+            "state": "instantiated",
+            "time_in_queue": 0
+          },
+          {
+            "completion": "",
+            "configuration": {
+              "delete-external": "true",
+              "preserve-flavors": "security/*"
+            },
+            "description": "Remove temporary processing artifacts",
+            "error_handler_workflow": "",
+            "fail_workflow_on_error": false,
+            "failed_attempts": 0,
+            "host": "",
+            "if": "",
+            "max_attempts": 1,
+            "operation": "cleanup",
+            "retry_strategy": "none",
+            "start": "",
+            "state": "instantiated",
+            "time_in_queue": 0
+          }
+        ],
+        "state": "instantiated",
+        "title": "Republish metadata",
+        "workflow_definition_identifier": "republish-metadata"
+      }
+    },
+    {
+      "step": "get-plain",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "creator": "admin",
+        "description": "Updates the publications with the latest metadata.",
+        "event_identifier": "<id:event_id>",
+        "identifier": "<id:workflow_id>",
+        "state": "instantiated",
+        "title": "Republish metadata",
+        "workflow_definition_identifier": "republish-metadata"
+      }
+    },
+    {
+      "step": "get-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "configuration": {
+          "test": "1",
+          "workflowDefinitionId": "publish-uploaded-assets"
+        },
+        "creator": "admin",
+        "description": "Updates the publications with the latest metadata.",
+        "event_identifier": "<id:event_id>",
+        "identifier": "<id:workflow_id>",
+        "operations": [
+          {
+            "completion": "",
+            "configuration": {
+              "check-availability": "false",
+              "download-source-flavors": "dublincore/*,security/*",
+              "strategy": "merge"
+            },
+            "description": "Update recording in Opencast Media Module",
+            "error_handler_workflow": "partial-error",
+            "fail_workflow_on_error": true,
+            "failed_attempts": 0,
+            "host": "<base>",
+            "identifier": "<epoch-ms>",
+            "if": "",
+            "max_attempts": 1,
+            "operation": "publish-engage",
+            "retry_strategy": "none",
+            "start": "<timestamp>",
+            "state": "skipped",
+            "time_in_queue": 0
+          },
+          {
+            "completion": "<timestamp>",
+            "configuration": {
+              "delete-external": "true",
+              "preserve-flavors": "security/*"
+            },
+            "description": "Remove temporary processing artifacts",
+            "error_handler_workflow": "",
+            "fail_workflow_on_error": false,
+            "failed_attempts": 0,
+            "host": "<base>",
+            "identifier": "<epoch-ms>",
+            "if": "",
+            "max_attempts": 1,
+            "operation": "cleanup",
+            "retry_strategy": "none",
+            "start": "<timestamp>",
+            "state": "succeeded",
+            "time_in_queue": 0
+          }
+        ],
+        "state": "succeeded",
+        "title": "Republish metadata",
+        "workflow_definition_identifier": "republish-metadata"
+      }
+    },
+    {
+      "step": "update-bad",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "creator": "admin",
+        "description": "Updates the publications with the latest metadata.",
+        "event_identifier": "<id:event_id>",
+        "identifier": "<id:workflow_id>",
+        "state": "paused",
+        "title": "Republish metadata",
+        "workflow_definition_identifier": "republish-metadata"
+      }
+    },
+    {
+      "step": "update-missing",
+      "status": 404,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "Cannot find workflow instance with id '9999999'."
+      ]
+    },
+    {
+      "step": "get-unknown",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "Cannot find workflow instance with id '9999999'."
+      ]
+    },
+    {
+      "step": "start-unknown-definition",
+      "status": 404,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "Cannot find a workflow definition with id 'no-such-workflow'."
+      ]
+    },
+    {
+      "step": "start-unknown-event",
+      "status": 404,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "Cannot find an event with id 'does-not-exist'."
+      ]
+    },
+    {
+      "step": "delete-finished",
+      "status": 409,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "text",
+      "body": [
+        "Cannot delete workflow instance in this workflow state"
+      ]
+    },
+    {
+      "step": "delete-event",
+      "status": 204,
+      "body_kind": "empty"
+    }
+  ]
+}

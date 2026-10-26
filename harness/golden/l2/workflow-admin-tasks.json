@@ -1,0 +1,413 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "workflow-admin-tasks",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "task-workflows",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "configuration_panel": "",
+          "configuration_panel_json": "[{\n  \"description\": \"Title of Duplicate:\",\n  \"fieldset\": [\n    {\n      \"name\": \"mpTitle\",\n      \"type\": \"text\",\n      \"value\": \" \"\n    }\n  ]\n},\n{\n  \"description\": \"Series Id:\",\n  \"fieldset\": [\n    {\n      \"name\": \"seriesId\",\n      \"type\": \"text\",\n      \"value\": \" \"\n    }\n  ]\n},\n{\n  \"description\": \"Insert the number of duplicated events\",\n  \"fieldset\": [\n    {\n      \"name\": \"numberOfEvents\",\n      \"type\": \"number\",\n      \"label\": \"Number of Events\",\n      \"min\": \"1\",\n      \"max\": \"25\",\n      \"value\": \"1\"\n    }\n  ]\n},\n{\n  \"fieldset\": [\n    {\n      \"name\": \"noCopySuffix\",\n      \"type\": \"checkbox\",\n      \"label\": \"Do not use copy suffix\",\n      \"value\": false\n    }\n  ]\n}]",
+          "description": "",
+          "id": "duplicate-event",
+          "title": "Duplicate Event"
+        },
+        {
+          "configuration_panel": "",
+          "configuration_panel_json": "",
+          "description": "Process media files and publish them.",
+          "id": "publish",
+          "title": "Publish"
+        },
+        {
+          "configuration_panel": "",
+          "configuration_panel_json": "",
+          "description": "Updates the publications with the latest metadata.",
+          "id": "republish-metadata",
+          "title": "Republish metadata"
+        },
+        {
+          "configuration_panel": "",
+          "configuration_panel_json": "",
+          "description": "Retract a recording",
+          "id": "retract",
+          "title": "Retract"
+        }
+      ]
+    },
+    {
+      "step": "duplicate",
+      "status": 201,
+      "headers": {
+        "content-type": "application/octet-stream"
+      },
+      "body_kind": "json",
+      "body": [
+        "<epoch-ms>"
+      ]
+    },
+    {
+      "step": "duplicates",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": "<epoch-ms>",
+        "limit": "<epoch-ms>",
+        "offset": "<epoch-ms>",
+        "results": [
+          {
+            "agent_id": "",
+            "displayable_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "end_date": "<timestamp>",
+            "event_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "has_comments": false,
+            "has_open_comments": false,
+            "has_preview": false,
+            "id": "<id:dup1>",
+            "language": "",
+            "language_translation_key": "",
+            "location": "",
+            "managedAcl": "",
+            "needs_cutting": false,
+            "presenters": [],
+            "publications": [],
+            "source": "ARCHIVE",
+            "start_date": "<timestamp>",
+            "technical_end": "<timestamp>",
+            "technical_presenters": [],
+            "technical_start": "<timestamp>",
+            "title": "Dup ocharness-tasks (copy 1)",
+            "workflow_state": ""
+          },
+          {
+            "agent_id": "",
+            "displayable_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "end_date": "<timestamp>",
+            "event_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "has_comments": false,
+            "has_open_comments": false,
+            "has_preview": false,
+            "id": "<id:dup2>",
+            "language": "",
+            "language_translation_key": "",
+            "location": "",
+            "managedAcl": "",
+            "needs_cutting": false,
+            "presenters": [],
+            "publications": [],
+            "source": "ARCHIVE",
+            "start_date": "<timestamp>",
+            "technical_end": "<timestamp>",
+            "technical_presenters": [],
+            "technical_start": "<timestamp>",
+            "title": "Dup ocharness-tasks (copy 2)",
+            "workflow_state": ""
+          }
+        ],
+        "total": "<epoch-ms>"
+      }
+    },
+    {
+      "step": "copy-to-series",
+      "status": 201,
+      "headers": {
+        "content-type": "application/octet-stream"
+      },
+      "body_kind": "json",
+      "body": [
+        "<epoch-ms>"
+      ]
+    },
+    {
+      "step": "series-events",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "archive_version": 0,
+          "contributor": [],
+          "created": "<timestamp>",
+          "creator": "Administrator",
+          "description": "",
+          "duration": 0,
+          "has_previews": false,
+          "identifier": "<id:copy_id>",
+          "is_part_of": "<id:series_id>",
+          "language": "",
+          "license": "",
+          "location": "",
+          "presenter": [],
+          "processing_state": "",
+          "publication_status": [],
+          "rightsholder": "",
+          "series": "Target series ocharness-tasks",
+          "source": "",
+          "start": "<timestamp>",
+          "status": "EVENTS.EVENTS.STATUS.PROCESSED",
+          "subjects": [],
+          "title": "Task source ocharness-tasks"
+        }
+      ]
+    },
+    {
+      "step": "copy",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "archive_version": "<epoch-ms>",
+        "contributor": [],
+        "created": "<timestamp>",
+        "creator": "Administrator",
+        "description": "",
+        "duration": "<epoch-ms>",
+        "has_previews": false,
+        "identifier": "<id:copy_id>",
+        "is_part_of": "<id:series_id>",
+        "language": "",
+        "license": "",
+        "location": "",
+        "presenter": [],
+        "processing_state": "",
+        "publication_status": [],
+        "rightsholder": "",
+        "series": "Target series ocharness-tasks",
+        "source": "",
+        "start": "<timestamp>",
+        "status": "EVENTS.EVENTS.STATUS.PROCESSED",
+        "subjects": [],
+        "title": "Task source ocharness-tasks"
+      }
+    },
+    {
+      "step": "run-fast",
+      "status": 201,
+      "headers": {
+        "content-type": "application/octet-stream"
+      },
+      "body_kind": "json",
+      "body": [
+        "<epoch-ms>"
+      ]
+    },
+    {
+      "step": "source-after-fast",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "archive_version": "<epoch-ms>",
+        "contributor": [],
+        "created": "<timestamp>",
+        "creator": "Administrator",
+        "description": "",
+        "duration": "<epoch-ms>",
+        "has_previews": true,
+        "identifier": "<id:event_id>",
+        "is_part_of": "",
+        "language": "",
+        "license": "",
+        "location": "",
+        "presenter": [],
+        "processing_state": "SUCCEEDED",
+        "publication_status": [
+          "engage-player",
+          "internal"
+        ],
+        "publications": [
+          {
+            "attachments": [
+              {
+                "flavor": "presenter/player+preview",
+                "id": "<uuid:1>",
+                "mediatype": "image/jpeg",
+                "ref": "track:<uuid:2>",
+                "tags": [
+                  "engage-download"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:3>/p_1.000s-player.jpg"
+              },
+              {
+                "flavor": "presenter/search+preview",
+                "id": "<uuid:4>",
+                "mediatype": "image/jpeg",
+                "ref": "track:<uuid:2>",
+                "tags": [
+                  "engage-download"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:5>/p_1.000s-search.jpg"
+              },
+              {
+                "flavor": "security/xacml+episode",
+                "id": "<uuid:6>",
+                "mediatype": "text/xml",
+                "ref": "",
+                "tags": [
+                  "archive"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-episode/xacml.xml"
+              }
+            ],
+            "channel": "engage-player",
+            "id": "<uuid:7>",
+            "media": [
+              {
+                "description": "",
+                "duration": 3000,
+                "flavor": "presenter/preview",
+                "framerate": 10.0,
+                "has_audio": true,
+                "has_video": true,
+                "height": 120,
+                "id": "<uuid:8>",
+                "is_live": false,
+                "is_master_playlist": false,
+                "mediatype": "video/mp4",
+                "tags": [
+                  "atom",
+                  "engage-download",
+                  "engage-streaming",
+                  "rss"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:9>/p.mp4",
+                "width": 160
+              }
+            ],
+            "mediatype": "text/html",
+            "metadata": [
+              {
+                "flavor": "dublincore/episode",
+                "id": "<uuid:10>",
+                "mediatype": "text/xml",
+                "tags": [
+                  "archive"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:11>/dublincore.xml"
+              }
+            ],
+            "url": "<base>/play/<id:event_id>"
+          }
+        ],
+        "rightsholder": "",
+        "series": "",
+        "source": "",
+        "start": "<timestamp>",
+        "status": "EVENTS.EVENTS.STATUS.PROCESSED",
+        "subjects": [],
+        "title": "Task source ocharness-tasks"
+      }
+    },
+    {
+      "step": "source-workflows",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": "<epoch-ms>",
+        "results": [
+          {
+            "id": "<epoch-ms>",
+            "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+            "submitted": "<timestamp>",
+            "submitter": "admin",
+            "submitterEmail": "example@opencast.org",
+            "submitterName": "Administrator",
+            "title": "Publish uploaded assets"
+          },
+          {
+            "id": "<epoch-ms>",
+            "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+            "submitted": "<timestamp>",
+            "submitter": "admin",
+            "submitterEmail": "example@opencast.org",
+            "submitterName": "Administrator",
+            "title": "Duplicate Event"
+          },
+          {
+            "id": "<epoch-ms>",
+            "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+            "submitted": "<timestamp>",
+            "submitter": "admin",
+            "submitterEmail": "example@opencast.org",
+            "submitterName": "Administrator",
+            "title": "Copy event to a different series"
+          },
+          {
+            "id": "<epoch-ms>",
+            "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+            "submitted": "<timestamp>",
+            "submitter": "admin",
+            "submitterEmail": "example@opencast.org",
+            "submitterName": "Administrator",
+            "title": "Fast Testing Workflow"
+          }
+        ]
+      }
+    },
+    {
+      "step": "delete-multi",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "accepted": [
+          "<id:dup1>",
+          "<id:dup2>",
+          "<id:event_id>"
+        ],
+        "badRequest": [],
+        "error": [],
+        "notFound": [],
+        "ok": [
+          "<id:copy_id>"
+        ],
+        "unauthorized": []
+      }
+    },
+    {
+      "step": "wait-deleted",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": "<epoch-ms>",
+        "limit": "<epoch-ms>",
+        "offset": "<epoch-ms>",
+        "results": [],
+        "total": "<epoch-ms>"
+      }
+    },
+    {
+      "step": "series-delete",
+      "status": 204,
+      "body_kind": "empty"
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "schema": 1,
+  "name": "info-system",
+  "description": "System and version endpoints: /info, /sysinfo, /api root, version, organization, me. Read-only.",
+  "level": "L2",
+  "tags": [
+    "info",
+    "read-only",
+    "external-api"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "info-me",
+      "request": {
+        "method": "GET",
+        "path": "/info/me.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "info-components",
+      "request": {
+        "method": "GET",
+        "path": "/info/components.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "info-health",
+      "request": {
+        "method": "GET",
+        "path": "/info/health",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "sysinfo-version",
+      "request": {
+        "method": "GET",
+        "path": "/sysinfo/bundles/version",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-root",
+      "request": {
+        "method": "GET",
+        "path": "/api",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-version",
+      "request": {
+        "method": "GET",
+        "path": "/api/version",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-version-default",
+      "request": {
+        "method": "GET",
+        "path": "/api/version/default",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-me",
+      "request": {
+        "method": "GET",
+        "path": "/api/info/me",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-me-roles",
+      "request": {
+        "method": "GET",
+        "path": "/api/info/me/roles",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-org",
+      "request": {
+        "method": "GET",
+        "path": "/api/info/organization",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-org-props",
+      "request": {
+        "method": "GET",
+        "path": "/api/info/organization/properties",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-org-engageui",
+      "request": {
+        "method": "GET",
+        "path": "/api/info/organization/properties/engageuiurl",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-ng-version",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/oc-version/version.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "tobira-version",
+      "request": {
+        "method": "GET",
+        "path": "/tobira/version",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "files-baseuri",
+      "request": {
+        "method": "GET",
+        "path": "/files/baseUri",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-wrong-version",
+      "request": {
+        "method": "GET",
+        "path": "/api/version",
+        "headers": {
+          "Accept": "application/v9.9.9+json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          406
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-versioned-accept",
+      "request": {
+        "method": "GET",
+        "path": "/api/events",
+        "query": {
+          "limit": "1"
+        },
+        "headers": {
+          "Accept": "application/v1.0.0+json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          406
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "api-unknown",
+      "request": {
+        "method": "GET",
+        "path": "/api/does-not-exist",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1028 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "ui-admin-event-details",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "create",
+      "status": 201
+    },
+    {
+      "step": "events-01",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "events-02",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "APRIL_2022"
+      ]
+    },
+    {
+      "step": "events-03",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "false"
+      ]
+    },
+    {
+      "step": "events-04",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "events-05",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "events-06",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "org": {
+          "adminRole": "ROLE_ADMIN",
+          "anonymousRole": "ROLE_ANONYMOUS",
+          "id": "mh_default_org",
+          "name": "Opencast Project",
+          "properties": {
+            "org.opencastproject.admin.help.documentation.url": "https://docs.opencast.org",
+            "org.opencastproject.admin.help.restdocs.url": "/rest_docs.html",
+            "org.opencastproject.admin.mediamodule.url": "/engage/ui",
+            "org.opencastproject.oaipmh.server.hosturl": ""
+          }
+        },
+        "roles": [
+          "ROLE_USER",
+          "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+          "ROLE_ADMIN",
+          "ROLE_SUDO",
+          "ROLE_USER_ADMIN",
+          "ROLE_ANONYMOUS",
+          "ROLE_OAUTH_USER"
+        ],
+        "user": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "provider": "opencast",
+          "username": "admin"
+        },
+        "userRole": "ROLE_USER_ADMIN"
+      }
+    },
+    {
+      "step": "events-07",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "buildNumber": "6c17574",
+        "consistent": true,
+        "last-modified": 0,
+        "version": "22.0.0.SNAPSHOT"
+      }
+    },
+    {
+      "step": "events-08",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "api": "{\"label\":\"EVENTS.EVENTS.DETAILS.PUBLICATIONS.EXTERNAL_API\", \"order\":1}",
+        "engage-player": "{\"icon\":\"/src/img/engage_2x.png\", \"order\":3}",
+        "oaipmh-default": "{\"label\":\"Default OAI-PMH Repository\", \"order\":2}",
+        "youtube": "{\"icon\":\"/src/img/youtube_2x.png\", \"order\":4}"
+      }
+    },
+    {
+      "step": "events-09",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "events-10",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "events-11",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "events-12",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "events-13",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "events-14",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "events-15",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "events-16",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "events-17",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "fields": [
+            {
+              "id": "title",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.TITLE",
+              "readOnly": false,
+              "required": true,
+              "type": "text",
+              "value": "UI event ocharness-ui-events"
+            },
+            {
+              "id": "subject",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SUBJECT",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "description",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.DESCRIPTION",
+              "readOnly": false,
+              "required": false,
+              "type": "text_long",
+              "value": ""
+            },
+            {
+              "collection": {
+                "LANGUAGES.ARABIC": "ara",
+                "LANGUAGES.CHINESE": "zho",
+                "LANGUAGES.DANISH": "dan",
+                "LANGUAGES.DUTCH": "nld",
+                "LANGUAGES.ENGLISH": "eng",
+                "LANGUAGES.FINNISH": "fin",
+                "LANGUAGES.FRENCH": "fra",
+                "LANGUAGES.GERMAN": "deu",
+                "LANGUAGES.GERMAN_CH": "gsw",
+                "LANGUAGES.HINDI": "hin",
+                "LANGUAGES.ITALIAN": "ita",
+                "LANGUAGES.JAPANESE": "jpx",
+                "LANGUAGES.NORWEGIAN": "nor",
+                "LANGUAGES.POLISH": "pol",
+                "LANGUAGES.PORTUGESE": "por",
+                "LANGUAGES.ROMANSH": "roh",
+                "LANGUAGES.RUSSIAN": "rus",
+                "LANGUAGES.SLOVENIAN": "slv",
+                "LANGUAGES.SPANISH": "spa",
+                "LANGUAGES.SWEDISH": "swa",
+                "LANGUAGES.TURKISH": "tur",
+                "LANGUAGES.UKRAINIAN": "ukr"
+              },
+              "id": "language",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LANGUAGE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "rightsHolder",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.RIGHTS",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}": "ALLRIGHTS",
+                "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}": "CC0",
+                "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}": "CC-BY",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}": "CC-BY-NC",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}": "CC-BY-NC-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}": "CC-BY-NC-SA",
+                "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}": "CC-BY-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}": "CC-BY-SA"
+              },
+              "id": "license",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LICENSE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "ordered_text",
+              "value": ""
+            },
+            {
+              "id": "isPartOf",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SERIES",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "creator",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PRESENTERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "contributor",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.CONTRIBUTORS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "startDate",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.START_DATE",
+              "readOnly": false,
+              "required": false,
+              "type": "date",
+              "value": "<timestamp>"
+            },
+            {
+              "id": "duration",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.DURATION",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": "00:00:00"
+            },
+            {
+              "id": "location",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LOCATION",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "source",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SOURCE",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "created",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.CREATED",
+              "readOnly": true,
+              "required": false,
+              "type": "date",
+              "value": "<timestamp>"
+            },
+            {
+              "id": "publisher",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PUBLISHER",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "identifier",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.ID",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": "<id:event_id>"
+            }
+          ],
+          "flavor": "dublincore/episode",
+          "title": "EVENTS.EVENTS.DETAILS.CATALOG.EPISODE"
+        }
+      ]
+    },
+    {
+      "step": "events-18",
+      "status": 404,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "events-19",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "events-20",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "EVENTS.EVENTS.NEW.SOURCE.UPLOAD.NON_SEGMENTABLE": "{\"id\": \"track_presenter\",\"type\":\"track\", \"flavorType\": \"presenter\",\"flavorSubType\": \"source\", \"multiple\":false, \"displayOrder\":1, \"accept\": \".avi,.flv,.m4v,.mkv,.mov,.mp4,.mpeg,.mpg,.ogv,.webm,.wmv,.flac,.m4a,.mp3,.ogg,.wav,.wma,.f4v,.vob\"}",
+        "EVENTS.EVENTS.NEW.SOURCE.UPLOAD.SEGMENTABLE": "{\"id\": \"track_presentation\",\"type\":\"track\", \"flavorType\": \"presentation\",\"flavorSubType\": \"source\", \"multiple\":false, \"displayOrder\":2, \"accept\": \".avi,.flv,.m4v,.mkv,.mov,.mp4,.mpeg,.mpg,.ogv,.webm,.wmv,.flac,.m4a,.mp3,.ogg,.wav,.wma,.f4v,.vob\"}",
+        "EVENTS.EVENTS.NEW.SOURCE.UPLOAD.SUBTITLES": "{\"id\": \"track_subtitles\", \"type\":\"track\", \"flavorType\": \"captions\", \"flavorSubType\": \"source\", \"tags\": \"generator:unknown\", \"displayOrder\":3, \"accept\": \".vtt\"}",
+        "EVENTS.EVENTS.NEW.UPLOAD_ASSET.WORKFLOWDEFID": "publish-uploaded-assets"
+      }
+    },
+    {
+      "step": "events-21",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "{\"active\":false}"
+      ]
+    },
+    {
+      "step": "events-22",
+      "status": 503,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "text",
+      "body": [
+        "Tobira is not configured (correctly)"
+      ]
+    },
+    {
+      "step": "events-23",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "events-24",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "attachments": 1,
+        "catalogs": 1,
+        "media": 1,
+        "publications": 0
+      }
+    },
+    {
+      "step": "events-25",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "results": [
+          {
+            "id": "<epoch-ms>",
+            "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+            "submitted": "<timestamp>",
+            "submitter": "admin",
+            "submitterEmail": "example@opencast.org",
+            "submitterName": "Administrator",
+            "title": "Publish uploaded assets"
+          }
+        ]
+      }
+    },
+    {
+      "step": "events-26",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "configuration": {
+          "dublincore_episode_exists": "true",
+          "dublincore_episode_type": "Catalog",
+          "presenter_source_exists": "true",
+          "presenter_source_type": "Track",
+          "security_xacml+episode_exists": "true",
+          "security_xacml+episode_type": "Attachment",
+          "workflowDefinitionId": "publish-uploaded-assets"
+        },
+        "creator": "admin",
+        "description": "Publish uploaded assets",
+        "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+        "submittedAt": "<timestamp>",
+        "title": "Publish uploaded assets",
+        "wdid": "publish-uploaded-assets",
+        "wiid": "<id:workflow_id>"
+      }
+    },
+    {
+      "step": "events-27",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "configuration": [
+            "set-tag-variables"
+          ],
+          "description": "Set control variables for captions",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "analyze-mediapackage"
+        },
+        {
+          "configuration": [
+            "source-flavors",
+            "target-tags"
+          ],
+          "description": "Tag newly uploaded assets for archival",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "workflow-id"
+          ],
+          "description": "Include special handling for uploaded captions",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "include"
+        },
+        {
+          "configuration": [
+            "source-flavor",
+            "target-flavor"
+          ],
+          "description": "Create working copy of the cutting information",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "clone"
+        },
+        {
+          "configuration": [
+            "interactive",
+            "target-flavor-subtype",
+            "smil-flavors",
+            "target-smil-flavor",
+            "source-flavors"
+          ],
+          "description": "Cut the captions",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "editor"
+        },
+        {
+          "configuration": [
+            "target-tags",
+            "source-flavors"
+          ],
+          "description": "Tag captions for delivery",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "target-tags",
+            "source-flavors"
+          ],
+          "description": "Don't publish captions/source",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "check-availability",
+            "streaming-source-tags",
+            "download-source-tags",
+            "download-source-flavors",
+            "strategy"
+          ],
+          "description": "Update recording in Opencast Media Module",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "publish-engage"
+        },
+        {
+          "configuration": [
+            "source-tags"
+          ],
+          "description": "Archiving new assets",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "snapshot"
+        },
+        {
+          "configuration": [
+            "preserve-flavors",
+            "delete-external"
+          ],
+          "description": "Remove temporary processing artifacts",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "cleanup"
+        }
+      ]
+    },
+    {
+      "step": "events-28",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "events-29",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "events-30",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {}
+    },
+    {
+      "step": "events-31",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "episode_access": {
+          "acl": [
+            {
+              "actions": [],
+              "read": true,
+              "role": "ROLE_ADMIN",
+              "write": true
+            }
+          ],
+          "privileges": {
+            "ROLE_ADMIN": {
+              "read": true,
+              "write": true
+            }
+          }
+        },
+        "system_acls": [
+          {
+            "id": "<epoch-ms>",
+            "name": "authenticated"
+          },
+          {
+            "id": "<epoch-ms>",
+            "name": "private"
+          },
+          {
+            "id": "<epoch-ms>",
+            "name": "public"
+          }
+        ]
+      }
+    },
+    {
+      "step": "events-32",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "events-33",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "eventCommentReasons": {
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.ADMINUI_NOTES": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.ADMINUI_NOTES",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.ASYNC": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.ASYNC",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.AUDIO_ISSUE": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.AUDIO_ISSUE",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CANCELLED": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CANCELLED",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CONFLICTING_METADATA": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CONFLICTING_METADATA",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CUTTING": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CUTTING",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.IMPROPER_POINT": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.IMPROPER_POINT",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.MISSING_AGREEMENT": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.MISSING_AGREEMENT",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.OTHER": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.OTHER",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.PRIVACY": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.PRIVACY",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.PROCESSING_FAILURE": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.PROCESSING_FAILURE",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.REVIEW": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.REVIEW",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.SEGMENTATION": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.SEGMENTATION",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.UNKNOWN_CREATOR": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.UNKNOWN_CREATOR",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.VIDEO_ISSUE": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.VIDEO_ISSUE",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_INPUT_FORMAT": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_INPUT_FORMAT",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_METADATA": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_METADATA",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_SERIES_PUBLICATION": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_SERIES_PUBLICATION",
+          "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_WORKFLOW": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.WRONG_WORKFLOW"
+        }
+      }
+    },
+    {
+      "step": "wizard-01",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "wizard-02",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "APRIL_2022"
+      ]
+    },
+    {
+      "step": "wizard-03",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "false"
+      ]
+    },
+    {
+      "step": "wizard-04",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "wizard-05",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "wizard-06",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "org": {
+          "adminRole": "ROLE_ADMIN",
+          "anonymousRole": "ROLE_ANONYMOUS",
+          "id": "mh_default_org",
+          "name": "Opencast Project",
+          "properties": {
+            "org.opencastproject.admin.help.documentation.url": "https://docs.opencast.org",
+            "org.opencastproject.admin.help.restdocs.url": "/rest_docs.html",
+            "org.opencastproject.admin.mediamodule.url": "/engage/ui",
+            "org.opencastproject.oaipmh.server.hosturl": ""
+          }
+        },
+        "roles": [
+          "ROLE_USER",
+          "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+          "ROLE_ADMIN",
+          "ROLE_SUDO",
+          "ROLE_USER_ADMIN",
+          "ROLE_ANONYMOUS",
+          "ROLE_OAUTH_USER"
+        ],
+        "user": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "provider": "opencast",
+          "username": "admin"
+        },
+        "userRole": "ROLE_USER_ADMIN"
+      }
+    },
+    {
+      "step": "wizard-07",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "buildNumber": "6c17574",
+        "consistent": true,
+        "last-modified": 0,
+        "version": "22.0.0.SNAPSHOT"
+      }
+    },
+    {
+      "step": "wizard-08",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "api": "{\"label\":\"EVENTS.EVENTS.DETAILS.PUBLICATIONS.EXTERNAL_API\", \"order\":1}",
+        "engage-player": "{\"icon\":\"/src/img/engage_2x.png\", \"order\":3}",
+        "oaipmh-default": "{\"label\":\"Default OAI-PMH Repository\", \"order\":2}",
+        "youtube": "{\"icon\":\"/src/img/youtube_2x.png\", \"order\":4}"
+      }
+    },
+    {
+      "step": "wizard-09",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "wizard-10",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "wizard-11",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "wizard-12",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "wizard-13",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "wizard-14",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "wizard-15",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "wizard-16",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "wizard-17",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "fields": [
+            {
+              "id": "title",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.TITLE",
+              "readOnly": false,
+              "required": true,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "subject",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SUBJECT",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "description",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.DESCRIPTION",
+              "readOnly": false,
+              "required": false,
+              "type": "text_long",
+              "value": ""
+            },
+            {
+              "collection": {
+                "LANGUAGES.ARABIC": "ara",
+                "LANGUAGES.CHINESE": "zho",
+                "LANGUAGES.DANISH": "dan",
+                "LANGUAGES.DUTCH": "nld",
+                "LANGUAGES.ENGLISH": "eng",
+                "LANGUAGES.FINNISH": "fin",
+                "LANGUAGES.FRENCH": "fra",
+                "LANGUAGES.GERMAN": "deu",
+                "LANGUAGES.GERMAN_CH": "gsw",
+                "LANGUAGES.HINDI": "hin",
+                "LANGUAGES.ITALIAN": "ita",
+                "LANGUAGES.JAPANESE": "jpx",
+                "LANGUAGES.NORWEGIAN": "nor",
+                "LANGUAGES.POLISH": "pol",
+                "LANGUAGES.PORTUGESE": "por",
+                "LANGUAGES.ROMANSH": "roh",
+                "LANGUAGES.RUSSIAN": "rus",
+                "LANGUAGES.SLOVENIAN": "slv",
+                "LANGUAGES.SPANISH": "spa",
+                "LANGUAGES.SWEDISH": "swa",
+                "LANGUAGES.TURKISH": "tur",
+                "LANGUAGES.UKRAINIAN": "ukr"
+              },
+              "id": "language",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LANGUAGE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "rightsHolder",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.RIGHTS",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}": "ALLRIGHTS",
+                "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}": "CC0",
+                "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}": "CC-BY",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}": "CC-BY-NC",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}": "CC-BY-NC-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}": "CC-BY-NC-SA",
+                "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}": "CC-BY-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}": "CC-BY-SA"
+              },
+              "id": "license",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LICENSE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "ordered_text",
+              "value": ""
+            },
+            {
+              "id": "isPartOf",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SERIES",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "creator",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PRESENTERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "contributor",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.CONTRIBUTORS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "publisher",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PUBLISHER",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": "Administrator"
+            }
+          ],
+          "flavor": "dublincore/episode",
+          "title": "EVENTS.EVENTS.DETAILS.CATALOG.EPISODE"
+        }
+      ]
+    },
+    {
+      "step": "wizard-18",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "EVENTS.EVENTS.NEW.SOURCE.UPLOAD.NON_SEGMENTABLE": "{\"id\": \"track_presenter\",\"type\":\"track\", \"flavorType\": \"presenter\",\"flavorSubType\": \"source\", \"multiple\":false, \"displayOrder\":1, \"accept\": \".avi,.flv,.m4v,.mkv,.mov,.mp4,.mpeg,.mpg,.ogv,.webm,.wmv,.flac,.m4a,.mp3,.ogg,.wav,.wma,.f4v,.vob\"}",
+        "EVENTS.EVENTS.NEW.SOURCE.UPLOAD.SEGMENTABLE": "{\"id\": \"track_presentation\",\"type\":\"track\", \"flavorType\": \"presentation\",\"flavorSubType\": \"source\", \"multiple\":false, \"displayOrder\":2, \"accept\": \".avi,.flv,.m4v,.mkv,.mov,.mp4,.mpeg,.mpg,.ogv,.webm,.wmv,.flac,.m4a,.mp3,.ogg,.wav,.wma,.f4v,.vob\"}",
+        "EVENTS.EVENTS.NEW.SOURCE.UPLOAD.SUBTITLES": "{\"id\": \"track_subtitles\", \"type\":\"track\", \"flavorType\": \"captions\", \"flavorSubType\": \"source\", \"tags\": \"generator:unknown\", \"displayOrder\":3, \"accept\": \".vtt\"}",
+        "EVENTS.EVENTS.NEW.UPLOAD_ASSET.WORKFLOWDEFID": "publish-uploaded-assets"
+      }
+    },
+    {
+      "step": "wizard-19",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "delete",
+      "status": 200
+    }
+  ]
+}

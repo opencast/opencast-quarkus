@@ -1,0 +1,607 @@
+{
+  "schema": 1,
+  "name": "scheduler-calendar-near",
+  "description": "What a capture agent polls: calendars (iCal and JSON) with events starting a few hours from now, created through the External API and through the scheduler REST; conditional requests; last-modified and recording-status reads. Times are relative to the wall clock and normalised.",
+  "level": "L2",
+  "tags": [
+    "scheduler",
+    "scheduler",
+    "capture-agent",
+    "calendar"
+  ],
+  "vars": {
+    "agent": {
+      "gen": "hex8",
+      "id": true
+    },
+    "mp_id": {
+      "gen": "uuid",
+      "id": true
+    },
+    "t1": {
+      "gen": "now",
+      "offset_s": 7200,
+      "format": "iso"
+    },
+    "t1e": {
+      "gen": "now",
+      "offset_s": 10800,
+      "format": "iso"
+    },
+    "t2": {
+      "gen": "now",
+      "offset_s": 14400,
+      "format": "ms"
+    },
+    "t2e": {
+      "gen": "now",
+      "offset_s": 18000,
+      "format": "ms"
+    }
+  },
+  "steps": [
+    {
+      "id": "register",
+      "request": {
+        "method": "POST",
+        "path": "/capture-admin/agents/agent-${agent}",
+        "form": {
+          "address": "http://10.0.0.10:8081",
+          "state": "idle"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "body": "text"
+      }
+    },
+    {
+      "id": "config",
+      "request": {
+        "method": "POST",
+        "path": "/capture-admin/agents/agent-${agent}/configuration",
+        "form": {
+          "configuration": "{\"capture.device.names\": \"default\"}"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "api-event",
+      "request": {
+        "method": "POST",
+        "path": "/api/events",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "[{\"flavor\": \"dublincore/episode\", \"fields\": [{\"id\": \"title\", \"value\": \"Calendar API ${agent}\"}, {\"id\": \"location\", \"value\": \"agent-${agent}\"}]}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "acl",
+            "value": "[{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "scheduling",
+            "value": "{\"agent_id\": \"agent-${agent}\", \"start\": \"${t1}\", \"end\": \"${t1e}\", \"inputs\": [\"default\"]}",
+            "content_type": "application/json"
+          },
+          {
+            "name": "processing",
+            "value": "{\"workflow\": \"schedule-and-upload\", \"configuration\": {}}",
+            "content_type": "application/json"
+          }
+        ]
+      },
+      "expect": {
+        "status": 201
+      },
+      "capture": {
+        "event_id": {
+          "json": "identifier",
+          "kind": "id"
+        }
+      }
+    },
+    {
+      "id": "create-mp",
+      "request": {
+        "method": "PUT",
+        "path": "/ingest/createMediaPackageWithID/${mp_id}"
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      }
+    },
+    {
+      "id": "add-dc",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addDCCatalog",
+        "form": {
+          "mediaPackage": "${mp}",
+          "flavor": "dublincore/episode",
+          "dublinCore": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\"><dcterms:title>Calendar legacy ${agent}</dcterms:title></dublincore>"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      }
+    },
+    {
+      "id": "legacy-event",
+      "request": {
+        "method": "POST",
+        "path": "/recordings",
+        "form": {
+          "start": "${t2}",
+          "end": "${t2e}",
+          "agent": "agent-${agent}",
+          "mediaPackage": "${mp}",
+          "wfproperties": "org.opencastproject.workflow.definition=fast",
+          "agentparameters": "capture.device.names=default"
+        }
+      },
+      "expect": {
+        "status": 201
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "calendar-json",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/calendar.json",
+        "query": {
+          "agentid": "agent-${agent}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "calendar-json-timestamp",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/calendar.json",
+        "query": {
+          "agentid": "agent-${agent}",
+          "timestamp": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "calendar-json-cutoff",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/calendar.json",
+        "query": {
+          "agentid": "agent-${agent}",
+          "cutoff": "${t2e}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "calendar-json-all",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/calendar.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "calendar-ical",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/calendars",
+        "query": {
+          "agentid": "agent-${agent}"
+        },
+        "headers": {
+          "Accept": "text/calendar"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "capture": {
+        "etag": {
+          "header": "ETag",
+          "optional": true
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "calendar-ical-no-agent",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/calendars",
+        "headers": {
+          "Accept": "text/calendar"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "calendar-ical-cutoff",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/calendars",
+        "query": {
+          "agentid": "agent-${agent}",
+          "cutoff": "${t2e}"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          304
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "upcoming-recording",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/upcomingRecording/agent-${agent}",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "upcoming-capture",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/capture/agent-${agent}/upcoming",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          404
+        ]
+      },
+      "observe": {
+        "body": "text"
+      }
+    },
+    {
+      "id": "last-modified",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/agent-${agent}/lastmodified",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "recordings-list",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/recordings.json",
+        "query": {
+          "agent": "agent-${agent}",
+          "startsfrom": "${t2}",
+          "startsto": "${t2e}"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "event-api",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "query": {
+          "withscheduling": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "event-legacy",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${mp_id}",
+        "query": {
+          "withscheduling": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete-api",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete-legacy",
+      "request": {
+        "method": "DELETE",
+        "path": "/recordings/${mp_id}"
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "agent-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/capture-admin/agents/agent-${agent}"
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "agent-update-times-xml",
+        "type": "xml-drop",
+        "doc": "Same value in the XML representation.",
+        "elements": [
+          "time-since-last-update",
+          "update"
+        ]
+      },
+      {
+        "id": "agent-update-times",
+        "type": "json-drop",
+        "doc": "Last-update time of a capture agent is wall-clock (ms since last heartbeat / timestamp of the last state report).",
+        "paths": [
+          "**.time-since-last-update",
+          "**.update",
+          "**.Update",
+          "**.lastHeardFrom"
+        ]
+      },
+      {
+        "id": "epoch-ms-times",
+        "type": "json-epoch",
+        "doc": "Event start/end and modification times derived from the wall clock (epoch milliseconds).",
+        "paths": [
+          "**.start",
+          "**.end",
+          "**.startDate",
+          "**.endDate",
+          "**.lastHeardFrom",
+          "**.timestamp",
+          "**.lastModified",
+          "[*].start",
+          "[*].end"
+        ]
+      },
+      {
+        "id": "calendar-locale-dates",
+        "type": "regex",
+        "doc": "The JSON calendar prints startDate / endDate as locale-formatted strings (\"Oct 21, 2026, 6:31:00 PM\", JVM locale and time zone dependent) unless timestamp=true; they derive from the wall clock.",
+        "pattern": "[A-Z][a-z]{2} \\d{1,2}, \\d{4}, \\d{1,2}:\\d{2}:\\d{2}\\s?[AP]M",
+        "replace": "<locale-date>"
+      },
+      {
+        "id": "ical-event-order",
+        "type": "text-sort-blocks",
+        "doc": "The VEVENTs of the feed come in no defined order.",
+        "begin": "BEGIN:VEVENT",
+        "end": "END:VEVENT"
+      },
+      {
+        "id": "calendar-json-order",
+        "type": "json-sort",
+        "doc": "The JSON calendar lists its events in no defined order.",
+        "paths": [
+          "$"
+        ],
+        "by": [
+          "data.eventId"
+        ]
+      },
+      {
+        "id": "ical-attachments",
+        "type": "regex-base64",
+        "doc": "The ATTACH lines carry the episode catalog and the agent properties as base64; they contain the agent id and times, so they are decoded before the id / time rules run.",
+        "pattern": "^ATTACH[^:]*:([A-Za-z0-9+/=]+)$",
+        "fields": [
+          "$text"
+        ]
+      },
+      {
+        "id": "ical-times",
+        "type": "regex",
+        "doc": "iCalendar date-times (20261021T150000Z) and DTSTAMP derive from the wall clock.",
+        "pattern": "\\d{8}T\\d{6}Z",
+        "replace": "<ical-time>",
+        "fields": [
+          "$text"
+        ]
+      },
+      {
+        "id": "ical-etag",
+        "type": "regex",
+        "doc": "CREATED / LAST-MODIFIED / DTSTAMP lines of the iCalendar feed (wall clock).",
+        "pattern": "(?m)^(LAST-MODIFIED|CREATED|DTSTAMP):.*$",
+        "replace": "\\1:<ical-time>",
+        "fields": [
+          "$text"
+        ]
+      }
+    ]
+  }
+}

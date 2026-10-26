@@ -1,0 +1,620 @@
+{
+  "schema": 1,
+  "name": "scheduler-legacy-recordings",
+  "description": "Scheduler REST with a media package: create (POST /recordings), multiple events (rrule), update, conflict reads, capture control (start, prolong, stop) and delete.",
+  "level": "L2",
+  "tags": [
+    "scheduler",
+    "scheduler",
+    "crud",
+    "mediapackage"
+  ],
+  "vars": {
+    "mp_id": {
+      "gen": "uuid",
+      "id": true
+    },
+    "mp2_id": {
+      "gen": "uuid",
+      "id": true
+    },
+    "agent": {
+      "gen": "hex8",
+      "id": true
+    }
+  },
+  "steps": [
+    {
+      "id": "register",
+      "request": {
+        "method": "POST",
+        "path": "/capture-admin/agents/agent-${agent}",
+        "form": {
+          "address": "http://10.0.0.8:8081",
+          "state": "idle"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "body": "text"
+      }
+    },
+    {
+      "id": "create-mp",
+      "request": {
+        "method": "PUT",
+        "path": "/ingest/createMediaPackageWithID/${mp_id}"
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      }
+    },
+    {
+      "id": "add-dc",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addDCCatalog",
+        "form": {
+          "mediaPackage": "${mp}",
+          "flavor": "dublincore/episode",
+          "dublinCore": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\"><dcterms:title>Legacy scheduled ${mp_id}</dcterms:title><dcterms:creator>Harness</dcterms:creator></dublincore>"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      }
+    },
+    {
+      "id": "create",
+      "request": {
+        "method": "POST",
+        "path": "/recordings",
+        "form": {
+          "start": "4083991200000",
+          "end": "4083994800000",
+          "agent": "agent-${agent}",
+          "users": "admin",
+          "mediaPackage": "${mp}",
+          "wfproperties": "org.opencastproject.workflow.definition=schedule-and-upload\nflagForCutting=false",
+          "agentparameters": "capture.device.names=default\nevent.title=Legacy",
+          "source": "ocharness"
+        }
+      },
+      "expect": {
+        "status": 201
+      },
+      "observe": {
+        "headers": [
+          "Location",
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "create-conflict",
+      "request": {
+        "method": "POST",
+        "path": "/recordings",
+        "form": {
+          "start": "4083991800000",
+          "end": "4083994800000",
+          "agent": "agent-${agent}",
+          "mediaPackage": "${mp}"
+        }
+      },
+      "expect": {
+        "status": [
+          409,
+          201,
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "create-bad-times",
+      "request": {
+        "method": "POST",
+        "path": "/recordings",
+        "form": {
+          "start": "4083994800000",
+          "end": "4083991200000",
+          "agent": "agent-${agent}",
+          "mediaPackage": "${mp}"
+        }
+      },
+      "expect": {
+        "status": 400
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "create-no-agent",
+      "request": {
+        "method": "POST",
+        "path": "/recordings",
+        "form": {
+          "start": "4083991200000",
+          "end": "4083994800000",
+          "mediaPackage": "${mp}"
+        }
+      },
+      "expect": {
+        "status": 400
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "technical",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/${mp_id}/technical.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "dc",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/${mp_id}/dublincore.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "agent-properties",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/${mp_id}/agent.properties",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "workflow-properties",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/${mp_id}/workflow.properties",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "last-modified",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/agent-${agent}/lastmodified",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "update",
+      "request": {
+        "method": "PUT",
+        "path": "/recordings/${mp_id}",
+        "form": {
+          "start": "4084001200000",
+          "end": "4084004800000",
+          "agent": "agent-${agent}",
+          "agentparameters": "capture.device.names=default,extra"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          409
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "technical-after",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/${mp_id}/technical.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "calendar",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/calendar.json",
+        "query": {
+          "agentid": "agent-${agent}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "recordings-list",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/recordings.json",
+        "query": {
+          "agent": "agent-${agent}"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "create-multiple",
+      "request": {
+        "method": "POST",
+        "path": "/recordings/multiple",
+        "form": {
+          "rrule": "FREQ=WEEKLY;BYDAY=MO;BYHOUR=10;BYMINUTE=0",
+          "start": "4083991200000",
+          "end": "4085200800000",
+          "duration": "3600000",
+          "tz": "UTC",
+          "agent": "agent-${agent}",
+          "templateMp": "${mp}",
+          "wfproperties": "flagForCutting=false",
+          "agentparameters": "capture.device.names=default"
+        }
+      },
+      "expect": {
+        "status": [
+          201,
+          400,
+          409,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "recordings-after-multiple",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/recordings.json",
+        "query": {
+          "agent": "agent-${agent}"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "capture-start",
+      "request": {
+        "method": "POST",
+        "path": "/recordings/capture/agent-${agent}",
+        "form": {
+          "workflowDefinitionId": "fast"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          400,
+          404,
+          409
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "capture-current",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/capture/agent-${agent}",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          404
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "capture-prolong",
+      "request": {
+        "method": "PUT",
+        "path": "/recordings/capture/agent-${agent}/prolong"
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          409
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "capture-stop",
+      "request": {
+        "method": "DELETE",
+        "path": "/recordings/capture/agent-${agent}"
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400,
+          404
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "find-capture-now",
+      "request": {
+        "method": "GET",
+        "path": "/api/events",
+        "query": {
+          "filter": "location:agent-${agent},textFilter:Capture now event"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "Starting a capture ad hoc creates an event 'Capture now event' for the agent; it is removed below.",
+      "poll": {
+        "until": {
+          "json": "[0].identifier",
+          "exists": true
+        },
+        "timeout_s": 60,
+        "interval_s": 2
+      },
+      "capture": {
+        "adhoc_id": {
+          "json": "[0].identifier",
+          "optional": true
+        }
+      }
+    },
+    {
+      "id": "delete-capture-now",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/events/${adhoc_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          202,
+          204,
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "remove-old",
+      "request": {
+        "method": "POST",
+        "path": "/recordings/removeOldScheduledRecordings",
+        "form": {
+          "buffer": "100000000000"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400,
+          403
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/recordings/${mp_id}"
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "agent-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/capture-admin/agents/agent-${agent}"
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "agent-update-times-xml",
+        "type": "xml-drop",
+        "doc": "Same value in the XML representation.",
+        "elements": [
+          "time-since-last-update",
+          "update"
+        ]
+      },
+      {
+        "id": "agent-update-times",
+        "type": "json-drop",
+        "doc": "Last-update time of a capture agent is wall-clock (ms since last heartbeat / timestamp of the last state report).",
+        "paths": [
+          "**.time-since-last-update",
+          "**.update",
+          "**.Update",
+          "**.lastHeardFrom"
+        ]
+      }
+    ]
+  }
+}

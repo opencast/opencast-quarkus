@@ -1,0 +1,557 @@
+{
+  "schema": 1,
+  "name": "capture-agent-lifecycle",
+  "description": "Capture agent state service: register agent (state report), configuration, capabilities, recording states; lists through capture-admin, the External API and the Admin UI.",
+  "level": "L2",
+  "tags": [
+    "scheduler",
+    "capture-admin",
+    "crud"
+  ],
+  "vars": {
+    "agent": {
+      "gen": "hex8",
+      "id": true
+    }
+  },
+  "steps": [
+    {
+      "id": "register",
+      "request": {
+        "method": "POST",
+        "path": "/capture-admin/agents/agent-${agent}",
+        "form": {
+          "address": "http://10.0.0.5:8081",
+          "state": "idle"
+        }
+      },
+      "expect": {
+        "status": [
+          200
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "get-json",
+      "request": {
+        "method": "GET",
+        "path": "/capture-admin/agents/agent-${agent}.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-xml",
+      "request": {
+        "method": "GET",
+        "path": "/capture-admin/agents/agent-${agent}.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "config-set",
+      "request": {
+        "method": "POST",
+        "path": "/capture-admin/agents/agent-${agent}/configuration",
+        "form": {
+          "configuration": "{\"capture.device.names\": \"presenter,presentation\", \"capture.device.timezone.offset\": \"0\", \"harness\": \"yes\"}"
+        }
+      },
+      "expect": {
+        "status": [
+          200
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "config-json",
+      "request": {
+        "method": "GET",
+        "path": "/capture-admin/agents/agent-${agent}/configuration.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "config-xml",
+      "request": {
+        "method": "GET",
+        "path": "/capture-admin/agents/agent-${agent}/configuration.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "capabilities-json",
+      "request": {
+        "method": "GET",
+        "path": "/capture-admin/agents/agent-${agent}/capabilities.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "capabilities-xml",
+      "request": {
+        "method": "GET",
+        "path": "/capture-admin/agents/agent-${agent}/capabilities.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "config-bad",
+      "request": {
+        "method": "POST",
+        "path": "/capture-admin/agents/agent-${agent}/configuration",
+        "form": {
+          "configuration": ""
+        }
+      },
+      "expect": {
+        "status": [
+          400
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "state-update",
+      "request": {
+        "method": "POST",
+        "path": "/capture-admin/agents/agent-${agent}",
+        "form": {
+          "address": "http://10.0.0.5:8081",
+          "state": "capturing"
+        }
+      },
+      "expect": {
+        "status": [
+          200
+        ]
+      },
+      "observe": {
+        "body": "text"
+      }
+    },
+    {
+      "id": "state-bad",
+      "request": {
+        "method": "POST",
+        "path": "/capture-admin/agents/agent-${agent}",
+        "form": {
+          "state": "not-a-state"
+        }
+      },
+      "expect": {
+        "status": [
+          400,
+          200
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "agents-json",
+      "request": {
+        "method": "GET",
+        "path": "/capture-admin/agents.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-agent",
+      "request": {
+        "method": "GET",
+        "path": "/api/agents/agent-${agent}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-agents-filter",
+      "request": {
+        "method": "GET",
+        "path": "/api/agents",
+        "query": {
+          "filter": "status:capturing",
+          "limit": "100"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "api-agents-inputs",
+      "request": {
+        "method": "GET",
+        "path": "/api/agents/agent-${agent}/",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-agents",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/capture-agents/agents.json",
+        "query": {
+          "filter": "name:agent-${agent}",
+          "sort": "name:ASC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-agent",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/capture-agents/agent-${agent}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "recording-state-set",
+      "request": {
+        "method": "POST",
+        "path": "/capture-admin/recordings/rec-${agent}",
+        "form": {
+          "state": "capturing"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404
+        ]
+      },
+      "observe": {
+        "body": "text"
+      }
+    },
+    {
+      "id": "recording-state",
+      "request": {
+        "method": "GET",
+        "path": "/capture-admin/recordings/rec-${agent}.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "recording-state-xml",
+      "request": {
+        "method": "GET",
+        "path": "/capture-admin/recordings/rec-${agent}.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "recordings-list",
+      "request": {
+        "method": "GET",
+        "path": "/capture-admin/recordings",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "recording-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/capture-admin/recordings/rec-${agent}"
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "agent-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/capture-admin/agents/agent-${agent}"
+      },
+      "expect": {
+        "status": [
+          200
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-after-delete",
+      "request": {
+        "method": "GET",
+        "path": "/capture-admin/agents/agent-${agent}.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete-again",
+      "request": {
+        "method": "DELETE",
+        "path": "/capture-admin/agents/agent-${agent}"
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-agent-gone",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/capture-agents/agent-${agent}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          404,
+          200
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-agent-delete-unknown",
+      "request": {
+        "method": "DELETE",
+        "path": "/admin-ng/capture-agents/agent-${agent}"
+      },
+      "expect": {
+        "status": [
+          404,
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "agent-update-times-xml",
+        "type": "xml-drop",
+        "doc": "Same value in the XML representation.",
+        "elements": [
+          "time-since-last-update",
+          "update"
+        ]
+      },
+      {
+        "id": "agent-update-times",
+        "type": "json-drop",
+        "doc": "Last-update time of a capture agent is wall-clock (ms since last heartbeat / timestamp of the last state report).",
+        "paths": [
+          "**.time-since-last-update",
+          "**.update",
+          "**.Update",
+          "**.lastHeardFrom"
+        ]
+      }
+    ]
+  }
+}

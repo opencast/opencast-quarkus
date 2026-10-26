@@ -1,0 +1,750 @@
+{
+  "schema": 1,
+  "name": "info-workflow-definitions",
+  "description": "All shipped workflow definitions (etc/workflows) through the External API (list, per id, with operations and configuration panel) and the legacy workflow service.",
+  "level": "L2",
+  "tags": [
+    "info",
+    "read-only",
+    "workflow",
+    "shipped-workflows"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "list",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-filtered-tag",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions",
+        "query": {
+          "filter": "tag:upload",
+          "sort": "title:ASC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-paged",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions",
+        "query": {
+          "limit": "3",
+          "offset": "2"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "legacy-list-json",
+      "request": {
+        "method": "GET",
+        "path": "/workflow/definitions.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "legacy-list-xml",
+      "request": {
+        "method": "GET",
+        "path": "/workflow/definitions.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-copy-event-to-series",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/copy-event-to-series",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-retract-for-deletion",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/retract-for-deletion",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-duplicate-event",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/duplicate-event",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-fast",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/fast",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-noop",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/noop",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-partial-error",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/partial-error",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-partial-ingest",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/partial-ingest",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-partial-preview",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/partial-preview",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-partial-process-uploaded-captions",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/partial-process-uploaded-captions",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-partial-publish",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/partial-publish",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-partial-theming-title-slide",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/partial-theming-title-slide",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-partial-theming-watermark",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/partial-theming-watermark",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-partial-theming",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/partial-theming",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-partial-transcode-studio-tracks",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/partial-transcode-studio-tracks",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-publish-uploaded-assets",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/publish-uploaded-assets",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-publish",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/publish",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-republish-metadata",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/republish-metadata",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-retract",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/retract",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-schedule-and-upload",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/schedule-and-upload",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-studio-upload",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/studio-upload",
+        "query": {
+          "withoperations": "true",
+          "withconfigurationpanel": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-unknown-id",
+      "request": {
+        "method": "GET",
+        "path": "/api/workflow-definitions/does-not-exist",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "legacy-one-json",
+      "request": {
+        "method": "GET",
+        "path": "/workflow/definition/fast.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "legacy-one-xml",
+      "request": {
+        "method": "GET",
+        "path": "/workflow/definition/fast.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-new-processing",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/new/processing",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-new-processing-tags",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/new/processing",
+        "query": {
+          "tags": "upload"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-tasks-processing",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/tasks/processing.json",
+        "query": {
+          "tags": "archive"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-tasks-processing-delete",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/tasks/processing.json",
+        "query": {
+          "tags": "delete"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "state-mappings-order",
+        "type": "json-sort",
+        "doc": "state-mappings of a workflow definition are a set (running / failing order differs between starts).",
+        "paths": [
+          "**.state-mappings.state-mapping",
+          "**.state_mappings",
+          "**.state-mappings"
+        ],
+        "by": [
+          "state"
+        ]
+      },
+      {
+        "id": "state-mappings-order-xml",
+        "type": "xml-sort",
+        "doc": "Same in the XML representation.",
+        "elements": [
+          "state-mappings"
+        ]
+      }
+    ]
+  }
+}

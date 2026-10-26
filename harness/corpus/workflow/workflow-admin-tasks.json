@@ -1,0 +1,815 @@
+{
+  "schema": 1,
+  "name": "workflow-admin-tasks",
+  "description": "Start shipped workflows on uploaded events through the Admin UI task dialog (POST /admin-ng/tasks/new): duplicate-event, copy-event-to-series, fast; check the resulting events, workflow listings and states.",
+  "level": "L2",
+  "tags": [
+    "workflow",
+    "workflow",
+    "admin-ui",
+    "shipped-workflows",
+    "upload"
+  ],
+  "vars": {
+    "tag": "ocharness-tasks"
+  },
+  "steps": [
+    {
+      "id": "series",
+      "request": {
+        "method": "POST",
+        "path": "/api/series",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "[{\"flavor\": \"dublincore/series\", \"fields\": [{\"id\": \"title\", \"value\": \"Target series ${tag}\"}]}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "acl",
+            "value": "[{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]",
+            "content_type": "application/json"
+          }
+        ]
+      },
+      "expect": {
+        "status": 201
+      },
+      "capture": {
+        "series_id": {
+          "json": "identifier",
+          "kind": "id"
+        }
+      }
+    },
+    {
+      "id": "create",
+      "request": {
+        "method": "POST",
+        "path": "/api/events",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "[{\"flavor\": \"dublincore/episode\", \"fields\": [{\"id\": \"title\", \"value\": \"Task source ${tag}\"}]}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "acl",
+            "value": "[{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "processing",
+            "value": "{\"workflow\": \"publish-uploaded-assets\", \"configuration\": {}}",
+            "content_type": "application/json"
+          },
+          {
+            "name": "presenter",
+            "content_type": "video/mp4",
+            "fixture": "clip",
+            "filename": "p.mp4"
+          }
+        ]
+      },
+      "expect": {
+        "status": 201
+      },
+      "capture": {
+        "event_id": {
+          "json": "identifier",
+          "kind": "id"
+        }
+      }
+    },
+    {
+      "id": "wait-source",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "Wait for processing_state SUCCEEDED (404 until the event is indexed).",
+      "poll": {
+        "until": {
+          "json": "processing_state",
+          "equals": "SUCCEEDED"
+        },
+        "fail_if": {
+          "json": "processing_state",
+          "in": [
+            "FAILED",
+            "STOPPED"
+          ]
+        },
+        "timeout_s": 300,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "task-workflows",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/tasks/processing.json",
+        "query": {
+          "tags": "archive"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "duplicate",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/tasks/new",
+        "form": {
+          "metadata": "{\"workflow\": \"duplicate-event\", \"configuration\": {\"${event_id}\": {\"numberOfEvents\": \"2\", \"mpTitle\": \"Dup ${tag}\", \"seriesId\": \"\", \"noCopySuffix\": \"false\"}}}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wait-duplicates",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "textFilter:Dup ${tag}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "poll": {
+        "until": {
+          "json": "count",
+          "equals": 2
+        },
+        "timeout_s": 180,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "duplicates",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "textFilter:Dup ${tag}",
+          "sort": "title:ASC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "duplicate-ids",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "textFilter:Dup ${tag}",
+          "sort": "title:ASC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "capture": {
+        "dup1": {
+          "json": "results[0].id",
+          "kind": "id"
+        },
+        "dup2": {
+          "json": "results[1].id",
+          "kind": "id"
+        }
+      }
+    },
+    {
+      "id": "wait-dup1",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${dup1}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "Wait for processing_state SUCCEEDED (404 until the event is indexed).",
+      "poll": {
+        "until": {
+          "json": "processing_state",
+          "equals": "SUCCEEDED"
+        },
+        "fail_if": {
+          "json": "processing_state",
+          "in": [
+            "FAILED",
+            "STOPPED"
+          ]
+        },
+        "timeout_s": 300,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "wait-dup2",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${dup2}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "Wait for processing_state SUCCEEDED (404 until the event is indexed).",
+      "poll": {
+        "until": {
+          "json": "processing_state",
+          "equals": "SUCCEEDED"
+        },
+        "fail_if": {
+          "json": "processing_state",
+          "in": [
+            "FAILED",
+            "STOPPED"
+          ]
+        },
+        "timeout_s": 300,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "wait-duplicate-workflow",
+      "request": {
+        "method": "GET",
+        "path": "/workflow/mediaPackage/${event_id}/hasActiveWorkflows",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "The duplicate workflow instance on the source event must have finished before the next one can start (internal endpoint, used only as a wait condition).",
+      "poll": {
+        "until": {
+          "regex": "^\\s*(false)\\s*$",
+          "group": 1,
+          "equals": "false"
+        },
+        "timeout_s": 180,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "copy-to-series",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/tasks/new",
+        "form": {
+          "metadata": "{\"workflow\": \"copy-event-to-series\", \"configuration\": {\"${event_id}\": {\"numberOfEvents\": \"1\", \"noSuffix\": \"true\", \"setSeriesId\": \"${series_id}\"}}}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wait-copy",
+      "request": {
+        "method": "GET",
+        "path": "/api/events",
+        "query": {
+          "filter": "is_part_of:${series_id}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "poll": {
+        "until": {
+          "json": "[0].identifier",
+          "exists": true
+        },
+        "timeout_s": 180,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "series-events",
+      "request": {
+        "method": "GET",
+        "path": "/api/events",
+        "query": {
+          "filter": "is_part_of:${series_id}",
+          "sort": "title:ASC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "copy-id",
+      "request": {
+        "method": "GET",
+        "path": "/api/events",
+        "query": {
+          "filter": "is_part_of:${series_id}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "capture": {
+        "copy_id": {
+          "json": "[0].identifier",
+          "kind": "id"
+        }
+      }
+    },
+    {
+      "id": "copy",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${copy_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wait-copy-started",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/workflows.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "poll": {
+        "until": {
+          "json": "count",
+          "equals": 3
+        },
+        "timeout_s": 60,
+        "interval_s": 2
+      }
+    },
+    {
+      "id": "wait-copy-workflow",
+      "request": {
+        "method": "GET",
+        "path": "/workflow/mediaPackage/${event_id}/hasActiveWorkflows",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "poll": {
+        "until": {
+          "regex": "^\\s*(false)\\s*$",
+          "group": 1,
+          "equals": "false"
+        },
+        "timeout_s": 180,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "run-fast",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/tasks/new",
+        "form": {
+          "metadata": "{\"workflow\": \"fast\", \"configuration\": {\"${event_id}\": {\"straightToPublishing\": \"true\"}}}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wait-fast-started",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/workflows.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "poll": {
+        "until": {
+          "json": "count",
+          "equals": 4
+        },
+        "timeout_s": 60,
+        "interval_s": 2
+      }
+    },
+    {
+      "id": "wait-fast",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "Wait for processing_state SUCCEEDED (404 until the event is indexed).",
+      "poll": {
+        "until": {
+          "json": "processing_state",
+          "equals": "SUCCEEDED"
+        },
+        "fail_if": {
+          "json": "processing_state",
+          "in": [
+            "FAILED",
+            "STOPPED"
+          ]
+        },
+        "timeout_s": 400,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "source-after-fast",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "query": {
+          "withpublications": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "source-workflows",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/workflows.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "cleanup-ids",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "textFilter:${tag}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      }
+    },
+    {
+      "id": "delete-multi",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/event/deleteEvents",
+        "json": [
+          "${dup1}",
+          "${dup2}",
+          "${copy_id}",
+          "${event_id}"
+        ]
+      },
+      "expect": {
+        "status": [
+          200
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wait-deleted",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "textFilter:${tag}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "poll": {
+        "until": {
+          "json": "count",
+          "equals": 0
+        },
+        "timeout_s": 240,
+        "interval_s": 3
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "series-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/series/${series_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "workflow-operation-ids",
+        "type": "json-epoch",
+        "doc": "Numeric operation instance ids of a workflow (database sequence); string ids are not touched.",
+        "paths": [
+          "operations[*].identifier",
+          "[*].id"
+        ]
+      },
+      {
+        "id": "encoded-media-noise",
+        "type": "json-drop",
+        "doc": "Sizes, checksums and bit rates of encoded media depend on the encoder build and version, not on the contract (ADR-0009: media output is not byte-identical). Durations, frame rate, dimensions and stream presence are kept.",
+        "paths": [
+          "**.size",
+          "**.checksum",
+          "**.bitrate",
+          "**.audio.bitrate",
+          "**.video.bitrate",
+          "**.framecount"
+        ]
+      },
+      {
+        "id": "sort-event-sets",
+        "type": "json-sort",
+        "doc": "Sets in event JSON.",
+        "paths": [
+          "publication_status",
+          "contributor",
+          "presenter",
+          "subjects"
+        ]
+      },
+      {
+        "id": "sort-publication-lists",
+        "type": "json-sort",
+        "doc": "Media, attachments and catalogs of a publication are sets; the reference returns them in the order of random element ids. Sorted by flavor / type and url (generated ids are masked in the sort key).",
+        "paths": [
+          "media",
+          "attachments",
+          "catalogs",
+          "metadata",
+          "**.media",
+          "**.attachments",
+          "**.catalogs",
+          "**.metadata"
+        ],
+        "by": [
+          "flavor",
+          "url",
+          "width",
+          "height"
+        ]
+      },
+      {
+        "id": "sort-searchable-acl",
+        "type": "json-sort",
+        "doc": "The searchable ACL of a series in the search service is a set.",
+        "paths": [
+          "**.searchable_acl.read",
+          "**.searchable_acl.write"
+        ]
+      },
+      {
+        "id": "sort-mediapackage-elements",
+        "type": "json-sort",
+        "doc": "Tracks / attachments / catalogs inside mediapackage JSON of the search service are sets.",
+        "paths": [
+          "**.track",
+          "**.attachment",
+          "**.catalog"
+        ],
+        "by": [
+          "type",
+          "url",
+          "video.resolution"
+        ]
+      },
+      {
+        "id": "sort-media-lists",
+        "type": "json-sort",
+        "doc": "Top-level media lists of the External API (GET /api/events/{id}/media) are sets (random element id order). Other top-level arrays have no flavor / uri and keep their order.",
+        "paths": [
+          "$"
+        ],
+        "by": [
+          "flavor",
+          "uri"
+        ]
+      },
+      {
+        "id": "sort-editor-tracks",
+        "type": "json-sort",
+        "doc": "The editor's track list is a set.",
+        "paths": [
+          "tracks"
+        ],
+        "by": [
+          "flavor.type",
+          "flavor.subtype",
+          "uri"
+        ]
+      },
+      {
+        "id": "sort-acl-entries",
+        "type": "json-sort",
+        "doc": "ACL entries are a set.",
+        "paths": [
+          "acl",
+          "**.acl"
+        ],
+        "by": [
+          "role",
+          "action"
+        ]
+      },
+      {
+        "id": "task-workflow-ids",
+        "type": "json-epoch",
+        "doc": "tasks/new answers with the numeric ids of the workflow instances it started; event workflow lists carry them too (database sequence).",
+        "paths": [
+          "[*]",
+          "results[*].id"
+        ]
+      }
+    ]
+  },
+  "fixtures": {
+    "clip": {
+      "duration": 3,
+      "size": "160x120",
+      "rate": 10,
+      "audio": true,
+      "type": "ffmpeg-testsrc"
+    }
+  }
+}

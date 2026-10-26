@@ -1,0 +1,619 @@
+[
+ {
+  "route": "/admin-ui/index.html#/events/events",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 500,
+    "contentType": "text/html"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/registration",
+    "type": "XHR",
+    "status": 404,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/latestToU",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/isUpToDate",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/events/filters.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?limit=10&offset=0&sort=date:DESC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/sysinfo/bundles/version?prefix=opencast",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/opencast-white-B3KJ3o-a.svg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/svg+xml"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/favicon.ico",
+    "type": "Other",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/PUBLICATION.CHANNELS.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/STATS.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.RECORDING&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=comments:OPEN,status:EVENTS.EVENTS.STATUS.PROCESSED&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSING_FAILURE&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=startDate:2026-10-20T22:00:00.000Z%2F2026-10-21T21:59:59.999Z&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSING&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSED&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.SCHEDULED&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/events/events click:css:tbody tr:first-child .action-cell-button -> true",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/5d1f94a4-ba9b-461f-926f-59a3420ad8dc/metadata.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/5d1f94a4-ba9b-461f-926f-59a3420ad8dc/scheduling.json",
+    "type": "XHR",
+    "status": 404,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/statistics/providers.json?resourceType=episode",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/eventUploadAssetOptions.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/5d1f94a4-ba9b-461f-926f-59a3420ad8dc/hasActiveTransaction",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/5d1f94a4-ba9b-461f-926f-59a3420ad8dc/tobira/pages",
+    "type": "XHR",
+    "status": 503,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/SERIES.WRITE_ONLY.json?filter=textFilter:",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?limit=10&offset=0&sort=date:DESC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/STATS.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.RECORDING&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=comments:OPEN,status:EVENTS.EVENTS.STATUS.PROCESSED&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSING_FAILURE&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=startDate:2026-10-20T22:00:00.000Z%2F2026-10-21T21:59:59.999Z&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSING&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSED&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.SCHEDULED&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/events/events click:Metadata -> true",
+  "calls": []
+ },
+ {
+  "route": "/admin-ui/index.html#/events/events click:Assets -> true",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/5d1f94a4-ba9b-461f-926f-59a3420ad8dc/asset/assets.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/5d1f94a4-ba9b-461f-926f-59a3420ad8dc/hasActiveTransaction",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/eventUploadAssetOptions.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/events/events click:Publications -> true",
+  "calls": []
+ },
+ {
+  "route": "/admin-ui/index.html#/events/events click:Workflows -> true",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/5d1f94a4-ba9b-461f-926f-59a3420ad8dc/workflows.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/5d1f94a4-ba9b-461f-926f-59a3420ad8dc/workflows/1689.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/5d1f94a4-ba9b-461f-926f-59a3420ad8dc/workflows/1689/operations.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/5d1f94a4-ba9b-461f-926f-59a3420ad8dc/workflows/1689/errors.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?limit=10&offset=0&sort=date:DESC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/STATS.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.RECORDING&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=comments:OPEN,status:EVENTS.EVENTS.STATUS.PROCESSED&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSING_FAILURE&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=startDate:2026-10-20T22:00:00.000Z%2F2026-10-21T21:59:59.999Z&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSING&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSED&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.SCHEDULED&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/events/events click:Access policy -> true",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/ACL.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/ACL.ACTIONS.json",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/5d1f94a4-ba9b-461f-926f-59a3420ad8dc/access.json",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/events/events click:Comments -> true",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/5d1f94a4-ba9b-461f-926f-59a3420ad8dc/comments",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/components.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?limit=10&offset=0&sort=date:DESC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/STATS.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.RECORDING&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=comments:OPEN,status:EVENTS.EVENTS.STATUS.PROCESSED&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSING_FAILURE&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=startDate:2026-10-20T22:00:00.000Z%2F2026-10-21T21:59:59.999Z&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSING&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSED&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.SCHEDULED&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/events/events click:Statistics -> false",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?limit=10&offset=0&sort=date:DESC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/STATS.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.RECORDING&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=comments:OPEN,status:EVENTS.EVENTS.STATUS.PROCESSED&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSING_FAILURE&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=startDate:2026-10-20T22:00:00.000Z%2F2026-10-21T21:59:59.999Z&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSING&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.PROCESSED&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/event/events.json?filter=status:EVENTS.EVENTS.STATUS.SCHEDULED&limit=1",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   }
+  ]
+ }
+]

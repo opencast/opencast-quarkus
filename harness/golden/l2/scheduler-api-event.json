@@ -1,0 +1,932 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "scheduler-api-event",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "register",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "agent-<id:agent> set to idle"
+      ]
+    },
+    {
+      "step": "config",
+      "status": 200
+    },
+    {
+      "step": "create",
+      "status": 201,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "identifier": "<id:event_id>"
+      }
+    },
+    {
+      "step": "get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "archive_version": 0,
+        "contributor": [],
+        "created": "<timestamp>",
+        "creator": "Administrator",
+        "description": "",
+        "duration": 3600000,
+        "has_previews": false,
+        "identifier": "<id:event_id>",
+        "is_part_of": "",
+        "language": "",
+        "license": "",
+        "location": "agent-<id:agent>",
+        "metadata": [
+          {
+            "fields": [
+              {
+                "id": "title",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.TITLE",
+                "readOnly": false,
+                "required": true,
+                "type": "text",
+                "value": "Scheduled ocharness-sched"
+              },
+              {
+                "id": "subjects",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.SUBJECT",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": []
+              },
+              {
+                "id": "description",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.DESCRIPTION",
+                "readOnly": false,
+                "required": false,
+                "type": "text_long",
+                "value": ""
+              },
+              {
+                "id": "language",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.LANGUAGE",
+                "listprovider": "LANGUAGES",
+                "readOnly": false,
+                "required": false,
+                "translatable": true,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "rightsHolder",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.RIGHTS",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "license",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.LICENSE",
+                "listprovider": "LICENSES",
+                "readOnly": false,
+                "required": false,
+                "translatable": true,
+                "type": "ordered_text",
+                "value": ""
+              },
+              {
+                "id": "isPartOf",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.SERIES",
+                "listprovider": "SERIES",
+                "readOnly": false,
+                "required": false,
+                "translatable": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "creator",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.PRESENTERS",
+                "listprovider": "CONTRIBUTORS",
+                "readOnly": false,
+                "required": false,
+                "translatable": false,
+                "type": "mixed_text",
+                "value": []
+              },
+              {
+                "id": "contributor",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.CONTRIBUTORS",
+                "listprovider": "CONTRIBUTORS",
+                "readOnly": false,
+                "required": false,
+                "translatable": false,
+                "type": "mixed_text",
+                "value": []
+              },
+              {
+                "id": "startDate",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.START_DATE",
+                "readOnly": false,
+                "required": false,
+                "type": "date",
+                "value": "<timestamp>"
+              },
+              {
+                "id": "duration",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.DURATION",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": "01:00:00"
+              },
+              {
+                "id": "location",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.LOCATION",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": "agent-<id:agent>"
+              },
+              {
+                "id": "source",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.SOURCE",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "created",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.CREATED",
+                "readOnly": true,
+                "required": false,
+                "type": "date",
+                "value": "<timestamp>"
+              },
+              {
+                "id": "publisher",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.PUBLISHER",
+                "readOnly": true,
+                "required": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "identifier",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.ID",
+                "readOnly": true,
+                "required": false,
+                "type": "text",
+                "value": "<id:event_id>"
+              }
+            ],
+            "flavor": "dublincore/episode",
+            "title": "EVENTS.EVENTS.DETAILS.CATALOG.EPISODE"
+          }
+        ],
+        "presenter": [],
+        "processing_state": "",
+        "publication_status": [],
+        "rightsholder": "",
+        "scheduling": {
+          "agent_id": "agent-<id:agent>",
+          "end": "<timestamp>",
+          "inputs": [
+            "default"
+          ],
+          "start": "<timestamp>"
+        },
+        "series": "",
+        "source": "",
+        "start": "<timestamp>",
+        "status": "EVENTS.EVENTS.STATUS.SCHEDULED",
+        "subjects": [],
+        "title": "Scheduled ocharness-sched"
+      }
+    },
+    {
+      "step": "scheduling",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "agent_id": "agent-<id:agent>",
+        "end": "<timestamp>",
+        "inputs": [
+          "default"
+        ],
+        "start": "<timestamp>"
+      }
+    },
+    {
+      "step": "list-scheduled",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "archive_version": 0,
+          "contributor": [],
+          "created": "<timestamp>",
+          "creator": "Administrator",
+          "description": "",
+          "duration": 3600000,
+          "has_previews": false,
+          "identifier": "<id:event_id>",
+          "is_part_of": "",
+          "language": "",
+          "license": "",
+          "location": "agent-<id:agent>",
+          "presenter": [],
+          "processing_state": "",
+          "publication_status": [],
+          "rightsholder": "",
+          "scheduling": {
+            "agent_id": "agent-<id:agent>",
+            "end": "<timestamp>",
+            "inputs": [
+              "default"
+            ],
+            "start": "<timestamp>"
+          },
+          "series": "",
+          "source": "",
+          "start": "<timestamp>",
+          "status": "EVENTS.EVENTS.STATUS.SCHEDULED",
+          "subjects": [],
+          "title": "Scheduled ocharness-sched"
+        }
+      ]
+    },
+    {
+      "step": "list-by-location",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "archive_version": 0,
+          "contributor": [],
+          "created": "<timestamp>",
+          "creator": "Administrator",
+          "description": "",
+          "duration": 3600000,
+          "has_previews": false,
+          "identifier": "<id:event_id>",
+          "is_part_of": "",
+          "language": "",
+          "license": "",
+          "location": "agent-<id:agent>",
+          "presenter": [],
+          "processing_state": "",
+          "publication_status": [],
+          "rightsholder": "",
+          "series": "",
+          "source": "",
+          "start": "<timestamp>",
+          "status": "EVENTS.EVENTS.STATUS.SCHEDULED",
+          "subjects": [],
+          "title": "Scheduled ocharness-sched"
+        }
+      ]
+    },
+    {
+      "step": "conflict",
+      "status": 409,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "end": "<timestamp>",
+          "start": "<timestamp>",
+          "title": "Scheduled ocharness-sched"
+        }
+      ]
+    },
+    {
+      "step": "scheduling-update",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "scheduling-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "agent_id": "agent-<id:agent>",
+        "end": "<timestamp>",
+        "inputs": [
+          "default",
+          "second"
+        ],
+        "start": "<timestamp>"
+      }
+    },
+    {
+      "step": "scheduling-update-conflict-flag",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "rec-dc-json",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "http://purl.org/dc/terms/": {
+          "created": [
+            {
+              "value": "<timestamp>"
+            }
+          ],
+          "spatial": [
+            {
+              "value": "agent-<id:agent>"
+            }
+          ],
+          "temporal": [
+            {
+              "type": "dcterms:Period",
+              "value": "start=<timestamp>; end=<timestamp>; scheme=W3C-DTF;"
+            }
+          ],
+          "title": [
+            {
+              "value": "Scheduled ocharness-sched"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": "rec-dc-xml",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:dublincore xmlns:n0=\"http://www.opencastproject.org/xsd/1.0/dublincore/\">",
+        "<n1:created xmlns:n1=\"http://purl.org/dc/terms/\"><timestamp></n1:created>",
+        "<n1:spatial xmlns:n1=\"http://purl.org/dc/terms/\">agent-<id:agent></n1:spatial>",
+        "<n1:temporal xmlns:n1=\"http://purl.org/dc/terms/\" xmlns:n2=\"http://www.w3.org/2001/XMLSchema-instance\" n2:type=\"dcterms:Period\">start=<timestamp>; end=<timestamp>; scheme=W3C-DTF;</n1:temporal>",
+        "<n1:title xmlns:n1=\"http://purl.org/dc/terms/\">Scheduled ocharness-sched</n1:title>",
+        "</n0:dublincore>"
+      ]
+    },
+    {
+      "step": "rec-technical",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "agentConfig": {
+          "capture.device.names": "default",
+          "event.location": "agent-<id:agent>",
+          "event.title": "Scheduled ocharness-sched",
+          "org.opencastproject.workflow.config.flagForCutting": "false",
+          "org.opencastproject.workflow.config.flagForReview": "false",
+          "org.opencastproject.workflow.config.publishToEngage": "true",
+          "org.opencastproject.workflow.config.straightToPublishing": "true",
+          "org.opencastproject.workflow.definition": "schedule-and-upload"
+        },
+        "end": "<timestamp>",
+        "id": "<id:event_id>",
+        "location": "agent-<id:agent>",
+        "presenters": [],
+        "start": "<timestamp>",
+        "state": "",
+        "wfProperties": {
+          "flagForCutting": "false",
+          "flagForReview": "false",
+          "publishToEngage": "true",
+          "straightToPublishing": "true"
+        }
+      }
+    },
+    {
+      "step": "rec-mediapackage",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n1:mediapackage xmlns:n0=\"\" xmlns:n1=\"http://mediapackage.opencastproject.org\" id=\"<id:event_id>\" start=\"<timestamp>\">",
+        "<n1:title>Scheduled ocharness-sched</n1:title>",
+        "<n1:media>",
+        "</n1:media>",
+        "<n1:metadata>",
+        "<n1:catalog id=\"<uuid:1>\" type=\"dublincore/episode\">",
+        "<n1:mimetype>text/xml</n1:mimetype>",
+        "<n1:tags>",
+        "<n1:tag>archive</n1:tag>",
+        "</n1:tags>",
+        "<n1:url><base>/assets/assets/<id:event_id>/<uuid:1>/2/dublincore.xml</n1:url>",
+        "<n1:checksum type=\"md5\"><hex32></n1:checksum>",
+        "</n1:catalog>",
+        "</n1:metadata>",
+        "<n1:attachments>",
+        "<n1:attachment id=\"security-policy-episode\" type=\"security/xacml+episode\">",
+        "<n1:mimetype>text/xml</n1:mimetype>",
+        "<n1:tags>",
+        "<n1:tag>archive</n1:tag>",
+        "</n1:tags>",
+        "<n1:url><base>/assets/assets/<id:event_id>/security-policy-episode/2/xacml.xml</n1:url>",
+        "<n1:checksum type=\"md5\"><hex32></n1:checksum>",
+        "</n1:attachment>",
+        "</n1:attachments>",
+        "<n1:publications>",
+        "</n1:publications>",
+        "</n1:mediapackage>"
+      ]
+    },
+    {
+      "step": "rec-workflow-properties",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "flagForReview=false",
+        "flagForCutting=false",
+        "publishToEngage=true",
+        "straightToPublishing=true",
+        ""
+      ]
+    },
+    {
+      "step": "rec-agent-properties",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "capture.device.names=default",
+        "org.opencastproject.workflow.config.flagForReview=false",
+        "org.opencastproject.workflow.definition=schedule-and-upload",
+        "org.opencastproject.workflow.config.straightToPublishing=true",
+        "event.location=agent-<id:agent>",
+        "org.opencastproject.workflow.config.flagForCutting=false",
+        "org.opencastproject.workflow.config.publishToEngage=true",
+        "event.title=Scheduled ocharness-sched",
+        ""
+      ]
+    },
+    {
+      "step": "rec-lastmodified-agent",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      }
+    },
+    {
+      "step": "calendar-json",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "calendar-json-far",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "calendar-json-timestamp",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "calendar-ical",
+      "status": 200,
+      "headers": {
+        "content-type": "text/calendar;charset=UTF-8"
+      }
+    },
+    {
+      "step": "calendar-ical-far",
+      "status": 200,
+      "headers": {
+        "content-type": "text/calendar;charset=UTF-8"
+      },
+      "body_kind": "text",
+      "body": [
+        "BEGIN:VCALENDAR",
+        "PRODID:Opencast Calendar File 0.5",
+        "VERSION:2.0",
+        "CALSCALE:GREGORIAN",
+        "END:VCALENDAR",
+        ""
+      ]
+    },
+    {
+      "step": "calendar-ical-series",
+      "status": 200,
+      "headers": {
+        "content-type": "text/calendar;charset=UTF-8"
+      },
+      "body_kind": "text",
+      "body": [
+        "BEGIN:VCALENDAR",
+        "PRODID:Opencast Calendar File 0.5",
+        "VERSION:2.0",
+        "CALSCALE:GREGORIAN",
+        "END:VCALENDAR",
+        ""
+      ]
+    },
+    {
+      "step": "recordings-json",
+      "status": 200,
+      "headers": {
+        "content-type": "application/xml"
+      },
+      "body_kind": "text",
+      "body": [
+        "{\"totalCount\":\"0\",\"events\":[]}"
+      ]
+    },
+    {
+      "step": "recordings-xml",
+      "status": 200,
+      "headers": {
+        "content-type": "application/xml"
+      },
+      "body_kind": "empty"
+    },
+    {
+      "step": "recordings-range",
+      "status": 200,
+      "headers": {
+        "content-type": "application/xml"
+      },
+      "body_kind": "text",
+      "body": [
+        "{\"totalCount\":\"0\",\"events\":[]}"
+      ]
+    },
+    {
+      "step": "conflicts-json",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "conflicts-typed",
+      "status": 400,
+      "body_kind": "empty"
+    },
+    {
+      "step": "conflicts-bad",
+      "status": 400,
+      "body_kind": "empty"
+    },
+    {
+      "step": "event-count",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      }
+    },
+    {
+      "step": "recording-status-all",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "status-set",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "<id:event_id> set to capturing"
+      ]
+    },
+    {
+      "step": "status-get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "id": "<id:event_id>",
+        "state": "capturing"
+      }
+    },
+    {
+      "step": "capture-admin-recording-json",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "recording-state-update": {
+          "name": "<id:event_id>",
+          "state": "capturing"
+        }
+      }
+    },
+    {
+      "step": "capture-admin-recording-xml",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:recording-state-update xmlns:n0=\"http://capture.admin.opencastproject.org\">",
+        "<n1:name xmlns:n1=\"\"><id:event_id></n1:name>",
+        "<n1:state xmlns:n1=\"\">capturing</n1:state>",
+        "</n0:recording-state-update>"
+      ]
+    },
+    {
+      "step": "capture-admin-recording-plain",
+      "status": 405,
+      "body_kind": "empty"
+    },
+    {
+      "step": "capture-admin-recording-set",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "<id:event_id> set to uploading"
+      ]
+    },
+    {
+      "step": "conflicts-xml",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "capture-current",
+      "status": 404
+    },
+    {
+      "step": "capture-upcoming",
+      "status": 404
+    },
+    {
+      "step": "current-recording",
+      "status": 204
+    },
+    {
+      "step": "upcoming-recording",
+      "status": 204
+    },
+    {
+      "step": "status-delete",
+      "status": 200,
+      "body_kind": "binary",
+      "body": {
+        "bytes": 44
+      }
+    },
+    {
+      "step": "admin-scheduling",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "agentConfiguration": {
+          "capture.device.names": "default",
+          "event.location": "agent-<id:agent>",
+          "event.title": "Scheduled ocharness-sched",
+          "org.opencastproject.workflow.config.flagForCutting": "false",
+          "org.opencastproject.workflow.config.flagForReview": "false",
+          "org.opencastproject.workflow.config.publishToEngage": "true",
+          "org.opencastproject.workflow.config.straightToPublishing": "true",
+          "org.opencastproject.workflow.definition": "schedule-and-upload"
+        },
+        "agentId": "agent-<id:agent>",
+        "end": "<timestamp>",
+        "eventId": "<id:event_id>",
+        "presenters": [],
+        "start": "<timestamp>"
+      }
+    },
+    {
+      "step": "admin-event",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "agent_id": "agent-<id:agent>",
+        "displayable_status": "EVENTS.EVENTS.STATUS.SCHEDULED",
+        "end_date": "<timestamp>",
+        "event_status": "EVENTS.EVENTS.STATUS.SCHEDULED",
+        "has_comments": false,
+        "has_open_comments": false,
+        "has_preview": false,
+        "id": "<id:event_id>",
+        "language": "",
+        "language_translation_key": "",
+        "location": "agent-<id:agent>",
+        "managedAcl": "",
+        "needs_cutting": false,
+        "presenters": [],
+        "publications": [],
+        "source": "SCHEDULE",
+        "start_date": "<timestamp>",
+        "technical_end": "<timestamp>",
+        "technical_presenters": [],
+        "technical_start": "<timestamp>",
+        "title": "Scheduled ocharness-sched",
+        "workflow_state": ""
+      }
+    },
+    {
+      "step": "admin-list-scheduled",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "limit": 0,
+        "offset": 0,
+        "results": [
+          {
+            "agent_id": "agent-<id:agent>",
+            "displayable_status": "EVENTS.EVENTS.STATUS.SCHEDULED",
+            "end_date": "<timestamp>",
+            "event_status": "EVENTS.EVENTS.STATUS.SCHEDULED",
+            "has_comments": false,
+            "has_open_comments": false,
+            "has_preview": false,
+            "id": "<id:event_id>",
+            "language": "",
+            "language_translation_key": "",
+            "location": "agent-<id:agent>",
+            "managedAcl": "",
+            "needs_cutting": false,
+            "presenters": [],
+            "publications": [],
+            "source": "SCHEDULE",
+            "start_date": "<timestamp>",
+            "technical_end": "<timestamp>",
+            "technical_presenters": [],
+            "technical_start": "<timestamp>",
+            "title": "Scheduled ocharness-sched",
+            "workflow_state": ""
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "admin-scheduling-info",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "agentConfiguration": {
+            "capture.device.names": "default",
+            "event.location": "agent-<id:agent>",
+            "event.title": "Scheduled ocharness-sched",
+            "org.opencastproject.workflow.config.flagForCutting": "false",
+            "org.opencastproject.workflow.config.flagForReview": "false",
+            "org.opencastproject.workflow.config.publishToEngage": "true",
+            "org.opencastproject.workflow.config.straightToPublishing": "true",
+            "org.opencastproject.workflow.definition": "schedule-and-upload"
+          },
+          "agentId": "agent-<id:agent>",
+          "end": "<timestamp>",
+          "eventId": "<id:event_id>",
+          "presenters": [],
+          "start": "<timestamp>"
+        }
+      ]
+    },
+    {
+      "step": "admin-bulk-conflicts",
+      "status": 204
+    },
+    {
+      "step": "admin-scheduling-put",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "admin-scheduling-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "agentConfiguration": {
+          "capture.device.names": "default",
+          "event.location": "agent-<id:agent>",
+          "event.title": "Scheduled ocharness-sched",
+          "org.opencastproject.workflow.config.flagForCutting": "false",
+          "org.opencastproject.workflow.config.flagForReview": "false",
+          "org.opencastproject.workflow.config.publishToEngage": "true",
+          "org.opencastproject.workflow.config.straightToPublishing": "true"
+        },
+        "agentId": "agent-<id:agent>",
+        "end": "<timestamp>",
+        "eventId": "<id:event_id>",
+        "presenters": [],
+        "start": "<timestamp>"
+      }
+    },
+    {
+      "step": "admin-workflows-put",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "admin-workflows-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "configuration": {
+          "flagForCutting": "false",
+          "straightToPublishing": "true"
+        },
+        "workflowId": "schedule-and-upload"
+      }
+    },
+    {
+      "step": "delete",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "scheduling-after-delete",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "Unable to find event with id '<id:event_id>'"
+      ]
+    },
+    {
+      "step": "rec-dc-after-delete",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "agent-delete",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "agent-<id:agent> removed"
+      ]
+    }
+  ]
+}

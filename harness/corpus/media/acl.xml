@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<acl xmlns="http://org.opencastproject.security"><ace><role>ROLE_ADMIN</role><action>read</action><allow>true</allow></ace><ace><role>ROLE_ADMIN</role><action>write</action><allow>true</allow></ace><ace><role>ROLE_ANONYMOUS</role><action>read</action><allow>true</allow></ace></acl>

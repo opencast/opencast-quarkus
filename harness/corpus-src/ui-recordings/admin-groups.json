@@ -1,0 +1,53 @@
+[
+ {
+  "route": "/admin-ui/index.html#/users/groups",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 500,
+    "contentType": "text/html"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "contentType": "text/css"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/favicon.ico",
+    "type": "Other",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/users/groups click:css:tbody tr:first-child .action-cell-button -> false",
+  "calls": []
+ }
+]

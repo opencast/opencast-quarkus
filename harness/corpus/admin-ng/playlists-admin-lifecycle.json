@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "name": "playlists-admin-lifecycle",
+  "description": "Playlists through the Admin UI endpoints: create (urlencoded JSON), list, read, update, entries, delete; and through the playlist service.",
+  "level": "L2",
+  "tags": [
+    "admin-ng",
+    "admin-ui",
+    "crud",
+    "playlists"
+  ],
+  "vars": {
+    "ptitle": {
+      "gen": "hex8",
+      "id": true
+    }
+  },
+  "steps": [
+    {
+      "id": "create",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/playlists",
+        "form": {
+          "playlist": "{\"title\": \"Playlist ${ptitle}\", \"description\": \"d\", \"creator\": \"Harness\", \"entries\": [], \"accessControlEntries\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201
+        ]
+      },
+      "capture": {
+        "playlist_id": {
+          "json": "id",
+          "kind": "id",
+          "optional": true
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/playlists",
+        "query": {
+          "filter": "textFilter:${ptitle}",
+          "limit": "10",
+          "offset": "0",
+          "sort": "title:ASC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/playlists/${playlist_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "update",
+      "request": {
+        "method": "PUT",
+        "path": "/admin-ng/playlists/${playlist_id}",
+        "form": {
+          "playlist": "{\"title\": \"Playlist ${ptitle}\", \"description\": \"changed\", \"creator\": \"Harness\", \"entries\": [], \"accessControlEntries\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-after",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/playlists/${playlist_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "service-list",
+      "request": {
+        "method": "GET",
+        "path": "/playlists/playlists.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "service-get",
+      "request": {
+        "method": "GET",
+        "path": "/playlists/${playlist_id}.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "service-get-xml",
+      "request": {
+        "method": "GET",
+        "path": "/playlists/${playlist_id}.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "api-get",
+      "request": {
+        "method": "GET",
+        "path": "/api/playlists/${playlist_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-list",
+      "request": {
+        "method": "GET",
+        "path": "/api/playlists",
+        "query": {
+          "limit": "5"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/admin-ng/playlists/${playlist_id}"
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-after-delete",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/playlists/${playlist_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "playlist-updated-ms",
+        "type": "json-epoch",
+        "doc": "Playlist 'updated' is the wall-clock time of the last change (epoch milliseconds).",
+        "paths": [
+          "**.updated"
+        ]
+      },
+      {
+        "id": "playlist-updated-xml",
+        "type": "regex",
+        "doc": "Same value inside the XML representation.",
+        "pattern": "(?<=>)1[0-9]{12}(?=<)",
+        "replace": "<epoch-ms>",
+        "fields": [
+          "$xml"
+        ]
+      },
+      {
+        "id": "playlist-ace-ids",
+        "type": "json-drop",
+        "doc": "Database ids of the playlist's access control entries (sequence values) differ between runs and systems.",
+        "paths": [
+          "**.accessControlEntries[*].id"
+        ]
+      }
+    ]
+  }
+}

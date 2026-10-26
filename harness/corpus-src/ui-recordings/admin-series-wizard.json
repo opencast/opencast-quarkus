@@ -1,0 +1,211 @@
+[
+ {
+  "route": "/admin-ui/index.html#/events/series",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "contentType": "text/css"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/registration",
+    "type": "XHR",
+    "status": 404,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/latestToU",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/isUpToDate",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/series/filters.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/series/series.json?limit=10&offset=0&sort=createdDateTime:DESC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/sysinfo/bundles/version?prefix=opencast",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/opencast-white-B3KJ3o-a.svg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/svg+xml"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Light-webfont-C9yKWo4s.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/favicon.ico",
+    "type": "Other",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/events/series click:Add series -> true",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ng/series/new/metadata",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/series/new/themes",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/series/new/tobira/page?path=/",
+    "type": "XHR",
+    "status": 503,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/ACL.DEFAULTS.json",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Bold-webfont-DU1hfznt.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/series/new/tobira/page?path=",
+    "type": "XHR",
+    "status": 503,
+    "contentType": "application/json"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/events/series click:Next step -> false",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/series/series.json?limit=10&offset=0&sort=createdDateTime:DESC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/events/series click:Next step -> false",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/series/series.json?limit=10&offset=0&sort=createdDateTime:DESC",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   }
+  ]
+ }
+]

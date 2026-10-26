@@ -1,0 +1,945 @@
+{
+  "schema": 1,
+  "name": "oaipmh-protocol",
+  "description": "OAI-PMH repository protocol on the (empty) default repository: Identify, formats, sets, identifiers, records and the protocol error codes. No shipped workflow publishes to OAI-PMH, so record contents are not covered (see corpus README).",
+  "level": "L2",
+  "tags": [
+    "search",
+    "oaipmh",
+    "read-only"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "oaipmh-identify",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "query": {
+          "verb": "Identify"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-formats",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "query": {
+          "verb": "ListMetadataFormats"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-sets",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "query": {
+          "verb": "ListSets"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-identifiers",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "query": {
+          "verb": "ListIdentifiers",
+          "metadataPrefix": "oai_dc"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-records-dc",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "query": {
+          "verb": "ListRecords",
+          "metadataPrefix": "oai_dc"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-records-matterhorn",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "query": {
+          "verb": "ListRecords",
+          "metadataPrefix": "matterhorn"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-records-inlined",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "query": {
+          "verb": "ListRecords",
+          "metadataPrefix": "matterhorn-inlined"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-record-missing",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "query": {
+          "verb": "GetRecord",
+          "metadataPrefix": "oai_dc",
+          "identifier": "oai:localhost:does-not-exist"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-record-no-id",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "query": {
+          "verb": "GetRecord",
+          "metadataPrefix": "oai_dc"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-bad-verb",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "query": {
+          "verb": "Nope"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-no-verb",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-bad-format",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "query": {
+          "verb": "ListRecords",
+          "metadataPrefix": "nope"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-from-until",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "query": {
+          "verb": "ListRecords",
+          "metadataPrefix": "oai_dc",
+          "from": "2020-01-01",
+          "until": "2021-01-01"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-bad-date",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "query": {
+          "verb": "ListRecords",
+          "metadataPrefix": "oai_dc",
+          "from": "yesterday"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-bad-token",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "query": {
+          "verb": "ListRecords",
+          "resumptionToken": "garbage"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-illegal-arg",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh",
+        "query": {
+          "verb": "Identify",
+          "extra": "1"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-identify",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "query": {
+          "verb": "Identify"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-formats",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "query": {
+          "verb": "ListMetadataFormats"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-sets",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "query": {
+          "verb": "ListSets"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-identifiers",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "query": {
+          "verb": "ListIdentifiers",
+          "metadataPrefix": "oai_dc"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-records-dc",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "query": {
+          "verb": "ListRecords",
+          "metadataPrefix": "oai_dc"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-records-matterhorn",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "query": {
+          "verb": "ListRecords",
+          "metadataPrefix": "matterhorn"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-records-inlined",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "query": {
+          "verb": "ListRecords",
+          "metadataPrefix": "matterhorn-inlined"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-record-missing",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "query": {
+          "verb": "GetRecord",
+          "metadataPrefix": "oai_dc",
+          "identifier": "oai:localhost:does-not-exist"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-record-no-id",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "query": {
+          "verb": "GetRecord",
+          "metadataPrefix": "oai_dc"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-bad-verb",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "query": {
+          "verb": "Nope"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-no-verb",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-bad-format",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "query": {
+          "verb": "ListRecords",
+          "metadataPrefix": "nope"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-from-until",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "query": {
+          "verb": "ListRecords",
+          "metadataPrefix": "oai_dc",
+          "from": "2020-01-01",
+          "until": "2021-01-01"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-bad-date",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "query": {
+          "verb": "ListRecords",
+          "metadataPrefix": "oai_dc",
+          "from": "yesterday"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-bad-token",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "query": {
+          "verb": "ListRecords",
+          "resumptionToken": "garbage"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "oaipmh-default-illegal-arg",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmh/default",
+        "query": {
+          "verb": "Identify",
+          "extra": "1"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "post-identify",
+      "request": {
+        "method": "POST",
+        "path": "/oaipmh",
+        "form": {
+          "verb": "Identify"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          405
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "info",
+      "request": {
+        "method": "GET",
+        "path": "/oaipmhinfo",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "name": "adminng-event-bulk",
+  "description": "Bulk operations of the events table: create several events by upload, bulk metadata read/update, conflicts check, scheduling info, multi delete.",
+  "level": "L2",
+  "tags": [
+    "admin-ng",
+    "admin-ui",
+    "upload",
+    "bulk"
+  ],
+  "vars": {
+    "tag": "ocharness-event-bulk"
+  },
+  "steps": [
+    {
+      "id": "create-1",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/event/new",
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "{\"metadata\": [{\"flavor\": \"dublincore/episode\", \"title\": \"EVENTS.EVENTS.DETAILS.CATALOG.EPISODE\", \"fields\": [{\"id\": \"title\", \"value\": \"Bulk 1 ${tag}\", \"type\": \"text\"}, {\"id\": \"description\", \"value\": \"created by the harness\", \"type\": \"text_long\"}]}], \"processing\": {\"workflow\": \"publish-uploaded-assets\", \"configuration\": {}}, \"access\": {\"acl\": {\"ace\": [{\"action\": \"read\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}, {\"action\": \"write\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}]}}, \"source\": {\"type\": \"UPLOAD\"}, \"assets\": {\"workflow\": \"publish-uploaded-assets\", \"options\": [{\"id\": \"track_presenter\", \"type\": \"track\", \"flavorType\": \"presenter\", \"flavorSubType\": \"source\", \"multiple\": false, \"displayOrder\": 1, \"accept\": \".mp4\"}]}}"
+          },
+          {
+            "name": "track_presenter.0",
+            "content_type": "video/mp4",
+            "fixture": "clip",
+            "filename": "c.mp4"
+          }
+        ]
+      },
+      "expect": {
+        "status": 201
+      },
+      "capture": {
+        "event_1": {
+          "regex": "([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+          "kind": "id"
+        }
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "create-2",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/event/new",
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "{\"metadata\": [{\"flavor\": \"dublincore/episode\", \"title\": \"EVENTS.EVENTS.DETAILS.CATALOG.EPISODE\", \"fields\": [{\"id\": \"title\", \"value\": \"Bulk 2 ${tag}\", \"type\": \"text\"}, {\"id\": \"description\", \"value\": \"created by the harness\", \"type\": \"text_long\"}]}], \"processing\": {\"workflow\": \"publish-uploaded-assets\", \"configuration\": {}}, \"access\": {\"acl\": {\"ace\": [{\"action\": \"read\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}, {\"action\": \"write\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}]}}, \"source\": {\"type\": \"UPLOAD\"}, \"assets\": {\"workflow\": \"publish-uploaded-assets\", \"options\": [{\"id\": \"track_presenter\", \"type\": \"track\", \"flavorType\": \"presenter\", \"flavorSubType\": \"source\", \"multiple\": false, \"displayOrder\": 1, \"accept\": \".mp4\"}]}}"
+          },
+          {
+            "name": "track_presenter.0",
+            "content_type": "video/mp4",
+            "fixture": "clip",
+            "filename": "c.mp4"
+          }
+        ]
+      },
+      "expect": {
+        "status": 201
+      },
+      "capture": {
+        "event_2": {
+          "regex": "([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+          "kind": "id"
+        }
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "wait-1",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_1}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "Wait for processing_state SUCCEEDED (404 until the event is indexed).",
+      "poll": {
+        "until": {
+          "json": "processing_state",
+          "equals": "SUCCEEDED"
+        },
+        "fail_if": {
+          "json": "processing_state",
+          "in": [
+            "FAILED",
+            "STOPPED"
+          ]
+        },
+        "timeout_s": 300,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "wait-2",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_2}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "Wait for processing_state SUCCEEDED (404 until the event is indexed).",
+      "poll": {
+        "until": {
+          "json": "processing_state",
+          "equals": "SUCCEEDED"
+        },
+        "fail_if": {
+          "json": "processing_state",
+          "in": [
+            "FAILED",
+            "STOPPED"
+          ]
+        },
+        "timeout_s": 300,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "list",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "textFilter:${tag}",
+          "sort": "title:ASC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "bulk-metadata",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/event/events/metadata.json",
+        "form": {
+          "eventIds": "[\"${event_1}\", \"${event_2}\"]"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "bulk-update-metadata",
+      "request": {
+        "method": "PUT",
+        "path": "/admin-ng/event/events/metadata",
+        "form": {
+          "eventIds": "[\"${event_1}\", \"${event_2}\"]",
+          "metadata": "[{\"flavor\": \"dublincore/episode\", \"title\": \"EVENTS.EVENTS.DETAILS.CATALOG.EPISODE\", \"fields\": [{\"id\": \"description\", \"value\": \"bulk changed\", \"type\": \"text_long\"}]}]"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "bulk-conflicts",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/event/bulk/conflicts",
+        "multipart": [
+          {
+            "name": "update",
+            "value": "[{\"events\": [\"${event_1}\"], \"scheduling\": {\"timezone\": \"UTC\", \"start\": {\"hour\": 10, \"minute\": 0}, \"end\": {\"hour\": 11, \"minute\": 0}, \"weekday\": \"MO\", \"agentId\": \"nope\"}}]"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400,
+          404,
+          409,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "bulk-update",
+      "request": {
+        "method": "PUT",
+        "path": "/admin-ng/event/bulk/update",
+        "multipart": [
+          {
+            "name": "update",
+            "value": "[{\"events\": [\"${event_1}\"], \"metadata\": {\"flavor\": \"dublincore/episode\", \"title\": \"EVENTS.EVENTS.DETAILS.CATALOG.EPISODE\", \"fields\": [{\"id\": \"title\", \"label\": \"EVENTS.EVENTS.DETAILS.METADATA.TITLE\", \"readOnly\": false, \"required\": false, \"type\": \"text\", \"value\": \"Bulk 1 renamed ${tag}\"}]}}]"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400,
+          404,
+          409,
+          500
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "scheduling-info",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/event/scheduling.json",
+        "multipart": [
+          {
+            "name": "eventIds",
+            "value": "${event_1}"
+          },
+          {
+            "name": "eventIds",
+            "value": "${event_2}"
+          },
+          {
+            "name": "ignoreNonScheduled",
+            "value": "true"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          200,
+          400
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete-multi",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/event/deleteEvents",
+        "json": [
+          "${event_1}",
+          "${event_2}"
+        ]
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-after",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "textFilter:${tag}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "bulk-id-sets",
+        "type": "json-sort",
+        "doc": "The lists of merged / unknown / running event ids are sets (hash order of random ids).",
+        "paths": [
+          "merged",
+          "notFound",
+          "runningWorkflow"
+        ]
+      }
+    ]
+  },
+  "fixtures": {
+    "clip": {
+      "duration": 2,
+      "size": "160x120",
+      "rate": 10,
+      "audio": false,
+      "type": "ffmpeg-testsrc"
+    }
+  }
+}

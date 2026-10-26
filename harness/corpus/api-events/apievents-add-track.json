@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "name": "apievents-add-track",
+  "description": "External API: create an event without media (noop workflow), add a track later (POST /track), read media and publications, then clean up.",
+  "level": "L2",
+  "tags": [
+    "api-events",
+    "external-api",
+    "upload",
+    "workflow",
+    "fast"
+  ],
+  "vars": {
+    "tag": "ocharness-api-track"
+  },
+  "steps": [
+    {
+      "id": "create",
+      "request": {
+        "method": "POST",
+        "path": "/api/events",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "[{\"flavor\": \"dublincore/episode\", \"fields\": [{\"id\": \"title\", \"value\": \"Track event ${tag}\"}]}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "acl",
+            "value": "[{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "processing",
+            "value": "{\"workflow\": \"noop\", \"configuration\": {}}",
+            "content_type": "application/json"
+          }
+        ]
+      },
+      "expect": {
+        "status": 201
+      },
+      "capture": {
+        "event_id": {
+          "json": "identifier",
+          "kind": "id"
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wait-noop",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "Wait for processing_state SUCCEEDED (404 until the event is indexed).",
+      "poll": {
+        "until": {
+          "json": "processing_state",
+          "equals": "SUCCEEDED"
+        },
+        "fail_if": {
+          "json": "processing_state",
+          "in": [
+            "FAILED",
+            "STOPPED"
+          ]
+        },
+        "timeout_s": 300,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "add-track",
+      "request": {
+        "method": "POST",
+        "path": "/api/events/${event_id}/track",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "flavor",
+            "value": "presenter/source"
+          },
+          {
+            "name": "overwriteExisting",
+            "value": "true"
+          },
+          {
+            "name": "track",
+            "content_type": "video/mp4",
+            "fixture": "clip",
+            "filename": "added.mp4"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "query": {
+          "withpublications": "true",
+          "withmetadata": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "publications",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}/publications",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "media",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}/media",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-after-delete",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "start-time-of-day",
+        "type": "regex",
+        "doc": "The 'startTime' metadata field of an event without scheduling is the creation time of day (HH:mm).",
+        "pattern": "^\\d{2}:\\d{2}$",
+        "replace": "<time-of-day>",
+        "fields": [
+          "value"
+        ]
+      },
+      {
+        "id": "sort-event-sets",
+        "type": "json-sort",
+        "doc": "External API returns these event fields as sets; their order is not part of the contract.",
+        "paths": [
+          "publication_status",
+          "contributor",
+          "presenter",
+          "subjects",
+          "**.publication_status",
+          "**.subjects"
+        ]
+      },
+      {
+        "id": "sort-acl",
+        "type": "json-sort",
+        "doc": "ACL entries are a set.",
+        "paths": [
+          "acl"
+        ],
+        "by": "role"
+      }
+    ]
+  },
+  "fixtures": {
+    "clip": {
+      "duration": 4,
+      "size": "320x240",
+      "rate": 25,
+      "audio": true,
+      "type": "ffmpeg-testsrc"
+    }
+  }
+}

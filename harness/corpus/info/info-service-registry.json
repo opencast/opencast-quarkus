@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "name": "info-service-registry",
+  "description": "Service registry listings and health. Statistic fields that depend on how many jobs ran are dropped.",
+  "level": "L2",
+  "tags": [
+    "info",
+    "read-only",
+    "serviceregistry"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "services-json",
+      "request": {
+        "method": "GET",
+        "path": "/services/services.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "services-xml",
+      "request": {
+        "method": "GET",
+        "path": "/services/services.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "services-health-json",
+      "request": {
+        "method": "GET",
+        "path": "/services/health.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "services-health-xml",
+      "request": {
+        "method": "GET",
+        "path": "/services/health.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "services-available-missing-type",
+      "request": {
+        "method": "GET",
+        "path": "/services/available.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-services",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/services/services.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-servers",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/server/servers.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "components",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/components.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "metrics",
+      "request": {
+        "method": "GET",
+        "path": "/metrics",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "files-storage",
+      "request": {
+        "method": "GET",
+        "path": "/files/storage",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "svcreg-volatile",
+        "type": "json-drop",
+        "doc": "Per-service statistics (running/queued jobs, mean times) and host load depend on earlier traffic.",
+        "paths": [
+          "**.warning_state_trigger",
+          "**.error_state_trigger",
+          "**.meanRunTime",
+          "**.meanQueueTime",
+          "**.runningJobs",
+          "**.queuedJobs",
+          "**.systemLoad",
+          "**.maxLoad",
+          "**.cores",
+          "**.memory",
+          "**.freeSpace",
+          "**.lastHeartbeat",
+          "**.online",
+          "**.active",
+          "**.maintenance",
+          "**.vmName"
+        ]
+      },
+      {
+        "id": "svcreg-volatile-xml",
+        "type": "xml-drop",
+        "doc": "Same fields in the XML representation.",
+        "elements": [
+          "warning_state_trigger",
+          "error_state_trigger",
+          "meanRunTime",
+          "meanQueueTime",
+          "runningJobs",
+          "queuedJobs",
+          "systemLoad",
+          "maxLoad",
+          "cores",
+          "memory",
+          "freeSpace",
+          "lastHeartbeat",
+          "online",
+          "active",
+          "maintenance",
+          "vmName"
+        ]
+      },
+      {
+        "id": "svcreg-order",
+        "type": "json-sort",
+        "doc": "The registered services come in hash order of a set.",
+        "paths": [
+          "services.service"
+        ],
+        "by": [
+          "type",
+          "path"
+        ]
+      },
+      {
+        "id": "svcreg-order-xml",
+        "type": "xml-sort",
+        "doc": "Same in XML.",
+        "elements": [
+          "services"
+        ]
+      }
+    ]
+  }
+}

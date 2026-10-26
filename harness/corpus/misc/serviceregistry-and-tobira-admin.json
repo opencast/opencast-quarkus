@@ -1,0 +1,293 @@
+{
+  "schema": 1,
+  "name": "serviceregistry-and-tobira-admin",
+  "description": "Service registry maintenance toggle and sanitize (Admin UI services page), Tobira series path endpoints (503 when Tobira is not configured) and statistics export.",
+  "level": "L2",
+  "tags": [
+    "misc",
+    "serviceregistry",
+    "admin-ui"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "maintenance-on",
+      "request": {
+        "method": "POST",
+        "path": "/services/maintenance",
+        "form": {
+          "host": "${base_url}",
+          "maintenance": "true"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "maintenance-off",
+      "request": {
+        "method": "POST",
+        "path": "/services/maintenance",
+        "form": {
+          "host": "${base_url}",
+          "maintenance": "false"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "maintenance-unknown-host",
+      "request": {
+        "method": "POST",
+        "path": "/services/maintenance",
+        "form": {
+          "host": "http://no-such-host:1",
+          "maintenance": "true"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "sanitize-unknown",
+      "request": {
+        "method": "POST",
+        "path": "/services/sanitize",
+        "form": {
+          "serviceType": "org.opencastproject.nothing",
+          "host": "http://no-such-host:1"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "available-xml",
+      "request": {
+        "method": "GET",
+        "path": "/services/available.xml",
+        "query": {
+          "serviceType": "org.opencastproject.ingest"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          404,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "available-json",
+      "request": {
+        "method": "GET",
+        "path": "/services/available.json",
+        "query": {
+          "serviceType": "org.opencastproject.nothing"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          404,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "tobira-path-add",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/series/does-not-exist/tobira/path",
+        "form": {
+          "pathComponents": "[]"
+        }
+      },
+      "expect": {
+        "status": [
+          400,
+          404,
+          500,
+          503
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "tobira-path-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/admin-ng/series/does-not-exist/tobira/%2Fx"
+      },
+      "expect": {
+        "status": [
+          400,
+          404,
+          500,
+          503
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "statistics-export",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/statistics/export.csv",
+        "query": {
+          "dataResolution": "monthly",
+          "from": "2020-01-01",
+          "to": "2020-12-31",
+          "providerId": "nothing",
+          "resourceId": "nothing",
+          "dataFormat": "csv"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "statistics-data",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/statistics/data.json",
+        "form": {
+          "data": "[{\"providerId\": \"nothing\", \"from\": \"2020-01-01\", \"to\": \"2020-12-31\", \"dataResolution\": \"monthly\", \"resourceId\": \"x\"}]"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "statistics-providers-organization",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/statistics/providers.json",
+        "query": {
+          "resourceType": "organization"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "statistics-providers-series",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/statistics/providers.json",
+        "query": {
+          "resourceType": "series"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    }
+  ]
+}

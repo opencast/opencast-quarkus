@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "capture-agent-lifecycle",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "register",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html"
+      },
+      "body_kind": "text",
+      "body": [
+        "agent-<id:agent> set to idle"
+      ]
+    },
+    {
+      "step": "get-json",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "agent-state-update": {
+          "capabilities": "",
+          "name": "agent-<id:agent>",
+          "state": "idle",
+          "url": "http://10.0.0.5:8081"
+        }
+      }
+    },
+    {
+      "step": "get-xml",
+      "status": 200,
+      "headers": {
+        "content-type": "application/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:agent-state-update xmlns:n0=\"http://capture.admin.opencastproject.org\">",
+        "<n0:name>agent-<id:agent></n0:name>",
+        "<n0:state>idle</n0:state>",
+        "<n0:url>http://10.0.0.5:8081</n0:url>",
+        "<n0:capabilities>",
+        "</n0:capabilities>",
+        "</n0:agent-state-update>"
+      ]
+    },
+    {
+      "step": "config-set",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "capture.device.names": "presenter,presentation",
+        "capture.device.timezone.offset": "0",
+        "harness": "yes"
+      }
+    },
+    {
+      "step": "config-json",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "properties-response": {
+          "properties": {
+            "item": [
+              {
+                "key": "capture.device.timezone.offset",
+                "value": 0
+              },
+              {
+                "key": "capture.device.names",
+                "value": "presenter,presentation"
+              },
+              {
+                "key": "harness",
+                "value": "yes"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "step": "config-xml",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:properties-response xmlns:n0=\"http://common.opencastproject.org\">",
+        "<n0:properties>",
+        "<n1:item xmlns:n1=\"\" key=\"capture.device.timezone.offset\">",
+        "<n2:value xmlns:n2=\"http://util.opencastproject.org\">0</n2:value>",
+        "</n1:item>",
+        "<n1:item xmlns:n1=\"\" key=\"capture.device.names\">",
+        "<n2:value xmlns:n2=\"http://util.opencastproject.org\">presenter,presentation</n2:value>",
+        "</n1:item>",
+        "<n1:item xmlns:n1=\"\" key=\"harness\">",
+        "<n2:value xmlns:n2=\"http://util.opencastproject.org\">yes</n2:value>",
+        "</n1:item>",
+        "</n0:properties>",
+        "</n0:properties-response>"
+      ]
+    },
+    {
+      "step": "capabilities-json",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "properties-response": {
+          "properties": {
+            "item": {
+              "key": "capture.device.names",
+              "value": "presenter,presentation"
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": "capabilities-xml",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:properties-response xmlns:n0=\"http://common.opencastproject.org\">",
+        "<n0:properties>",
+        "<n1:item xmlns:n1=\"\" key=\"capture.device.names\">",
+        "<n2:value xmlns:n2=\"http://util.opencastproject.org\">presenter,presentation</n2:value>",
+        "</n1:item>",
+        "</n0:properties>",
+        "</n0:properties-response>"
+      ]
+    },
+    {
+      "step": "config-bad",
+      "status": 400,
+      "body_kind": "empty"
+    },
+    {
+      "step": "state-update",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "agent-<id:agent> set to capturing"
+      ]
+    },
+    {
+      "step": "state-bad",
+      "status": 400,
+      "body_kind": "empty"
+    },
+    {
+      "step": "agents-json",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "agents": {
+          "agent": {
+            "capabilities": {
+              "item": {
+                "key": "capture.device.names",
+                "value": "presenter,presentation"
+              }
+            },
+            "name": "agent-<id:agent>",
+            "state": "capturing",
+            "url": "http://10.0.0.5:8081"
+          }
+        }
+      }
+    },
+    {
+      "step": "api-agent",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "agent_id": "agent-<id:agent>",
+        "inputs": [
+          "presenter",
+          "presentation"
+        ],
+        "status": "capturing",
+        "url": "http://10.0.0.5:8081"
+      }
+    },
+    {
+      "step": "api-agents-filter",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      }
+    },
+    {
+      "step": "api-agents-inputs",
+      "status": 200,
+      "body_kind": "json",
+      "body": {
+        "agent_id": "agent-<id:agent>",
+        "inputs": [
+          "presenter",
+          "presentation"
+        ],
+        "status": "capturing",
+        "url": "http://10.0.0.5:8081"
+      }
+    },
+    {
+      "step": "admin-agents",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "limit": 0,
+        "offset": 0,
+        "results": [
+          {
+            "Name": "agent-<id:agent>",
+            "Status": "AGENTS.STATUS.CAPTURING",
+            "URL": "http://10.0.0.5:8081"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "admin-agent",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "Name": "agent-<id:agent>",
+        "Status": "AGENTS.STATUS.CAPTURING",
+        "URL": "http://10.0.0.5:8081",
+        "capabilities": [
+          {
+            "key": "capture.device.names",
+            "value": "presenter,presentation"
+          }
+        ],
+        "configuration": [
+          {
+            "key": "capture.device.timezone.offset",
+            "value": "0"
+          },
+          {
+            "key": "capture.device.names",
+            "value": "presenter,presentation"
+          },
+          {
+            "key": "harness",
+            "value": "yes"
+          }
+        ],
+        "inputs": [
+          {
+            "id": "presenter",
+            "value": "CAPTURE_AGENT.DEVICE.PRESENTER"
+          },
+          {
+            "id": "presentation",
+            "value": "CAPTURE_AGENT.DEVICE.PRESENTATION"
+          }
+        ]
+      }
+    },
+    {
+      "step": "recording-state-set",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "recording-state",
+      "status": 404,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "recording-state-xml",
+      "status": 404,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "recordings-list",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      }
+    },
+    {
+      "step": "recording-delete",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "agent-delete",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "agent-<id:agent> removed"
+      ]
+    },
+    {
+      "step": "get-after-delete",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "delete-again",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "admin-agent-gone",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "admin-agent-delete-unknown",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    }
+  ]
+}

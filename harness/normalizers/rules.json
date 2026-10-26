@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "id": "timestamp-iso8601",
+      "type": "regex",
+      "pattern": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:?\\d{2})?",
+      "replace": "<timestamp>",
+      "doc": "ISO-8601 date-times (workflow dateCreated, mediapackage start, API created/start, DC dates). Wall-clock values differ on every run; the value is replaced, the fact that a timestamp is present is kept."
+    },
+    {
+      "id": "compact-iso8601",
+      "type": "regex",
+      "pattern": "\\b\\d{8}T\\d{6}Z\\b",
+      "replace": "<timestamp>",
+      "doc": "Compact ISO-8601 UTC date-times (20261021T160805Z): ingest_start_date in workflow configurations, iCalendar fields. Wall-clock, differs on every run."
+    },
+    {
+      "id": "version-snapshot",
+      "type": "regex",
+      "pattern": "\\b\\d{1,3}(\\.\\d+){0,2}-SNAPSHOT\\b",
+      "replace": "<oc-version>",
+      "doc": "Opencast build version strings (22-SNAPSHOT). The new system will report its own version."
+    },
+    {
+      "id": "git-sha",
+      "type": "regex",
+      "pattern": "\\b[0-9a-f]{40}\\b",
+      "replace": "<git-sha>",
+      "doc": "40-hex commit / build ids in version info."
+    },
+    {
+      "id": "hex32-id",
+      "type": "regex",
+      "pattern": "\\b[0-9a-f]{32}\\b",
+      "replace": "<hex32>",
+      "doc": "UUIDs written without dashes, and other 32-hex generated tokens (session ids, security tokens)."
+    },
+    {
+      "id": "epoch-ms-paths",
+      "type": "json-epoch",
+      "paths": [],
+      "doc": "Numeric epoch-millisecond fields. Empty by default; scenarios add the json paths of fields that are wall-clock numbers."
+    },
+    {
+      "id": "metadata-suggestion-collections",
+      "type": "json-drop-where",
+      "paths": [
+        "**.fields.*",
+        "metadata.*"
+      ],
+      "keys": [
+        "collection"
+      ],
+      "unless": {
+        "id": [
+          "language",
+          "license"
+        ]
+      },
+      "doc": "Metadata catalog fields carry a 'collection' of suggestions that the system fills from the values already stored in other events / series (creators, contributors, series for isPartOf, ...). That is data, not contract; the static collections of 'language' and 'license' are kept."
+    },
+    {
+      "id": "workflow-volatile-fields",
+      "type": "json-drop",
+      "paths": [
+        "**.executionTime",
+        "**.job_id",
+        "**.root_job_id",
+        "**.job"
+      ],
+      "doc": "Execution time (ms) and job ids (sequence values) of workflow operations / errors."
+    },
+    {
+      "id": "managed-acl-ids",
+      "type": "json-epoch",
+      "paths": [
+        "**.system_acls[*].id",
+        "**.current_acl"
+      ],
+      "doc": "Database ids of the default managed ACLs (private / public / authenticated) and the id of the managed ACL that matches an event's or series' ACL. Sequence values: 551-553 on one start, 601-603 on the next."
+    }
+  ]
+}

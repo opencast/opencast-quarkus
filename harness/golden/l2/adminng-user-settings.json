@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "adminng-user-settings",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "list-initial",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 100,
+        "offset": 0,
+        "results": [],
+        "total": 0
+      }
+    },
+    {
+      "step": "add",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "id": "<id:setting_id>",
+        "key": "harness.setting",
+        "value": "one"
+      }
+    },
+    {
+      "step": "find",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 100,
+        "offset": 0,
+        "results": [
+          {
+            "id": "<id:setting_id>",
+            "key": "harness.setting",
+            "value": "one"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "change",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "id": "<id:setting_id>",
+        "key": "harness.setting",
+        "value": "two"
+      }
+    },
+    {
+      "step": "list-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 100,
+        "offset": 0,
+        "results": [
+          {
+            "id": "<id:setting_id>",
+            "key": "harness.setting",
+            "value": "two"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "delete",
+      "status": 200,
+      "body_kind": "empty"
+    },
+    {
+      "step": "list-final",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 100,
+        "offset": 0,
+        "results": [],
+        "total": 0
+      }
+    }
+  ]
+}

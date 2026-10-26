@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dublincore xmlns="http://www.opencastproject.org/xsd/1.0/dublincore/" xmlns:dcterms="http://purl.org/dc/terms/">
+  <dcterms:title>Ingested with a catalog</dcterms:title>
+  <dcterms:creator>Corpus Author</dcterms:creator>
+  <dcterms:subject>corpus</dcterms:subject>
+  <dcterms:description>Episode catalog supplied by the client</dcterms:description>
+  <dcterms:language>eng</dcterms:language>
+</dublincore>

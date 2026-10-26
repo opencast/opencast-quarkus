@@ -1,0 +1,346 @@
+{
+  "schema": 1,
+  "name": "api-agents-statistics-security",
+  "description": "External API: capture agents (empty list and unknown agent), statistics providers, security URL signing, lifecycle management (absent), listproviders.",
+  "level": "L2",
+  "tags": [
+    "api-events",
+    "external-api",
+    "read-only"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "agents",
+      "request": {
+        "method": "GET",
+        "path": "/api/agents",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "agents-limit",
+      "request": {
+        "method": "GET",
+        "path": "/api/agents",
+        "query": {
+          "limit": "1",
+          "offset": "0",
+          "sort": "name:ASC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "agent-unknown",
+      "request": {
+        "method": "GET",
+        "path": "/api/agents/no-such-agent",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "statistics-providers",
+      "request": {
+        "method": "GET",
+        "path": "/api/statistics/providers",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "statistics-providers-filter",
+      "request": {
+        "method": "GET",
+        "path": "/api/statistics/providers",
+        "query": {
+          "filter": "resourceType:episode"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "statistics-provider-unknown",
+      "request": {
+        "method": "GET",
+        "path": "/api/statistics/providers/nope",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "statistics-query",
+      "request": {
+        "method": "POST",
+        "path": "/api/statistics/data/query",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "form": {
+          "data": "[]"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "statistics-export",
+      "request": {
+        "method": "POST",
+        "path": "/api/statistics/data/export.csv",
+        "headers": {
+          "Accept": "*/*"
+        },
+        "form": {
+          "data": "[]",
+          "limit": "10",
+          "offset": "0"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "description": "Missing from contract/endpoints.yaml (reported). The 400 text names class-loader instances, so only status and type are compared.",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "sign-no-body",
+      "request": {
+        "method": "POST",
+        "path": "/api/security/sign",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "form": {
+          "url": "http://localhost:8080/static/x.mp4"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "sign-bad",
+      "request": {
+        "method": "POST",
+        "path": "/api/security/sign",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "form": {}
+      },
+      "expect": {
+        "status": [
+          400
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "lifecycle-policies",
+      "request": {
+        "method": "GET",
+        "path": "/api/lifecyclemanagement/policies",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "lifecycle-actions",
+      "request": {
+        "method": "GET",
+        "path": "/api/lifecyclemanagement/policies/actions",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "lifecycle-timings",
+      "request": {
+        "method": "GET",
+        "path": "/api/lifecyclemanagement/policies/timings",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "lifecycle-targettypes",
+      "request": {
+        "method": "GET",
+        "path": "/api/lifecyclemanagement/policies/targettypes",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "playlists",
+      "request": {
+        "method": "GET",
+        "path": "/api/playlists",
+        "query": {
+          "limit": "2",
+          "offset": "0",
+          "sort": "updated:DESC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "playlist-unknown",
+      "request": {
+        "method": "GET",
+        "path": "/api/playlists/00000000-0000-0000-0000-000000000000",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ]
+}

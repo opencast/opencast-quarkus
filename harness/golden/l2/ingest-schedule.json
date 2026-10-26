@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "ingest-schedule",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "register",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "agent-<id:agent> set to idle"
+      ]
+    },
+    {
+      "step": "add-dc",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n1:mediapackage xmlns:n0=\"\" xmlns:n1=\"http://mediapackage.opencastproject.org\" id=\"<id:mp_id>\" start=\"<timestamp>\">",
+        "<n1:media>",
+        "</n1:media>",
+        "<n1:metadata>",
+        "<n1:catalog id=\"<uuid:1>\" type=\"dublincore/episode\">",
+        "<n1:mimetype>text/xml</n1:mimetype>",
+        "<n1:tags>",
+        "</n1:tags>",
+        "<n1:url><base>/files/mediapackage/<id:mp_id>/<uuid:1>/dublincore.xml</n1:url>",
+        "</n1:catalog>",
+        "</n1:metadata>",
+        "<n1:attachments>",
+        "</n1:attachments>",
+        "<n1:publications>",
+        "</n1:publications>",
+        "</n1:mediapackage>"
+      ]
+    },
+    {
+      "step": "schedule",
+      "status": 201,
+      "body_kind": "empty"
+    },
+    {
+      "step": "event",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "archive_version": 0,
+        "contributor": [],
+        "created": "<timestamp>",
+        "creator": "Administrator",
+        "description": "",
+        "duration": 3600000,
+        "has_previews": false,
+        "identifier": "<id:mp_id>",
+        "is_part_of": "",
+        "language": "",
+        "license": "",
+        "location": "agent-<id:agent>",
+        "presenter": [],
+        "processing_state": "",
+        "publication_status": [],
+        "rightsholder": "",
+        "scheduling": {
+          "agent_id": "agent-<id:agent>",
+          "end": "<timestamp>",
+          "start": "<timestamp>"
+        },
+        "series": "",
+        "source": "",
+        "start": "<timestamp>",
+        "status": "EVENTS.EVENTS.STATUS.SCHEDULED",
+        "subjects": [],
+        "title": "Ingest scheduled"
+      }
+    },
+    {
+      "step": "scheduling",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "agent_id": "agent-<id:agent>",
+        "end": "<timestamp>",
+        "start": "<timestamp>"
+      }
+    },
+    {
+      "step": "delete",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "agent-delete",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "agent-<id:agent> removed"
+      ]
+    }
+  ]
+}

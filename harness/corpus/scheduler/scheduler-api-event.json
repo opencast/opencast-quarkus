@@ -1,0 +1,1355 @@
+{
+  "schema": 1,
+  "name": "scheduler-api-event",
+  "description": "Scheduled event via the External API (needs a registered agent): scheduling read/update, conflict detection, scheduler REST reads (calendar, iCal, DC, technical metadata, properties, last modified, recording status), capture start/stop on the agent, deletion.",
+  "level": "L2",
+  "tags": [
+    "scheduler",
+    "external-api",
+    "scheduler",
+    "crud"
+  ],
+  "vars": {
+    "agent": {
+      "gen": "hex8",
+      "id": true
+    },
+    "tag": "ocharness-sched"
+  },
+  "steps": [
+    {
+      "id": "register",
+      "request": {
+        "method": "POST",
+        "path": "/capture-admin/agents/agent-${agent}",
+        "form": {
+          "address": "http://10.0.0.6:8081",
+          "state": "idle"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "body": "text"
+      }
+    },
+    {
+      "id": "config",
+      "request": {
+        "method": "POST",
+        "path": "/capture-admin/agents/agent-${agent}/configuration",
+        "form": {
+          "configuration": "{\"capture.device.names\": \"default,second\"}"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "create",
+      "request": {
+        "method": "POST",
+        "path": "/api/events",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "[{\"flavor\": \"dublincore/episode\", \"fields\": [{\"id\": \"title\", \"value\": \"Scheduled ${tag}\"}, {\"id\": \"location\", \"value\": \"agent-${agent}\"}]}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "acl",
+            "value": "[{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "scheduling",
+            "value": "{\"agent_id\": \"agent-${agent}\", \"start\": \"2099-03-02T10:00:00Z\", \"end\": \"2099-03-02T11:00:00Z\", \"inputs\": [\"default\"], \"agent_configuration\": {\"org.opencastproject.workflow.config.straightToPublishing\": \"true\"}}",
+            "content_type": "application/json"
+          },
+          {
+            "name": "processing",
+            "value": "{\"workflow\": \"schedule-and-upload\", \"configuration\": {\"flagForCutting\": \"false\", \"flagForReview\": \"false\", \"publishToEngage\": \"true\", \"straightToPublishing\": \"true\"}}",
+            "content_type": "application/json"
+          }
+        ]
+      },
+      "expect": {
+        "status": 201
+      },
+      "capture": {
+        "event_id": {
+          "json": "identifier",
+          "kind": "id"
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wait-indexed",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "poll": {
+        "until": {
+          "json": "identifier",
+          "exists": true
+        },
+        "timeout_s": 60,
+        "interval_s": 2
+      }
+    },
+    {
+      "id": "get",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "query": {
+          "withscheduling": "true",
+          "withmetadata": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "scheduling",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}/scheduling",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-scheduled",
+      "request": {
+        "method": "GET",
+        "path": "/api/events",
+        "query": {
+          "filter": "textFilter:${tag},status:EVENTS.EVENTS.STATUS.SCHEDULED",
+          "withscheduling": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-by-location",
+      "request": {
+        "method": "GET",
+        "path": "/api/events",
+        "query": {
+          "filter": "location:agent-${agent}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "conflict",
+      "request": {
+        "method": "POST",
+        "path": "/api/events",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "[{\"flavor\": \"dublincore/episode\", \"fields\": [{\"id\": \"title\", \"value\": \"Conflicting ${tag}\"}, {\"id\": \"location\", \"value\": \"agent-${agent}\"}]}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "acl",
+            "value": "[{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "scheduling",
+            "value": "{\"agent_id\": \"agent-${agent}\", \"start\": \"2099-03-02T10:30:00Z\", \"end\": \"2099-03-02T11:30:00Z\", \"inputs\": [\"default\"], \"agent_configuration\": {\"org.opencastproject.workflow.config.straightToPublishing\": \"true\"}}",
+            "content_type": "application/json"
+          },
+          {
+            "name": "processing",
+            "value": "{\"workflow\": \"schedule-and-upload\", \"configuration\": {}}",
+            "content_type": "application/json"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          409,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "scheduling-update",
+      "request": {
+        "method": "PUT",
+        "path": "/api/events/${event_id}/scheduling",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "scheduling",
+            "value": "{\"agent_id\": \"agent-${agent}\", \"start\": \"2099-03-02T12:00:00Z\", \"end\": \"2099-03-02T13:30:00Z\", \"inputs\": [\"default\", \"second\"]}",
+            "content_type": "application/json"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          204,
+          200
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "scheduling-after",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}/scheduling",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "scheduling-update-conflict-flag",
+      "request": {
+        "method": "PUT",
+        "path": "/api/events/${event_id}/scheduling",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "scheduling",
+            "value": "{\"agent_id\": \"agent-${agent}\", \"start\": \"2099-03-02T12:15:00Z\", \"end\": \"2099-03-02T13:45:00Z\", \"inputs\": [\"default\"]}",
+            "content_type": "application/json"
+          },
+          {
+            "name": "allowConflict",
+            "value": "true"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          204,
+          200,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "rec-dc-json",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/${event_id}/dublincore.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "rec-dc-xml",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/${event_id}/dublincore.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "rec-technical",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/${event_id}/technical.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "rec-mediapackage",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/${event_id}/mediapackage.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "rec-workflow-properties",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/${event_id}/workflow.properties",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "rec-agent-properties",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/${event_id}/agent.properties",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "rec-lastmodified-agent",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/agent-${agent}/lastmodified",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "calendar-json",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/calendar.json",
+        "query": {
+          "agentid": "agent-${agent}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "calendar-json-far",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/calendar.json",
+        "query": {
+          "agentid": "agent-${agent}",
+          "cutoff": "5000000000000"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "calendar-json-timestamp",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/calendar.json",
+        "query": {
+          "agentid": "agent-${agent}",
+          "cutoff": "5000000000000",
+          "timestamp": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "calendar-ical",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/calendars",
+        "query": {
+          "agentid": "agent-${agent}"
+        },
+        "headers": {
+          "Accept": "text/calendar"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "calendar-ical-far",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/calendars",
+        "query": {
+          "agentid": "agent-${agent}",
+          "cutoff": "5000000000000"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          304,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "calendar-ical-series",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/calendars",
+        "query": {
+          "seriesid": "no-such-series",
+          "cutoff": "5000000000000"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          304,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "recordings-json",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/recordings.json",
+        "query": {
+          "agent": "agent-${agent}"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "recordings-xml",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/recordings.xml",
+        "query": {
+          "agent": "agent-${agent}"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "recordings-range",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/recordings.json",
+        "query": {
+          "agent": "agent-${agent}",
+          "startsfrom": "0",
+          "startsto": "99999999999999"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "conflicts-json",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/conflicts.json",
+        "query": {
+          "agent": "agent-${agent}",
+          "start": "4075000000000",
+          "end": "4075003600000"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "conflicts-typed",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/conflicts.json",
+        "query": {
+          "agent": "agent-${agent}",
+          "start": "4075000000000",
+          "duration": "3600000",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO;BYHOUR=10;BYMINUTE=0",
+          "timezone": "UTC"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "conflicts-bad",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/conflicts.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": 400
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "event-count",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/eventCount",
+        "query": {
+          "agent": "agent-${agent}"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "recording-status-all",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/recordingStatus",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "status-set",
+      "request": {
+        "method": "PUT",
+        "path": "/recordings/${event_id}/recordingStatus",
+        "form": {
+          "state": "capturing"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404
+        ]
+      },
+      "observe": {
+        "body": "text"
+      }
+    },
+    {
+      "id": "status-get",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/${event_id}/recordingStatus",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "capture-admin-recording-json",
+      "request": {
+        "method": "GET",
+        "path": "/capture-admin/recordings/${event_id}.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "capture-admin-recording-xml",
+      "request": {
+        "method": "GET",
+        "path": "/capture-admin/recordings/${event_id}.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "capture-admin-recording-plain",
+      "request": {
+        "method": "GET",
+        "path": "/capture-admin/recordings/${event_id}",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          405
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "capture-admin-recording-set",
+      "request": {
+        "method": "POST",
+        "path": "/capture-admin/recordings/${event_id}",
+        "form": {
+          "state": "uploading"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404
+        ]
+      },
+      "observe": {
+        "body": "text"
+      }
+    },
+    {
+      "id": "conflicts-xml",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/conflicts.xml",
+        "query": {
+          "agent": "agent-${agent}",
+          "start": "4075000000000",
+          "end": "4075003600000"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "capture-current",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/capture/agent-${agent}",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          204
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "capture-upcoming",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/capture/agent-${agent}/upcoming",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          204
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "current-recording",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/currentRecording/agent-${agent}",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          204
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "upcoming-recording",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/upcomingRecording/agent-${agent}",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "status-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/recordings/${event_id}/recordingStatus"
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-scheduling",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/scheduling.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-event",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-list-scheduled",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "textFilter:${tag},status:EVENTS.EVENTS.STATUS.SCHEDULED"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-scheduling-info",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/event/scheduling.json",
+        "multipart": [
+          {
+            "name": "eventIds",
+            "value": "${event_id}"
+          },
+          {
+            "name": "ignoreNonScheduled",
+            "value": "true"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          200,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-bulk-conflicts",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/event/bulk/conflicts",
+        "multipart": [
+          {
+            "name": "update",
+            "value": "[{\"events\": [\"${event_id}\"], \"scheduling\": {\"timezone\": \"UTC\", \"start\": {\"hour\": 12, \"minute\": 0}, \"end\": {\"hour\": 13, \"minute\": 0}, \"weekday\": \"MO\", \"agentId\": \"agent-${agent}\"}}]"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400,
+          409,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "admin-scheduling-put",
+      "request": {
+        "method": "PUT",
+        "path": "/admin-ng/event/${event_id}/scheduling",
+        "form": {
+          "scheduling": "{\"agentId\": \"agent-${agent}\", \"start\": \"2099-03-02T14:00:00.000Z\", \"end\": \"2099-03-02T15:00:00.000Z\", \"agentConfiguration\": {\"capture.device.names\": \"default\", \"event.location\": \"agent-${agent}\"}}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-scheduling-after",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/scheduling.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-workflows-put",
+      "request": {
+        "method": "PUT",
+        "path": "/admin-ng/event/${event_id}/workflows",
+        "form": {
+          "configuration": "{\"id\": \"schedule-and-upload\", \"configuration\": {\"straightToPublishing\": \"true\", \"flagForCutting\": \"false\"}}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-workflows-after",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/${event_id}/workflows.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "scheduling-after-delete",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}/scheduling",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "rec-dc-after-delete",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/${event_id}/dublincore.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "agent-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/capture-admin/agents/agent-${agent}"
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "agent-update-times-xml",
+        "type": "xml-drop",
+        "doc": "Same value in the XML representation.",
+        "elements": [
+          "time-since-last-update",
+          "update"
+        ]
+      },
+      {
+        "id": "agent-update-times",
+        "type": "json-drop",
+        "doc": "Last-update time of a capture agent is wall-clock (ms since last heartbeat / timestamp of the last state report).",
+        "paths": [
+          "**.time-since-last-update",
+          "**.update",
+          "**.Update",
+          "**.lastHeardFrom"
+        ]
+      },
+      {
+        "id": "sort-event-sets",
+        "type": "json-sort",
+        "doc": "Sets in event JSON.",
+        "paths": [
+          "publication_status",
+          "contributor",
+          "presenter",
+          "subjects"
+        ]
+      }
+    ]
+  }
+}

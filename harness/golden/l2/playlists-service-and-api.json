@@ -1,0 +1,416 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "playlists-service-and-api",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "new-json",
+      "status": 201,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "playlist": {
+          "accessControlEntries": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "write",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            }
+          ],
+          "creator": "Harness",
+          "description": "d",
+          "entries": {
+            "contentId": "<id:event_id>",
+            "type": "EVENT"
+          },
+          "id": "<id:playlist_id>",
+          "organization": "mh_default_org",
+          "title": "Service playlist ocharness-playlist",
+          "updated": "<epoch-ms>"
+        }
+      }
+    },
+    {
+      "step": "new-xml",
+      "status": 500,
+      "body_kind": "empty"
+    },
+    {
+      "step": "list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "playlist": {
+          "accessControlEntries": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "write",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            }
+          ],
+          "creator": "Harness",
+          "description": "d",
+          "entries": {
+            "contentId": "<id:event_id>",
+            "type": "EVENT"
+          },
+          "id": "<id:playlist_id>",
+          "organization": "mh_default_org",
+          "title": "Service playlist ocharness-playlist",
+          "updated": "<epoch-ms>"
+        }
+      }
+    },
+    {
+      "step": "update-json",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "playlist": {
+          "accessControlEntries": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "write",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            }
+          ],
+          "creator": "Harness",
+          "description": "changed",
+          "entries": {
+            "contentId": "<id:event_id>",
+            "type": "EVENT"
+          },
+          "id": "<id:playlist_id>",
+          "organization": "mh_default_org",
+          "title": "Service playlist ocharness-playlist",
+          "updated": "<epoch-ms>"
+        }
+      }
+    },
+    {
+      "step": "update-xml",
+      "status": 500,
+      "body_kind": "empty"
+    },
+    {
+      "step": "entry-new",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "playlist": {
+          "accessControlEntries": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "write",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            }
+          ],
+          "creator": "Harness",
+          "description": "changed",
+          "entries": [
+            {
+              "contentId": "<id:event_id>",
+              "type": "EVENT"
+            },
+            {
+              "contentId": "<id:event_id>",
+              "type": "EVENT"
+            }
+          ],
+          "id": "<id:playlist_id>",
+          "organization": "mh_default_org",
+          "title": "Service playlist ocharness-playlist",
+          "updated": "<epoch-ms>"
+        }
+      }
+    },
+    {
+      "step": "entry-update",
+      "status": 500,
+      "body_kind": "empty"
+    },
+    {
+      "step": "get-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "playlist": {
+          "accessControlEntries": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "write",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            }
+          ],
+          "creator": "Harness",
+          "description": "changed",
+          "entries": [
+            {
+              "contentId": "<id:event_id>",
+              "type": "EVENT"
+            },
+            {
+              "contentId": "<id:event_id>",
+              "type": "EVENT"
+            }
+          ],
+          "id": "<id:playlist_id>",
+          "organization": "mh_default_org",
+          "title": "Service playlist ocharness-playlist",
+          "updated": "<epoch-ms>"
+        }
+      }
+    },
+    {
+      "step": "delete",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "playlist": {
+          "accessControlEntries": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "write",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            }
+          ],
+          "creator": "Harness",
+          "description": "changed",
+          "entries": [
+            {
+              "contentId": "<id:event_id>",
+              "type": "EVENT"
+            },
+            {
+              "contentId": "<id:event_id>",
+              "type": "EVENT"
+            }
+          ],
+          "id": "<id:playlist_id>",
+          "organization": "mh_default_org",
+          "title": "Service playlist ocharness-playlist",
+          "updated": "<epoch-ms>"
+        }
+      }
+    },
+    {
+      "step": "get-after-delete",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "api-create",
+      "status": 201,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "accessControlEntries": [
+          {
+            "action": "read",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          },
+          {
+            "action": "write",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          }
+        ],
+        "creator": "Harness",
+        "description": "d",
+        "entries": [
+          {
+            "contentId": "<id:event_id>",
+            "type": "EVENT"
+          }
+        ],
+        "id": "<id:api_playlist_id>",
+        "title": "API playlist ocharness-playlist",
+        "updated": "<timestamp>"
+      }
+    },
+    {
+      "step": "api-get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "accessControlEntries": [
+          {
+            "action": "read",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          },
+          {
+            "action": "write",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          }
+        ],
+        "creator": "Harness",
+        "description": "d",
+        "entries": [
+          {
+            "contentId": "<id:event_id>",
+            "type": "EVENT"
+          }
+        ],
+        "id": "<id:api_playlist_id>",
+        "title": "API playlist ocharness-playlist",
+        "updated": "<timestamp>"
+      }
+    },
+    {
+      "step": "api-update",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "accessControlEntries": [
+          {
+            "action": "read",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          },
+          {
+            "action": "write",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          }
+        ],
+        "creator": "Harness",
+        "description": "d",
+        "entries": [
+          {
+            "contentId": "<id:event_id>",
+            "type": "EVENT"
+          }
+        ],
+        "id": "<id:api_playlist_id>",
+        "title": "API playlist ocharness-playlist v2",
+        "updated": "<timestamp>"
+      }
+    },
+    {
+      "step": "api-list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "api-delete",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "accessControlEntries": [
+          {
+            "action": "read",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          },
+          {
+            "action": "write",
+            "allow": true,
+            "role": "ROLE_ADMIN"
+          }
+        ],
+        "creator": "Harness",
+        "description": "d",
+        "entries": [
+          {
+            "contentId": "<id:event_id>",
+            "type": "EVENT"
+          }
+        ],
+        "id": "<id:api_playlist_id>",
+        "title": "API playlist ocharness-playlist v2",
+        "updated": "<timestamp>"
+      }
+    },
+    {
+      "step": "api-delete-again",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "Cannot find playlist instance with id '<id:api_playlist_id>'."
+      ]
+    },
+    {
+      "step": "event-delete",
+      "status": 204,
+      "body_kind": "empty"
+    }
+  ]
+}

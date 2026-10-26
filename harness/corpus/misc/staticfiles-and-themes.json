@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "name": "staticfiles-and-themes",
+  "description": "Static file service (upload, persist, url, get, delete) used by the theme editor, and a theme referencing the persisted file.",
+  "level": "L2",
+  "tags": [
+    "misc",
+    "staticfiles",
+    "themes",
+    "upload"
+  ],
+  "vars": {
+    "tname": {
+      "gen": "hex8",
+      "id": true
+    }
+  },
+  "steps": [
+    {
+      "id": "upload",
+      "request": {
+        "method": "POST",
+        "path": "/staticfiles",
+        "multipart": [
+          {
+            "name": "BODY",
+            "content_type": "image/png",
+            "file": "../media/title.png",
+            "filename": "title.png"
+          }
+        ]
+      },
+      "expect": {
+        "status": 201
+      },
+      "capture": {
+        "file_id": {
+          "regex": "([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+          "kind": "id"
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "url",
+      "request": {
+        "method": "GET",
+        "path": "/staticfiles/${file_id}/url",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "get-before-persist",
+      "request": {
+        "method": "GET",
+        "path": "/staticfiles/${file_id}",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "persist",
+      "request": {
+        "method": "POST",
+        "path": "/staticfiles/${file_id}/persist"
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "get",
+      "request": {
+        "method": "GET",
+        "path": "/staticfiles/${file_id}",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "theme",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/themes",
+        "form": {
+          "name": "static-${tname}",
+          "description": "with watermark",
+          "bumperActive": "false",
+          "trailerActive": "false",
+          "titleSlideActive": "false",
+          "licenseSlideActive": "false",
+          "watermarkActive": "true",
+          "watermarkFile": "${file_id}",
+          "watermarkPosition": "topRight"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201
+        ]
+      },
+      "capture": {
+        "theme_id": {
+          "json": "id",
+          "kind": "id"
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "theme-get",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/themes/${theme_id}.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "theme-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/admin-ng/themes/${theme_id}"
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "delete-file",
+      "request": {
+        "method": "DELETE",
+        "path": "/staticfiles/${file_id}"
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          404
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "get-after-delete",
+      "request": {
+        "method": "GET",
+        "path": "/staticfiles/${file_id}",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "upload-no-file",
+      "request": {
+        "method": "POST",
+        "path": "/staticfiles",
+        "multipart": [
+          {
+            "name": "x",
+            "value": "y"
+          }
+        ]
+      },
+      "expect": {
+        "status": 400
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "url-unknown",
+      "request": {
+        "method": "GET",
+        "path": "/staticfiles/00000000-0000-0000-0000-000000000000/url",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    }
+  ]
+}

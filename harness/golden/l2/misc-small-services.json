@@ -1,0 +1,616 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "misc-small-services",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "signing-accepts-unsigned",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "false"
+      ]
+    },
+    {
+      "step": "signing-accepts-missing",
+      "status": 500
+    },
+    {
+      "step": "signing-sign-missing",
+      "status": 500
+    },
+    {
+      "step": "signing-sign",
+      "status": 500
+    },
+    {
+      "step": "tobira-version",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "version": "1.6"
+      }
+    },
+    {
+      "step": "tobira-stats",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "tobira-stats-post",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "tobira-harvest-no-args",
+      "status": 400,
+      "body_kind": "text",
+      "body": [
+        "Required parameter 'since' not specified"
+      ]
+    },
+    {
+      "step": "tobira-harvest",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "tobira-callback",
+      "status": 400,
+      "body_kind": "text",
+      "body": [
+        "Invalid token or callback disabled"
+      ]
+    },
+    {
+      "step": "studio-series",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "redirect-no-target",
+      "status": 400,
+      "body_kind": "binary",
+      "body": {
+        "bytes": 20
+      }
+    },
+    {
+      "step": "redirect-target",
+      "status": 303,
+      "headers": {
+        "location": "<base>/admin-ui/index.html"
+      }
+    },
+    {
+      "step": "files-list-unknown",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "files-uri",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "<base>/files/mediapackage/mp/el"
+      ]
+    },
+    {
+      "step": "files-uri-name",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "<base>/files/mediapackage/mp/el/name.mp4"
+      ]
+    },
+    {
+      "step": "files-collection-uri",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "<base>/files/collection/c/f.txt"
+      ]
+    },
+    {
+      "step": "files-collection-missing",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "files-element-missing",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "files-element-name-missing",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "lti-new-metadata",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "fields": [
+            {
+              "id": "title",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.TITLE",
+              "readOnly": false,
+              "required": true,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "subject",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SUBJECT",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "description",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.DESCRIPTION",
+              "readOnly": false,
+              "required": false,
+              "type": "text_long",
+              "value": ""
+            },
+            {
+              "collection": {
+                "LANGUAGES.ARABIC": "ara",
+                "LANGUAGES.CHINESE": "zho",
+                "LANGUAGES.DANISH": "dan",
+                "LANGUAGES.DUTCH": "nld",
+                "LANGUAGES.ENGLISH": "eng",
+                "LANGUAGES.FINNISH": "fin",
+                "LANGUAGES.FRENCH": "fra",
+                "LANGUAGES.GERMAN": "deu",
+                "LANGUAGES.GERMAN_CH": "gsw",
+                "LANGUAGES.HINDI": "hin",
+                "LANGUAGES.ITALIAN": "ita",
+                "LANGUAGES.JAPANESE": "jpx",
+                "LANGUAGES.NORWEGIAN": "nor",
+                "LANGUAGES.POLISH": "pol",
+                "LANGUAGES.PORTUGESE": "por",
+                "LANGUAGES.ROMANSH": "roh",
+                "LANGUAGES.RUSSIAN": "rus",
+                "LANGUAGES.SLOVENIAN": "slv",
+                "LANGUAGES.SPANISH": "spa",
+                "LANGUAGES.SWEDISH": "swa",
+                "LANGUAGES.TURKISH": "tur",
+                "LANGUAGES.UKRAINIAN": "ukr"
+              },
+              "id": "language",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LANGUAGE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "rightsHolder",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.RIGHTS",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}": "ALLRIGHTS",
+                "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}": "CC0",
+                "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}": "CC-BY",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}": "CC-BY-NC",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}": "CC-BY-NC-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}": "CC-BY-NC-SA",
+                "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}": "CC-BY-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}": "CC-BY-SA"
+              },
+              "id": "license",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LICENSE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "ordered_text",
+              "value": ""
+            },
+            {
+              "id": "isPartOf",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SERIES",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "creator",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PRESENTERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "contributor",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.CONTRIBUTORS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "publisher",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PUBLISHER",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": "Administrator"
+            }
+          ],
+          "flavor": "dublincore/episode",
+          "title": "EVENTS.EVENTS.DETAILS.CATALOG.EPISODE"
+        }
+      ]
+    },
+    {
+      "step": "lti-gui-new-metadata",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "fields": [
+            {
+              "id": "title",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.TITLE",
+              "readOnly": false,
+              "required": true,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "subject",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SUBJECT",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "description",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.DESCRIPTION",
+              "readOnly": false,
+              "required": false,
+              "type": "text_long",
+              "value": ""
+            },
+            {
+              "collection": {
+                "LANGUAGES.ARABIC": "ara",
+                "LANGUAGES.CHINESE": "zho",
+                "LANGUAGES.DANISH": "dan",
+                "LANGUAGES.DUTCH": "nld",
+                "LANGUAGES.ENGLISH": "eng",
+                "LANGUAGES.FINNISH": "fin",
+                "LANGUAGES.FRENCH": "fra",
+                "LANGUAGES.GERMAN": "deu",
+                "LANGUAGES.GERMAN_CH": "gsw",
+                "LANGUAGES.HINDI": "hin",
+                "LANGUAGES.ITALIAN": "ita",
+                "LANGUAGES.JAPANESE": "jpx",
+                "LANGUAGES.NORWEGIAN": "nor",
+                "LANGUAGES.POLISH": "pol",
+                "LANGUAGES.PORTUGESE": "por",
+                "LANGUAGES.ROMANSH": "roh",
+                "LANGUAGES.RUSSIAN": "rus",
+                "LANGUAGES.SLOVENIAN": "slv",
+                "LANGUAGES.SPANISH": "spa",
+                "LANGUAGES.SWEDISH": "swa",
+                "LANGUAGES.TURKISH": "tur",
+                "LANGUAGES.UKRAINIAN": "ukr"
+              },
+              "id": "language",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LANGUAGE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "rightsHolder",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.RIGHTS",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}": "ALLRIGHTS",
+                "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}": "CC0",
+                "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}": "CC-BY",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}": "CC-BY-NC",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}": "CC-BY-NC-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}": "CC-BY-NC-SA",
+                "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}": "CC-BY-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}": "CC-BY-SA"
+              },
+              "id": "license",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LICENSE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "ordered_text",
+              "value": ""
+            },
+            {
+              "id": "isPartOf",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SERIES",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "creator",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PRESENTERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "contributor",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.CONTRIBUTORS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "publisher",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PUBLISHER",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": "Administrator"
+            }
+          ],
+          "flavor": "dublincore/episode",
+          "title": "EVENTS.EVENTS.DETAILS.CATALOG.EPISODE"
+        }
+      ]
+    },
+    {
+      "step": "lti-jobs-no-series",
+      "status": 500
+    },
+    {
+      "step": "lti-metadata-unknown",
+      "status": 404
+    },
+    {
+      "step": "lti-create-bad",
+      "status": 400
+    },
+    {
+      "step": "lti-root",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "roles": "Instructor"
+      }
+    },
+    {
+      "step": "adopter-latest-tou",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      }
+    },
+    {
+      "step": "adopter-up-to-date",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "false"
+      ]
+    },
+    {
+      "step": "adopter-registration",
+      "status": 404
+    },
+    {
+      "step": "adopter-statistics",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "services-sanitize-get",
+      "status": 405,
+      "body_kind": "empty"
+    },
+    {
+      "step": "runtime-info",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "org": {
+          "adminRole": "ROLE_ADMIN",
+          "anonymousRole": "ROLE_ANONYMOUS",
+          "id": "mh_default_org",
+          "name": "Opencast Project",
+          "properties": {
+            "org.opencastproject.admin.help.documentation.url": "https://docs.opencast.org",
+            "org.opencastproject.admin.help.restdocs.url": "/rest_docs.html",
+            "org.opencastproject.admin.mediamodule.url": "/engage/ui",
+            "org.opencastproject.oaipmh.server.hosturl": ""
+          }
+        },
+        "roles": [
+          "ROLE_USER",
+          "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+          "ROLE_ADMIN",
+          "ROLE_SUDO",
+          "ROLE_USER_ADMIN",
+          "ROLE_ANONYMOUS",
+          "ROLE_OAUTH_USER"
+        ],
+        "user": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "provider": "opencast",
+          "username": "admin"
+        },
+        "userRole": "ROLE_USER_ADMIN"
+      }
+    },
+    {
+      "step": "editor-metadata-unknown",
+      "status": 404
+    },
+    {
+      "step": "editor-edit-unknown",
+      "status": 404
+    },
+    {
+      "step": "editor-lock-unknown",
+      "status": 415
+    },
+    {
+      "step": "sysinfo-bundles-prefix",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "buildNumber": "6c17574",
+        "consistent": true,
+        "last-modified": 0,
+        "version": "22.0.0.SNAPSHOT"
+      }
+    },
+    {
+      "step": "playlists-service-xml",
+      "status": 200,
+      "headers": {
+        "content-type": "application/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:playlists xmlns:n0=\"http://playlist.opencastproject.org\">",
+        "</n0:playlists>"
+      ]
+    },
+    {
+      "step": "playlists-service-bad-id",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "job-list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "job-filters",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "hostname": {
+          "label": "FILTERS.JOBS.HOSTNAME.LABEL",
+          "options": {
+            "<base>": "<base>"
+          },
+          "translatable": false,
+          "type": "select"
+        },
+        "nodeName": {
+          "label": "FILTERS.JOBS.NODE_NAME.LABEL",
+          "options": {
+            "AllInOne": "AllInOne"
+          },
+          "translatable": false,
+          "type": "select"
+        },
+        "status": {
+          "label": "FILTERS.JOBS.STATUS.LABEL",
+          "options": {
+            "PAUSED": "FILTERS.JOBS.STATUS.PAUSED",
+            "QUEUED": "FILTERS.JOBS.STATUS.QUEUED",
+            "RUNNING": "FILTERS.JOBS.STATUS.RUNNING",
+            "WAITING": "FILTERS.JOBS.STATUS.WAITING"
+          },
+          "translatable": true,
+          "type": "select"
+        }
+      }
+    }
+  ]
+}

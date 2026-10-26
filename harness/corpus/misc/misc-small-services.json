@@ -1,0 +1,804 @@
+{
+  "schema": 1,
+  "name": "misc-small-services",
+  "description": "Small external endpoints: URL signing, Tobira, studio API, redirect, working file repository, LTI service, adopter registration, user settings and the list of REST docs.",
+  "level": "L2",
+  "tags": [
+    "misc",
+    "read-only"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "signing-accepts-unsigned",
+      "request": {
+        "method": "GET",
+        "path": "/signing/accepts",
+        "query": {
+          "baseUrl": "${base_url}/static/x.mp4"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "signing-accepts-missing",
+      "request": {
+        "method": "GET",
+        "path": "/signing/accepts",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "signing-sign-missing",
+      "request": {
+        "method": "GET",
+        "path": "/signing/sign",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "signing-sign",
+      "request": {
+        "method": "GET",
+        "path": "/signing/sign",
+        "query": {
+          "url": "${base_url}/static/x.mp4"
+        },
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "tobira-version",
+      "request": {
+        "method": "GET",
+        "path": "/tobira/version",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "tobira-stats",
+      "request": {
+        "method": "GET",
+        "path": "/tobira/stats",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "tobira-stats-post",
+      "request": {
+        "method": "POST",
+        "path": "/tobira/stats",
+        "json": {
+          "statistics": []
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "tobira-harvest-no-args",
+      "request": {
+        "method": "GET",
+        "path": "/tobira/harvest",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          400
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "tobira-harvest",
+      "request": {
+        "method": "GET",
+        "path": "/tobira/harvest",
+        "query": {
+          "preferredAmount": "5",
+          "since": "0"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "tobira-callback",
+      "request": {
+        "method": "GET",
+        "path": "/tobira/callback/not-a-token",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "studio-series",
+      "request": {
+        "method": "GET",
+        "path": "/studio-api/series.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "redirect-no-target",
+      "request": {
+        "method": "POST",
+        "path": "/redirect/get",
+        "form": {}
+      },
+      "expect": {
+        "status": [
+          400
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "redirect-target",
+      "request": {
+        "method": "POST",
+        "path": "/redirect/get",
+        "form": {
+          "target": "${base_url}/admin-ui/index.html"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          303,
+          400,
+          403
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type",
+          "Location"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "files-list-unknown",
+      "request": {
+        "method": "GET",
+        "path": "/files/list/nope.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "files-uri",
+      "request": {
+        "method": "GET",
+        "path": "/files/uri/mp/el",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "body": "text"
+      }
+    },
+    {
+      "id": "files-uri-name",
+      "request": {
+        "method": "GET",
+        "path": "/files/uri/mp/el/name.mp4",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "body": "text"
+      }
+    },
+    {
+      "id": "files-collection-uri",
+      "request": {
+        "method": "GET",
+        "path": "/files/collectionuri/c/f.txt",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "body": "text"
+      }
+    },
+    {
+      "id": "files-collection-missing",
+      "request": {
+        "method": "GET",
+        "path": "/files/collection/c/f.txt",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "files-element-missing",
+      "request": {
+        "method": "GET",
+        "path": "/files/mediapackage/mp/el",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "files-element-name-missing",
+      "request": {
+        "method": "GET",
+        "path": "/files/mediapackage/mp/el/file.mp4",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "lti-new-metadata",
+      "request": {
+        "method": "GET",
+        "path": "/lti-service/new/metadata",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "lti-gui-new-metadata",
+      "request": {
+        "method": "GET",
+        "path": "/lti-service-gui/new/metadata",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "lti-jobs-no-series",
+      "request": {
+        "method": "GET",
+        "path": "/lti-service/jobs",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "lti-metadata-unknown",
+      "request": {
+        "method": "GET",
+        "path": "/lti-service/does-not-exist/metadata",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          403,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "lti-create-bad",
+      "request": {
+        "method": "POST",
+        "path": "/lti-service",
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "{}"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "lti-root",
+      "request": {
+        "method": "GET",
+        "path": "/lti",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "adopter-latest-tou",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/adopter/latestToU",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "adopter-up-to-date",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/adopter/isUpToDate",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "adopter-registration",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/adopter/registration",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "adopter-statistics",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/adopter/statistics",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "services-sanitize-get",
+      "request": {
+        "method": "GET",
+        "path": "/services/sanitize",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          404,
+          405
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "runtime-info",
+      "request": {
+        "method": "GET",
+        "path": "/info/me.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "editor-metadata-unknown",
+      "request": {
+        "method": "GET",
+        "path": "/editor/does-not-exist/metadata.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          404,
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "editor-edit-unknown",
+      "request": {
+        "method": "GET",
+        "path": "/editor/does-not-exist/edit.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          404,
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "editor-lock-unknown",
+      "request": {
+        "method": "POST",
+        "path": "/editor/does-not-exist/lock",
+        "json": {
+          "user": "admin",
+          "uuid": "x"
+        }
+      },
+      "expect": {
+        "status": [
+          404,
+          400,
+          409,
+          415,
+          500,
+          200
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "sysinfo-bundles-prefix",
+      "request": {
+        "method": "GET",
+        "path": "/sysinfo/bundles/version",
+        "query": {
+          "prefix": "opencast"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "playlists-service-xml",
+      "request": {
+        "method": "GET",
+        "path": "/playlists/playlists.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "playlists-service-bad-id",
+      "request": {
+        "method": "GET",
+        "path": "/playlists/not-a-uuid.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          400,
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "job-list",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/job/jobs.json",
+        "query": {
+          "limit": "1",
+          "offset": "0",
+          "sort": "id:ASC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "job-filters",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/jobs/filters.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    }
+  ]
+}

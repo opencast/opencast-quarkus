@@ -1,0 +1,394 @@
+{
+  "schema": 1,
+  "name": "static-ui-entry-pages",
+  "description": "Entry pages of the bundled UIs (admin, player, paella, editor, studio, login) and their redirects. Contract: the URL layout of the unchanged UIs (formats.md, static_aliases).",
+  "level": "L2",
+  "tags": [
+    "static",
+    "ui",
+    "read-only"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "login",
+      "request": {
+        "method": "GET",
+        "path": "/login.html",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-ui",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ui/index.html",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "engage-ui",
+      "request": {
+        "method": "GET",
+        "path": "/engage/ui/index.html",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "engage-watch",
+      "request": {
+        "method": "GET",
+        "path": "/engage/ui/watch.html",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "paella8",
+      "request": {
+        "method": "GET",
+        "path": "/paella8/ui/index.html",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "editor",
+      "request": {
+        "method": "GET",
+        "path": "/editor-ui/index.html",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "welcome-style",
+      "request": {
+        "method": "GET",
+        "path": "/styles/login.css",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "welcome-script",
+      "request": {
+        "method": "GET",
+        "path": "/scripts/login.js",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "welcome-img-missing",
+      "request": {
+        "method": "GET",
+        "path": "/img/does-not-exist.png",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "r-admin-ui",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ui",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": [
+          301,
+          302,
+          303,
+          307,
+          200
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Location"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "r-admin-ui-slash",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ui/",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": [
+          301,
+          302,
+          303,
+          307,
+          200
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Location"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "r-studio",
+      "request": {
+        "method": "GET",
+        "path": "/studio",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": [
+          301,
+          302,
+          303,
+          307,
+          200
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Location"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "r-rest-docs",
+      "request": {
+        "method": "GET",
+        "path": "/rest-docs/",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": [
+          301,
+          302,
+          303,
+          307,
+          200
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Location"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "r-docs",
+      "request": {
+        "method": "GET",
+        "path": "/docs.html",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": [
+          301,
+          302,
+          303,
+          307,
+          200
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Location"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "r-ltitools",
+      "request": {
+        "method": "GET",
+        "path": "/ltitools/",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": [
+          301,
+          302,
+          303,
+          307,
+          200
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Location"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "r-logout",
+      "request": {
+        "method": "GET",
+        "path": "/j_spring_security_logout",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": [
+          301,
+          302,
+          303,
+          307,
+          200
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Location"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "r-workflow-samples",
+      "request": {
+        "method": "GET",
+        "path": "/workflow/samples",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": [
+          301,
+          302,
+          303,
+          307,
+          200
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Location"
+        ],
+        "body": "none"
+      }
+    }
+  ]
+}

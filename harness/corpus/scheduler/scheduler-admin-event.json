@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "name": "scheduler-admin-event",
+  "description": "Scheduled events created from the Admin UI wizard (SCHEDULE_SINGLE and SCHEDULE_MULTIPLE sources), their conflict checks and cleanup.",
+  "level": "L2",
+  "tags": [
+    "scheduler",
+    "admin-ui",
+    "scheduler",
+    "crud"
+  ],
+  "vars": {
+    "agent": {
+      "gen": "hex8",
+      "id": true
+    },
+    "tag": "ocharness-sched-admin"
+  },
+  "steps": [
+    {
+      "id": "register",
+      "request": {
+        "method": "POST",
+        "path": "/capture-admin/agents/agent-${agent}",
+        "form": {
+          "address": "http://10.0.0.7:8081",
+          "state": "idle"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "body": "text"
+      }
+    },
+    {
+      "id": "config",
+      "request": {
+        "method": "POST",
+        "path": "/capture-admin/agents/agent-${agent}/configuration",
+        "form": {
+          "configuration": "{\"capture.device.names\": \"default\"}"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "new-metadata",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/new/metadata",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "conflicts-before",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/event/new/conflicts",
+        "form": {
+          "metadata": "{\"device\": \"agent-${agent}\", \"start\": \"2099-04-06T08:00:00.000Z\", \"end\": \"2099-04-06T09:00:00.000Z\", \"duration\": \"3600000\"}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          409,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "create-single",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/event/new",
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "{\"metadata\": [{\"flavor\": \"dublincore/episode\", \"title\": \"EVENTS.EVENTS.DETAILS.CATALOG.EPISODE\", \"fields\": [{\"id\": \"title\", \"value\": \"Admin scheduled ${tag}\", \"type\": \"text\"}]}], \"processing\": {\"workflow\": \"schedule-and-upload\", \"configuration\": {\"flagForCutting\": \"false\", \"flagForReview\": \"false\", \"publishToEngage\": \"true\", \"straightToPublishing\": \"true\"}}, \"access\": {\"acl\": {\"ace\": [{\"action\": \"read\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}, {\"action\": \"write\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}]}}, \"assets\": {\"workflow\": \"publish-uploaded-assets\", \"options\": []}, \"source\": {\"type\": \"SCHEDULE_SINGLE\", \"metadata\": {\"start\": \"2099-04-06T08:00:00.000Z\", \"device\": \"agent-${agent}\", \"inputs\": \"default\", \"end\": \"2099-04-06T09:00:00.000Z\", \"duration\": \"3600000\"}}}"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          200,
+          201
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "conflicts-after",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/event/new/conflicts",
+        "form": {
+          "metadata": "{\"device\": \"agent-${agent}\", \"start\": \"2099-04-06T08:30:00.000Z\", \"end\": \"2099-04-06T09:30:00.000Z\", \"duration\": \"3600000\"}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          409,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "create-multiple",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/event/new",
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "{\"metadata\": [{\"flavor\": \"dublincore/episode\", \"title\": \"EVENTS.EVENTS.DETAILS.CATALOG.EPISODE\", \"fields\": [{\"id\": \"title\", \"value\": \"Admin recurring ${tag}\", \"type\": \"text\"}]}], \"processing\": {\"workflow\": \"schedule-and-upload\", \"configuration\": {\"flagForCutting\": \"false\", \"flagForReview\": \"false\", \"publishToEngage\": \"true\", \"straightToPublishing\": \"true\"}}, \"access\": {\"acl\": {\"ace\": [{\"action\": \"read\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}, {\"action\": \"write\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}]}}, \"assets\": {\"workflow\": \"publish-uploaded-assets\", \"options\": []}, \"source\": {\"type\": \"SCHEDULE_MULTIPLE\", \"metadata\": {\"start\": \"2099-05-04T07:00:00.000Z\", \"device\": \"agent-${agent}\", \"inputs\": \"default\", \"end\": \"2099-05-18T08:00:00.000Z\", \"duration\": \"3600000\", \"rrule\": \"FREQ=WEEKLY;BYDAY=MO;BYHOUR=7;BYMINUTE=0\"}}}"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          200,
+          201
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "wait-indexed",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "textFilter:${tag}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "poll": {
+        "until": {
+          "json": "count",
+          "equals": 4
+        },
+        "timeout_s": 90,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "list",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "textFilter:${tag}",
+          "sort": "date:ASC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-agent",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "location:agent-${agent}",
+          "sort": "date:ASC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-recordings-view",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/capture-agents/agents.json",
+        "query": {
+          "filter": "name:agent-${agent}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "calendar-json",
+      "request": {
+        "method": "GET",
+        "path": "/recordings/calendar.json",
+        "query": {
+          "agentid": "agent-${agent}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete-all",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "textFilter:${tag}",
+          "sort": "title:ASC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "capture": {
+        "e0": {
+          "json": "results[0].id",
+          "kind": "id"
+        },
+        "e1": {
+          "json": "results[1].id",
+          "kind": "id"
+        },
+        "e2": {
+          "json": "results[2].id",
+          "kind": "id"
+        },
+        "e3": {
+          "json": "results[3].id",
+          "kind": "id"
+        }
+      }
+    },
+    {
+      "id": "delete-multi",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/event/deleteEvents",
+        "json": [
+          "${e0}",
+          "${e1}",
+          "${e2}",
+          "${e3}"
+        ]
+      },
+      "expect": {
+        "status": [
+          200
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-after",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/events.json",
+        "query": {
+          "filter": "textFilter:${tag}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "agent-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/capture-admin/agents/agent-${agent}"
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "agent-update-times-xml",
+        "type": "xml-drop",
+        "doc": "Same value in the XML representation.",
+        "elements": [
+          "time-since-last-update",
+          "update"
+        ]
+      },
+      {
+        "id": "agent-update-times",
+        "type": "json-drop",
+        "doc": "Last-update time of a capture agent is wall-clock (ms since last heartbeat / timestamp of the last state report).",
+        "paths": [
+          "**.time-since-last-update",
+          "**.update",
+          "**.Update",
+          "**.lastHeardFrom"
+        ]
+      },
+      {
+        "id": "delete-result-sets",
+        "type": "json-sort",
+        "doc": "The id lists of the bulk delete answer are sets.",
+        "paths": [
+          "ok",
+          "accepted",
+          "badRequest",
+          "notFound",
+          "error",
+          "unauthorized"
+        ]
+      },
+      {
+        "id": "event-table-order",
+        "type": "json-sort",
+        "doc": "Rows of the event table come in no defined order when the sort key ties; sorted by title and start date.",
+        "paths": [
+          "results"
+        ],
+        "by": [
+          "title",
+          "start_date"
+        ]
+      }
+    ]
+  }
+}

@@ -1,14 +1,64 @@
 # Differential testing harness
 
-Design for the harness described in SPEC section 6 and ADR-0009. Nothing is implemented yet (task P0-5). The
-empty folders are placeholders.
+The harness described in SPEC section 6 and ADR-0009. First version (task P0-5): scenario format, L2 HTTP runner,
+normalisers, diff report, record / replay against the reference, L1 golden-file format with comparator, JaCoCo
+reduction. Not yet there: the Java L1 recorder (designed, see [docs/l1-golden.md](docs/l1-golden.md)), L3 side
+observations, per-endpoint / per-module pass-rate aggregation. Corpus v0 (P0-6) is in [corpus/](corpus/README.md).
 
 ```
 harness/
-  corpus/       scenarios (declarative), media fixtures, recorded UI flows
-  normalizers/  rules that make two runs comparable
-  golden/       L1 golden files recorded from the reference build
+  oc-harness      CLI (python3, standard library only)       ocharness/   its code
+  corpus/<area>/  scenarios (declarative JSON, generated from corpus-src/), README / INDEX    docs/scenario-format.md
+  corpus-src/     Python sources of the corpus (build.py), browser recordings, try/sum helpers   tools/  ui-record.mjs (Chrome recorder), corpus-index.py
+  normalizers/    rules that make two runs comparable (rules.json + README)
+  golden/l2/      recorded L2 results, golden/l1/  L1 golden files
+  docs/           scenario format, L1 golden design        tests/  offline unit tests
+  work/ reports/  git-ignored: cached fixtures, reports
 ```
+
+## Language choice
+Python 3 (standard library only, no pip, no build step) instead of Java. Reasons: the repository's tooling (`tools/`,
+`reference/scripts`) is already stdlib Python and the host already needs `python3`; the Java standard library has no JSON
+and no YAML parser, so a Java harness would need Jackson or SnakeYAML as a dependency outside the Quarkus BOM (a human
+decision, ADR-0011); the runner is an HTTP client, a diff and a few regexes, for which Python is quicker to evolve and to
+read. The Java parts, where Java is unavoidable (calling old classes for L1), only have to read and write the plain
+JSON golden format, using whatever JSON library the module under test already has. Python 3.9 is the lowest supported version (macOS system Python).
+
+## Quick start
+```bash
+cd reference && ./scripts/ref.sh up                          # or up-jacoco; ~3 min
+cd ../harness
+./oc-harness list
+./oc-harness record corpus/ingest/ingest-fast-event.json            # run against $OC_URL (default http://localhost:8080), store golden/l2/…
+./oc-harness replay corpus/ingest/ingest-fast-event.json            # run again, diff with the recording: PASS
+./oc-harness replay corpus --set title="Changed"             # deliberate change: readable DIFF
+./oc-harness compare corpus --other-target http://new:8081 --other-no-auth   # two live systems (reference vs new)
+./oc-harness l1-compare golden/l1/x.json build/x.json
+PYTHONPATH=. python3 -I -c "import sys; sys.path.insert(0,'.'); import unittest; unittest.main(module='tests.test_harness', argv=['x'])"
+```
+Exit code 0 = all pass, 1 = differences, 2 = errors (step failed, timeout, missing recording).
+`--save-raw DIR` (P0-6) keeps the unnormalised responses of a run; after a change of the normaliser rules,
+`./oc-harness renorm DIR` regenerates the golden files from such a dump and `./oc-harness rediff DIR_A DIR_B` compares two dumps (two runs of the
+reference, or reference and new system) with the current rules, without running any system again.
+`--report-md FILE` / `--report-json FILE` write reports. `--target`, `--auth user:pw`, `--no-auth`, `--alias host` exist for
+each side (`--other-…` for the second); env `OC_URL`, `OC_AUTH`.
+
+## Corpus (P0-6)
+[corpus/README.md](corpus/README.md): 45 scenarios in `corpus/<area>/`, generated from `corpus-src/`; every scenario and endpoint in [corpus/INDEX.md](corpus/INDEX.md);
+coverage of the external contract in [corpus/COVERAGE.md](corpus/COVERAGE.md) (`reference/scripts/corpus-coverage.sh`).
+
+## Coverage
+```bash
+cd reference && ./scripts/ref.sh up-jacoco     # run `harness/oc-harness replay corpus` (or any traffic) …
+./scripts/ref.sh down                          # … stop cleanly: flushes work/jacoco/jacoco.exec
+./scripts/jacoco-report.sh                     # work/jacoco/contract-coverage.md / .csv
+```
+The script runs the JaCoCo CLI (fetched from Maven Central like the agent, see
+[tasks/proposals/harness-tooling.md](../tasks/proposals/harness-tooling.md)) against the exact jars of the reference image and
+[tools/jacoco-contract-report.py](../tools/jacoco-contract-report.py) reduces the result to the endpoints of
+`contract/endpoints.yaml` (default: classification `external`): executed or not, instruction / line coverage of each handler;
+servlets at class level. Code below the handlers is not attributed to endpoints yet (follow-up).
+
 
 ## Idea
 Run the same scenario against the reference (old Opencast, frozen, ADR-0009) and the new system, normalise both
@@ -16,7 +66,7 @@ results and compare them. Any difference is a bug in the new system, an accepted
 with a human decision), or a missing normalisation rule.
 
 ## Scenarios
-Declarative files (format to be chosen in P0-5; YAML or JSON) with ordered steps:
+Declarative JSON files ([docs/scenario-format.md](docs/scenario-format.md)) with ordered steps:
 - HTTP request (method, path, headers, body or multipart parts), expected status class,
 - wait conditions (job / workflow finished, search index contains an event),
 - captures (extract IDs from responses for later steps),

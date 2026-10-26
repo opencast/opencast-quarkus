@@ -1,0 +1,1193 @@
+[
+ {
+  "route": "/admin-ui/index.html#/events/series",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "contentType": "text/css"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/registration",
+    "type": "XHR",
+    "status": 404,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/latestToU",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/isUpToDate",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/series/filters.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/series/series.json?limit=10&offset=0&sort=createdDateTime:DESC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/sysinfo/bundles/version?prefix=opencast",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/opencast-white-B3KJ3o-a.svg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/svg+xml"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Light-webfont-C9yKWo4s.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/favicon.ico",
+    "type": "Other",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/events/playlists",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 500,
+    "contentType": "text/html"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "contentType": "text/css"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/recordings/recordings",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "contentType": "text/css"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/registration",
+    "type": "XHR",
+    "status": 404,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/latestToU",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/isUpToDate",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/recordings/filters.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/capture-agents/agents.json?limit=10&offset=0&sort=status:ASC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/sysinfo/bundles/version?prefix=opencast",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/opencast-white-B3KJ3o-a.svg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/svg+xml"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Light-webfont-C9yKWo4s.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/systems/jobs",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "contentType": "text/css"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/registration",
+    "type": "XHR",
+    "status": 404,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/latestToU",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/isUpToDate",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/jobs/filters.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/job/jobs.json?&limit=10&offset=0&sort=id:ASC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/sysinfo/bundles/version?prefix=opencast",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/opencast-white-B3KJ3o-a.svg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/svg+xml"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
+    "type": "Font",
+    "status": 500,
+    "contentType": "text/html"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Light-webfont-C9yKWo4s.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Semibold-webfont-gN-3ccKH.ttf",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/systems/servers",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 500,
+    "contentType": "text/html"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "contentType": "text/css"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/systems/services",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "contentType": "text/css"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/registration",
+    "type": "XHR",
+    "status": 404,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/latestToU",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/isUpToDate",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/services/filters.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/services/services.json?limit=10&offset=0&sort=status:ASC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/sysinfo/bundles/version?prefix=opencast",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/opencast-white-B3KJ3o-a.svg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/svg+xml"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Light-webfont-C9yKWo4s.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/users/users",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "contentType": "text/css"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/registration",
+    "type": "XHR",
+    "status": 404,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/latestToU",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/isUpToDate",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/users/filters.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/users/users.json?limit=10&offset=0&sort=name:ASC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/sysinfo/bundles/version?prefix=opencast",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/opencast-white-B3KJ3o-a.svg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/svg+xml"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Light-webfont-C9yKWo4s.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/users/groups",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 500,
+    "contentType": "text/html"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/registration",
+    "type": "XHR",
+    "status": 404,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/latestToU",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/isUpToDate",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/groups/filters.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/groups/groups.json?limit=10&offset=0&sort=name:ASC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/sysinfo/bundles/version?prefix=opencast",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/opencast-white-B3KJ3o-a.svg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/svg+xml"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/users/acls",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "contentType": "text/css"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/registration",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/latestToU",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/isUpToDate",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/acls/filters.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/acl/acls.json?limit=10&offset=0&sort=name:ASC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/sysinfo/bundles/version?prefix=opencast",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/opencast-white-B3KJ3o-a.svg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/svg+xml"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Light-webfont-C9yKWo4s.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/configuration/themes",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "contentType": "text/css"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/registration",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/latestToU",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/isUpToDate",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/themes/filters.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/themes/themes.json?limit=10&offset=0&sort=name:ASC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/sysinfo/bundles/version?prefix=opencast",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/opencast-white-B3KJ3o-a.svg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/svg+xml"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Light-webfont-C9yKWo4s.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/statistics/organization",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "contentType": "text/css"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/registration",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/latestToU",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/isUpToDate",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/statistics/providers.json?resourceType=organization",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/sysinfo/bundles/version?prefix=opencast",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/opencast-white-B3KJ3o-a.svg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/svg+xml"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Light-webfont-C9yKWo4s.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/statistics/providers.json?resourceType=organization",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "POST",
+    "url": "/admin-ng/statistics/data.json",
+    "type": "XHR",
+    "post": "data=%5B%5D",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "POST",
+    "url": "/admin-ng/statistics/data.json",
+    "type": "XHR",
+    "post": "data=%5B%5D",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 200,
+    "contentType": "application/json"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/about/imprint",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 500,
+    "contentType": "text/html"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "contentType": "text/css"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": "text/plain"
+   }
+  ]
+ }
+]

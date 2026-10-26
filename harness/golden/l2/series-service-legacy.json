@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "series-service-legacy",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "create",
+      "status": 201,
+      "headers": {
+        "location": "<base>/series/<id:series_id>.xml,<base>/series/<id:series_id>.json",
+        "content-type": "application/octet-stream"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:dublincore xmlns:n0=\"http://www.opencastproject.org/xsd/1.0/dublincore/\">",
+        "<n1:created xmlns:n1=\"http://purl.org/dc/terms/\" xmlns:n2=\"http://www.w3.org/2001/XMLSchema-instance\" n2:type=\"dcterms:W3CDTF\"><timestamp></n1:created>",
+        "<n1:creator xmlns:n1=\"http://purl.org/dc/terms/\">Me</n1:creator>",
+        "<n1:identifier xmlns:n1=\"http://purl.org/dc/terms/\"><id:series_id></n1:identifier>",
+        "<n1:subject xmlns:n1=\"http://purl.org/dc/terms/\">legacy</n1:subject>",
+        "<n1:title xmlns:n1=\"http://purl.org/dc/terms/\">Legacy ocharness-legacy-series</n1:title>",
+        "</n0:dublincore>"
+      ]
+    },
+    {
+      "step": "get-json",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "http://purl.org/dc/terms/": {
+          "created": [
+            {
+              "type": "dcterms:W3CDTF",
+              "value": "<timestamp>"
+            }
+          ],
+          "creator": [
+            {
+              "value": "Me"
+            }
+          ],
+          "identifier": [
+            {
+              "value": "<id:series_id>"
+            }
+          ],
+          "subject": [
+            {
+              "value": "legacy"
+            }
+          ],
+          "title": [
+            {
+              "value": "Legacy ocharness-legacy-series"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": "get-xml",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:dublincore xmlns:n0=\"http://www.opencastproject.org/xsd/1.0/dublincore/\">",
+        "<n1:created xmlns:n1=\"http://purl.org/dc/terms/\" xmlns:n2=\"http://www.w3.org/2001/XMLSchema-instance\" n2:type=\"dcterms:W3CDTF\"><timestamp></n1:created>",
+        "<n1:creator xmlns:n1=\"http://purl.org/dc/terms/\">Me</n1:creator>",
+        "<n1:identifier xmlns:n1=\"http://purl.org/dc/terms/\"><id:series_id></n1:identifier>",
+        "<n1:subject xmlns:n1=\"http://purl.org/dc/terms/\">legacy</n1:subject>",
+        "<n1:title xmlns:n1=\"http://purl.org/dc/terms/\">Legacy ocharness-legacy-series</n1:title>",
+        "</n0:dublincore>"
+      ]
+    },
+    {
+      "step": "acl-json",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "acl": {
+          "ace": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "write",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": "acl-xml",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:acl xmlns:n0=\"http://org.opencastproject.security\">",
+        "<n0:ace>",
+        "<n0:action>read</n0:action>",
+        "<n0:allow>true</n0:allow>",
+        "<n0:role>ROLE_ADMIN</n0:role>",
+        "</n0:ace>",
+        "<n0:ace>",
+        "<n0:action>write</n0:action>",
+        "<n0:allow>true</n0:allow>",
+        "<n0:role>ROLE_ADMIN</n0:role>",
+        "</n0:ace>",
+        "</n0:acl>"
+      ]
+    },
+    {
+      "step": "acl-update",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "acl-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "acl": {
+          "ace": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "write",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_X"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": "property-set",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "property-get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "text",
+      "body": [
+        "v1"
+      ]
+    },
+    {
+      "step": "properties",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "legacy": "v1"
+        }
+      ]
+    },
+    {
+      "step": "property-delete",
+      "status": 204
+    },
+    {
+      "step": "element-put",
+      "status": 201,
+      "body_kind": "empty"
+    },
+    {
+      "step": "elements",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        "harness-element"
+      ]
+    },
+    {
+      "step": "element-get",
+      "status": 200,
+      "headers": {
+        "content-type": "series/harness-element"
+      },
+      "body_kind": "text",
+      "body": [
+        "element data"
+      ]
+    },
+    {
+      "step": "element-delete",
+      "status": 204
+    },
+    {
+      "step": "extended-metadata-create",
+      "status": 201,
+      "body_kind": "empty"
+    },
+    {
+      "step": "extended-metadata-update",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "extended-metadata-element",
+      "status": 200,
+      "headers": {
+        "content-type": "series/ext-harness"
+      },
+      "body_kind": "text",
+      "body": [
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\">",
+        "    <dcterms:title>Extended ocharness-legacy-series 2</dcterms:title>",
+        "</dublincore>",
+        ""
+      ]
+    },
+    {
+      "step": "all-in-range-no-args",
+      "status": 400,
+      "body_kind": "text",
+      "body": [
+        "Required parameter 'from' not specified"
+      ]
+    },
+    {
+      "step": "unknown-json",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "delete",
+      "status": 200
+    },
+    {
+      "step": "get-after-delete",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "delete-again",
+      "status": 404,
+      "body_kind": "empty"
+    }
+  ]
+}

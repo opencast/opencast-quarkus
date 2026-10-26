@@ -1,0 +1,1772 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "adminng-event-lifecycle",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "create",
+      "status": 201,
+      "headers": {
+        "content-type": "application/octet-stream"
+      }
+    },
+    {
+      "step": "event",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "agent_id": "",
+        "displayable_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+        "end_date": "",
+        "event_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+        "has_comments": false,
+        "has_open_comments": false,
+        "has_preview": false,
+        "id": "<id:event_id>",
+        "language": "",
+        "language_translation_key": "",
+        "location": "",
+        "managedAcl": "",
+        "needs_cutting": false,
+        "presenters": [],
+        "publications": [],
+        "source": "ARCHIVE",
+        "start_date": "<timestamp>",
+        "technical_end": "",
+        "technical_presenters": [],
+        "technical_start": "<timestamp>",
+        "title": "Admin event ocharness-event-admin",
+        "workflow_state": "SUCCEEDED"
+      }
+    },
+    {
+      "step": "metadata",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "fields": [
+            {
+              "id": "title",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.TITLE",
+              "readOnly": false,
+              "required": true,
+              "type": "text",
+              "value": "Admin event ocharness-event-admin"
+            },
+            {
+              "id": "subject",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SUBJECT",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": "harness"
+            },
+            {
+              "id": "description",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.DESCRIPTION",
+              "readOnly": false,
+              "required": false,
+              "type": "text_long",
+              "value": "created by the harness"
+            },
+            {
+              "collection": {
+                "LANGUAGES.ARABIC": "ara",
+                "LANGUAGES.CHINESE": "zho",
+                "LANGUAGES.DANISH": "dan",
+                "LANGUAGES.DUTCH": "nld",
+                "LANGUAGES.ENGLISH": "eng",
+                "LANGUAGES.FINNISH": "fin",
+                "LANGUAGES.FRENCH": "fra",
+                "LANGUAGES.GERMAN": "deu",
+                "LANGUAGES.GERMAN_CH": "gsw",
+                "LANGUAGES.HINDI": "hin",
+                "LANGUAGES.ITALIAN": "ita",
+                "LANGUAGES.JAPANESE": "jpx",
+                "LANGUAGES.NORWEGIAN": "nor",
+                "LANGUAGES.POLISH": "pol",
+                "LANGUAGES.PORTUGESE": "por",
+                "LANGUAGES.ROMANSH": "roh",
+                "LANGUAGES.RUSSIAN": "rus",
+                "LANGUAGES.SLOVENIAN": "slv",
+                "LANGUAGES.SPANISH": "spa",
+                "LANGUAGES.SWEDISH": "swa",
+                "LANGUAGES.TURKISH": "tur",
+                "LANGUAGES.UKRAINIAN": "ukr"
+              },
+              "id": "language",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LANGUAGE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "rightsHolder",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.RIGHTS",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}": "ALLRIGHTS",
+                "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}": "CC0",
+                "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}": "CC-BY",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}": "CC-BY-NC",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}": "CC-BY-NC-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}": "CC-BY-NC-SA",
+                "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}": "CC-BY-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}": "CC-BY-SA"
+              },
+              "id": "license",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LICENSE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "ordered_text",
+              "value": ""
+            },
+            {
+              "id": "isPartOf",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SERIES",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "creator",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PRESENTERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "contributor",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.CONTRIBUTORS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "startDate",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.START_DATE",
+              "readOnly": false,
+              "required": false,
+              "type": "date",
+              "value": "<timestamp>"
+            },
+            {
+              "id": "duration",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.DURATION",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": "00:00:00"
+            },
+            {
+              "id": "location",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LOCATION",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "source",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SOURCE",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "created",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.CREATED",
+              "readOnly": true,
+              "required": false,
+              "type": "date",
+              "value": "<timestamp>"
+            },
+            {
+              "id": "publisher",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PUBLISHER",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "identifier",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.ID",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": "<id:event_id>"
+            }
+          ],
+          "flavor": "dublincore/episode",
+          "title": "EVENTS.EVENTS.DETAILS.CATALOG.EPISODE"
+        }
+      ]
+    },
+    {
+      "step": "access",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "episode_access": {
+          "acl": [
+            {
+              "actions": [],
+              "read": true,
+              "role": "ROLE_ADMIN",
+              "write": true
+            }
+          ],
+          "privileges": {
+            "ROLE_ADMIN": {
+              "read": true,
+              "write": true
+            }
+          }
+        },
+        "system_acls": [
+          {
+            "id": "<epoch-ms>",
+            "name": "authenticated"
+          },
+          {
+            "id": "<epoch-ms>",
+            "name": "private"
+          },
+          {
+            "id": "<epoch-ms>",
+            "name": "public"
+          }
+        ]
+      }
+    },
+    {
+      "step": "assets",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "attachments": 1,
+        "catalogs": 1,
+        "media": 1,
+        "publications": 0
+      }
+    },
+    {
+      "step": "media-list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "id": "<id:media_id>",
+          "mimetype": "video/mp4",
+          "tags": [
+            "archive"
+          ],
+          "type": "presenter/source",
+          "url": "<base>/assets/assets/<id:event_id>/<id:media_id>/1/clip.mp4"
+        }
+      ]
+    },
+    {
+      "step": "media-one",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "checksum": "<hex32>",
+        "duration": null,
+        "has_audio": false,
+        "has_subtitle": false,
+        "has_video": false,
+        "id": "<id:media_id>",
+        "mimetype": "video/mp4",
+        "reference": "",
+        "size": -1,
+        "streams": {
+          "audio": [],
+          "subtitle": [],
+          "video": []
+        },
+        "tags": [
+          "archive"
+        ],
+        "type": "presenter/source",
+        "url": "<base>/assets/assets/<id:event_id>/<id:media_id>/1/clip.mp4"
+      }
+    },
+    {
+      "step": "catalog-list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "id": "<id:catalog_id>",
+          "mimetype": "text/xml",
+          "tags": [
+            "archive"
+          ],
+          "type": "dublincore/episode",
+          "url": "<base>/assets/assets/<id:event_id>/<id:catalog_id>/1/dublincore.xml"
+        }
+      ]
+    },
+    {
+      "step": "catalog-one",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "checksum": "<hex32>",
+        "id": "<id:catalog_id>",
+        "mimetype": "text/xml",
+        "reference": "",
+        "size": -1,
+        "tags": [
+          "archive"
+        ],
+        "type": "dublincore/episode",
+        "url": "<base>/assets/assets/<id:event_id>/<id:catalog_id>/1/dublincore.xml"
+      }
+    },
+    {
+      "step": "attachment-list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "id": "<id:attachment_id>",
+          "mimetype": "text/xml",
+          "tags": [
+            "archive"
+          ],
+          "type": "security/xacml+episode",
+          "url": "<base>/assets/assets/<id:event_id>/<id:attachment_id>/1/xacml.xml"
+        }
+      ]
+    },
+    {
+      "step": "attachment-one",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "checksum": "<hex32>",
+        "id": "<id:attachment_id>",
+        "mimetype": "text/xml",
+        "reference": "",
+        "size": -1,
+        "tags": [
+          "archive"
+        ],
+        "type": "security/xacml+episode",
+        "url": "<base>/assets/assets/<id:event_id>/<id:attachment_id>/1/xacml.xml"
+      }
+    },
+    {
+      "step": "publication-list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "publications",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "end-date": "",
+        "publications": [],
+        "start-date": "<timestamp>"
+      }
+    },
+    {
+      "step": "publication-unknown",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "Cannot find publication with id 'nope'."
+      ]
+    },
+    {
+      "step": "has-transaction",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "{\"active\":false}"
+      ]
+    },
+    {
+      "step": "tobira-pages",
+      "status": 503,
+      "body_kind": "text",
+      "body": [
+        "Tobira is not configured (correctly)"
+      ]
+    },
+    {
+      "step": "scheduling-none",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "workflows",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "results": [
+          {
+            "id": "<id:workflow_id>",
+            "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+            "submitted": "<timestamp>",
+            "submitter": "admin",
+            "submitterEmail": "example@opencast.org",
+            "submitterName": "Administrator",
+            "title": "Publish uploaded assets"
+          }
+        ]
+      }
+    },
+    {
+      "step": "workflow-one",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "configuration": {
+          "dublincore_episode_exists": "true",
+          "dublincore_episode_type": "Catalog",
+          "presenter_source_exists": "true",
+          "presenter_source_type": "Track",
+          "security_xacml+episode_exists": "true",
+          "security_xacml+episode_type": "Attachment",
+          "workflowDefinitionId": "publish-uploaded-assets"
+        },
+        "creator": "admin",
+        "description": "Publish uploaded assets",
+        "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+        "submittedAt": "<timestamp>",
+        "title": "Publish uploaded assets",
+        "wdid": "publish-uploaded-assets",
+        "wiid": "<id:workflow_id>"
+      }
+    },
+    {
+      "step": "workflow-operations",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "configuration": [
+            "set-tag-variables"
+          ],
+          "description": "Set control variables for captions",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "analyze-mediapackage"
+        },
+        {
+          "configuration": [
+            "source-flavors",
+            "target-tags"
+          ],
+          "description": "Tag newly uploaded assets for archival",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "workflow-id"
+          ],
+          "description": "Include special handling for uploaded captions",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "include"
+        },
+        {
+          "configuration": [
+            "source-flavor",
+            "target-flavor"
+          ],
+          "description": "Create working copy of the cutting information",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "clone"
+        },
+        {
+          "configuration": [
+            "interactive",
+            "target-flavor-subtype",
+            "smil-flavors",
+            "target-smil-flavor",
+            "source-flavors"
+          ],
+          "description": "Cut the captions",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "editor"
+        },
+        {
+          "configuration": [
+            "target-tags",
+            "source-flavors"
+          ],
+          "description": "Tag captions for delivery",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "target-tags",
+            "source-flavors"
+          ],
+          "description": "Don't publish captions/source",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "check-availability",
+            "streaming-source-tags",
+            "download-source-tags",
+            "download-source-flavors",
+            "strategy"
+          ],
+          "description": "Update recording in Opencast Media Module",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "publish-engage"
+        },
+        {
+          "configuration": [
+            "source-tags"
+          ],
+          "description": "Archiving new assets",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "snapshot"
+        },
+        {
+          "configuration": [
+            "preserve-flavors",
+            "delete-external"
+          ],
+          "description": "Remove temporary processing artifacts",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "cleanup"
+        }
+      ]
+    },
+    {
+      "step": "workflow-operation",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "completed": "<timestamp>",
+        "description": "Tag newly uploaded assets for archival",
+        "exception_handler_workflow": "",
+        "execution_host": "<base>",
+        "fail_on_error": true,
+        "failed_attempts": 0,
+        "max_attempts": 1,
+        "name": "tag",
+        "retry_strategy": "NONE",
+        "started": "<timestamp>",
+        "state": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+        "time_in_queue": 0
+      }
+    },
+    {
+      "step": "workflow-errors",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "comment-create",
+      "status": 201,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "author": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "username": "admin"
+        },
+        "creationDate": "<timestamp>",
+        "id": "<id:comment_id>",
+        "modificationDate": "<timestamp>",
+        "reason": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.OTHER",
+        "replies": [],
+        "resolvedStatus": false,
+        "text": "First comment"
+      }
+    },
+    {
+      "step": "comments",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "author": {
+            "email": "example@opencast.org",
+            "name": "Administrator",
+            "username": "admin"
+          },
+          "creationDate": "<timestamp>",
+          "id": "<epoch-ms>",
+          "modificationDate": "<timestamp>",
+          "reason": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.OTHER",
+          "replies": [],
+          "resolvedStatus": false,
+          "text": "First comment"
+        }
+      ]
+    },
+    {
+      "step": "comment-one",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "author": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "username": "admin"
+        },
+        "creationDate": "<timestamp>",
+        "id": "<id:comment_id>",
+        "modificationDate": "<timestamp>",
+        "reason": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.OTHER",
+        "replies": [],
+        "resolvedStatus": false,
+        "text": "First comment"
+      }
+    },
+    {
+      "step": "comment-update",
+      "status": 200,
+      "headers": {
+        "content-type": "application/octet-stream"
+      },
+      "body_kind": "json",
+      "body": {
+        "author": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "username": "admin"
+        },
+        "creationDate": "<timestamp>",
+        "id": "<id:comment_id>",
+        "modificationDate": "<timestamp>",
+        "reason": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.OTHER",
+        "replies": [],
+        "resolvedStatus": false,
+        "text": "First comment, edited"
+      }
+    },
+    {
+      "step": "comment-reply",
+      "status": 200,
+      "headers": {
+        "content-type": "application/octet-stream"
+      },
+      "body_kind": "json",
+      "body": {
+        "author": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "username": "admin"
+        },
+        "creationDate": "<timestamp>",
+        "id": "<id:comment_id>",
+        "modificationDate": "<timestamp>",
+        "reason": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.OTHER",
+        "replies": [
+          {
+            "author": {
+              "email": "example@opencast.org",
+              "name": "Administrator",
+              "username": "admin"
+            },
+            "creationDate": "<timestamp>",
+            "id": "<id:reply_id>",
+            "modificationDate": "<timestamp>",
+            "text": "A reply"
+          }
+        ],
+        "resolvedStatus": false,
+        "text": "First comment, edited"
+      }
+    },
+    {
+      "step": "reply-update",
+      "status": 200,
+      "headers": {
+        "content-type": "application/octet-stream"
+      },
+      "body_kind": "json",
+      "body": {
+        "author": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "username": "admin"
+        },
+        "creationDate": "<timestamp>",
+        "id": "<id:comment_id>",
+        "modificationDate": "<timestamp>",
+        "reason": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.OTHER",
+        "replies": [
+          {
+            "author": {
+              "email": "example@opencast.org",
+              "name": "Administrator",
+              "username": "admin"
+            },
+            "creationDate": "<timestamp>",
+            "id": "<id:reply_id>",
+            "modificationDate": "<timestamp>",
+            "text": "A reply"
+          }
+        ],
+        "resolvedStatus": false,
+        "text": "First comment, edited"
+      }
+    },
+    {
+      "step": "comments-after-reply",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "author": {
+            "email": "example@opencast.org",
+            "name": "Administrator",
+            "username": "admin"
+          },
+          "creationDate": "<timestamp>",
+          "id": "<epoch-ms>",
+          "modificationDate": "<timestamp>",
+          "reason": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.OTHER",
+          "replies": [
+            {
+              "author": {
+                "email": "example@opencast.org",
+                "name": "Administrator",
+                "username": "admin"
+              },
+              "creationDate": "<timestamp>",
+              "id": "<id:reply_id>",
+              "modificationDate": "<timestamp>",
+              "text": "A reply"
+            }
+          ],
+          "resolvedStatus": false,
+          "text": "First comment, edited"
+        }
+      ]
+    },
+    {
+      "step": "comment-resolve",
+      "status": 200,
+      "headers": {
+        "content-type": "application/octet-stream"
+      },
+      "body_kind": "json",
+      "body": {
+        "author": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "username": "admin"
+        },
+        "creationDate": "<timestamp>",
+        "id": "<id:comment_id>",
+        "modificationDate": "<timestamp>",
+        "reason": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.OTHER",
+        "replies": [
+          {
+            "author": {
+              "email": "example@opencast.org",
+              "name": "Administrator",
+              "username": "admin"
+            },
+            "creationDate": "<timestamp>",
+            "id": "<id:reply_id>",
+            "modificationDate": "<timestamp>",
+            "text": "A reply"
+          }
+        ],
+        "resolvedStatus": true,
+        "text": "First comment, edited"
+      }
+    },
+    {
+      "step": "reply-delete",
+      "status": 200,
+      "headers": {
+        "content-type": "application/octet-stream"
+      },
+      "body_kind": "json",
+      "body": {
+        "author": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "username": "admin"
+        },
+        "creationDate": "<timestamp>",
+        "id": "<id:comment_id>",
+        "modificationDate": "<timestamp>",
+        "reason": "EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.OTHER",
+        "replies": [],
+        "resolvedStatus": true,
+        "text": "First comment, edited"
+      }
+    },
+    {
+      "step": "comment-delete",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "comments-final",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "metadata-update",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "fields": [
+            {
+              "id": "title",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.TITLE",
+              "readOnly": false,
+              "required": true,
+              "type": "text",
+              "value": "Admin event ocharness-event-admin edited"
+            },
+            {
+              "id": "subject",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SUBJECT",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "description",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.DESCRIPTION",
+              "readOnly": false,
+              "required": false,
+              "type": "text_long",
+              "value": ""
+            },
+            {
+              "collection": {
+                "LANGUAGES.ARABIC": "ara",
+                "LANGUAGES.CHINESE": "zho",
+                "LANGUAGES.DANISH": "dan",
+                "LANGUAGES.DUTCH": "nld",
+                "LANGUAGES.ENGLISH": "eng",
+                "LANGUAGES.FINNISH": "fin",
+                "LANGUAGES.FRENCH": "fra",
+                "LANGUAGES.GERMAN": "deu",
+                "LANGUAGES.GERMAN_CH": "gsw",
+                "LANGUAGES.HINDI": "hin",
+                "LANGUAGES.ITALIAN": "ita",
+                "LANGUAGES.JAPANESE": "jpx",
+                "LANGUAGES.NORWEGIAN": "nor",
+                "LANGUAGES.POLISH": "pol",
+                "LANGUAGES.PORTUGESE": "por",
+                "LANGUAGES.ROMANSH": "roh",
+                "LANGUAGES.RUSSIAN": "rus",
+                "LANGUAGES.SLOVENIAN": "slv",
+                "LANGUAGES.SPANISH": "spa",
+                "LANGUAGES.SWEDISH": "swa",
+                "LANGUAGES.TURKISH": "tur",
+                "LANGUAGES.UKRAINIAN": "ukr"
+              },
+              "id": "language",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LANGUAGE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "text",
+              "value": "deu"
+            },
+            {
+              "id": "rightsHolder",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.RIGHTS",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}": "ALLRIGHTS",
+                "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}": "CC0",
+                "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}": "CC-BY",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}": "CC-BY-NC",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}": "CC-BY-NC-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}": "CC-BY-NC-SA",
+                "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}": "CC-BY-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}": "CC-BY-SA"
+              },
+              "id": "license",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LICENSE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "ordered_text",
+              "value": ""
+            },
+            {
+              "id": "isPartOf",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SERIES",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "creator",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PRESENTERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "contributor",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.CONTRIBUTORS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "startDate",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.START_DATE",
+              "readOnly": false,
+              "required": false,
+              "type": "date",
+              "value": ""
+            },
+            {
+              "id": "duration",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.DURATION",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": "00:00:00"
+            },
+            {
+              "id": "location",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LOCATION",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "source",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SOURCE",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "created",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.CREATED",
+              "readOnly": true,
+              "required": false,
+              "type": "date",
+              "value": ""
+            },
+            {
+              "id": "publisher",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PUBLISHER",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "identifier",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.ID",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": ""
+            }
+          ],
+          "flavor": "dublincore/episode",
+          "title": "EVENTS.EVENTS.DETAILS.CATALOG.EPISODE"
+        }
+      ]
+    },
+    {
+      "step": "metadata-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "fields": [
+            {
+              "id": "title",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.TITLE",
+              "readOnly": false,
+              "required": true,
+              "type": "text",
+              "value": "Admin event ocharness-event-admin edited"
+            },
+            {
+              "id": "subject",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SUBJECT",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": "harness"
+            },
+            {
+              "id": "description",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.DESCRIPTION",
+              "readOnly": false,
+              "required": false,
+              "type": "text_long",
+              "value": "created by the harness"
+            },
+            {
+              "collection": {
+                "LANGUAGES.ARABIC": "ara",
+                "LANGUAGES.CHINESE": "zho",
+                "LANGUAGES.DANISH": "dan",
+                "LANGUAGES.DUTCH": "nld",
+                "LANGUAGES.ENGLISH": "eng",
+                "LANGUAGES.FINNISH": "fin",
+                "LANGUAGES.FRENCH": "fra",
+                "LANGUAGES.GERMAN": "deu",
+                "LANGUAGES.GERMAN_CH": "gsw",
+                "LANGUAGES.HINDI": "hin",
+                "LANGUAGES.ITALIAN": "ita",
+                "LANGUAGES.JAPANESE": "jpx",
+                "LANGUAGES.NORWEGIAN": "nor",
+                "LANGUAGES.POLISH": "pol",
+                "LANGUAGES.PORTUGESE": "por",
+                "LANGUAGES.ROMANSH": "roh",
+                "LANGUAGES.RUSSIAN": "rus",
+                "LANGUAGES.SLOVENIAN": "slv",
+                "LANGUAGES.SPANISH": "spa",
+                "LANGUAGES.SWEDISH": "swa",
+                "LANGUAGES.TURKISH": "tur",
+                "LANGUAGES.UKRAINIAN": "ukr"
+              },
+              "id": "language",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LANGUAGE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "text",
+              "value": "deu"
+            },
+            {
+              "id": "rightsHolder",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.RIGHTS",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}": "ALLRIGHTS",
+                "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}": "CC0",
+                "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}": "CC-BY",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}": "CC-BY-NC",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}": "CC-BY-NC-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}": "CC-BY-NC-SA",
+                "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}": "CC-BY-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}": "CC-BY-SA"
+              },
+              "id": "license",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LICENSE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "ordered_text",
+              "value": ""
+            },
+            {
+              "id": "isPartOf",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SERIES",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "creator",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PRESENTERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "contributor",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.CONTRIBUTORS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "startDate",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.START_DATE",
+              "readOnly": false,
+              "required": false,
+              "type": "date",
+              "value": "<timestamp>"
+            },
+            {
+              "id": "duration",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.DURATION",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": "00:00:00"
+            },
+            {
+              "id": "location",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LOCATION",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "source",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SOURCE",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "created",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.CREATED",
+              "readOnly": true,
+              "required": false,
+              "type": "date",
+              "value": "<timestamp>"
+            },
+            {
+              "id": "publisher",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PUBLISHER",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "identifier",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.ID",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": "<id:event_id>"
+            }
+          ],
+          "flavor": "dublincore/episode",
+          "title": "EVENTS.EVENTS.DETAILS.CATALOG.EPISODE"
+        }
+      ]
+    },
+    {
+      "step": "access-update",
+      "status": 200,
+      "body_kind": "empty"
+    },
+    {
+      "step": "access-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "episode_access": {
+          "acl": [
+            {
+              "actions": [],
+              "read": true,
+              "role": "ROLE_USER_HARNESS",
+              "write": false
+            },
+            {
+              "actions": [],
+              "read": true,
+              "role": "ROLE_ADMIN",
+              "write": true
+            }
+          ],
+          "privileges": {
+            "ROLE_ADMIN": {
+              "read": true,
+              "write": true
+            },
+            "ROLE_USER_HARNESS": {
+              "read": true
+            }
+          }
+        },
+        "system_acls": [
+          {
+            "id": "<epoch-ms>",
+            "name": "authenticated"
+          },
+          {
+            "id": "<epoch-ms>",
+            "name": "private"
+          },
+          {
+            "id": "<epoch-ms>",
+            "name": "public"
+          }
+        ]
+      }
+    },
+    {
+      "step": "add-asset",
+      "status": 201,
+      "body_kind": "empty"
+    },
+    {
+      "step": "assets-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "attachments": 1,
+        "catalogs": 1,
+        "media": 2,
+        "publications": 0
+      }
+    },
+    {
+      "step": "event-list-by-id",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "limit": 10,
+        "offset": 0,
+        "results": [
+          {
+            "agent_id": "",
+            "displayable_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "end_date": "",
+            "event_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "has_comments": false,
+            "has_open_comments": false,
+            "has_preview": false,
+            "id": "<id:event_id>",
+            "language": "deu",
+            "language_translation_key": "LANGUAGES.GERMAN",
+            "location": "",
+            "managedAcl": "",
+            "needs_cutting": false,
+            "presenters": [],
+            "publications": [],
+            "source": "ARCHIVE",
+            "start_date": "<timestamp>",
+            "technical_end": "",
+            "technical_presenters": [],
+            "technical_start": "<timestamp>",
+            "title": "Admin event ocharness-event-admin edited",
+            "workflow_state": "SUCCEEDED"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "event-list-status",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "limit": 0,
+        "offset": 0,
+        "results": [
+          {
+            "agent_id": "",
+            "displayable_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "end_date": "",
+            "event_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "has_comments": false,
+            "has_open_comments": false,
+            "has_preview": false,
+            "id": "<id:event_id>",
+            "language": "deu",
+            "language_translation_key": "LANGUAGES.GERMAN",
+            "location": "",
+            "managedAcl": "",
+            "needs_cutting": false,
+            "presenters": [],
+            "publications": [],
+            "source": "ARCHIVE",
+            "start_date": "<timestamp>",
+            "technical_end": "",
+            "technical_presenters": [],
+            "technical_start": "<timestamp>",
+            "title": "Admin event ocharness-event-admin edited",
+            "workflow_state": "SUCCEEDED"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "event-list-source",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "limit": 0,
+        "offset": 0,
+        "results": [
+          {
+            "agent_id": "",
+            "displayable_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "end_date": "",
+            "event_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "has_comments": false,
+            "has_open_comments": false,
+            "has_preview": false,
+            "id": "<id:event_id>",
+            "language": "deu",
+            "language_translation_key": "LANGUAGES.GERMAN",
+            "location": "",
+            "managedAcl": "",
+            "needs_cutting": false,
+            "presenters": [],
+            "publications": [],
+            "source": "ARCHIVE",
+            "start_date": "<timestamp>",
+            "technical_end": "",
+            "technical_presenters": [],
+            "technical_start": "<timestamp>",
+            "title": "Admin event ocharness-event-admin edited",
+            "workflow_state": "SUCCEEDED"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "event-list-series-none",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 0,
+        "limit": 0,
+        "offset": 0,
+        "results": [],
+        "total": 0
+      }
+    },
+    {
+      "step": "event-list-date",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "limit": 0,
+        "offset": 0,
+        "results": [
+          {
+            "agent_id": "",
+            "displayable_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "end_date": "",
+            "event_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "has_comments": false,
+            "has_open_comments": false,
+            "has_preview": false,
+            "id": "<id:event_id>",
+            "language": "deu",
+            "language_translation_key": "LANGUAGES.GERMAN",
+            "location": "",
+            "managedAcl": "",
+            "needs_cutting": false,
+            "presenters": [],
+            "publications": [],
+            "source": "ARCHIVE",
+            "start_date": "<timestamp>",
+            "technical_end": "",
+            "technical_presenters": [],
+            "technical_start": "<timestamp>",
+            "title": "Admin event ocharness-event-admin edited",
+            "workflow_state": "SUCCEEDED"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "event-list-bad-filter",
+      "status": 200
+    },
+    {
+      "step": "events-metadata",
+      "status": 200,
+      "body_kind": "json",
+      "body": {
+        "merged": [
+          "<id:event_id>"
+        ],
+        "metadata": [
+          {
+            "id": "title",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.TITLE",
+            "readOnly": false,
+            "required": true,
+            "type": "text",
+            "value": "Admin event ocharness-event-admin edited"
+          },
+          {
+            "id": "subject",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.SUBJECT",
+            "readOnly": false,
+            "required": false,
+            "type": "text",
+            "value": "harness"
+          },
+          {
+            "id": "description",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.DESCRIPTION",
+            "readOnly": false,
+            "required": false,
+            "type": "text_long",
+            "value": "created by the harness"
+          },
+          {
+            "collection": {
+              "LANGUAGES.ARABIC": "ara",
+              "LANGUAGES.CHINESE": "zho",
+              "LANGUAGES.DANISH": "dan",
+              "LANGUAGES.DUTCH": "nld",
+              "LANGUAGES.ENGLISH": "eng",
+              "LANGUAGES.FINNISH": "fin",
+              "LANGUAGES.FRENCH": "fra",
+              "LANGUAGES.GERMAN": "deu",
+              "LANGUAGES.GERMAN_CH": "gsw",
+              "LANGUAGES.HINDI": "hin",
+              "LANGUAGES.ITALIAN": "ita",
+              "LANGUAGES.JAPANESE": "jpx",
+              "LANGUAGES.NORWEGIAN": "nor",
+              "LANGUAGES.POLISH": "pol",
+              "LANGUAGES.PORTUGESE": "por",
+              "LANGUAGES.ROMANSH": "roh",
+              "LANGUAGES.RUSSIAN": "rus",
+              "LANGUAGES.SLOVENIAN": "slv",
+              "LANGUAGES.SPANISH": "spa",
+              "LANGUAGES.SWEDISH": "swa",
+              "LANGUAGES.TURKISH": "tur",
+              "LANGUAGES.UKRAINIAN": "ukr"
+            },
+            "id": "language",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.LANGUAGE",
+            "readOnly": false,
+            "required": false,
+            "translatable": true,
+            "type": "text",
+            "value": "deu"
+          },
+          {
+            "id": "rightsHolder",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.RIGHTS",
+            "readOnly": false,
+            "required": false,
+            "type": "text",
+            "value": ""
+          },
+          {
+            "collection": {
+              "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}": "ALLRIGHTS",
+              "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}": "CC0",
+              "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}": "CC-BY",
+              "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}": "CC-BY-NC",
+              "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}": "CC-BY-NC-ND",
+              "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}": "CC-BY-NC-SA",
+              "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}": "CC-BY-ND",
+              "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}": "CC-BY-SA"
+            },
+            "id": "license",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.LICENSE",
+            "readOnly": false,
+            "required": false,
+            "translatable": true,
+            "type": "ordered_text",
+            "value": ""
+          },
+          {
+            "id": "isPartOf",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.SERIES",
+            "readOnly": false,
+            "required": false,
+            "translatable": false,
+            "type": "text",
+            "value": ""
+          },
+          {
+            "id": "creator",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.PRESENTERS",
+            "readOnly": false,
+            "required": false,
+            "translatable": false,
+            "type": "mixed_text",
+            "value": []
+          },
+          {
+            "id": "contributor",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.CONTRIBUTORS",
+            "readOnly": false,
+            "required": false,
+            "translatable": false,
+            "type": "mixed_text",
+            "value": []
+          },
+          {
+            "id": "startDate",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.START_DATE",
+            "readOnly": false,
+            "required": false,
+            "type": "date",
+            "value": "<timestamp>"
+          },
+          {
+            "id": "duration",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.DURATION",
+            "readOnly": false,
+            "required": false,
+            "type": "text",
+            "value": "00:00:00"
+          },
+          {
+            "id": "location",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.LOCATION",
+            "readOnly": false,
+            "required": false,
+            "type": "text",
+            "value": ""
+          },
+          {
+            "id": "source",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.SOURCE",
+            "readOnly": false,
+            "required": false,
+            "type": "text",
+            "value": ""
+          },
+          {
+            "id": "created",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.CREATED",
+            "readOnly": true,
+            "required": false,
+            "type": "date",
+            "value": "<timestamp>"
+          },
+          {
+            "id": "publisher",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.PUBLISHER",
+            "readOnly": true,
+            "required": false,
+            "type": "text",
+            "value": ""
+          },
+          {
+            "id": "identifier",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.ID",
+            "readOnly": true,
+            "required": false,
+            "type": "text",
+            "value": "<id:event_id>"
+          }
+        ],
+        "notFound": [],
+        "runningWorkflow": []
+      }
+    },
+    {
+      "step": "workflow-properties",
+      "status": 200,
+      "body_kind": "json",
+      "body": {
+        "<id:event_id>": {
+          "download-source-flavors": "captions/source",
+          "downloadSourceflavorsExist": "true",
+          "workflowDefinitionId": "publish-uploaded-assets"
+        }
+      }
+    },
+    {
+      "step": "catalog-adapters",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "flavor": "dublincore/episode",
+          "title": "EVENTS.EVENTS.DETAILS.CATALOG.EPISODE"
+        }
+      ]
+    },
+    {
+      "step": "delete",
+      "status": 200
+    },
+    {
+      "step": "event-after-delete",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "Cannot find an event with id '<id:event_id>'."
+      ]
+    },
+    {
+      "step": "delete-again",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "<id:event_id>"
+      ]
+    }
+  ]
+}

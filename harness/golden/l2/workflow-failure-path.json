@@ -1,0 +1,471 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "workflow-failure-path",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "event",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "archive_version": 1,
+        "contributor": [],
+        "created": "<timestamp>",
+        "creator": "Administrator",
+        "description": "",
+        "duration": 0,
+        "has_previews": false,
+        "identifier": "<id:event_id>",
+        "is_part_of": "",
+        "language": "",
+        "license": "",
+        "location": "",
+        "presenter": [],
+        "processing_state": "FAILED",
+        "publication_status": [],
+        "rightsholder": "",
+        "series": "",
+        "source": "",
+        "start": "<timestamp>",
+        "status": "EVENTS.EVENTS.STATUS.PROCESSING_FAILURE",
+        "subjects": [],
+        "title": "Failing ocharness-failing"
+      }
+    },
+    {
+      "step": "admin-event",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "agent_id": "",
+        "displayable_status": "EVENTS.EVENTS.STATUS.PROCESSING_FAILURE",
+        "end_date": "<timestamp>",
+        "event_status": "EVENTS.EVENTS.STATUS.PROCESSING_FAILURE",
+        "has_comments": false,
+        "has_open_comments": false,
+        "has_preview": false,
+        "id": "<id:event_id>",
+        "language": "",
+        "language_translation_key": "",
+        "location": "",
+        "managedAcl": "",
+        "needs_cutting": false,
+        "presenters": [],
+        "publications": [],
+        "source": "ARCHIVE",
+        "start_date": "<timestamp>",
+        "technical_end": "<timestamp>",
+        "technical_presenters": [],
+        "technical_start": "<timestamp>",
+        "title": "Failing ocharness-failing",
+        "workflow_state": "FAILED"
+      }
+    },
+    {
+      "step": "admin-list-failed",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "limit": 0,
+        "offset": 0,
+        "results": [
+          {
+            "agent_id": "",
+            "displayable_status": "EVENTS.EVENTS.STATUS.PROCESSING_FAILURE",
+            "end_date": "<timestamp>",
+            "event_status": "EVENTS.EVENTS.STATUS.PROCESSING_FAILURE",
+            "has_comments": false,
+            "has_open_comments": false,
+            "has_preview": false,
+            "id": "<id:event_id>",
+            "language": "",
+            "language_translation_key": "",
+            "location": "",
+            "managedAcl": "",
+            "needs_cutting": false,
+            "presenters": [],
+            "publications": [],
+            "source": "ARCHIVE",
+            "start_date": "<timestamp>",
+            "technical_end": "<timestamp>",
+            "technical_presenters": [],
+            "technical_start": "<timestamp>",
+            "title": "Failing ocharness-failing",
+            "workflow_state": "FAILED"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "workflows",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "results": [
+          {
+            "id": "<epoch-ms>",
+            "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.FAILED",
+            "submitted": "<timestamp>",
+            "submitter": "admin",
+            "submitterEmail": "example@opencast.org",
+            "submitterName": "Administrator",
+            "title": "Fast Testing Workflow"
+          }
+        ]
+      }
+    },
+    {
+      "step": "workflow",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "configuration": {
+          "straightToPublishing": "true",
+          "workflowDefinitionId": "fast"
+        },
+        "creator": "admin",
+        "description": "A minimal workflow that transcodes media into distribution formats,\nthen publishes the resulting distribution files, along with their associated metadata.",
+        "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.FAILED",
+        "submittedAt": "<timestamp>",
+        "title": "Fast Testing Workflow",
+        "wdid": "partial-error",
+        "wiid": "<id:workflow_id>"
+      }
+    },
+    {
+      "step": "operations",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "configuration": [
+            "straightToPublishing"
+          ],
+          "description": "Applying default configuration values",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "defaults"
+        },
+        {
+          "configuration": [
+            "apply-acl"
+          ],
+          "description": "Applying access control entries from series",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "series"
+        },
+        {
+          "configuration": [
+            "accept-no-media",
+            "overwrite"
+          ],
+          "description": "Inspecting audio and video streams",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.FAILED",
+          "title": "inspect"
+        },
+        {
+          "configuration": [
+            "source-tags",
+            "source-flavors"
+          ],
+          "description": "Preserve the current recording state",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "snapshot"
+        },
+        {
+          "configuration": [
+            "preserve-flavors",
+            "delete-external"
+          ],
+          "description": "Cleaning up",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "cleanup"
+        }
+      ]
+    },
+    {
+      "step": "errors",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "description": "Exception message ServiceRegistryException: Error handling operation 'Enrich'",
+          "id": "<epoch-ms>",
+          "severity": "FAILURE",
+          "timestamp": "<timestamp>",
+          "title": "Unhandled exception"
+        }
+      ]
+    },
+    {
+      "step": "error-one",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "description": "Exception message ServiceRegistryException: Error handling operation 'Enrich'",
+        "details": [
+          {
+            "name": "job-operation",
+            "value": "Enrich"
+          },
+          {
+            "name": "job-type",
+            "value": "org.opencastproject.inspection"
+          },
+          {
+            "name": "stack-trace",
+            "value": "org.opencastproject.serviceregistry.api.ServiceRegistryException: Error handling operation 'Enrich'\n\tat org.opencastproject.inspection.ffmpeg.MediaInspectionServiceImpl.process(MediaInspectionServiceImpl.java:169)\n\tat org.opencastproject.job.api.AbstractJobProducer$JobRunner.call(AbstractJobProducer.java:314)\n\tat org.opencastproject.job.api.AbstractJobProducer$JobRunner.call(AbstractJobProducer.java:272)\n\tat java.base/java.util.concurrent.FutureTask.run(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)\n\tat java.base/java.lang.Thread.run(Unknown Source)\nCaused by: org.opencastproject.inspection.api.MediaInspectionException: org.opencastproject.inspection.ffmpeg.api.MediaAnalyzerException: Frame analyzer ffprobe exited with code 1\n\tat org.opencastproject.inspection.ffmpeg.MediaInspector.getFileMetadata(MediaInspector.java:438)\n\tat org.opencastproject.inspection.ffmpeg.MediaInspector.enrichTrack(MediaInspector.java:239)\n\tat org.opencastproject.inspection.ffmpeg.MediaInspector.enrich(MediaInspector.java:199)\n\tat org.opencastproject.inspection.ffmpeg.MediaInspectionServiceImpl.process(MediaInspectionServiceImpl.java:158)\n\t... 6 more\nCaused by: org.opencastproject.inspection.ffmpeg.api.MediaAnalyzerException: Frame analyzer ffprobe exited with code 1\n\tat org.opencastproject.inspection.ffmpeg.FFmpegAnalyzer.analyze(FFmpegAnalyzer.java:124)\n\tat org.opencastproject.inspection.ffmpeg.MediaInspector.getFileMetadata(MediaInspector.java:401)\n\t... 9 more\n"
+          }
+        ],
+        "id": "<id:error_id>",
+        "processing_host": "<base>",
+        "service_type": "org.opencastproject.inspection",
+        "severity": "FAILURE",
+        "technical_details": {
+          "exception": "ServiceRegistryException: Error handling operation 'Enrich'"
+        },
+        "timestamp": "<timestamp>",
+        "title": "Unhandled exception"
+      }
+    },
+    {
+      "step": "api-workflow",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "configuration": {
+          "straightToPublishing": "true",
+          "workflowDefinitionId": "fast"
+        },
+        "creator": "admin",
+        "description": "A minimal workflow that transcodes media into distribution formats,\nthen publishes the resulting distribution files, along with their associated metadata.",
+        "event_identifier": "<id:event_id>",
+        "identifier": "<id:workflow_id>",
+        "operations": [
+          {
+            "completion": "<timestamp>",
+            "configuration": {
+              "straightToPublishing": "true"
+            },
+            "description": "Applying default configuration values",
+            "error_handler_workflow": "",
+            "fail_workflow_on_error": true,
+            "failed_attempts": 0,
+            "host": "<base>",
+            "identifier": "<epoch-ms>",
+            "if": "",
+            "max_attempts": 1,
+            "operation": "defaults",
+            "retry_strategy": "none",
+            "start": "<timestamp>",
+            "state": "succeeded",
+            "time_in_queue": 0
+          },
+          {
+            "completion": "",
+            "configuration": {
+              "apply-acl": "true"
+            },
+            "description": "Applying access control entries from series",
+            "error_handler_workflow": "partial-error",
+            "fail_workflow_on_error": true,
+            "failed_attempts": 0,
+            "host": "<base>",
+            "identifier": "<epoch-ms>",
+            "if": "",
+            "max_attempts": 1,
+            "operation": "series",
+            "retry_strategy": "none",
+            "start": "<timestamp>",
+            "state": "skipped",
+            "time_in_queue": 0
+          },
+          {
+            "completion": "<timestamp>",
+            "configuration": {
+              "accept-no-media": "false",
+              "overwrite": "false"
+            },
+            "description": "Inspecting audio and video streams",
+            "error_handler_workflow": "partial-error",
+            "fail_workflow_on_error": true,
+            "failed_attempts": 1,
+            "host": "<base>",
+            "identifier": "<epoch-ms>",
+            "if": "",
+            "max_attempts": 1,
+            "operation": "inspect",
+            "retry_strategy": "none",
+            "start": "<timestamp>",
+            "state": "failed",
+            "time_in_queue": 0
+          },
+          {
+            "completion": "<timestamp>",
+            "configuration": {
+              "source-flavors": "*/source,dublincore/*,security/*",
+              "source-tags": "archive"
+            },
+            "description": "Preserve the current recording state",
+            "error_handler_workflow": "",
+            "fail_workflow_on_error": false,
+            "failed_attempts": 0,
+            "host": "<base>",
+            "identifier": "<epoch-ms>",
+            "if": "",
+            "max_attempts": 1,
+            "operation": "snapshot",
+            "retry_strategy": "none",
+            "start": "<timestamp>",
+            "state": "succeeded",
+            "time_in_queue": 0
+          },
+          {
+            "completion": "<timestamp>",
+            "configuration": {
+              "delete-external": "true",
+              "preserve-flavors": "security/*"
+            },
+            "description": "Cleaning up",
+            "error_handler_workflow": "",
+            "fail_workflow_on_error": false,
+            "failed_attempts": 0,
+            "host": "<base>",
+            "identifier": "<epoch-ms>",
+            "if": "",
+            "max_attempts": 1,
+            "operation": "cleanup",
+            "retry_strategy": "none",
+            "start": "<timestamp>",
+            "state": "succeeded",
+            "time_in_queue": 0
+          }
+        ],
+        "state": "failed",
+        "title": "Fast Testing Workflow",
+        "workflow_definition_identifier": "partial-error"
+      }
+    },
+    {
+      "step": "action-retry",
+      "status": 400,
+      "headers": {
+        "content-type": "application/octet-stream"
+      },
+      "body_kind": "text",
+      "body": [
+        "Action RETRY not allowed for current workflow state. EventId: <id:event_id>"
+      ]
+    },
+    {
+      "step": "workflows-after-retry",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "results": [
+          {
+            "id": "<epoch-ms>",
+            "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.FAILED",
+            "submitted": "<timestamp>",
+            "submitter": "admin",
+            "submitterEmail": "example@opencast.org",
+            "submitterName": "Administrator",
+            "title": "Fast Testing Workflow"
+          }
+        ]
+      }
+    },
+    {
+      "step": "action-unknown",
+      "status": 400,
+      "headers": {
+        "content-type": "application/octet-stream"
+      },
+      "body_kind": "text",
+      "body": [
+        "Action not supported: NOPE"
+      ]
+    },
+    {
+      "step": "delete-workflow",
+      "status": 400,
+      "headers": {
+        "content-type": "application/octet-stream"
+      },
+      "body_kind": "text",
+      "body": [
+        "Cannot delete current workflow <id:workflow_id> from event <id:event_id>. Only older workflows can be deleted."
+      ]
+    },
+    {
+      "step": "workflows-final",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "results": [
+          {
+            "id": "<epoch-ms>",
+            "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.FAILED",
+            "submitted": "<timestamp>",
+            "submitter": "admin",
+            "submitterEmail": "example@opencast.org",
+            "submitterName": "Administrator",
+            "title": "Fast Testing Workflow"
+          }
+        ]
+      }
+    },
+    {
+      "step": "delete",
+      "status": 204,
+      "body_kind": "empty"
+    }
+  ]
+}

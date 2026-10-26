@@ -1,0 +1,8 @@
+
+  <smil xmlns="http://www.w3.org/ns/SMIL">
+    <body>
+      <par>
+        <video clipBegin="0s" clipEnd="2.5s" />
+      </par>
+    </body>
+  </smil>

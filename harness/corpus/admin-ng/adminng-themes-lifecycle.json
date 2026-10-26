@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "name": "adminng-themes-lifecycle",
+  "description": "Themes: create, list, read, usage, update, delete, and attach to a series.",
+  "level": "L2",
+  "tags": [
+    "admin-ng",
+    "admin-ui",
+    "crud",
+    "themes"
+  ],
+  "vars": {
+    "tname": {
+      "gen": "hex8",
+      "id": true
+    }
+  },
+  "steps": [
+    {
+      "id": "create",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/themes",
+        "form": {
+          "name": "theme-${tname}",
+          "description": "Harness theme",
+          "bumperActive": "false",
+          "trailerActive": "false",
+          "titleSlideActive": "false",
+          "licenseSlideActive": "false",
+          "watermarkActive": "false"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "find-id",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/themes/themes.json",
+        "query": {
+          "filter": "name:theme-${tname}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "capture": {
+        "theme_id": {
+          "json": "results[0].id",
+          "kind": "id",
+          "optional": true
+        }
+      }
+    },
+    {
+      "id": "list",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/themes/themes.json",
+        "query": {
+          "filter": "textFilter:theme-${tname}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/themes/${theme_id}.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "usage",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/themes/${theme_id}/usage.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "update",
+      "request": {
+        "method": "PUT",
+        "path": "/admin-ng/themes/${theme_id}",
+        "form": {
+          "name": "theme-${tname}",
+          "description": "Changed",
+          "bumperActive": "false",
+          "trailerActive": "false",
+          "titleSlideActive": "false",
+          "licenseSlideActive": "false",
+          "watermarkActive": "false"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-after",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/themes/${theme_id}.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "series-create",
+      "request": {
+        "method": "POST",
+        "path": "/api/series",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "[{\"flavor\": \"dublincore/series\", \"fields\": [{\"id\": \"title\", \"value\": \"Themed ${tname}\"}]}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "acl",
+            "value": "[{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "theme",
+            "value": "${theme_id}"
+          }
+        ]
+      },
+      "expect": {
+        "status": 201
+      },
+      "capture": {
+        "series_id": {
+          "json": "identifier",
+          "kind": "id"
+        }
+      }
+    },
+    {
+      "id": "series-theme",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/${series_id}/theme.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "series-theme-put",
+      "request": {
+        "method": "PUT",
+        "path": "/admin-ng/series/${series_id}/theme",
+        "form": {
+          "themeId": "${theme_id}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "series-theme-after",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/${series_id}/theme.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "usage-after",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/themes/${theme_id}/usage.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "series-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/series/${series_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/admin-ng/themes/${theme_id}"
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-after-delete",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/themes/${theme_id}.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ]
+}

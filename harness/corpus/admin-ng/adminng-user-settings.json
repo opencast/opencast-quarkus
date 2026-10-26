@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "name": "adminng-user-settings",
+  "description": "Per-user Admin UI settings: add, list, change, delete.",
+  "level": "L2",
+  "tags": [
+    "admin-ng",
+    "admin-ui",
+    "crud"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "list-initial",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/user-settings/settings.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "add",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/user-settings/setting",
+        "form": {
+          "key": "harness.setting",
+          "value": "one"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "find",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/user-settings/settings.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "capture": {
+        "setting_id": {
+          "json": "results[0].id",
+          "kind": "id"
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "change",
+      "request": {
+        "method": "PUT",
+        "path": "/admin-ng/user-settings/setting/${setting_id}",
+        "form": {
+          "key": "harness.setting",
+          "value": "two"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-after",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/user-settings/settings.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/admin-ng/user-settings/setting/${setting_id}"
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-final",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/user-settings/settings.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    }
+  ]
+}

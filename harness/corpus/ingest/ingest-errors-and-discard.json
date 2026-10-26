@@ -1,0 +1,304 @@
+{
+  "schema": 1,
+  "name": "ingest-errors-and-discard",
+  "description": "Ingest error responses and discarding a media package: invalid requests must keep their status codes and messages.",
+  "level": "L2",
+  "tags": [
+    "ingest",
+    "ingest",
+    "errors"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "create",
+      "request": {
+        "method": "GET",
+        "path": "/ingest/createMediaPackage",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "add-track-no-flavor",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addTrack",
+        "multipart": [
+          {
+            "name": "mediaPackage",
+            "value": "${mp}"
+          },
+          {
+            "name": "BODY",
+            "content_type": "video/mp4",
+            "fixture": "clip",
+            "filename": "x.mp4"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          400,
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "add-track-bad-mp",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addTrack",
+        "multipart": [
+          {
+            "name": "mediaPackage",
+            "value": "not xml"
+          },
+          {
+            "name": "flavor",
+            "value": "presenter/source"
+          },
+          {
+            "name": "BODY",
+            "content_type": "video/mp4",
+            "fixture": "clip",
+            "filename": "x.mp4"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "add-dc-bad",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addDCCatalog",
+        "form": {
+          "mediaPackage": "${mp}",
+          "dublinCore": "<broken"
+        }
+      },
+      "expect": {
+        "status": [
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "add-attachment-no-body",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addAttachment",
+        "form": {
+          "mediaPackage": "${mp}",
+          "flavor": "attachment/x"
+        }
+      },
+      "expect": {
+        "status": [
+          400,
+          500,
+          412,
+          415
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "ingest-unknown-workflow",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/ingest/does-not-exist",
+        "form": {
+          "mediaPackage": "${mp}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          500
+        ]
+      },
+      "description": "The pinned reference accepts an unknown workflow definition id and starts a workflow instance anyway (recorded as is).",
+      "capture": {
+        "wf_unknown": {
+          "xpath": ".",
+          "attr": "id",
+          "kind": "id",
+          "optional": true
+        }
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "ingest-empty",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/ingest",
+        "form": {}
+      },
+      "expect": {
+        "status": [
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "add-mediapackage-no-media",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addMediaPackage",
+        "multipart": [
+          {
+            "name": "title",
+            "value": "x"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "discard",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/discardMediaPackage",
+        "form": {
+          "mediaPackage": "${mp}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "discard-multipart",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/discardMediaPackage",
+        "multipart": [
+          {
+            "name": "mediaPackage",
+            "value": "${mp}"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "discard-bad",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/discardMediaPackage",
+        "form": {
+          "mediaPackage": "garbage"
+        }
+      },
+      "expect": {
+        "status": [
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "schedule-no-dc",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/schedule",
+        "form": {
+          "mediaPackage": "${mp}"
+        }
+      },
+      "expect": {
+        "status": [
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ],
+  "fixtures": {
+    "clip": {
+      "duration": 2,
+      "size": "160x120",
+      "rate": 10,
+      "audio": false,
+      "type": "ffmpeg-testsrc"
+    }
+  }
+}

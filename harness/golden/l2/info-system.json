@@ -1,0 +1,864 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "info-system",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "info-me",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "org": {
+          "adminRole": "ROLE_ADMIN",
+          "anonymousRole": "ROLE_ANONYMOUS",
+          "id": "mh_default_org",
+          "name": "Opencast Project",
+          "properties": {
+            "org.opencastproject.admin.help.documentation.url": "https://docs.opencast.org",
+            "org.opencastproject.admin.help.restdocs.url": "/rest_docs.html",
+            "org.opencastproject.admin.mediamodule.url": "/engage/ui",
+            "org.opencastproject.oaipmh.server.hosturl": ""
+          }
+        },
+        "roles": [
+          "ROLE_USER",
+          "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+          "ROLE_ADMIN",
+          "ROLE_SUDO",
+          "ROLE_USER_ADMIN",
+          "ROLE_ANONYMOUS",
+          "ROLE_OAUTH_USER"
+        ],
+        "user": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "provider": "opencast",
+          "username": "admin"
+        },
+        "userRole": "ROLE_USER_ADMIN"
+      }
+    },
+    {
+      "step": "info-components",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "admin": "<base>",
+        "engage": "<base>",
+        "rest": [
+          {
+            "description": "ACL Manager REST endpoint",
+            "docs": "<base>/acl-manager/docs",
+            "path": "/acl-manager",
+            "type": "org.opencastproject.authorization.xacml.manager",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "AWS S3 Distribution REST Endpoint",
+            "docs": "<base>/distribution/s3/docs",
+            "path": "/distribution/s3",
+            "type": "org.opencastproject.distribution.aws.s3",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - ACL Endpoint",
+            "docs": "<base>/admin-ng/acl/docs",
+            "path": "/admin-ng/acl",
+            "type": "org.opencastproject.adminui.AclEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - Capture agents facade Endpoint",
+            "docs": "<base>/admin-ng/capture-agents/docs",
+            "path": "/admin-ng/capture-agents",
+            "type": "org.opencastproject.adminui.endpoint.UsersEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - Event facade Endpoint",
+            "docs": "<base>/admin-ng/event/docs",
+            "path": "/admin-ng/event",
+            "type": "org.opencastproject.adminui.OsgiEventEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - Groups Endpoint",
+            "docs": "<base>/admin-ng/groups/docs",
+            "path": "/admin-ng/groups",
+            "type": "org.opencastproject.adminui.GroupsEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - Job facade Endpoint",
+            "docs": "<base>/admin-ng/job/docs",
+            "path": "/admin-ng/job",
+            "type": "org.opencastproject.adminui.endpoint.JobEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - Latest Version Endpoint",
+            "docs": "<base>/admin-ng/oc-version/docs",
+            "path": "/admin-ng/oc-version",
+            "type": "org.opencastproject.adminui.endpoint.VersionEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - Playlists Endpoint",
+            "docs": "<base>/admin-ng/playlists/docs",
+            "path": "/admin-ng/playlists",
+            "type": "org.opencastproject.adminui.PlaylistsEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - Resource List Provider Endpoint",
+            "docs": "<base>/admin-ng/resources/docs",
+            "path": "/admin-ng/resources",
+            "type": "org.opencastproject.adminui.ListProvidersEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - SeriesEndpoint Endpoint",
+            "docs": "<base>/admin-ng/series/docs",
+            "path": "/admin-ng/series",
+            "type": "org.opencastproject.adminui.SeriesEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - Server facade Endpoint",
+            "docs": "<base>/admin-ng/server/docs",
+            "path": "/admin-ng/server",
+            "type": "org.opencastproject.adminui.endpoint.ServerEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - Services facade Endpoint",
+            "docs": "<base>/admin-ng/services/docs",
+            "path": "/admin-ng/services",
+            "type": "org.opencastproject.adminui.endpoint.ServicesEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - Statistics Endpoint",
+            "docs": "<base>/admin-ng/statistics/docs",
+            "path": "/admin-ng/statistics",
+            "type": "org.opencastproject.adminui.StatisticsEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - Tasks facade Endpoint",
+            "docs": "<base>/admin-ng/tasks/docs",
+            "path": "/admin-ng/tasks",
+            "type": "org.opencastproject.adminui.endpoint.TasksEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - Themes Endpoint",
+            "docs": "<base>/admin-ng/themes/docs",
+            "path": "/admin-ng/themes",
+            "type": "org.opencastproject.adminui.ThemesEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - Users Settings facade Endpoint",
+            "docs": "<base>/admin-ng/user-settings/docs",
+            "path": "/admin-ng/user-settings",
+            "type": "org.opencastproject.adminui.endpoint.UserSettingsEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Admin UI - Users facade Endpoint",
+            "docs": "<base>/admin-ng/users/docs",
+            "path": "/admin-ng/users",
+            "type": "org.opencastproject.adminui.endpoint.UsersEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Adopter Statistics REST Endpoint",
+            "docs": "<base>/admin-ng/adopter/docs",
+            "path": "/admin-ng/adopter",
+            "type": "org.opencastproject.adopter.registration.AdopterRegistrationRestService",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "AssetManager REST Endpoint",
+            "docs": "<base>/assets/docs",
+            "path": "/assets",
+            "type": "org.opencastproject.assetmanager",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "AssetManager S3 REST Endpoint",
+            "docs": "<base>/assets/aws/s3/docs",
+            "path": "/assets/aws/s3",
+            "type": "org.opencastproject.assetmanager.aws-s3",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Caption REST Endpoint",
+            "docs": "<base>/caption/docs",
+            "path": "/caption",
+            "type": "org.opencastproject.caption",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Capture Agent Admin REST Endpoint",
+            "docs": "<base>/capture-admin/docs",
+            "path": "/capture-admin",
+            "type": "org.opencastproject.capture.admin",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Composer REST Endpoint",
+            "docs": "<base>/composer/ffmpeg/docs",
+            "path": "/composer/ffmpeg",
+            "type": "org.opencastproject.composer",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Configurable Player Endpoint",
+            "docs": "<base>/play/docs",
+            "path": "/play",
+            "type": "org.opencastproject.engage.ui.player.redirect",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Configurable Publication REST Endpoint",
+            "docs": "<base>/publication/api/docs",
+            "path": "/publication/api",
+            "type": "org.opencastproject.publication.configurable",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Cover Image Service REST Endpoint",
+            "docs": "<base>/cover-image/docs",
+            "path": "/cover-image",
+            "type": "org.opencastproject.coverimage",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Download Distribution REST Endpoint",
+            "docs": "<base>/distribution/download/docs",
+            "path": "/distribution/download",
+            "type": "org.opencastproject.distribution.download",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Editor REST Endpoint",
+            "docs": "<base>/editor/docs",
+            "path": "/editor",
+            "type": "org.opencastproject.editor",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Execute REST Endpoint",
+            "docs": "<base>/execute/docs",
+            "path": "/execute",
+            "type": "org.opencastproject.execute",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "External API - Base Endpoint",
+            "docs": "<base>/api/docs",
+            "path": "/api",
+            "type": "org.opencastproject.external",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "External API - Capture Agents Endpoint",
+            "docs": "<base>/api/agents/docs",
+            "path": "/api/agents",
+            "type": "org.opencastproject.external.agents",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "External API - Events Endpoint",
+            "docs": "<base>/api/events/docs",
+            "path": "/api/events",
+            "type": "org.opencastproject.external.events",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "External API - Groups Endpoint",
+            "docs": "<base>/api/groups/docs",
+            "path": "/api/groups",
+            "type": "org.opencastproject.external.groups",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "External API - List Providers Endpoint",
+            "docs": "<base>/api/listproviders/docs",
+            "path": "/api/listproviders",
+            "type": "org.opencastproject.external.listproviders",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "External API - Playlists Endpoint",
+            "docs": "<base>/api/playlists/docs",
+            "path": "/api/playlists",
+            "type": "org.opencastproject.external.playlists",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "External API - Security Endpoint",
+            "docs": "<base>/api/security/docs",
+            "path": "/api/security",
+            "type": "org.opencastproject.external.security",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "External API - Series Endpoint",
+            "docs": "<base>/api/series/docs",
+            "path": "/api/series",
+            "type": "org.opencastproject.external",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "External API - Statistics Endpoint",
+            "docs": "<base>/api/statistics/docs",
+            "path": "/api/statistics",
+            "type": "org.opencastproject.external.statistics",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "External API - Workflow Definitions Endpoint",
+            "docs": "<base>/api/workflow-definitions/docs",
+            "path": "/api/workflow-definitions",
+            "type": "org.opencastproject.external.workflows.definitions",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "External API - Workflow Instances Endpoint",
+            "docs": "<base>/api/workflows/docs",
+            "path": "/api/workflows",
+            "type": "org.opencastproject.external.workflows.instances",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Group Role REST EndPoint",
+            "docs": "<base>/groups/docs",
+            "path": "/groups",
+            "type": "org.opencastproject.userdirectory.endpoint.GroupRoleEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Incident Service REST Endpoint",
+            "docs": "<base>/incidents/docs",
+            "path": "/incidents",
+            "type": "org.opencastproject.incident",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Index Endpoint",
+            "docs": "<base>/index/docs",
+            "path": "/index",
+            "type": "org.opencastproject.elasticsearch.index.endpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Ingest REST Endpoint",
+            "docs": "<base>/ingest/docs",
+            "path": "/ingest",
+            "type": "org.opencastproject.ingest",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Ingest download service Endpoint",
+            "docs": "<base>/ingestdownload/docs",
+            "path": "/ingestdownload",
+            "type": "org.opencastproject.ingestdownload",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "LTI Service",
+            "docs": "<base>/lti-service/docs",
+            "path": "/lti-service",
+            "type": "org.opencastproject.lti.service",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "LTI Service GUI",
+            "docs": "<base>/lti-service-gui/docs",
+            "path": "/lti-service-gui",
+            "type": "org.opencastproject.lti.service.remote",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Media Inspection REST Endpoint",
+            "docs": "<base>/inspection/docs",
+            "path": "/inspection",
+            "type": "org.opencastproject.inspection",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Metrics Endpoint",
+            "docs": "<base>/metrics/docs",
+            "path": "/metrics",
+            "type": "org.opencastproject.metrics",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "No operation service REST endpoint",
+            "docs": "<base>/nop/docs",
+            "path": "/nop",
+            "type": "org.opencastproject.nop",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "OAI-PMH Publication REST Endpoint",
+            "docs": "<base>/publication/oaipmh/docs",
+            "path": "/publication/oaipmh",
+            "type": "org.opencastproject.publication.oaipmh",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "OAI-PMH server REST endpoint",
+            "docs": "<base>/oaipmhinfo/docs",
+            "path": "/oaipmhinfo",
+            "type": "org.opencastproject.oaipmhinfo",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Organization listing REST endpoint",
+            "docs": "<base>/org/docs",
+            "path": "/org",
+            "type": "org.opencastproject.organization",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Playlist REST Endpoint",
+            "docs": "<base>/playlists/docs",
+            "path": "/playlists",
+            "type": "org.opencastproject.playlists",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Redirection REST Endpoints",
+            "docs": "<base>/redirect/docs",
+            "path": "/redirect",
+            "type": "org.opencastproject.redirect",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Role listing REST endpoint",
+            "docs": "<base>/roles/docs",
+            "path": "/roles",
+            "type": "org.opencastproject.userdirectory.roles",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Runtime Information REST Endpoint",
+            "docs": "<base>/info/docs",
+            "path": "/info",
+            "type": "org.opencastproject.info",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Scheduler REST Endpoint",
+            "docs": "<base>/recordings/docs",
+            "path": "/recordings",
+            "type": "org.opencastproject.scheduler",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Search REST Endpoint",
+            "docs": "<base>/search/docs",
+            "path": "/search",
+            "type": "org.opencastproject.search",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Series REST Endpoint",
+            "docs": "<base>/series/docs",
+            "path": "/series",
+            "type": "org.opencastproject.series",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Service Registry REST Endpoint",
+            "docs": "<base>/services/docs",
+            "path": "/services",
+            "type": "org.opencastproject.serviceregistry",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Silence Detection Service REST Endpoint",
+            "docs": "<base>/silencedetection/docs",
+            "path": "/silencedetection",
+            "type": "org.opencastproject.silencedetection",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Smil Service REST Endpoint",
+            "docs": "<base>/smil/docs",
+            "path": "/smil",
+            "type": "org.opencastproject.smil",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Speech to Text Service REST Endpoint",
+            "docs": "<base>/speechtotext/docs",
+            "path": "/speechtotext",
+            "type": "org.opencastproject.speechtotext",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Static File Service REST Endpoint",
+            "docs": "<base>/staticfiles/docs",
+            "path": "/staticfiles",
+            "type": "org.opencastproject.staticfiles",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Statistics REST Endpoint",
+            "docs": "<base>/statistics/docs",
+            "path": "/statistics",
+            "type": "org.opencastproject.statistics",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Streaming Distribution REST Endpoint",
+            "docs": "<base>/distribution/streaming/docs",
+            "path": "/distribution/streaming",
+            "type": "org.opencastproject.distribution.streaming",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Studio REST Endpoint",
+            "docs": "<base>/studio-api/docs",
+            "path": "/studio-api",
+            "type": "org.opencastproject.studio",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "System BundleInfo REST Endpoint",
+            "docs": "<base>/sysinfo/docs",
+            "path": "/sysinfo",
+            "type": "org.opencastproject.kernel.bundleinfo",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Termination State Rest Service",
+            "docs": "<base>/termination/docs",
+            "path": "/termination",
+            "type": "org.opencastproject.terminationstate.impl",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Text Analysis REST Endpoint",
+            "docs": "<base>/analysis/text/docs",
+            "path": "/analysis/text",
+            "type": "org.opencastproject.textanalyzer",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Timeline previews REST Endpoint",
+            "docs": "<base>/timelinepreviews/docs",
+            "path": "/timelinepreviews",
+            "type": "org.opencastproject.timelinepreviews",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Tobira-related APIs",
+            "docs": "<base>/tobira/docs",
+            "path": "/tobira",
+            "type": "org.opencastproject.tobira",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "UI Config REST Endpoint",
+            "docs": "<base>/ui/config/docs",
+            "path": "/ui/config",
+            "type": "org.opencastproject.uiconfig",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Url Signing REST Endpoint",
+            "docs": "<base>/signing/docs",
+            "path": "/signing",
+            "type": "org.opencastproject.security.urlsigning.testing",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "User REST endpoint",
+            "docs": "<base>/user-utils/docs",
+            "path": "/user-utils",
+            "type": "org.opencastproject.userdirectory.endpoint.UserEndpoint",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "User listing REST endpoint",
+            "docs": "<base>/users/docs",
+            "path": "/users",
+            "type": "org.opencastproject.userdirectory.users",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Video Editor Service REST Endpoint",
+            "docs": "<base>/videoeditor/docs",
+            "path": "/videoeditor",
+            "type": "org.opencastproject.videoeditor",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Video Segmentation REST Endpoint",
+            "docs": "<base>/analysis/videosegmenter/docs",
+            "path": "/analysis/videosegmenter",
+            "type": "org.opencastproject.videosegmenter",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "VideoGrid Service REST Endpoint",
+            "docs": "<base>/videogrid/docs",
+            "path": "/videogrid",
+            "type": "org.opencastproject.videogrid",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Waveform Service REST Endpoint",
+            "docs": "<base>/waveform/docs",
+            "path": "/waveform",
+            "type": "org.opencastproject.waveform",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Welcome Resources",
+            "docs": "<base>/docs",
+            "path": "/",
+            "type": "org.opencastproject.welcome",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Workflow REST Endpoint",
+            "docs": "<base>/workflow/docs",
+            "path": "/workflow",
+            "type": "org.opencastproject.workflow",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "Working File Repository REST Endpoint",
+            "docs": "<base>/files/docs",
+            "path": "/files",
+            "type": "org.opencastproject.files",
+            "version": "22.0.0.SNAPSHOT"
+          },
+          {
+            "description": "YouTube Publication REST Endpoint",
+            "docs": "<base>/youtube/docs",
+            "path": "/youtube",
+            "type": "org.opencastproject.publication.youtube",
+            "version": "22.0.0.SNAPSHOT"
+          }
+        ],
+        "ui": []
+      }
+    },
+    {
+      "step": "info-health",
+      "status": 200,
+      "headers": {
+        "content-type": "application/health+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "description": "Opencast node's health status",
+        "releaseId": "22.0.0.SNAPSHOT",
+        "serviceId": "<base>",
+        "status": "pass",
+        "version": "1"
+      }
+    },
+    {
+      "step": "sysinfo-version",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "buildNumber": "6c17574",
+        "consistent": true,
+        "last-modified": 0,
+        "version": "22.0.0.SNAPSHOT"
+      }
+    },
+    {
+      "step": "api-root",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "url": "<base>/api",
+        "version": "v1.12.0"
+      }
+    },
+    {
+      "step": "api-version",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "default": "v1.12.0",
+        "versions": [
+          "v1.0.0",
+          "v1.1.0",
+          "v1.2.0",
+          "v1.3.0",
+          "v1.4.0",
+          "v1.5.0",
+          "v1.6.0",
+          "v1.7.0",
+          "v1.8.0",
+          "v1.9.0",
+          "v1.10.0",
+          "v1.11.0",
+          "v1.12.0"
+        ]
+      }
+    },
+    {
+      "step": "api-version-default",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "default": "v1.12.0"
+      }
+    },
+    {
+      "step": "api-me",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "email": "example@opencast.org",
+        "name": "Administrator",
+        "provider": "opencast",
+        "username": "admin",
+        "userrole": "ROLE_USER_ADMIN"
+      }
+    },
+    {
+      "step": "api-me-roles",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        "ROLE_USER",
+        "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+        "ROLE_ADMIN",
+        "ROLE_SUDO",
+        "ROLE_USER_ADMIN",
+        "ROLE_ANONYMOUS",
+        "ROLE_OAUTH_USER"
+      ]
+    },
+    {
+      "step": "api-org",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "adminRole": "ROLE_ADMIN",
+        "anonymousRole": "ROLE_ANONYMOUS",
+        "id": "mh_default_org",
+        "name": "Opencast Project"
+      }
+    },
+    {
+      "step": "api-org-props",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "org.opencastproject.admin.help.documentation.url": "https://docs.opencast.org",
+        "org.opencastproject.admin.help.restdocs.url": "/rest_docs.html",
+        "org.opencastproject.admin.mediamodule.url": "/engage/ui",
+        "org.opencastproject.oaipmh.server.hosturl": ""
+      }
+    },
+    {
+      "step": "api-org-engageui",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "org.opencastproject.engage.ui.url": "<base>"
+      }
+    },
+    {
+      "step": "admin-ng-version",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": "20.4"
+    },
+    {
+      "step": "tobira-version",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "version": "1.6"
+      }
+    },
+    {
+      "step": "files-baseuri",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "<base>/files"
+      ]
+    },
+    {
+      "step": "api-wrong-version",
+      "status": 406,
+      "body_kind": "empty"
+    },
+    {
+      "step": "api-versioned-accept",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.0.0+json"
+      }
+    },
+    {
+      "step": "api-unknown",
+      "status": 404,
+      "body_kind": "empty"
+    }
+  ]
+}

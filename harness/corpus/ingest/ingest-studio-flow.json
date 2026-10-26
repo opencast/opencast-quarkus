@@ -1,0 +1,516 @@
+{
+  "schema": 1,
+  "name": "ingest-studio-flow",
+  "description": "Exactly the request sequence of Opencast Studio (multipart form fields, url-encoded Dublin Core, ACL attachment, ending in the studio-upload workflow. (Studio's optional SMIL cutting catalog is not sent: with it the pinned reference's studio-upload fails in the cut operation, 'Unable to process SMIL: null'.)",
+  "level": "L2",
+  "tags": [
+    "ingest",
+    "ingest",
+    "studio",
+    "workflow",
+    "browser-source"
+  ],
+  "vars": {
+    "tag": "ocharness-studio"
+  },
+  "steps": [
+    {
+      "id": "create",
+      "request": {
+        "method": "GET",
+        "path": "/ingest/createMediaPackage",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "dc-url-encoded",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addDCCatalog",
+        "multipart": [
+          {
+            "name": "mediaPackage",
+            "value": "${mp}"
+          },
+          {
+            "name": "dublinCore",
+            "value": "%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Cdublincore%20xmlns%3D%22http%3A%2F%2Fwww.opencastproject.org%2Fxsd%2F1.0%2Fdublincore%2F%22%20xmlns%3Adcterms%3D%22http%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%22%20xmlns%3Axsi%3D%22http%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema-instance%22%3E%0A%20%20%20%20%3Cdcterms%3Acreated%20xsi%3Atype%3D%22dcterms%3AW3CDTF%22%3E2026-01-01T10%3A00%3A00Z%3C%2Fdcterms%3Acreated%3E%0A%20%20%20%20%3Cdcterms%3Atitle%3EStudio%20%24%7Btag%7D%3C%2Fdcterms%3Atitle%3E%0A%20%20%20%20%3Cdcterms%3Acreator%3EStudio%20Presenter%3C%2Fdcterms%3Acreator%3E%0A%20%20%20%20%3Cdcterms%3Atemporal%20xsi%3Atype%3D%22dcterms%3APeriod%22%3E%0A%20%20%20%20%20%20start%3D2026-01-01T10%3A00%3A00Z%3B%20end%3D2026-01-01T10%3A00%3A03Z%3B%20scheme%3DW3CDTF%3B%0A%20%20%20%20%3C%2Fdcterms%3Atemporal%3E%0A%20%20%20%20%3Cdcterms%3Aspatial%3EOpencast%20Studio%3C%2Fdcterms%3Aspatial%3E%0A%3C%2Fdublincore%3E%0A"
+          },
+          {
+            "name": "flavor",
+            "value": "dublincore/episode"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          200,
+          400
+        ]
+      },
+      "description": "Studio sends the Dublin Core url-encoded inside the multipart field (encodeURIComponent). The pinned reference answers 400 'Content is not allowed in prolog' (it does not decode): recorded as is, see corpus README.",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "dc",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addDCCatalog",
+        "multipart": [
+          {
+            "name": "mediaPackage",
+            "value": "${mp}"
+          },
+          {
+            "name": "dublinCore",
+            "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n    <dcterms:created xsi:type=\"dcterms:W3CDTF\">2026-01-01T10:00:00Z</dcterms:created>\n    <dcterms:title>Studio ${tag}</dcterms:title>\n    <dcterms:creator>Studio Presenter</dcterms:creator>\n    <dcterms:temporal xsi:type=\"dcterms:Period\">\n      start=2026-01-01T10:00:00Z; end=2026-01-01T10:00:03Z; scheme=W3CDTF;\n    </dcterms:temporal>\n    <dcterms:spatial>Opencast Studio</dcterms:spatial>\n</dublincore>\n"
+          },
+          {
+            "name": "flavor",
+            "value": "dublincore/episode"
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "acl",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addAttachment",
+        "multipart": [
+          {
+            "name": "flavor",
+            "value": "security/xacml+episode"
+          },
+          {
+            "name": "mediaPackage",
+            "value": "${mp}"
+          },
+          {
+            "name": "BODY",
+            "content_type": "text/xml",
+            "file": "../media/acl.xml",
+            "filename": "acl.xml"
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "track-screen",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addTrack",
+        "multipart": [
+          {
+            "name": "flavor",
+            "value": "presentation/source"
+          },
+          {
+            "name": "mediaPackage",
+            "value": "${mp}"
+          },
+          {
+            "name": "BODY",
+            "content_type": "video/webm",
+            "fixture": "screen",
+            "filename": "screen.webm"
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "track-camera",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addTrack",
+        "multipart": [
+          {
+            "name": "flavor",
+            "value": "presenter/source"
+          },
+          {
+            "name": "mediaPackage",
+            "value": "${mp}"
+          },
+          {
+            "name": "BODY",
+            "content_type": "video/webm",
+            "fixture": "camera",
+            "filename": "camera.webm"
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "ingest",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/ingest",
+        "multipart": [
+          {
+            "name": "mediaPackage",
+            "value": "${mp}"
+          },
+          {
+            "name": "workflowDefinitionId",
+            "value": "studio-upload"
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "wf_id": {
+          "xpath": ".",
+          "attr": "id",
+          "kind": "id"
+        },
+        "event_id": {
+          "xpath": "{http://mediapackage.opencastproject.org}mediapackage",
+          "attr": "id",
+          "kind": "id"
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "wait-processed",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "Wait for processing_state SUCCEEDED (404 until the event is indexed).",
+      "poll": {
+        "until": {
+          "json": "processing_state",
+          "equals": "SUCCEEDED"
+        },
+        "fail_if": {
+          "json": "processing_state",
+          "in": [
+            "FAILED",
+            "STOPPED"
+          ]
+        },
+        "timeout_s": 420,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "event",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "query": {
+          "withpublications": "true",
+          "withmetadata": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "media",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}/media",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          202,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wait-deleted",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "poll": {
+        "until": {
+          "status": true,
+          "equals": 404
+        },
+        "timeout_s": 240,
+        "interval_s": 3
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "workflow-operation-ids",
+        "type": "json-epoch",
+        "doc": "Numeric operation instance ids of a workflow (database sequence); string ids are not touched.",
+        "paths": [
+          "operations[*].identifier",
+          "[*].id"
+        ]
+      },
+      {
+        "id": "encoded-media-noise",
+        "type": "json-drop",
+        "doc": "Sizes, checksums and bit rates of encoded media depend on the encoder build and version, not on the contract (ADR-0009: media output is not byte-identical). Durations, frame rate, dimensions and stream presence are kept.",
+        "paths": [
+          "**.size",
+          "**.checksum",
+          "**.bitrate",
+          "**.audio.bitrate",
+          "**.video.bitrate",
+          "**.framecount"
+        ]
+      },
+      {
+        "id": "sort-event-sets",
+        "type": "json-sort",
+        "doc": "Sets in event JSON.",
+        "paths": [
+          "publication_status",
+          "contributor",
+          "presenter",
+          "subjects"
+        ]
+      },
+      {
+        "id": "sort-publication-lists",
+        "type": "json-sort",
+        "doc": "Media, attachments and catalogs of a publication are sets; the reference returns them in the order of random element ids. Sorted by flavor / type and url (generated ids are masked in the sort key).",
+        "paths": [
+          "media",
+          "attachments",
+          "catalogs",
+          "metadata",
+          "**.media",
+          "**.attachments",
+          "**.catalogs",
+          "**.metadata"
+        ],
+        "by": [
+          "flavor",
+          "url",
+          "width",
+          "height"
+        ]
+      },
+      {
+        "id": "sort-searchable-acl",
+        "type": "json-sort",
+        "doc": "The searchable ACL of a series in the search service is a set.",
+        "paths": [
+          "**.searchable_acl.read",
+          "**.searchable_acl.write"
+        ]
+      },
+      {
+        "id": "sort-mediapackage-elements",
+        "type": "json-sort",
+        "doc": "Tracks / attachments / catalogs inside mediapackage JSON of the search service are sets.",
+        "paths": [
+          "**.track",
+          "**.attachment",
+          "**.catalog"
+        ],
+        "by": [
+          "type",
+          "url",
+          "video.resolution"
+        ]
+      },
+      {
+        "id": "sort-media-lists",
+        "type": "json-sort",
+        "doc": "Top-level media lists of the External API (GET /api/events/{id}/media) are sets (random element id order). Other top-level arrays have no flavor / uri and keep their order.",
+        "paths": [
+          "$"
+        ],
+        "by": [
+          "flavor",
+          "uri"
+        ]
+      },
+      {
+        "id": "sort-editor-tracks",
+        "type": "json-sort",
+        "doc": "The editor's track list is a set.",
+        "paths": [
+          "tracks"
+        ],
+        "by": [
+          "flavor.type",
+          "flavor.subtype",
+          "uri"
+        ]
+      },
+      {
+        "id": "sort-acl-entries",
+        "type": "json-sort",
+        "doc": "ACL entries are a set.",
+        "paths": [
+          "acl",
+          "**.acl"
+        ],
+        "by": [
+          "role",
+          "action"
+        ]
+      }
+    ]
+  },
+  "fixtures": {
+    "screen": {
+      "duration": 3,
+      "size": "160x120",
+      "rate": 10,
+      "audio": false,
+      "type": "ffmpeg-testsrc"
+    },
+    "camera": {
+      "duration": 3,
+      "size": "160x120",
+      "rate": 10,
+      "audio": true,
+      "type": "ffmpeg-testsrc"
+    }
+  }
+}

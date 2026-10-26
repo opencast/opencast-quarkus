@@ -1,0 +1,471 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "scheduler-calendar-near",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "register",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "agent-<id:agent> set to idle"
+      ]
+    },
+    {
+      "step": "config",
+      "status": 200
+    },
+    {
+      "step": "legacy-event",
+      "status": 201
+    },
+    {
+      "step": "calendar-json",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "data": {
+            "agentConfig": {
+              "capture.device.names": "default",
+              "event.location": "agent-<id:agent>",
+              "event.title": "Calendar API <id:agent>",
+              "org.opencastproject.workflow.definition": "schedule-and-upload"
+            },
+            "agentId": "agent-<id:agent>",
+            "endDate": "<locale-date>",
+            "eventId": "<id:event_id>",
+            "presenters": [],
+            "recording": {},
+            "startDate": "<locale-date>",
+            "workflowProperties": {}
+          },
+          "episode-dublincore": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n    <dcterms:created><timestamp></dcterms:created>\n    <dcterms:spatial>agent-<id:agent></dcterms:spatial>\n    <dcterms:temporal xsi:type=\"dcterms:Period\">start=<timestamp>; end=<timestamp>; scheme=W3C-DTF;</dcterms:temporal>\n    <dcterms:title>Calendar API <id:agent></dcterms:title>\n</dublincore>\n"
+        },
+        {
+          "data": {
+            "agentConfig": {
+              "capture.device.names": "default",
+              "event.location": "agent-<id:agent>",
+              "event.title": "Calendar legacy <id:agent>",
+              "org.opencastproject.workflow.config.org.opencastproject.workflow.definition": "fast"
+            },
+            "agentId": "agent-<id:agent>",
+            "endDate": "<locale-date>",
+            "eventId": "<id:mp_id>",
+            "presenters": [],
+            "recording": {},
+            "startDate": "<locale-date>",
+            "workflowProperties": {
+              "org.opencastproject.workflow.definition": "fast"
+            }
+          },
+          "episode-dublincore": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\">\n    <dcterms:title>Calendar legacy <id:agent></dcterms:title>\n</dublincore>\n"
+        }
+      ]
+    },
+    {
+      "step": "calendar-json-timestamp",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "data": {
+            "agentConfig": {
+              "capture.device.names": "default",
+              "event.location": "agent-<id:agent>",
+              "event.title": "Calendar API <id:agent>",
+              "org.opencastproject.workflow.definition": "schedule-and-upload"
+            },
+            "agentId": "agent-<id:agent>",
+            "endDate": "<epoch-ms>",
+            "eventId": "<id:event_id>",
+            "presenters": [],
+            "recording": {},
+            "startDate": "<epoch-ms>",
+            "workflowProperties": {}
+          },
+          "episode-dublincore": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n    <dcterms:created><timestamp></dcterms:created>\n    <dcterms:spatial>agent-<id:agent></dcterms:spatial>\n    <dcterms:temporal xsi:type=\"dcterms:Period\">start=<timestamp>; end=<timestamp>; scheme=W3C-DTF;</dcterms:temporal>\n    <dcterms:title>Calendar API <id:agent></dcterms:title>\n</dublincore>\n"
+        },
+        {
+          "data": {
+            "agentConfig": {
+              "capture.device.names": "default",
+              "event.location": "agent-<id:agent>",
+              "event.title": "Calendar legacy <id:agent>",
+              "org.opencastproject.workflow.config.org.opencastproject.workflow.definition": "fast"
+            },
+            "agentId": "agent-<id:agent>",
+            "endDate": "<epoch-ms>",
+            "eventId": "<id:mp_id>",
+            "presenters": [],
+            "recording": {},
+            "startDate": "<epoch-ms>",
+            "workflowProperties": {
+              "org.opencastproject.workflow.definition": "fast"
+            }
+          },
+          "episode-dublincore": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\">\n    <dcterms:title>Calendar legacy <id:agent></dcterms:title>\n</dublincore>\n"
+        }
+      ]
+    },
+    {
+      "step": "calendar-json-cutoff",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "data": {
+            "agentConfig": {
+              "capture.device.names": "default",
+              "event.location": "agent-<id:agent>",
+              "event.title": "Calendar API <id:agent>",
+              "org.opencastproject.workflow.definition": "schedule-and-upload"
+            },
+            "agentId": "agent-<id:agent>",
+            "endDate": "<locale-date>",
+            "eventId": "<id:event_id>",
+            "presenters": [],
+            "recording": {},
+            "startDate": "<locale-date>",
+            "workflowProperties": {}
+          },
+          "episode-dublincore": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n    <dcterms:created><timestamp></dcterms:created>\n    <dcterms:spatial>agent-<id:agent></dcterms:spatial>\n    <dcterms:temporal xsi:type=\"dcterms:Period\">start=<timestamp>; end=<timestamp>; scheme=W3C-DTF;</dcterms:temporal>\n    <dcterms:title>Calendar API <id:agent></dcterms:title>\n</dublincore>\n"
+        }
+      ]
+    },
+    {
+      "step": "calendar-json-all",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "data": {
+            "agentConfig": {
+              "capture.device.names": "default",
+              "event.location": "agent-<id:agent>",
+              "event.title": "Calendar API <id:agent>",
+              "org.opencastproject.workflow.definition": "schedule-and-upload"
+            },
+            "agentId": "agent-<id:agent>",
+            "endDate": "<locale-date>",
+            "eventId": "<id:event_id>",
+            "presenters": [],
+            "recording": {},
+            "startDate": "<locale-date>",
+            "workflowProperties": {}
+          },
+          "episode-dublincore": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n    <dcterms:created><timestamp></dcterms:created>\n    <dcterms:spatial>agent-<id:agent></dcterms:spatial>\n    <dcterms:temporal xsi:type=\"dcterms:Period\">start=<timestamp>; end=<timestamp>; scheme=W3C-DTF;</dcterms:temporal>\n    <dcterms:title>Calendar API <id:agent></dcterms:title>\n</dublincore>\n"
+        },
+        {
+          "data": {
+            "agentConfig": {
+              "capture.device.names": "default",
+              "event.location": "agent-<id:agent>",
+              "event.title": "Calendar legacy <id:agent>",
+              "org.opencastproject.workflow.config.org.opencastproject.workflow.definition": "fast"
+            },
+            "agentId": "agent-<id:agent>",
+            "endDate": "<locale-date>",
+            "eventId": "<id:mp_id>",
+            "presenters": [],
+            "recording": {},
+            "startDate": "<locale-date>",
+            "workflowProperties": {
+              "org.opencastproject.workflow.definition": "fast"
+            }
+          },
+          "episode-dublincore": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\">\n    <dcterms:title>Calendar legacy <id:agent></dcterms:title>\n</dublincore>\n"
+        }
+      ]
+    },
+    {
+      "step": "calendar-ical",
+      "status": 200,
+      "headers": {
+        "content-type": "text/calendar;charset=UTF-8"
+      },
+      "body_kind": "text",
+      "body": [
+        "BEGIN:VCALENDAR",
+        "PRODID:Opencast Calendar File 0.5",
+        "VERSION:2.0",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        "DTSTAMP:<ical-time>",
+        "DTSTART:<timestamp>",
+        "DTEND:<timestamp>",
+        "SUMMARY:Calendar API <id:agent>",
+        "UID:<id:event_id>",
+        "LAST-MODIFIED:<ical-time>",
+        "LOCATION:agent-<id:agent>",
+        "ATTACH;FMTTYPE=application/xml;VALUE=BINARY;ENCODING=BASE64;X-APPLE-FILENAME=episode.xml:<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\\n    <dcterms:created><timestamp></dcterms:created>\\n    <dcterms:spatial>agent-<id:agent></dcterms:spatial>\\n    <dcterms:temporal xsi:type=\"dcterms:Period\">start=<timestamp>; end=<timestamp>; scheme=W3C-DTF;</dcterms:temporal>\\n    <dcterms:title>Calendar API <id:agent></dcterms:title>\\n</dublincore>\\n",
+        "ATTACH;FMTTYPE=application/text;VALUE=BINARY;ENCODING=BASE64;X-APPLE-FILENAME=org.opencastproject.capture.agent.properties:capture.device.names=default\\norg.opencastproject.workflow.definition=schedule-and-upload\\nevent.location=agent-<id:agent>\\nevent.title=Calendar API <id:agent>\\n",
+        "END:VEVENT",
+        "BEGIN:VEVENT",
+        "DTSTAMP:<ical-time>",
+        "DTSTART:<timestamp>",
+        "DTEND:<timestamp>",
+        "SUMMARY:Calendar legacy <id:agent>",
+        "UID:<id:mp_id>",
+        "LAST-MODIFIED:<ical-time>",
+        "LOCATION:agent-<id:agent>",
+        "ATTACH;FMTTYPE=application/xml;VALUE=BINARY;ENCODING=BASE64;X-APPLE-FILENAME=episode.xml:<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\">\\n    <dcterms:title>Calendar legacy <id:agent></dcterms:title>\\n</dublincore>\\n",
+        "ATTACH;FMTTYPE=application/text;VALUE=BINARY;ENCODING=BASE64;X-APPLE-FILENAME=org.opencastproject.capture.agent.properties:capture.device.names=default\\nevent.location=agent-<id:agent>\\norg.opencastproject.workflow.config.org.opencastproject.workflow.definition=fast\\nevent.title=Calendar legacy <id:agent>\\n",
+        "END:VEVENT",
+        "END:VCALENDAR",
+        ""
+      ]
+    },
+    {
+      "step": "calendar-ical-no-agent",
+      "status": 200,
+      "headers": {
+        "content-type": "text/calendar;charset=UTF-8"
+      },
+      "body_kind": "text",
+      "body": [
+        "BEGIN:VCALENDAR",
+        "PRODID:Opencast Calendar File 0.5",
+        "VERSION:2.0",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        "DTSTAMP:<ical-time>",
+        "DTSTART:<timestamp>",
+        "DTEND:<timestamp>",
+        "SUMMARY:Calendar API <id:agent>",
+        "UID:<id:event_id>",
+        "LAST-MODIFIED:<ical-time>",
+        "LOCATION:agent-<id:agent>",
+        "ATTACH;FMTTYPE=application/xml;VALUE=BINARY;ENCODING=BASE64;X-APPLE-FILENAME=episode.xml:<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\\n    <dcterms:created><timestamp></dcterms:created>\\n    <dcterms:spatial>agent-<id:agent></dcterms:spatial>\\n    <dcterms:temporal xsi:type=\"dcterms:Period\">start=<timestamp>; end=<timestamp>; scheme=W3C-DTF;</dcterms:temporal>\\n    <dcterms:title>Calendar API <id:agent></dcterms:title>\\n</dublincore>\\n",
+        "ATTACH;FMTTYPE=application/text;VALUE=BINARY;ENCODING=BASE64;X-APPLE-FILENAME=org.opencastproject.capture.agent.properties:capture.device.names=default\\norg.opencastproject.workflow.definition=schedule-and-upload\\nevent.location=agent-<id:agent>\\nevent.title=Calendar API <id:agent>\\n",
+        "END:VEVENT",
+        "BEGIN:VEVENT",
+        "DTSTAMP:<ical-time>",
+        "DTSTART:<timestamp>",
+        "DTEND:<timestamp>",
+        "SUMMARY:Calendar legacy <id:agent>",
+        "UID:<id:mp_id>",
+        "LAST-MODIFIED:<ical-time>",
+        "LOCATION:agent-<id:agent>",
+        "ATTACH;FMTTYPE=application/xml;VALUE=BINARY;ENCODING=BASE64;X-APPLE-FILENAME=episode.xml:<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\">\\n    <dcterms:title>Calendar legacy <id:agent></dcterms:title>\\n</dublincore>\\n",
+        "ATTACH;FMTTYPE=application/text;VALUE=BINARY;ENCODING=BASE64;X-APPLE-FILENAME=org.opencastproject.capture.agent.properties:capture.device.names=default\\nevent.location=agent-<id:agent>\\norg.opencastproject.workflow.config.org.opencastproject.workflow.definition=fast\\nevent.title=Calendar legacy <id:agent>\\n",
+        "END:VEVENT",
+        "END:VCALENDAR",
+        ""
+      ]
+    },
+    {
+      "step": "calendar-ical-cutoff",
+      "status": 200,
+      "headers": {
+        "content-type": "text/calendar;charset=UTF-8"
+      },
+      "body_kind": "text",
+      "body": [
+        "BEGIN:VCALENDAR",
+        "PRODID:Opencast Calendar File 0.5",
+        "VERSION:2.0",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        "DTSTAMP:<ical-time>",
+        "DTSTART:<timestamp>",
+        "DTEND:<timestamp>",
+        "SUMMARY:Calendar API <id:agent>",
+        "UID:<id:event_id>",
+        "LAST-MODIFIED:<ical-time>",
+        "LOCATION:agent-<id:agent>",
+        "ATTACH;FMTTYPE=application/xml;VALUE=BINARY;ENCODING=BASE64;X-APPLE-FILENAME=episode.xml:<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\\n    <dcterms:created><timestamp></dcterms:created>\\n    <dcterms:spatial>agent-<id:agent></dcterms:spatial>\\n    <dcterms:temporal xsi:type=\"dcterms:Period\">start=<timestamp>; end=<timestamp>; scheme=W3C-DTF;</dcterms:temporal>\\n    <dcterms:title>Calendar API <id:agent></dcterms:title>\\n</dublincore>\\n",
+        "ATTACH;FMTTYPE=application/text;VALUE=BINARY;ENCODING=BASE64;X-APPLE-FILENAME=org.opencastproject.capture.agent.properties:capture.device.names=default\\norg.opencastproject.workflow.definition=schedule-and-upload\\nevent.location=agent-<id:agent>\\nevent.title=Calendar API <id:agent>\\n",
+        "END:VEVENT",
+        "BEGIN:VEVENT",
+        "DTSTAMP:<ical-time>",
+        "DTSTART:<timestamp>",
+        "DTEND:<timestamp>",
+        "SUMMARY:Calendar legacy <id:agent>",
+        "UID:<id:mp_id>",
+        "LAST-MODIFIED:<ical-time>",
+        "LOCATION:agent-<id:agent>",
+        "ATTACH;FMTTYPE=application/xml;VALUE=BINARY;ENCODING=BASE64;X-APPLE-FILENAME=episode.xml:<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\">\\n    <dcterms:title>Calendar legacy <id:agent></dcterms:title>\\n</dublincore>\\n",
+        "ATTACH;FMTTYPE=application/text;VALUE=BINARY;ENCODING=BASE64;X-APPLE-FILENAME=org.opencastproject.capture.agent.properties:capture.device.names=default\\nevent.location=agent-<id:agent>\\norg.opencastproject.workflow.config.org.opencastproject.workflow.definition=fast\\nevent.title=Calendar legacy <id:agent>\\n",
+        "END:VEVENT",
+        "END:VCALENDAR",
+        ""
+      ]
+    },
+    {
+      "step": "upcoming-recording",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n1:mediapackage xmlns:n0=\"\" xmlns:n1=\"http://mediapackage.opencastproject.org\" id=\"<id:event_id>\" start=\"<timestamp>\">",
+        "<n1:title>Calendar API <id:agent></n1:title>",
+        "<n1:media>",
+        "</n1:media>",
+        "<n1:metadata>",
+        "<n1:catalog id=\"<uuid:1>\" type=\"dublincore/episode\">",
+        "<n1:mimetype>text/xml</n1:mimetype>",
+        "<n1:tags>",
+        "<n1:tag>archive</n1:tag>",
+        "</n1:tags>",
+        "<n1:url><base>/assets/assets/<id:event_id>/<uuid:1>/0/dublincore.xml</n1:url>",
+        "<n1:checksum type=\"md5\"><hex32></n1:checksum>",
+        "</n1:catalog>",
+        "</n1:metadata>",
+        "<n1:attachments>",
+        "<n1:attachment id=\"security-policy-episode\" type=\"security/xacml+episode\">",
+        "<n1:mimetype>text/xml</n1:mimetype>",
+        "<n1:tags>",
+        "<n1:tag>archive</n1:tag>",
+        "</n1:tags>",
+        "<n1:url><base>/assets/assets/<id:event_id>/security-policy-episode/0/xacml.xml</n1:url>",
+        "<n1:checksum type=\"md5\"><hex32></n1:checksum>",
+        "</n1:attachment>",
+        "</n1:attachments>",
+        "<n1:publications>",
+        "</n1:publications>",
+        "</n1:mediapackage>"
+      ]
+    },
+    {
+      "step": "upcoming-capture",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "{\"http:\\/\\/purl.org\\/dc\\/terms\\/\":{\"created\":[{\"value\":\"<timestamp>\"}],\"spatial\":[{\"value\":\"agent-<id:agent>\"}],\"title\":[{\"value\":\"Calendar API <id:agent>\"}],\"temporal\":[{\"type\":\"dcterms:Period\",\"value\":\"start=<timestamp>; end=<timestamp>; scheme=W3C-DTF;\"}]}}"
+      ]
+    },
+    {
+      "step": "last-modified",
+      "status": 200
+    },
+    {
+      "step": "recordings-list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/xml"
+      },
+      "body_kind": "text",
+      "body": [
+        "{\"totalCount\":\"1\",\"events\":[{\"metadata\":{\"catalog\":{\"checksum\":{\"$\":\"<hex32>\",\"type\":\"md5\"},\"mimetype\":\"text\\/xml\",\"id\":\"<uuid:2>\",\"type\":\"dublincore\\/episode\",\"url\":\"http:\\/\\/<host>\\/assets\\/assets\\/<id:mp_id>\\/<uuid:2>\\/0\\/dublincore.xml\",\"tags\":{\"tag\":\"archive\"}}},\"attachments\":\"\",\"start\":\"<timestamp>\",\"id\":\"<id:mp_id>\",\"media\":\"\",\"publications\":\"\"}]}"
+      ]
+    },
+    {
+      "step": "event-api",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "archive_version": 0,
+        "contributor": [],
+        "created": "<timestamp>",
+        "creator": "Administrator",
+        "description": "",
+        "duration": 3600000,
+        "has_previews": false,
+        "identifier": "<id:event_id>",
+        "is_part_of": "",
+        "language": "",
+        "license": "",
+        "location": "agent-<id:agent>",
+        "presenter": [],
+        "processing_state": "",
+        "publication_status": [],
+        "rightsholder": "",
+        "scheduling": {
+          "agent_id": "agent-<id:agent>",
+          "end": "<timestamp>",
+          "inputs": [
+            "default"
+          ],
+          "start": "<timestamp>"
+        },
+        "series": "",
+        "source": "",
+        "start": "<timestamp>",
+        "status": "EVENTS.EVENTS.STATUS.SCHEDULED",
+        "subjects": [],
+        "title": "Calendar API <id:agent>"
+      }
+    },
+    {
+      "step": "event-legacy",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "archive_version": 0,
+        "contributor": [],
+        "created": "<timestamp>",
+        "creator": "Administrator",
+        "description": "",
+        "has_previews": false,
+        "identifier": "<id:mp_id>",
+        "is_part_of": "",
+        "language": "",
+        "license": "",
+        "location": "",
+        "presenter": [],
+        "processing_state": "",
+        "publication_status": [],
+        "rightsholder": "",
+        "scheduling": {
+          "agent_id": "agent-<id:agent>",
+          "end": "<timestamp>",
+          "inputs": [
+            "default"
+          ],
+          "start": "<timestamp>"
+        },
+        "series": "",
+        "source": "",
+        "start": "<timestamp>",
+        "status": "EVENTS.EVENTS.STATUS.SCHEDULED",
+        "subjects": [],
+        "title": "Calendar legacy <id:agent>"
+      }
+    },
+    {
+      "step": "delete-api",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "delete-legacy",
+      "status": 200,
+      "body_kind": "empty"
+    },
+    {
+      "step": "agent-delete",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "agent-<id:agent> removed"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "scheduler-legacy-recordings",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "register",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "agent-<id:agent> set to idle"
+      ]
+    },
+    {
+      "step": "create",
+      "status": 201,
+      "headers": {
+        "location": "<base>/recordings/<id:mp_id>/mediapackage.xml"
+      }
+    },
+    {
+      "step": "create-conflict",
+      "status": 409,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "error": {
+          "code": "ConflictsFound",
+          "message": "Mediapackage with id '<id:mp_id>' already exists!"
+        }
+      }
+    },
+    {
+      "step": "create-bad-times",
+      "status": 400,
+      "headers": {
+        "content-type": "application/octet-stream"
+      },
+      "body_kind": "text",
+      "body": [
+        "Cannot add event without proper start and end time"
+      ]
+    },
+    {
+      "step": "create-no-agent",
+      "status": 400,
+      "headers": {
+        "content-type": "application/octet-stream"
+      },
+      "body_kind": "text",
+      "body": [
+        "Cannot add event without agent identifier"
+      ]
+    },
+    {
+      "step": "technical",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "agentConfig": {
+          "capture.device.names": "default",
+          "event.location": "agent-<id:agent>",
+          "event.title": "Legacy scheduled <id:mp_id>",
+          "org.opencastproject.workflow.config.flagForCutting": "false",
+          "org.opencastproject.workflow.config.org.opencastproject.workflow.definition": "schedule-and-upload"
+        },
+        "end": "<timestamp>",
+        "id": "<id:mp_id>",
+        "location": "agent-<id:agent>",
+        "presenters": [
+          "admin"
+        ],
+        "start": "<timestamp>",
+        "state": "",
+        "wfProperties": {
+          "flagForCutting": "false",
+          "org.opencastproject.workflow.definition": "schedule-and-upload"
+        }
+      }
+    },
+    {
+      "step": "dc",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:dublincore xmlns:n0=\"http://www.opencastproject.org/xsd/1.0/dublincore/\">",
+        "<n1:creator xmlns:n1=\"http://purl.org/dc/terms/\">Harness</n1:creator>",
+        "<n1:title xmlns:n1=\"http://purl.org/dc/terms/\">Legacy scheduled <id:mp_id></n1:title>",
+        "</n0:dublincore>"
+      ]
+    },
+    {
+      "step": "agent-properties",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "capture.device.names=default",
+        "org.opencastproject.workflow.config.flagForCutting=false",
+        "event.location=agent-<id:agent>",
+        "org.opencastproject.workflow.config.org.opencastproject.workflow.definition=schedule-and-upload",
+        "event.title=Legacy scheduled <id:mp_id>",
+        ""
+      ]
+    },
+    {
+      "step": "workflow-properties",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "org.opencastproject.workflow.definition=schedule-and-upload",
+        "flagForCutting=false",
+        ""
+      ]
+    },
+    {
+      "step": "last-modified",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      }
+    },
+    {
+      "step": "update",
+      "status": 200,
+      "body_kind": "empty"
+    },
+    {
+      "step": "technical-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "agentConfig": {
+          "capture.device.names": "default,extra",
+          "event.location": "agent-<id:agent>",
+          "event.title": "Legacy scheduled <id:mp_id>",
+          "org.opencastproject.workflow.config.flagForCutting": "false",
+          "org.opencastproject.workflow.config.org.opencastproject.workflow.definition": "schedule-and-upload"
+        },
+        "end": "<timestamp>",
+        "id": "<id:mp_id>",
+        "location": "agent-<id:agent>",
+        "presenters": [
+          "admin"
+        ],
+        "start": "<timestamp>",
+        "state": "",
+        "wfProperties": {
+          "flagForCutting": "false",
+          "org.opencastproject.workflow.definition": "schedule-and-upload"
+        }
+      }
+    },
+    {
+      "step": "calendar",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "recordings-list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/xml"
+      },
+      "body_kind": "text",
+      "body": [
+        "{\"totalCount\":\"0\",\"events\":[]}"
+      ]
+    },
+    {
+      "step": "create-multiple",
+      "status": 201
+    },
+    {
+      "step": "recordings-after-multiple",
+      "status": 200
+    },
+    {
+      "step": "capture-start",
+      "status": 201
+    },
+    {
+      "step": "capture-current",
+      "status": 200
+    },
+    {
+      "step": "capture-prolong",
+      "status": 200
+    },
+    {
+      "step": "capture-stop",
+      "status": 200
+    },
+    {
+      "step": "delete-capture-now",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "remove-old",
+      "status": 200,
+      "body_kind": "empty"
+    },
+    {
+      "step": "delete",
+      "status": 200,
+      "body_kind": "empty"
+    },
+    {
+      "step": "agent-delete",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "agent-<id:agent> removed"
+      ]
+    }
+  ]
+}

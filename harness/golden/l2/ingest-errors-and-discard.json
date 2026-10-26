@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "ingest-errors-and-discard",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "create",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n1:mediapackage xmlns:n0=\"\" xmlns:n1=\"http://mediapackage.opencastproject.org\" id=\"<uuid:1>\" start=\"<timestamp>\">",
+        "<n1:media>",
+        "</n1:media>",
+        "<n1:metadata>",
+        "</n1:metadata>",
+        "<n1:attachments>",
+        "</n1:attachments>",
+        "<n1:publications>",
+        "</n1:publications>",
+        "</n1:mediapackage>"
+      ]
+    },
+    {
+      "step": "add-track-no-flavor",
+      "status": 400,
+      "body_kind": "empty"
+    },
+    {
+      "step": "add-track-bad-mp",
+      "status": 400,
+      "body_kind": "empty"
+    },
+    {
+      "step": "add-dc-bad",
+      "status": 400,
+      "body_kind": "text",
+      "body": [
+        "XML document structures must start and end within the same entity."
+      ]
+    },
+    {
+      "step": "add-attachment-no-body",
+      "status": 500,
+      "body_kind": "empty"
+    },
+    {
+      "step": "ingest-unknown-workflow",
+      "status": 200,
+      "body_kind": "xml",
+      "body": [
+        "<n1:workflow xmlns:n0=\"\" xmlns:n1=\"http://workflow.opencastproject.org\" id=\"<id:wf_unknown>\" state=\"INSTANTIATED\">",
+        "<n1:template>schedule-and-upload</n1:template>",
+        "<n1:title>Process upon upload and schedule</n1:title>",
+        "<n1:description>The default workflow for processing media.",
+        "",
+        "If straight to publishing is checked, then the uploaded media will be published without cutting.</n1:description>",
+        "<n2:creator-id xmlns:n2=\"http://org.opencastproject.security\">admin</n2:creator-id>",
+        "<n2:organization-id xmlns:n2=\"http://org.opencastproject.security\">mh_default_org</n2:organization-id>",
+        "<n1:dateCreated><timestamp></n1:dateCreated>",
+        "<n3:mediapackage xmlns:n3=\"http://mediapackage.opencastproject.org\" id=\"<uuid:1>\" start=\"<timestamp>\">",
+        "<n3:media>",
+        "</n3:media>",
+        "<n3:metadata>",
+        "</n3:metadata>",
+        "<n3:attachments>",
+        "</n3:attachments>",
+        "<n3:publications>",
+        "</n3:publications>",
+        "</n3:mediapackage>",
+        "<n1:operations>",
+        "<n1:operation description=\"Applying default configuration values\" fail-on-error=\"true\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"defaults\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"straightToPublishing\">true</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Finalize upload and ingest\" fail-on-error=\"true\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"include\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"workflow-id\">partial-ingest</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Archive raw recording after ingest\" fail-on-error=\"true\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"snapshot\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"source-tags\">archive</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Prepare preview versions of the recording\" fail-on-error=\"true\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"include\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"workflow-id\">partial-preview</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Archive preview information\" fail-on-error=\"true\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"snapshot\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"source-tags\">archive</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Mark the recording for cutting\" fail-on-error=\"true\" failed-attempts=\"0\" if=\"NOT ${straightToPublishing}\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"comment\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"reason\">EVENTS.EVENTS.DETAILS.COMMENTS.REASONS.CUTTING</n1:configuration>",
+        "<n1:configuration key=\"action\">create</n1:configuration>",
+        "<n1:configuration key=\"description\">Recording has not been cut yet.</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Publish the recording\" fail-on-error=\"true\" failed-attempts=\"0\" if=\"${straightToPublishing}\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"include\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"workflow-id\">partial-publish</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Archive publishing information\" fail-on-error=\"true\" failed-attempts=\"0\" if=\"${straightToPublishing}\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"snapshot\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"source-tags\">archive</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "<n1:operation description=\"Remove temporary processing artifacts\" fail-on-error=\"false\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"cleanup\">",
+        "<n1:configurations>",
+        "<n1:configuration key=\"delete-external\">true</n1:configuration>",
+        "<n1:configuration key=\"preserve-flavors\">security/*</n1:configuration>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "</n1:operations>",
+        "<n1:configurations>",
+        "<n1:configuration key=\"workflowDefinitionId\">does-not-exist</n1:configuration>",
+        "<n1:configuration key=\"ingest_start_date\"><timestamp></n1:configuration>",
+        "</n1:configurations>",
+        "<n1:mediaPackageId><uuid:1></n1:mediaPackageId>",
+        "</n1:workflow>"
+      ]
+    },
+    {
+      "step": "ingest-empty",
+      "status": 400,
+      "body_kind": "empty"
+    },
+    {
+      "step": "add-mediapackage-no-media",
+      "status": 400,
+      "body_kind": "text",
+      "body": [
+        "Rejected ingest without actual media."
+      ]
+    },
+    {
+      "step": "discard",
+      "status": 200,
+      "body_kind": "empty"
+    },
+    {
+      "step": "discard-multipart",
+      "status": 200,
+      "body_kind": "empty"
+    },
+    {
+      "step": "discard-bad",
+      "status": 500,
+      "body_kind": "empty"
+    },
+    {
+      "step": "schedule-no-dc",
+      "status": 400,
+      "body_kind": "empty"
+    }
+  ]
+}

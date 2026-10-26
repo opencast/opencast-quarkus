@@ -1,0 +1,386 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "static-ui-entry-pages",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "login",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html"
+      },
+      "body_kind": "text",
+      "body": [
+        "<!DOCTYPE html>",
+        "<html lang=en>",
+        "  <head>",
+        "    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/>",
+        "    <meta name=viewport content=\"width=device-width, initial-scale=1\">",
+        "    <link rel=\"shortcut icon\" href=\"../img/favicon.ico\"/>",
+        "    <title>Opencast</title>",
+        "    <link href=\"styles/login.css\" rel=\"stylesheet\" type=\"text/css\"/>",
+        "",
+        "    <script type=application/javascript src=scripts/login.js></script>",
+        "  </head>",
+        "",
+        "  <body id=login>",
+        "    <section class=\"login-container\">",
+        "      <div class=\"login-form\">",
+        "        <div class=\"form-container\">",
+        "          <form name=\"runtimeLogin\" action=\"/j_spring_security_check\" method=\"POST\">",
+        "            <div class=\"row\">",
+        "              <p>",
+        "              <span>Welcome to Opencast</span><br/>",
+        "              </p>",
+        "            </div>",
+        "            <div id=error-container>",
+        "              Incorrect username and / or password",
+        "            </div>",
+        "            <div class=\"row\">",
+        "              <input name=\"j_username\" type=\"text\" id=\"username\"",
+        "                     placeholder=Username class=\"login-input\" autofocus>",
+        "            </div>",
+        "            <div class=\"row\">",
+        "              <input name=\"j_password\" type=\"password\" id=\"password\"",
+        "                     placeholder=Password class=\"login-input\">",
+        "            </div>",
+        "            <div class=\"row remember-me\">",
+        "              <input type=\"checkbox\" id=\"remember\" name=\"remember-me\" checked/>",
+        "              <label for=\"remember\">Remember me</label>",
+        "            </div>",
+        "            <div class=\"row\">",
+        "              <button class=\"submit\">Login</button>",
+        "            </div>",
+        "          </form>",
+        "        </div>",
+        "      </div>",
+        "    </section>",
+        "  </body>",
+        "</html>",
+        ""
+      ]
+    },
+    {
+      "step": "admin-ui",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html"
+      },
+      "body_kind": "text",
+      "body": [
+        "<!DOCTYPE html>",
+        "<html lang=\"en\">",
+        "  <head>",
+        "    <meta name=\"git-commit\" content=\"<git-sha>\">",
+        "    <meta name=\"build-date\" content=\"<timestamp>\">",
+        "    <meta charset=\"utf-8\" />",
+        "    <link rel=\"icon\" href=\"/admin-ui/favicon.ico\" />",
+        "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />",
+        "    <meta name=\"theme-color\" content=\"#000000\" />",
+        "    <meta name=\"name\" content=\"Opencast\" />",
+        "    <meta name=\"description\" content=\"A modern admin user interface for Opencast\" />",
+        "    <link rel=\"apple-touch-icon\" href=\"/admin-ui/logo-192x192.png\" />",
+        "    <link rel=\"manifest\" href=\"/admin-ui/manifest.json\" />",
+        "    <title>Opencast</title>",
+        "    <script type=\"module\" crossorigin src=\"/admin-ui/assets/index-B2754hsT.js\"></script>",
+        "    <link rel=\"stylesheet\" crossorigin href=\"/admin-ui/assets/index-BtbMH76T.css\">",
+        "  </head>",
+        "  <body>",
+        "    <noscript>You need to enable JavaScript to run this app.</noscript>",
+        "    <div id=\"root\"></div>",
+        "  </body>",
+        "</html>",
+        ""
+      ]
+    },
+    {
+      "step": "engage-ui",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html"
+      },
+      "body_kind": "text",
+      "body": [
+        "<!DOCTYPE html>",
+        "<html lang=\"en\">",
+        "    <head>",
+        "        <!-- styles -->",
+        "        <link rel=\"stylesheet\" type=\"text/css\" href=\"css/bootstrap.min.css\">",
+        "        <link rel=\"stylesheet\" type=\"text/css\" href=\"css/bootstrap-accessibility.css\">",
+        "        <link rel=\"stylesheet\" type=\"text/css\" href=\"css/engage-ui.css\">",
+        "        <link rel=\"stylesheet\" type=\"text/css\" href=\"js/lib/alertify/alertify.css\">",
+        "        <link rel=\"stylesheet\" type=\"text/css\" href=\"js/lib/alertify/alertify-bootstrap-3.css\">",
+        "        <link rel=\"stylesheet\" type=\"text/css\" href=\"css/dropdowns-enhancement.css\">",
+        "        <!-- requirejs -->",
+        "        <script src=\"js/lib/require.js\"></script>",
+        "        <script>",
+        "          requirejs(['js/common.js'], function (common) {",
+        "              requirejs(['app/engage-ui']);",
+        "          });",
+        "        </script>",
+        "        <!-- meta -->",
+        "        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+        "        <meta charset=\"utf-8\">",
+        "        <meta name=\"description\" content=\"Opencast Media Module\">",
+        "        <meta name=\"author\" content=\"Opencast\">",
+        "",
+        "        <title>Media Module</title>",
+        "    </head>",
+        "    <body>",
+        "      <!-- Insert here -->",
+        "    </body>",
+        "</html>",
+        ""
+      ]
+    },
+    {
+      "step": "engage-watch",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html"
+      },
+      "body_kind": "text",
+      "body": [
+        "<!DOCTYPE html>",
+        "<html lang=\"en\">",
+        "    <head>",
+        "        <!-- scripts -->",
+        "        <script type=\"text/javascript\" src=\"js/lib/jquery.js\"></script>",
+        "        <script type=\"text/javascript\" src=\"js/redirect.js\"></script>",
+        "        <meta name=\"author\" content=\"Opencast\">",
+        "        <title>Forwarding to Opencast Player</title>",
+        "    </head>",
+        "    <body>",
+        "        <div id=error style=\"display: none;\">",
+        "            Forwarding to selected player failed.",
+        "        </div>",
+        "        <div id=redirect>",
+        "            This page is deprecated and may be removed at any time in the future.",
+        "            If you landed on this page, please notify the institution responsible for this site",
+        "            or, if possible, update the source link.",
+        "            <p>",
+        "            The media you are looking for can probably be found at: <a id=link> </a>",
+        "        </div>",
+        "    </body>",
+        "</html>",
+        ""
+      ]
+    },
+    {
+      "step": "paella8",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html"
+      },
+      "body_kind": "text",
+      "body": [
+        "<!doctype html>",
+        "<html lang=\"en\">",
+        "    <head>",
+        "        <meta charset=\"UTF-8\" />",
+        "        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />",
+        "        <title>Search Results - Videos</title>",
+        "",
+        "      <script type=\"module\" crossorigin src=\"/paella8/ui/assets/index-DVONRX6y.js\"></script>",
+        "      <link rel=\"modulepreload\" crossorigin href=\"/paella8/ui/assets/modulepreload-polyfill-P2Xu9kJm.js\">",
+        "      <link rel=\"stylesheet\" crossorigin href=\"/paella8/ui/assets/index-C5oJIAuV.css\">",
+        "    </head>",
+        "",
+        "    <body class=\"bg-gray-100 text-gray-800 font-sans\">",
+        "        <!-- Header -->",
+        "        <!-- <header class=\"bg-white shadow-md z-10\">",
+        "        <div class=\"max-w-7xl mx-auto px-4 py-4 flex justify-between items-center\">",
+        "            <h1 class=\"text-2xl font-bold text-blue-600\" id=\"series-title\">Video Results</h1>",
+        "            <! -- <span id=\"total-videos\" class=\"text-gray-500 text-base\"></span> -- >",
+        "        </div>",
+        "    </header> -->",
+        "",
+        "        <!-- Loading Skeleton -->",
+        "        <div id=\"loading\" class=\"max-w-6xl mx-auto px-4 py-10 flex flex-col gap-6\">",
+        "            <div id=\"loading-skeletons\" class=\"flex flex-col gap-6\"></div>",
+        "        </div>",
+        "",
+        "        <!-- Results -->",
+        "        <main id=\"results\" class=\"max-w-6xl mx-auto px-4 py-8 space-y-6\">",
+        "            <!-- Dynamically loaded results -->",
+        "        </main>",
+        "",
+        "        <!-- Pagination -->",
+        "        <div",
+        "            class=\"max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-2\"",
+        "            id=\"pagination-container\"",
+        "        >",
+        "            <div class=\"flex justify-center space-x-2\" id=\"pagination\"></div>",
+        "            <div id=\"pagination-info\" class=\"text-gray-500 text-sm text-center md:text-right\"></div>",
+        "        </div>",
+        "",
+        "        <!-- Footer -->",
+        "        <!-- <footer class=\"bg-white mt-12 border-t py-6 text-center text-gray-500\">",
+        "        &copy; 2025 Universitat Politècnica de València. All rights reserved.",
+        "    </footer> -->",
+        "    </body>",
+        "</html>",
+        ""
+      ]
+    },
+    {
+      "step": "editor",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html"
+      },
+      "body_kind": "text",
+      "body": [
+        "<!DOCTYPE html>",
+        "<html lang=\"en\">",
+        "  <head>",
+        "    <meta name=\"git-commit\" content=\"<git-sha>\">",
+        "    <meta name=\"build-date\" content=\"<timestamp>\">",
+        "    <meta charset=\"utf-8\" />",
+        "    <link rel=\"icon\" href=\"/editor-ui/favicon.ico\" />",
+        "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />",
+        "    <meta name=\"theme-color\" content=\"#000000\" />",
+        "    <meta name=\"description\"",
+        "          content=\"Opencast's video editor\" />",
+        "    <!--",
+        "      manifest.json provides metadata used when your web app is installed on a",
+        "      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/",
+        "    -->",
+        "    <link rel=\"manifest\" href=\"/editor-ui/manifest.json\" />",
+        "    <title>Opencast Editor</title>",
+        "    <style>",
+        "      /* These styles are only used for the initial loading indicator */",
+        "      @keyframes loading-rotation {",
+        "        0% { transform: rotate(0); }",
+        "        100% { transform: rotate(360deg); }",
+        "      }",
+        "      html, body {",
+        "          margin: 0;",
+        "          padding: 0;",
+        "          height: 100%;",
+        "          min-height: 100%;",
+        "      }",
+        "      .loading-indicator {",
+        "        width: 100vw;",
+        "        height: 100vh;",
+        "        justify-content: center;",
+        "        align-items: center;",
+        "        display: flex;",
+        "      }",
+        "      .loading-indicator > svg {",
+        "        max-width: 120px;",
+        "        max-height: 120px;",
+        "        width: 30vw;",
+        "        height: 30vh;",
+        "        animation: 2s linear infinite none loading-rotation;",
+        "      }",
+        "      .loading-indicator > svg > circle {",
+        "        fill: none;",
+        "        stroke: black;",
+        "        stroke-width: 10;",
+        "        stroke-dasharray: 167; /* 2/3 of circumference */",
+        "        stroke-linecap: round;",
+        "      }",
+        "    </style>",
+        "    <script type=\"module\" crossorigin src=\"/editor-ui/assets/index-Lo_62z8o.js\"></script>",
+        "    <link rel=\"stylesheet\" crossorigin href=\"/editor-ui/assets/index-yzkcYi53.css\">",
+        "  </head>",
+        "  <body>",
+        "    <noscript>You need to enable JavaScript to run this app.</noscript>",
+        "    <div id=\"root\">",
+        "      <!-- Loading indicator, shown until React starts rendering -->",
+        "      <div class=\"loading-indicator\">",
+        "        <svg viewbox=\"0 0 100 100\">",
+        "          <circle cx=\"50\" cy=\"50\" r=\"40\" />",
+        "        </svg>",
+        "      </div>",
+        "    </div>",
+        "  </body>",
+        "</html>",
+        ""
+      ]
+    },
+    {
+      "step": "welcome-style",
+      "status": 200,
+      "headers": {
+        "content-type": "text/css"
+      }
+    },
+    {
+      "step": "welcome-script",
+      "status": 200,
+      "headers": {
+        "content-type": "text/javascript;charset=UTF-8"
+      }
+    },
+    {
+      "step": "welcome-img-missing",
+      "status": 404,
+      "headers": {
+        "content-type": "image/png"
+      }
+    },
+    {
+      "step": "r-admin-ui",
+      "status": 302,
+      "headers": {
+        "location": "<base>/admin-ui/index.html"
+      }
+    },
+    {
+      "step": "r-admin-ui-slash",
+      "status": 302,
+      "headers": {
+        "location": "<base>/admin-ui/index.html"
+      }
+    },
+    {
+      "step": "r-studio",
+      "status": 302,
+      "headers": {
+        "location": "<base>/studio/index.html"
+      }
+    },
+    {
+      "step": "r-rest-docs",
+      "status": 302,
+      "headers": {
+        "location": "<base>/rest-docs/index.html"
+      }
+    },
+    {
+      "step": "r-docs",
+      "status": 302,
+      "headers": {
+        "location": "<base>/rest_docs.html"
+      }
+    },
+    {
+      "step": "r-ltitools",
+      "status": 302,
+      "headers": {
+        "location": "<base>/ltitools/index.html"
+      }
+    },
+    {
+      "step": "r-logout",
+      "status": 302,
+      "headers": {
+        "location": "<base>/"
+      }
+    },
+    {
+      "step": "r-workflow-samples",
+      "status": 302,
+      "headers": {
+        "location": "<base>/workflow/samples/index.txt"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Differential-testing harness CLI. Python 3 standard library only.  Usage: oc-harness --help
+here="$(cd "$(dirname "$0")" && pwd)"
+exec python3 -I -c 'import sys; sys.path.insert(0, sys.argv[1]); from ocharness.cli import main; sys.exit(main(sys.argv[2:]))' "$here" "$@"

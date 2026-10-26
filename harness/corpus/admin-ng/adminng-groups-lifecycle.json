@@ -1,0 +1,409 @@
+{
+  "schema": 1,
+  "name": "adminng-groups-lifecycle",
+  "description": "Admin UI groups and the External API groups: create, read, update, members, delete.",
+  "level": "L2",
+  "tags": [
+    "admin-ng",
+    "admin-ui",
+    "external-api",
+    "crud",
+    "groups"
+  ],
+  "vars": {
+    "gname": {
+      "gen": "hex8",
+      "id": true
+    }
+  },
+  "steps": [
+    {
+      "id": "create",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/groups",
+        "form": {
+          "name": "g${gname}",
+          "description": "Harness group",
+          "roles": "ROLE_A,ROLE_B",
+          "users": ""
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/groups/groups.json",
+        "query": {
+          "filter": "textFilter:g${gname}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-sorted",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/groups/groups.json",
+        "query": {
+          "sort": "name:DESC",
+          "limit": "1",
+          "filter": "name:g${gname}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "create-dup",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/groups",
+        "form": {
+          "name": "g${gname}",
+          "description": "dup",
+          "roles": "",
+          "users": ""
+        }
+      },
+      "expect": {
+        "status": [
+          409,
+          400,
+          200,
+          201
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-list",
+      "request": {
+        "method": "GET",
+        "path": "/api/groups",
+        "query": {
+          "filter": "name:g${gname}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "get-admin",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/groups/g${gname}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "update",
+      "request": {
+        "method": "PUT",
+        "path": "/admin-ng/groups/g${gname}",
+        "form": {
+          "name": "g${gname}",
+          "description": "Changed",
+          "roles": "ROLE_A",
+          "users": ""
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-after-update",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/groups/g${gname}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-get",
+      "request": {
+        "method": "GET",
+        "path": "/api/groups/g${gname}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-create",
+      "request": {
+        "method": "POST",
+        "path": "/api/groups",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "form": {
+          "name": "g${gname}api",
+          "description": "via api",
+          "roles": "ROLE_C",
+          "members": "admin"
+        }
+      },
+      "expect": {
+        "status": [
+          201,
+          200,
+          400,
+          409
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-get-created",
+      "request": {
+        "method": "GET",
+        "path": "/api/groups/g${gname}api",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-add-member",
+      "request": {
+        "method": "POST",
+        "path": "/api/groups/g${gname}api/members",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "form": {
+          "member": "opencast_system_account"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          409,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-update",
+      "request": {
+        "method": "PUT",
+        "path": "/api/groups/g${gname}api",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "form": {
+          "name": "g${gname}api",
+          "description": "changed",
+          "roles": "ROLE_D"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-remove-member",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/groups/g${gname}api/members/opencast_system_account",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/groups/g${gname}api",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/admin-ng/groups/g${gname}"
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-after-delete",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/groups/g${gname}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ]
+}

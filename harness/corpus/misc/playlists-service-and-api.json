@@ -1,0 +1,540 @@
+{
+  "schema": 1,
+  "name": "playlists-service-and-api",
+  "description": "Playlist service REST (new.json/new.xml, update, entries, delete) and External API playlists (create, update, delete) with events as entries.",
+  "level": "L2",
+  "tags": [
+    "misc",
+    "playlists",
+    "crud",
+    "external-api"
+  ],
+  "vars": {
+    "tag": "ocharness-playlist"
+  },
+  "steps": [
+    {
+      "id": "event",
+      "request": {
+        "method": "POST",
+        "path": "/api/events",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "[{\"flavor\": \"dublincore/episode\", \"fields\": [{\"id\": \"title\", \"value\": \"Playlist entry ${tag}\"}]}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "acl",
+            "value": "[{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "processing",
+            "value": "{\"workflow\": \"noop\", \"configuration\": {}}",
+            "content_type": "application/json"
+          }
+        ]
+      },
+      "expect": {
+        "status": 201
+      },
+      "capture": {
+        "event_id": {
+          "json": "identifier",
+          "kind": "id"
+        }
+      }
+    },
+    {
+      "id": "wait-event",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "poll": {
+        "until": {
+          "json": "processing_state",
+          "equals": "SUCCEEDED"
+        },
+        "timeout_s": 120,
+        "interval_s": 2
+      }
+    },
+    {
+      "id": "new-json",
+      "request": {
+        "method": "POST",
+        "path": "/playlists/new.json",
+        "form": {
+          "playlist": "{\"title\": \"Service playlist ${tag}\", \"description\": \"d\", \"creator\": \"Harness\", \"entries\": [{\"contentId\": \"${event_id}\", \"type\": \"EVENT\"}], \"accessControlEntries\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201
+        ]
+      },
+      "capture": {
+        "playlist_id": {
+          "json": "playlist.id",
+          "kind": "id",
+          "optional": true
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "new-xml",
+      "request": {
+        "method": "POST",
+        "path": "/playlists/new.xml",
+        "headers": {
+          "Accept": "*/*"
+        },
+        "form": {
+          "playlist": "{\"title\": \"Service playlist xml ${tag}\", \"description\": \"d\", \"creator\": \"Harness\", \"entries\": [{\"contentId\": \"${event_id}\", \"type\": \"EVENT\"}], \"accessControlEntries\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "list",
+      "request": {
+        "method": "GET",
+        "path": "/playlists/playlists.json",
+        "query": {
+          "limit": "10"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "get",
+      "request": {
+        "method": "GET",
+        "path": "/playlists/${playlist_id}.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "update-json",
+      "request": {
+        "method": "PUT",
+        "path": "/playlists/${playlist_id}.json",
+        "form": {
+          "playlist": "{\"title\": \"Service playlist ${tag}\", \"description\": \"changed\", \"creator\": \"Harness\", \"entries\": [{\"contentId\": \"${event_id}\", \"type\": \"EVENT\"}], \"accessControlEntries\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "update-xml",
+      "request": {
+        "method": "PUT",
+        "path": "/playlists/${playlist_id}.xml",
+        "headers": {
+          "Accept": "*/*"
+        },
+        "form": {
+          "playlist": "{\"title\": \"Service playlist ${tag}\", \"description\": \"changed again\", \"creator\": \"Harness\", \"entries\": [{\"contentId\": \"${event_id}\", \"type\": \"EVENT\"}], \"accessControlEntries\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "entry-new",
+      "request": {
+        "method": "POST",
+        "path": "/playlists/${playlist_id}/entries/new",
+        "form": {
+          "contentId": "${event_id}",
+          "type": "EVENT"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          400,
+          404,
+          405,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "entry-update",
+      "request": {
+        "method": "POST",
+        "path": "/playlists/${playlist_id}/entries/1",
+        "form": {
+          "contentId": "${event_id}",
+          "type": "EVENT"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          400,
+          404,
+          405,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-after",
+      "request": {
+        "method": "GET",
+        "path": "/playlists/${playlist_id}.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/playlists/${playlist_id}"
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-after-delete",
+      "request": {
+        "method": "GET",
+        "path": "/playlists/${playlist_id}.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-create",
+      "request": {
+        "method": "POST",
+        "path": "/api/playlists",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "form": {
+          "playlist": "{\"title\": \"API playlist ${tag}\", \"description\": \"d\", \"creator\": \"Harness\", \"entries\": [{\"contentId\": \"${event_id}\", \"type\": \"EVENT\"}], \"accessControlEntries\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          400
+        ]
+      },
+      "capture": {
+        "api_playlist_id": {
+          "json": "id",
+          "kind": "id",
+          "optional": true
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-get",
+      "request": {
+        "method": "GET",
+        "path": "/api/playlists/${api_playlist_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-update",
+      "request": {
+        "method": "PUT",
+        "path": "/api/playlists/${api_playlist_id}",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "form": {
+          "playlist": "{\"title\": \"API playlist ${tag} v2\", \"description\": \"d\", \"creator\": \"Harness\", \"entries\": [{\"contentId\": \"${event_id}\", \"type\": \"EVENT\"}], \"accessControlEntries\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-list",
+      "request": {
+        "method": "GET",
+        "path": "/api/playlists",
+        "query": {
+          "limit": "50",
+          "sort": "updated:DESC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "api-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/playlists/${api_playlist_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-delete-again",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/playlists/${api_playlist_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "event-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/events/${event_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "playlist-updated-ms",
+        "type": "json-epoch",
+        "doc": "Playlist 'updated' is the wall-clock time of the last change (epoch milliseconds).",
+        "paths": [
+          "**.updated"
+        ]
+      },
+      {
+        "id": "playlist-updated-xml",
+        "type": "regex",
+        "doc": "Same value inside the XML representation.",
+        "pattern": "(?<=>)1[0-9]{12}(?=<)",
+        "replace": "<epoch-ms>",
+        "fields": [
+          "$xml"
+        ]
+      },
+      {
+        "id": "playlist-ace-ids",
+        "type": "json-drop",
+        "doc": "Database ids of the playlist's access control entries and entries (sequence values).",
+        "paths": [
+          "**.accessControlEntries[*].id",
+          "**.entries[*].id",
+          "accessControlEntries[*].id",
+          "entries[*].id",
+          "**.entries.id"
+        ]
+      }
+    ]
+  }
+}

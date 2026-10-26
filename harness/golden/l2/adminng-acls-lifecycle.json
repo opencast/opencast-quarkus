@@ -1,0 +1,346 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "adminng-acls-lifecycle",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "create",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "acl": {
+          "ace": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "write",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_USER_HARNESS"
+            }
+          ]
+        },
+        "id": "<epoch-ms>",
+        "name": "acl-<id:aname>",
+        "organizationId": "mh_default_org"
+      }
+    },
+    {
+      "step": "list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 4,
+        "limit": 100,
+        "offset": 0,
+        "results": [
+          {
+            "acl": {
+              "ace": [
+                {
+                  "action": "read",
+                  "allow": true,
+                  "role": "ROLE_ADMIN"
+                },
+                {
+                  "action": "write",
+                  "allow": true,
+                  "role": "ROLE_ADMIN"
+                },
+                {
+                  "action": "read",
+                  "allow": true,
+                  "role": "ROLE_USER_HARNESS"
+                }
+              ]
+            },
+            "id": "<epoch-ms>",
+            "name": "acl-<id:aname>",
+            "organizationId": "mh_default_org"
+          },
+          {
+            "acl": {
+              "ace": [
+                {
+                  "action": "read",
+                  "allow": true,
+                  "role": "ROLE_USER"
+                }
+              ]
+            },
+            "id": "<epoch-ms>",
+            "name": "authenticated",
+            "organizationId": "mh_default_org"
+          },
+          {
+            "acl": {
+              "ace": []
+            },
+            "id": "<epoch-ms>",
+            "name": "private",
+            "organizationId": "mh_default_org"
+          },
+          {
+            "acl": {
+              "ace": [
+                {
+                  "action": "read",
+                  "allow": true,
+                  "role": "ROLE_ANONYMOUS"
+                }
+              ]
+            },
+            "id": "<epoch-ms>",
+            "name": "public",
+            "organizationId": "mh_default_org"
+          }
+        ],
+        "total": 4
+      }
+    },
+    {
+      "step": "list-text",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "limit": 5,
+        "offset": 0,
+        "results": [
+          {
+            "acl": {
+              "ace": [
+                {
+                  "action": "read",
+                  "allow": true,
+                  "role": "ROLE_ADMIN"
+                },
+                {
+                  "action": "write",
+                  "allow": true,
+                  "role": "ROLE_ADMIN"
+                },
+                {
+                  "action": "read",
+                  "allow": true,
+                  "role": "ROLE_USER_HARNESS"
+                }
+              ]
+            },
+            "id": "<epoch-ms>",
+            "name": "acl-<id:aname>",
+            "organizationId": "mh_default_org"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "by-name",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "acl": {
+          "ace": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "write",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_USER_HARNESS"
+            }
+          ]
+        },
+        "id": "<epoch-ms>",
+        "name": "acl-<id:aname>",
+        "organizationId": "mh_default_org"
+      }
+    },
+    {
+      "step": "roles",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "description": null,
+          "isSanitize": true,
+          "name": "ROLE_ADMIN",
+          "organization": "mh_default_org",
+          "type": "INTERNAL"
+        },
+        {
+          "description": "AdminNG UI Role",
+          "isSanitize": true,
+          "name": "ROLE_ADMIN_UI",
+          "organization": "mh_default_org",
+          "type": "INTERNAL"
+        }
+      ]
+    },
+    {
+      "step": "create-dup",
+      "status": 409,
+      "body_kind": "empty"
+    },
+    {
+      "step": "create-bad",
+      "status": 400,
+      "body_kind": "empty"
+    },
+    {
+      "step": "get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "acl": {
+          "ace": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "write",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_USER_HARNESS"
+            }
+          ]
+        },
+        "id": "<epoch-ms>",
+        "name": "acl-<id:aname>",
+        "organizationId": "mh_default_org"
+      }
+    },
+    {
+      "step": "manager-get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "acl": {
+          "ace": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "write",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            },
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_USER_HARNESS"
+            }
+          ]
+        },
+        "id": "<epoch-ms>",
+        "name": "acl-<id:aname>",
+        "organizationId": "mh_default_org"
+      }
+    },
+    {
+      "step": "update",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "acl": {
+          "ace": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            }
+          ]
+        },
+        "id": "<epoch-ms>",
+        "name": "acl-<id:aname>",
+        "organizationId": "mh_default_org"
+      }
+    },
+    {
+      "step": "get-after-update",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "acl": {
+          "ace": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            }
+          ]
+        },
+        "id": "<epoch-ms>",
+        "name": "acl-<id:aname>",
+        "organizationId": "mh_default_org"
+      }
+    },
+    {
+      "step": "delete",
+      "status": 204
+    },
+    {
+      "step": "get-after-delete",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    }
+  ]
+}

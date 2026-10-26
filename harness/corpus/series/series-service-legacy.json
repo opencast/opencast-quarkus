@@ -1,0 +1,481 @@
+{
+  "schema": 1,
+  "name": "series-service-legacy",
+  "description": "The series service REST (node-to-node and used by capture agents / tools): create with DC XML and ACL, read as json/xml, ACL, elements, extended metadata, properties, counts, delete.",
+  "level": "L2",
+  "tags": [
+    "series",
+    "series-service",
+    "crud"
+  ],
+  "vars": {
+    "tag": "ocharness-legacy-series"
+  },
+  "steps": [
+    {
+      "id": "create",
+      "request": {
+        "method": "POST",
+        "path": "/series",
+        "multipart": [
+          {
+            "name": "series",
+            "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\"><dcterms:title>Legacy ${tag}</dcterms:title><dcterms:creator>Me</dcterms:creator><dcterms:subject>legacy</dcterms:subject></dublincore>"
+          },
+          {
+            "name": "acl",
+            "value": "<acl xmlns=\"http://org.opencastproject.security\"><ace><role>ROLE_ADMIN</role><action>read</action><allow>true</allow></ace><ace><role>ROLE_ADMIN</role><action>write</action><allow>true</allow></ace></acl>"
+          }
+        ]
+      },
+      "expect": {
+        "status": 201
+      },
+      "capture": {
+        "series_id": {
+          "regex": "<dcterms:identifier>([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})</dcterms:identifier>",
+          "kind": "id"
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type",
+          "Location"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "get-json",
+      "request": {
+        "method": "GET",
+        "path": "/series/${series_id}.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-xml",
+      "request": {
+        "method": "GET",
+        "path": "/series/${series_id}.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "acl-json",
+      "request": {
+        "method": "GET",
+        "path": "/series/${series_id}/acl.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "acl-xml",
+      "request": {
+        "method": "GET",
+        "path": "/series/${series_id}/acl.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "acl-update",
+      "request": {
+        "method": "POST",
+        "path": "/series/${series_id}/accesscontrol",
+        "form": {
+          "acl": "<acl xmlns=\"http://org.opencastproject.security\"><ace><role>ROLE_ADMIN</role><action>read</action><allow>true</allow></ace><ace><role>ROLE_ADMIN</role><action>write</action><allow>true</allow></ace><ace><role>ROLE_X</role><action>read</action><allow>true</allow></ace></acl>"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "acl-after",
+      "request": {
+        "method": "GET",
+        "path": "/series/${series_id}/acl.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "property-set",
+      "request": {
+        "method": "POST",
+        "path": "/series/${series_id}/property",
+        "form": {
+          "name": "legacy",
+          "value": "v1"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "property-get",
+      "request": {
+        "method": "GET",
+        "path": "/series/${series_id}/property/legacy.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "body": "auto",
+        "headers": [
+          "Content-Type"
+        ]
+      }
+    },
+    {
+      "id": "properties",
+      "request": {
+        "method": "GET",
+        "path": "/series/${series_id}/properties.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "property-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/series/${series_id}/property/legacy"
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "element-put",
+      "request": {
+        "method": "PUT",
+        "path": "/series/${series_id}/elements/harness-element",
+        "body": "element data",
+        "content_type": "text/plain"
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          204,
+          400,
+          415
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "elements",
+      "request": {
+        "method": "GET",
+        "path": "/series/${series_id}/elements.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "element-get",
+      "request": {
+        "method": "GET",
+        "path": "/series/${series_id}/elements/harness-element",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "element-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/series/${series_id}/elements/harness-element"
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          404
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "extended-metadata-create",
+      "request": {
+        "method": "PUT",
+        "path": "/series/${series_id}/extendedMetadata/ext-harness",
+        "form": {
+          "dc": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\"><dcterms:title>Extended ${tag}</dcterms:title></dublincore>"
+        }
+      },
+      "expect": {
+        "status": [
+          201,
+          204,
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "extended-metadata-update",
+      "request": {
+        "method": "PUT",
+        "path": "/series/${series_id}/extendedMetadata/ext-harness",
+        "form": {
+          "dc": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\"><dcterms:title>Extended ${tag} 2</dcterms:title></dublincore>"
+        }
+      },
+      "expect": {
+        "status": [
+          201,
+          204,
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "extended-metadata-element",
+      "request": {
+        "method": "GET",
+        "path": "/series/${series_id}/elements/ext-harness",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "count",
+      "request": {
+        "method": "GET",
+        "path": "/series/count",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      }
+    },
+    {
+      "id": "all-in-range-no-args",
+      "request": {
+        "method": "GET",
+        "path": "/series/allInRangeAdministrative.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          400
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "unknown-json",
+      "request": {
+        "method": "GET",
+        "path": "/series/does-not-exist.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/series/${series_id}"
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "get-after-delete",
+      "request": {
+        "method": "GET",
+        "path": "/series/${series_id}.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete-again",
+      "request": {
+        "method": "DELETE",
+        "path": "/series/${series_id}"
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ]
+}

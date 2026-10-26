@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "name": "ingest-zipped-mediapackage",
+  "description": "Zipped media package ingest (manifest.xml + media) with workflow selection; the package carries a fixed mediapackage id, so the event is read and removed again.",
+  "level": "L2",
+  "tags": [
+    "ingest",
+    "ingest",
+    "workflow",
+    "upload"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "add-zip",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addZippedMediaPackage/noop",
+        "multipart": [
+          {
+            "name": "workflowInstanceId",
+            "value": ""
+          },
+          {
+            "name": "package",
+            "content_type": "application/zip",
+            "file": "../media/package.zip",
+            "filename": "package.zip"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "wait-processed",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/a1b2c3d4-0000-4000-8000-00000000c0de",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "Wait for processing_state SUCCEEDED (404 until the event is indexed).",
+      "poll": {
+        "until": {
+          "json": "processing_state",
+          "equals": "SUCCEEDED"
+        },
+        "fail_if": {
+          "json": "processing_state",
+          "in": [
+            "FAILED",
+            "STOPPED"
+          ]
+        },
+        "timeout_s": 300,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "event",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/a1b2c3d4-0000-4000-8000-00000000c0de",
+        "query": {
+          "withmetadata": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "event-media",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/a1b2c3d4-0000-4000-8000-00000000c0de/media",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-assets",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/event/a1b2c3d4-0000-4000-8000-00000000c0de/asset/assets.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/events/a1b2c3d4-0000-4000-8000-00000000c0de",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          202,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wait-deleted",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/a1b2c3d4-0000-4000-8000-00000000c0de",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "poll": {
+        "until": {
+          "status": true,
+          "equals": 404
+        },
+        "timeout_s": 120,
+        "interval_s": 2
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "archive-version-timing",
+        "type": "json-drop",
+        "doc": "archive_version counts the snapshots taken so far; the noop workflow's last snapshot may or may not be done when processing_state turns SUCCEEDED.",
+        "paths": [
+          "archive_version"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+[
+ {
+  "route": "/admin-ui/index.html#/users/acls",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-B2754hsT.js",
+    "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/index-BtbMH76T.css",
+    "type": "Stylesheet",
+    "status": 500,
+    "contentType": "text/html"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/manifest.json",
+    "type": "Manifest",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/registration",
+    "type": "XHR",
+    "status": 404,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/latestToU",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/isUpToDate",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/acls/filters.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/acl/acls.json?limit=10&offset=0&sort=name:ASC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/sysinfo/bundles/version?prefix=opencast",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/opencast-white-B3KJ3o-a.svg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/svg+xml"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/favicon.ico",
+    "type": "Other",
+    "status": 200,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/icons/icon-144x144.png",
+    "type": "Other",
+    "status": 200,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ {
+  "route": "/admin-ui/index.html#/users/acls click:css:tbody tr:first-child .action-cell-button -> true",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ng/acl/603",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   }
+  ]
+ }
+]

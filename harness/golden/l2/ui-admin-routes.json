@@ -1,0 +1,1059 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "ui-admin-routes",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "acl",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "acl": {
+          "ace": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            }
+          ]
+        },
+        "id": "<id:acl_id>",
+        "name": "ui-acl-ocharness-ui-routes",
+        "organizationId": "mh_default_org"
+      }
+    },
+    {
+      "step": "theme",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "bumperActive": false,
+        "bumperFile": "",
+        "creationDate": "<timestamp>",
+        "creator": "Administrator",
+        "default": false,
+        "description": "x",
+        "id": "<id:theme_id>",
+        "licenseSlideActive": false,
+        "licenseSlideBackground": "",
+        "licenseSlideDescription": "",
+        "name": "ui-theme-ocharness-ui-routes",
+        "titleSlideActive": false,
+        "titleSlideBackground": "",
+        "titleSlideMetadata": "",
+        "trailerActive": false,
+        "trailerFile": "",
+        "watermarkActive": false,
+        "watermarkFile": "",
+        "watermarkPosition": ""
+      }
+    },
+    {
+      "step": "route-01",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "route-02",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "APRIL_2022"
+      ]
+    },
+    {
+      "step": "route-03",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "false"
+      ]
+    },
+    {
+      "step": "route-04",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-05",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-06",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "org": {
+          "adminRole": "ROLE_ADMIN",
+          "anonymousRole": "ROLE_ANONYMOUS",
+          "id": "mh_default_org",
+          "name": "Opencast Project",
+          "properties": {
+            "org.opencastproject.admin.help.documentation.url": "https://docs.opencast.org",
+            "org.opencastproject.admin.help.restdocs.url": "/rest_docs.html",
+            "org.opencastproject.admin.mediamodule.url": "/engage/ui",
+            "org.opencastproject.oaipmh.server.hosturl": ""
+          }
+        },
+        "roles": [
+          "ROLE_USER",
+          "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+          "ROLE_ADMIN",
+          "ROLE_SUDO",
+          "ROLE_USER_ADMIN",
+          "ROLE_ANONYMOUS",
+          "ROLE_OAUTH_USER"
+        ],
+        "user": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "provider": "opencast",
+          "username": "admin"
+        },
+        "userRole": "ROLE_USER_ADMIN"
+      }
+    },
+    {
+      "step": "route-07",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "buildNumber": "6c17574",
+        "consistent": true,
+        "last-modified": 0,
+        "version": "22.0.0.SNAPSHOT"
+      }
+    },
+    {
+      "step": "route-08",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-09",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-10",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-11",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-12",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-13",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-14",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-15",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-16",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-17",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-18",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-19",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-20",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-21",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "route-22",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "route-23",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "series-wizard-01",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "series-wizard-02",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "APRIL_2022"
+      ]
+    },
+    {
+      "step": "series-wizard-03",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "false"
+      ]
+    },
+    {
+      "step": "series-wizard-04",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "series-wizard-05",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "series-wizard-06",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "org": {
+          "adminRole": "ROLE_ADMIN",
+          "anonymousRole": "ROLE_ANONYMOUS",
+          "id": "mh_default_org",
+          "name": "Opencast Project",
+          "properties": {
+            "org.opencastproject.admin.help.documentation.url": "https://docs.opencast.org",
+            "org.opencastproject.admin.help.restdocs.url": "/rest_docs.html",
+            "org.opencastproject.admin.mediamodule.url": "/engage/ui",
+            "org.opencastproject.oaipmh.server.hosturl": ""
+          }
+        },
+        "roles": [
+          "ROLE_USER",
+          "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+          "ROLE_ADMIN",
+          "ROLE_SUDO",
+          "ROLE_USER_ADMIN",
+          "ROLE_ANONYMOUS",
+          "ROLE_OAUTH_USER"
+        ],
+        "user": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "provider": "opencast",
+          "username": "admin"
+        },
+        "userRole": "ROLE_USER_ADMIN"
+      }
+    },
+    {
+      "step": "series-wizard-07",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "buildNumber": "6c17574",
+        "consistent": true,
+        "last-modified": 0,
+        "version": "22.0.0.SNAPSHOT"
+      }
+    },
+    {
+      "step": "series-wizard-08",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "fields": [
+            {
+              "id": "title",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.TITLE",
+              "readOnly": false,
+              "required": true,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "subject",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.SUBJECT",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "description",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.DESCRIPTION",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "LANGUAGES.ARABIC": "ara",
+                "LANGUAGES.CHINESE": "zho",
+                "LANGUAGES.DANISH": "dan",
+                "LANGUAGES.DUTCH": "nld",
+                "LANGUAGES.ENGLISH": "eng",
+                "LANGUAGES.FINNISH": "fin",
+                "LANGUAGES.FRENCH": "fra",
+                "LANGUAGES.GERMAN": "deu",
+                "LANGUAGES.GERMAN_CH": "gsw",
+                "LANGUAGES.HINDI": "hin",
+                "LANGUAGES.ITALIAN": "ita",
+                "LANGUAGES.JAPANESE": "jpx",
+                "LANGUAGES.NORWEGIAN": "nor",
+                "LANGUAGES.POLISH": "pol",
+                "LANGUAGES.PORTUGESE": "por",
+                "LANGUAGES.ROMANSH": "roh",
+                "LANGUAGES.RUSSIAN": "rus",
+                "LANGUAGES.SLOVENIAN": "slv",
+                "LANGUAGES.SPANISH": "spa",
+                "LANGUAGES.SWEDISH": "swa",
+                "LANGUAGES.TURKISH": "tur",
+                "LANGUAGES.UKRAINIAN": "ukr"
+              },
+              "id": "language",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.LANGUAGE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "rightsHolder",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.RIGHTS",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}": "ALLRIGHTS",
+                "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}": "CC0",
+                "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}": "CC-BY",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}": "CC-BY-NC",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}": "CC-BY-NC-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}": "CC-BY-NC-SA",
+                "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}": "CC-BY-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}": "CC-BY-SA"
+              },
+              "id": "license",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.LICENSE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "ordered_text",
+              "value": ""
+            },
+            {
+              "id": "creator",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.ORGANIZERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "contributor",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.CONTRIBUTORS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "publisher",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.PUBLISHERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            }
+          ],
+          "flavor": "dublincore/series",
+          "title": "Opencast Series DublinCore"
+        }
+      ]
+    },
+    {
+      "step": "series-wizard-09",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "series-wizard-10",
+      "status": 503,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "text",
+      "body": [
+        "Tobira is not configured (correctly)"
+      ]
+    },
+    {
+      "step": "series-wizard-11",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "series-wizard-12",
+      "status": 503,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "text",
+      "body": [
+        "Tobira is not configured (correctly)"
+      ]
+    },
+    {
+      "step": "acls-01",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "acls-02",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "APRIL_2022"
+      ]
+    },
+    {
+      "step": "acls-03",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "false"
+      ]
+    },
+    {
+      "step": "acls-04",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "acls-05",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "acls-06",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "org": {
+          "adminRole": "ROLE_ADMIN",
+          "anonymousRole": "ROLE_ANONYMOUS",
+          "id": "mh_default_org",
+          "name": "Opencast Project",
+          "properties": {
+            "org.opencastproject.admin.help.documentation.url": "https://docs.opencast.org",
+            "org.opencastproject.admin.help.restdocs.url": "/rest_docs.html",
+            "org.opencastproject.admin.mediamodule.url": "/engage/ui",
+            "org.opencastproject.oaipmh.server.hosturl": ""
+          }
+        },
+        "roles": [
+          "ROLE_USER",
+          "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+          "ROLE_ADMIN",
+          "ROLE_SUDO",
+          "ROLE_USER_ADMIN",
+          "ROLE_ANONYMOUS",
+          "ROLE_OAUTH_USER"
+        ],
+        "user": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "provider": "opencast",
+          "username": "admin"
+        },
+        "userRole": "ROLE_USER_ADMIN"
+      }
+    },
+    {
+      "step": "acls-07",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "buildNumber": "6c17574",
+        "consistent": true,
+        "last-modified": 0,
+        "version": "22.0.0.SNAPSHOT"
+      }
+    },
+    {
+      "step": "acls-08",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "acl": {
+          "ace": [
+            {
+              "action": "read",
+              "allow": true,
+              "role": "ROLE_ADMIN"
+            }
+          ]
+        },
+        "id": "<id:acl_id>",
+        "name": "ui-acl-ocharness-ui-routes",
+        "organizationId": "mh_default_org"
+      }
+    },
+    {
+      "step": "themes-01",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "themes-02",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "APRIL_2022"
+      ]
+    },
+    {
+      "step": "themes-03",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "false"
+      ]
+    },
+    {
+      "step": "themes-04",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "themes-05",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "themes-06",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "org": {
+          "adminRole": "ROLE_ADMIN",
+          "anonymousRole": "ROLE_ANONYMOUS",
+          "id": "mh_default_org",
+          "name": "Opencast Project",
+          "properties": {
+            "org.opencastproject.admin.help.documentation.url": "https://docs.opencast.org",
+            "org.opencastproject.admin.help.restdocs.url": "/rest_docs.html",
+            "org.opencastproject.admin.mediamodule.url": "/engage/ui",
+            "org.opencastproject.oaipmh.server.hosturl": ""
+          }
+        },
+        "roles": [
+          "ROLE_USER",
+          "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+          "ROLE_ADMIN",
+          "ROLE_SUDO",
+          "ROLE_USER_ADMIN",
+          "ROLE_ANONYMOUS",
+          "ROLE_OAUTH_USER"
+        ],
+        "user": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "provider": "opencast",
+          "username": "admin"
+        },
+        "userRole": "ROLE_USER_ADMIN"
+      }
+    },
+    {
+      "step": "themes-07",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "buildNumber": "6c17574",
+        "consistent": true,
+        "last-modified": 0,
+        "version": "22.0.0.SNAPSHOT"
+      }
+    },
+    {
+      "step": "themes-08",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "bumperActive": false,
+        "bumperFile": "",
+        "creationDate": "<timestamp>",
+        "creator": "Administrator",
+        "default": false,
+        "description": "x",
+        "id": "<id:theme_id>",
+        "licenseSlideActive": false,
+        "licenseSlideBackground": "",
+        "licenseSlideDescription": "",
+        "name": "ui-theme-ocharness-ui-routes",
+        "titleSlideActive": false,
+        "titleSlideBackground": "",
+        "titleSlideMetadata": "",
+        "trailerActive": false,
+        "trailerFile": "",
+        "watermarkActive": false,
+        "watermarkFile": "",
+        "watermarkPosition": ""
+      }
+    },
+    {
+      "step": "themes-09",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "series": []
+      }
+    },
+    {
+      "step": "playlists-01",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "playlists-02",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "APRIL_2022"
+      ]
+    },
+    {
+      "step": "playlists-03",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "false"
+      ]
+    },
+    {
+      "step": "playlists-04",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "playlists-05",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "playlists-06",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "org": {
+          "adminRole": "ROLE_ADMIN",
+          "anonymousRole": "ROLE_ANONYMOUS",
+          "id": "mh_default_org",
+          "name": "Opencast Project",
+          "properties": {
+            "org.opencastproject.admin.help.documentation.url": "https://docs.opencast.org",
+            "org.opencastproject.admin.help.restdocs.url": "/rest_docs.html",
+            "org.opencastproject.admin.mediamodule.url": "/engage/ui",
+            "org.opencastproject.oaipmh.server.hosturl": ""
+          }
+        },
+        "roles": [
+          "ROLE_USER",
+          "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+          "ROLE_ADMIN",
+          "ROLE_SUDO",
+          "ROLE_USER_ADMIN",
+          "ROLE_ANONYMOUS",
+          "ROLE_OAUTH_USER"
+        ],
+        "user": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "provider": "opencast",
+          "username": "admin"
+        },
+        "userRole": "ROLE_USER_ADMIN"
+      }
+    },
+    {
+      "step": "playlists-07",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "buildNumber": "6c17574",
+        "consistent": true,
+        "last-modified": 0,
+        "version": "22.0.0.SNAPSHOT"
+      }
+    },
+    {
+      "step": "playlists-08",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "system-01",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "system-02",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "APRIL_2022"
+      ]
+    },
+    {
+      "step": "system-03",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "false"
+      ]
+    },
+    {
+      "step": "system-04",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "system-05",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "system-06",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "org": {
+          "adminRole": "ROLE_ADMIN",
+          "anonymousRole": "ROLE_ANONYMOUS",
+          "id": "mh_default_org",
+          "name": "Opencast Project",
+          "properties": {
+            "org.opencastproject.admin.help.documentation.url": "https://docs.opencast.org",
+            "org.opencastproject.admin.help.restdocs.url": "/rest_docs.html",
+            "org.opencastproject.admin.mediamodule.url": "/engage/ui",
+            "org.opencastproject.oaipmh.server.hosturl": ""
+          }
+        },
+        "roles": [
+          "ROLE_USER",
+          "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+          "ROLE_ADMIN",
+          "ROLE_SUDO",
+          "ROLE_USER_ADMIN",
+          "ROLE_ANONYMOUS",
+          "ROLE_OAUTH_USER"
+        ],
+        "user": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "provider": "opencast",
+          "username": "admin"
+        },
+        "userRole": "ROLE_USER_ADMIN"
+      }
+    },
+    {
+      "step": "system-07",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "buildNumber": "6c17574",
+        "consistent": true,
+        "last-modified": 0,
+        "version": "22.0.0.SNAPSHOT"
+      }
+    },
+    {
+      "step": "system-08",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "system-09",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "system-10",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "system-11",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "system-12",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "system-13",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "system-14",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html"
+      },
+      "body_kind": "text",
+      "body": [
+        "<h1>Sample Imprint</h1>",
+        "",
+        "<p>",
+        "<b>Test University</b><br>",
+        "Haupstraße 1<br>",
+        "123456 Musterstadt<br>",
+        "Tel. +49 12345678<br>",
+        "Fax +49 12345678",
+        "</p>",
+        ""
+      ]
+    },
+    {
+      "step": "system-15",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html"
+      },
+      "body_kind": "text",
+      "body": [
+        "<h1>Sample Privacy statement</h1>",
+        ""
+      ]
+    },
+    {
+      "step": "series-delete",
+      "status": 204
+    },
+    {
+      "step": "acl-delete",
+      "status": 204
+    },
+    {
+      "step": "theme-delete",
+      "status": 204
+    }
+  ]
+}

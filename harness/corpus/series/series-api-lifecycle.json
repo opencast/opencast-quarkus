@@ -1,0 +1,648 @@
+{
+  "schema": 1,
+  "name": "series-api-lifecycle",
+  "description": "External API series: create with metadata and ACL, read, list (filters, sort, paging), update metadata (whole and by type), ACL, properties, delete. Derived from the External API documentation and endpoints.yaml.",
+  "level": "L2",
+  "tags": [
+    "series",
+    "external-api",
+    "crud"
+  ],
+  "vars": {
+    "tag": "ocharness-series-api"
+  },
+  "steps": [
+    {
+      "id": "create",
+      "request": {
+        "method": "POST",
+        "path": "/api/series",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "[{\"flavor\": \"dublincore/series\", \"fields\": [{\"id\": \"title\", \"value\": \"API series ${tag}\"}, {\"id\": \"creator\", \"value\": [\"Creator A\", \"Creator B\"]}, {\"id\": \"description\", \"value\": \"Created by the harness\"}, {\"id\": \"subject\", \"value\": [\"testing\"]}, {\"id\": \"language\", \"value\": \"eng\"}, {\"id\": \"license\", \"value\": \"CC-BY\"}, {\"id\": \"rightsHolder\", \"value\": \"Harness\"}, {\"id\": \"publisher\", \"value\": [\"Pub\"]}, {\"id\": \"contributor\", \"value\": [\"Contrib\"]}]}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "acl",
+            "value": "[{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_USER_X\", \"action\": \"read\"}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "theme",
+            "value": ""
+          }
+        ]
+      },
+      "expect": {
+        "status": 201
+      },
+      "observe": {
+        "headers": [
+          "Content-Type",
+          "Location"
+        ],
+        "body": "auto"
+      },
+      "capture": {
+        "series_id": {
+          "json": "identifier",
+          "kind": "id"
+        }
+      }
+    },
+    {
+      "id": "get",
+      "request": {
+        "method": "GET",
+        "path": "/api/series/${series_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-with-acl",
+      "request": {
+        "method": "GET",
+        "path": "/api/series/${series_id}",
+        "query": {
+          "withacl": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-unknown",
+      "request": {
+        "method": "GET",
+        "path": "/api/series/does-not-exist",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-by-text",
+      "request": {
+        "method": "GET",
+        "path": "/api/series",
+        "query": {
+          "filter": "textFilter:${tag}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-by-title",
+      "request": {
+        "method": "GET",
+        "path": "/api/series",
+        "query": {
+          "filter": "title:API series ${tag}",
+          "sort": "title:ASC",
+          "limit": "5",
+          "offset": "0"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-by-creator",
+      "request": {
+        "method": "GET",
+        "path": "/api/series",
+        "query": {
+          "filter": "creator:Creator A,textFilter:${tag}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-with-acl",
+      "request": {
+        "method": "GET",
+        "path": "/api/series",
+        "query": {
+          "withacl": "true",
+          "filter": "textFilter:${tag}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-sorted-desc",
+      "request": {
+        "method": "GET",
+        "path": "/api/series",
+        "query": {
+          "sort": "created:DESC",
+          "limit": "1",
+          "filter": "textFilter:${tag}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-legacy-json",
+      "request": {
+        "method": "GET",
+        "path": "/api/series/series.json",
+        "query": {
+          "filter": "textFilter:${tag}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-bad-sort",
+      "request": {
+        "method": "GET",
+        "path": "/api/series",
+        "query": {
+          "sort": "nonsense:ASC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "metadata",
+      "request": {
+        "method": "GET",
+        "path": "/api/series/${series_id}/metadata",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "metadata-type",
+      "request": {
+        "method": "GET",
+        "path": "/api/series/${series_id}/metadata",
+        "query": {
+          "type": "dublincore/series"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "metadata-type-unknown",
+      "request": {
+        "method": "GET",
+        "path": "/api/series/${series_id}/metadata",
+        "query": {
+          "type": "dublincore/nothing"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          400,
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "metadata-update-type",
+      "request": {
+        "method": "PUT",
+        "path": "/api/series/${series_id}/metadata",
+        "query": {
+          "type": "dublincore/series"
+        },
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "[{\"id\": \"title\", \"value\": \"API series ${tag} updated\"}, {\"id\": \"description\", \"value\": \"changed\"}]",
+            "content_type": "application/json"
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "metadata-after-update",
+      "request": {
+        "method": "GET",
+        "path": "/api/series/${series_id}/metadata",
+        "query": {
+          "type": "dublincore/series"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "metadata-update-all",
+      "request": {
+        "method": "PUT",
+        "path": "/api/series/${series_id}/metadata",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "[{\"flavor\": \"dublincore/series\", \"fields\": [{\"id\": \"title\", \"value\": \"API series ${tag} v3\"}]}]",
+            "content_type": "application/json"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          200,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "metadata-delete-type",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/series/${series_id}/metadata",
+        "query": {
+          "type": "dublincore/series"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          204,
+          400,
+          403
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "acl",
+      "request": {
+        "method": "GET",
+        "path": "/api/series/${series_id}/acl",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "acl-update",
+      "request": {
+        "method": "PUT",
+        "path": "/api/series/${series_id}/acl",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "acl",
+            "value": "[{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_API_READER\", \"action\": \"read\"}]",
+            "content_type": "application/json"
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "acl-after",
+      "request": {
+        "method": "GET",
+        "path": "/api/series/${series_id}/acl",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "properties",
+      "request": {
+        "method": "GET",
+        "path": "/api/series/${series_id}/properties",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "properties-update",
+      "request": {
+        "method": "PUT",
+        "path": "/api/series/${series_id}/properties",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "properties",
+            "value": "{\"harness\": \"yes\", \"answer\": \"42\"}",
+            "content_type": "application/json"
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "properties-after",
+      "request": {
+        "method": "GET",
+        "path": "/api/series/${series_id}/properties",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "update-with-body",
+      "request": {
+        "method": "PUT",
+        "path": "/api/series/${series_id}",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "[{\"flavor\": \"dublincore/series\", \"fields\": [{\"id\": \"title\", \"value\": \"x\"}]}]",
+            "content_type": "application/json"
+          }
+        ]
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404,
+          405
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/series/${series_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-after-delete",
+      "request": {
+        "method": "GET",
+        "path": "/api/series/${series_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete-again",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/series/${series_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ]
+}

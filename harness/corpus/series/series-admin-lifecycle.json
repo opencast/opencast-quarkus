@@ -1,0 +1,536 @@
+{
+  "schema": 1,
+  "name": "series-admin-lifecycle",
+  "description": "Admin UI series endpoints: new-series dialog data, create (urlencoded metadata), list/filters, metadata, access, theme, properties, hasEvents, delete. Request shapes from the Admin UI source (seriesSlice.ts) and browser recordings.",
+  "level": "L2",
+  "tags": [
+    "series",
+    "admin-ui",
+    "crud"
+  ],
+  "vars": {
+    "tag": "ocharness-series-admin"
+  },
+  "steps": [
+    {
+      "id": "new-metadata",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/new/metadata",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "new-themes",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/new/themes",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "configuration",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/configuration.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "tobira-page-missing-path",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/new/tobira/page",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "create",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/series/new",
+        "form": {
+          "metadata": "{\"metadata\": [{\"flavor\": \"dublincore/series\", \"title\": \"EVENTS.SERIES.DETAILS.METADATA.CATALOG\", \"fields\": [{\"id\": \"title\", \"value\": \"Admin series ${tag}\", \"type\": \"text\"}, {\"id\": \"description\", \"value\": \"desc\", \"type\": \"text_long\"}, {\"id\": \"language\", \"value\": \"deu\", \"type\": \"text\"}, {\"id\": \"creator\", \"value\": [\"Alice\", \"Bob\"], \"type\": \"mixed_text\"}]}], \"options\": {}, \"access\": {\"acl\": {\"ace\": [{\"action\": \"read\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}, {\"action\": \"write\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}, {\"action\": \"read\", \"allow\": true, \"role\": \"ROLE_USER\"}]}}}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201
+        ]
+      },
+      "capture": {
+        "series_id": {
+          "regex": "([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+          "kind": "id"
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "text"
+      }
+    },
+    {
+      "id": "list-filtered",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/series.json",
+        "query": {
+          "filter": "textFilter:${tag}",
+          "limit": "10",
+          "offset": "0",
+          "sort": "createdDateTime:DESC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-by-title",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/series.json",
+        "query": {
+          "filter": "title:Admin series ${tag}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-by-contributors",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/series.json",
+        "query": {
+          "filter": "contributors:Alice,textFilter:${tag}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "metadata",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/${series_id}/metadata.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "metadata-update",
+      "request": {
+        "method": "PUT",
+        "path": "/admin-ng/series/${series_id}/metadata",
+        "form": {
+          "metadata": "[{\"flavor\": \"dublincore/series\", \"title\": \"x\", \"fields\": [{\"id\": \"title\", \"value\": \"Admin series ${tag} edited\", \"type\": \"text\"}]}]"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "metadata-after",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/${series_id}/metadata.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "access",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/${series_id}/access.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "access-update",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/series/${series_id}/access",
+        "form": {
+          "acl": "{\"acl\": {\"ace\": [{\"action\": \"read\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}, {\"action\": \"write\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}, {\"action\": \"read\", \"allow\": true, \"role\": \"ROLE_ANONYMOUS\"}]}}",
+          "override": "false"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "access-after",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/${series_id}/access.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "theme",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/${series_id}/theme.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "theme-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/admin-ng/series/${series_id}/theme"
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          404
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "has-events",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/${series_id}/hasEvents.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "tobira-pages",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/${series_id}/tobira/pages",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          503
+        ]
+      },
+      "description": "Missing from contract/endpoints.yaml (reported); called by the Admin UI series details.",
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "property-set",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/series/${series_id}/property",
+        "form": {
+          "name": "harness",
+          "value": "1"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "property-get",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/${series_id}/property/harness.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "properties",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/${series_id}/properties",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "property-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/admin-ng/series/${series_id}/property/harness"
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "property-get-missing",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/${series_id}/property/harness.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/admin-ng/series/${series_id}"
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "get-metadata-after-delete",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/series/${series_id}/metadata.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          404,
+          200
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete-multiple-unknown",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/series/deleteSeries",
+        "json": [
+          "does-not-exist-1",
+          "does-not-exist-2"
+        ]
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ]
+}

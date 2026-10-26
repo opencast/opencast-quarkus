@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "serviceregistry-and-tobira-admin",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "maintenance-on",
+      "status": 204
+    },
+    {
+      "step": "maintenance-off",
+      "status": 204
+    },
+    {
+      "step": "maintenance-unknown-host",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "sanitize-unknown",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "available-xml",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:services xmlns:n0=\"http://serviceregistry.opencastproject.org\">",
+        "<n0:service>",
+        "<n0:type>org.opencastproject.ingest</n0:type>",
+        "<n0:host><base></n0:host>",
+        "<n0:path>/ingest</n0:path>",
+        "<n0:active>true</n0:active>",
+        "<n0:online>true</n0:online>",
+        "<n0:maintenance>false</n0:maintenance>",
+        "<n0:jobproducer>true</n0:jobproducer>",
+        "<n0:onlinefrom><timestamp></n0:onlinefrom>",
+        "<n0:service_state>NORMAL</n0:service_state>",
+        "<n0:state_changed><timestamp></n0:state_changed>",
+        "<n0:error_state_trigger>0</n0:error_state_trigger>",
+        "<n0:warning_state_trigger>0</n0:warning_state_trigger>",
+        "</n0:service>",
+        "</n0:services>"
+      ]
+    },
+    {
+      "step": "available-json",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "tobira-path-add",
+      "status": 400,
+      "body_kind": "empty"
+    },
+    {
+      "step": "tobira-path-delete",
+      "status": 500,
+      "body_kind": "empty"
+    },
+    {
+      "step": "statistics-export",
+      "status": 400
+    },
+    {
+      "step": "statistics-data",
+      "status": 400,
+      "body_kind": "text",
+      "body": [
+        "Missing value for 'from' or not in ISO 8601 UTC format"
+      ]
+    },
+    {
+      "step": "statistics-providers-organization",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "statistics-providers-series",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    }
+  ]
+}

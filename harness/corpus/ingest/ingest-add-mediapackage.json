@@ -1,0 +1,497 @@
+{
+  "schema": 1,
+  "name": "ingest-add-mediapackage",
+  "description": "Single-call ingest (addMediaPackage and addMediaPackage/{workflow}) with multiple tracks read pairwise from flavor fields, with a series and metadata; ingest by URL.",
+  "level": "L2",
+  "tags": [
+    "ingest",
+    "ingest",
+    "workflow",
+    "upload"
+  ],
+  "vars": {
+    "ev1": {
+      "gen": "uuid",
+      "id": true
+    },
+    "ev2": {
+      "gen": "uuid",
+      "id": true
+    },
+    "tag": "ocharness-ingest-onecall"
+  },
+  "steps": [
+    {
+      "id": "series",
+      "request": {
+        "method": "POST",
+        "path": "/api/series",
+        "headers": {
+          "Accept": "application/json"
+        },
+        "multipart": [
+          {
+            "name": "metadata",
+            "value": "[{\"flavor\": \"dublincore/series\", \"fields\": [{\"id\": \"title\", \"value\": \"Ingest series ${tag}\"}]}]",
+            "content_type": "application/json"
+          },
+          {
+            "name": "acl",
+            "value": "[{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}]",
+            "content_type": "application/json"
+          }
+        ]
+      },
+      "expect": {
+        "status": 201
+      },
+      "capture": {
+        "series_id": {
+          "json": "identifier",
+          "kind": "id"
+        }
+      }
+    },
+    {
+      "id": "add-two-tracks",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addMediaPackage/noop",
+        "multipart": [
+          {
+            "name": "flavor",
+            "value": "presenter/source"
+          },
+          {
+            "name": "flavor",
+            "value": "presentation/source"
+          },
+          {
+            "name": "title",
+            "value": "One call ${tag}"
+          },
+          {
+            "name": "creator",
+            "value": "Harness"
+          },
+          {
+            "name": "isPartOf",
+            "value": "${series_id}"
+          },
+          {
+            "name": "identifier",
+            "value": "${ev1}"
+          },
+          {
+            "name": "license",
+            "value": "CC-BY"
+          },
+          {
+            "name": "description",
+            "value": "ingested in one call"
+          },
+          {
+            "name": "presenter",
+            "content_type": "video/mp4",
+            "fixture": "clip",
+            "filename": "a.mp4"
+          },
+          {
+            "name": "presentation",
+            "content_type": "video/mp4",
+            "fixture": "clip",
+            "filename": "b.mp4"
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "wf1": {
+          "xpath": ".",
+          "attr": "id",
+          "kind": "id"
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wait-1",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${ev1}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "Wait for processing_state SUCCEEDED (404 until the event is indexed).",
+      "poll": {
+        "until": {
+          "json": "processing_state",
+          "equals": "SUCCEEDED"
+        },
+        "fail_if": {
+          "json": "processing_state",
+          "in": [
+            "FAILED",
+            "STOPPED"
+          ]
+        },
+        "timeout_s": 300,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "event-1",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${ev1}",
+        "query": {
+          "withmetadata": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "media-1",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${ev1}/media",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "add-by-url",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addMediaPackage/noop",
+        "multipart": [
+          {
+            "name": "flavor",
+            "value": "attachment/page"
+          },
+          {
+            "name": "mediaUri",
+            "value": "${base_url}/login.html"
+          },
+          {
+            "name": "title",
+            "value": "By URL ${tag}"
+          },
+          {
+            "name": "identifier",
+            "value": "${ev2}"
+          },
+          {
+            "name": "workflowInstanceId",
+            "value": ""
+          }
+        ]
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "wf2": {
+          "xpath": ".",
+          "attr": "id",
+          "kind": "id"
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "wait-2",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${ev2}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "Wait for processing_state SUCCEEDED (404 until the event is indexed).",
+      "poll": {
+        "until": {
+          "json": "processing_state",
+          "equals": "SUCCEEDED"
+        },
+        "fail_if": {
+          "json": "processing_state",
+          "in": [
+            "FAILED",
+            "STOPPED"
+          ]
+        },
+        "timeout_s": 300,
+        "interval_s": 3
+      }
+    },
+    {
+      "id": "event-2",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${ev2}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "series-events",
+      "request": {
+        "method": "GET",
+        "path": "/api/events",
+        "query": {
+          "filter": "is_part_of:${series_id}",
+          "sort": "title:ASC"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete-1",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/events/${ev1}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete-2",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/events/${ev2}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "series-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/series/${series_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "workflow-operation-ids",
+        "type": "json-epoch",
+        "doc": "Numeric operation instance ids of a workflow (database sequence); string ids are not touched.",
+        "paths": [
+          "operations[*].identifier",
+          "[*].id"
+        ]
+      },
+      {
+        "id": "encoded-media-noise",
+        "type": "json-drop",
+        "doc": "Sizes, checksums and bit rates of encoded media depend on the encoder build and version, not on the contract (ADR-0009: media output is not byte-identical). Durations, frame rate, dimensions and stream presence are kept.",
+        "paths": [
+          "**.size",
+          "**.checksum",
+          "**.bitrate",
+          "**.audio.bitrate",
+          "**.video.bitrate",
+          "**.framecount"
+        ]
+      },
+      {
+        "id": "sort-event-sets",
+        "type": "json-sort",
+        "doc": "Sets in event JSON.",
+        "paths": [
+          "publication_status",
+          "contributor",
+          "presenter",
+          "subjects"
+        ]
+      },
+      {
+        "id": "sort-publication-lists",
+        "type": "json-sort",
+        "doc": "Media, attachments and catalogs of a publication are sets; the reference returns them in the order of random element ids. Sorted by flavor / type and url (generated ids are masked in the sort key).",
+        "paths": [
+          "media",
+          "attachments",
+          "catalogs",
+          "metadata",
+          "**.media",
+          "**.attachments",
+          "**.catalogs",
+          "**.metadata"
+        ],
+        "by": [
+          "flavor",
+          "url",
+          "width",
+          "height"
+        ]
+      },
+      {
+        "id": "sort-searchable-acl",
+        "type": "json-sort",
+        "doc": "The searchable ACL of a series in the search service is a set.",
+        "paths": [
+          "**.searchable_acl.read",
+          "**.searchable_acl.write"
+        ]
+      },
+      {
+        "id": "sort-mediapackage-elements",
+        "type": "json-sort",
+        "doc": "Tracks / attachments / catalogs inside mediapackage JSON of the search service are sets.",
+        "paths": [
+          "**.track",
+          "**.attachment",
+          "**.catalog"
+        ],
+        "by": [
+          "type",
+          "url",
+          "video.resolution"
+        ]
+      },
+      {
+        "id": "sort-media-lists",
+        "type": "json-sort",
+        "doc": "Top-level media lists of the External API (GET /api/events/{id}/media) are sets (random element id order). Other top-level arrays have no flavor / uri and keep their order.",
+        "paths": [
+          "$"
+        ],
+        "by": [
+          "flavor",
+          "uri"
+        ]
+      },
+      {
+        "id": "sort-editor-tracks",
+        "type": "json-sort",
+        "doc": "The editor's track list is a set.",
+        "paths": [
+          "tracks"
+        ],
+        "by": [
+          "flavor.type",
+          "flavor.subtype",
+          "uri"
+        ]
+      },
+      {
+        "id": "sort-acl-entries",
+        "type": "json-sort",
+        "doc": "ACL entries are a set.",
+        "paths": [
+          "acl",
+          "**.acl"
+        ],
+        "by": [
+          "role",
+          "action"
+        ]
+      }
+    ]
+  },
+  "fixtures": {
+    "clip": {
+      "duration": 3,
+      "size": "160x120",
+      "rate": 10,
+      "audio": true,
+      "type": "ffmpeg-testsrc"
+    }
+  }
+}

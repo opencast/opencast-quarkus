@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dublincore xmlns="http://www.opencastproject.org/xsd/1.0/dublincore/" xmlns:dcterms="http://purl.org/dc/terms/">
+  <dcterms:title>Series from file</dcterms:title>
+  <dcterms:creator>Corpus Author</dcterms:creator>
+</dublincore>

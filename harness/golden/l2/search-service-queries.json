@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "search-service-queries",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "episode-none",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 20,
+        "offset": 0,
+        "result": [],
+        "total": 0
+      }
+    },
+    {
+      "step": "episode-no-args-limit",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "episode-bad-limit",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "episode-negative-offset",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "episode-xml",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "episode-text",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 20,
+        "offset": 0,
+        "result": [],
+        "total": 0
+      }
+    },
+    {
+      "step": "episode-sort-title",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 20,
+        "offset": 0,
+        "result": [],
+        "total": 0
+      }
+    },
+    {
+      "step": "episode-sort-bad-order",
+      "status": 400,
+      "body_kind": "text",
+      "body": [
+        "Invalid sort parameter"
+      ]
+    },
+    {
+      "step": "series-none",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 20,
+        "offset": 0,
+        "result": [],
+        "total": 0
+      }
+    },
+    {
+      "step": "series-text",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 3,
+        "offset": 0,
+        "result": [],
+        "total": 0
+      }
+    },
+    {
+      "step": "series-sort-bad",
+      "status": 400,
+      "body_kind": "text",
+      "body": [
+        "Invalid sort parameter"
+      ]
+    },
+    {
+      "step": "series-xml",
+      "status": 404,
+      "body_kind": "empty"
+    }
+  ]
+}

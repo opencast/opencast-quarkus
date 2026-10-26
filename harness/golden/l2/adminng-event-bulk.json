@@ -1,0 +1,319 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "adminng-event-bulk",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "create-1",
+      "status": 201
+    },
+    {
+      "step": "create-2",
+      "status": 201
+    },
+    {
+      "step": "list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 2,
+        "limit": 0,
+        "offset": 0,
+        "results": [
+          {
+            "agent_id": "",
+            "displayable_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "end_date": "",
+            "event_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "has_comments": false,
+            "has_open_comments": false,
+            "has_preview": false,
+            "id": "<id:event_1>",
+            "language": "",
+            "language_translation_key": "",
+            "location": "",
+            "managedAcl": "",
+            "needs_cutting": false,
+            "presenters": [],
+            "publications": [],
+            "source": "ARCHIVE",
+            "start_date": "<timestamp>",
+            "technical_end": "",
+            "technical_presenters": [],
+            "technical_start": "<timestamp>",
+            "title": "Bulk 1 ocharness-event-bulk",
+            "workflow_state": "SUCCEEDED"
+          },
+          {
+            "agent_id": "",
+            "displayable_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "end_date": "",
+            "event_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "has_comments": false,
+            "has_open_comments": false,
+            "has_preview": false,
+            "id": "<id:event_2>",
+            "language": "",
+            "language_translation_key": "",
+            "location": "",
+            "managedAcl": "",
+            "needs_cutting": false,
+            "presenters": [],
+            "publications": [],
+            "source": "ARCHIVE",
+            "start_date": "<timestamp>",
+            "technical_end": "",
+            "technical_presenters": [],
+            "technical_start": "<timestamp>",
+            "title": "Bulk 2 ocharness-event-bulk",
+            "workflow_state": "SUCCEEDED"
+          }
+        ],
+        "total": 2
+      }
+    },
+    {
+      "step": "bulk-metadata",
+      "status": 200,
+      "body_kind": "json",
+      "body": {
+        "merged": [
+          "<id:event_1>",
+          "<id:event_2>"
+        ],
+        "metadata": [
+          {
+            "differentValues": true,
+            "id": "title",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.TITLE",
+            "readOnly": false,
+            "required": true,
+            "type": "text",
+            "value": ""
+          },
+          {
+            "id": "subject",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.SUBJECT",
+            "readOnly": false,
+            "required": false,
+            "type": "text",
+            "value": ""
+          },
+          {
+            "id": "description",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.DESCRIPTION",
+            "readOnly": false,
+            "required": false,
+            "type": "text_long",
+            "value": "created by the harness"
+          },
+          {
+            "collection": {
+              "LANGUAGES.ARABIC": "ara",
+              "LANGUAGES.CHINESE": "zho",
+              "LANGUAGES.DANISH": "dan",
+              "LANGUAGES.DUTCH": "nld",
+              "LANGUAGES.ENGLISH": "eng",
+              "LANGUAGES.FINNISH": "fin",
+              "LANGUAGES.FRENCH": "fra",
+              "LANGUAGES.GERMAN": "deu",
+              "LANGUAGES.GERMAN_CH": "gsw",
+              "LANGUAGES.HINDI": "hin",
+              "LANGUAGES.ITALIAN": "ita",
+              "LANGUAGES.JAPANESE": "jpx",
+              "LANGUAGES.NORWEGIAN": "nor",
+              "LANGUAGES.POLISH": "pol",
+              "LANGUAGES.PORTUGESE": "por",
+              "LANGUAGES.ROMANSH": "roh",
+              "LANGUAGES.RUSSIAN": "rus",
+              "LANGUAGES.SLOVENIAN": "slv",
+              "LANGUAGES.SPANISH": "spa",
+              "LANGUAGES.SWEDISH": "swa",
+              "LANGUAGES.TURKISH": "tur",
+              "LANGUAGES.UKRAINIAN": "ukr"
+            },
+            "id": "language",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.LANGUAGE",
+            "readOnly": false,
+            "required": false,
+            "translatable": true,
+            "type": "text",
+            "value": ""
+          },
+          {
+            "id": "rightsHolder",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.RIGHTS",
+            "readOnly": false,
+            "required": false,
+            "type": "text",
+            "value": ""
+          },
+          {
+            "collection": {
+              "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}": "ALLRIGHTS",
+              "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}": "CC0",
+              "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}": "CC-BY",
+              "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}": "CC-BY-NC",
+              "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}": "CC-BY-NC-ND",
+              "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}": "CC-BY-NC-SA",
+              "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}": "CC-BY-ND",
+              "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}": "CC-BY-SA"
+            },
+            "id": "license",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.LICENSE",
+            "readOnly": false,
+            "required": false,
+            "translatable": true,
+            "type": "ordered_text",
+            "value": ""
+          },
+          {
+            "id": "isPartOf",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.SERIES",
+            "readOnly": false,
+            "required": false,
+            "translatable": false,
+            "type": "text",
+            "value": ""
+          },
+          {
+            "id": "creator",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.PRESENTERS",
+            "readOnly": false,
+            "required": false,
+            "translatable": false,
+            "type": "mixed_text",
+            "value": []
+          },
+          {
+            "id": "contributor",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.CONTRIBUTORS",
+            "readOnly": false,
+            "required": false,
+            "translatable": false,
+            "type": "mixed_text",
+            "value": []
+          },
+          {
+            "id": "startDate",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.START_DATE",
+            "readOnly": false,
+            "required": false,
+            "type": "date",
+            "value": "<timestamp>"
+          },
+          {
+            "id": "duration",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.DURATION",
+            "readOnly": false,
+            "required": false,
+            "type": "text",
+            "value": "00:00:00"
+          },
+          {
+            "id": "location",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.LOCATION",
+            "readOnly": false,
+            "required": false,
+            "type": "text",
+            "value": ""
+          },
+          {
+            "id": "source",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.SOURCE",
+            "readOnly": false,
+            "required": false,
+            "type": "text",
+            "value": ""
+          },
+          {
+            "id": "created",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.CREATED",
+            "readOnly": true,
+            "required": false,
+            "type": "date",
+            "value": "<timestamp>"
+          },
+          {
+            "id": "publisher",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.PUBLISHER",
+            "readOnly": true,
+            "required": false,
+            "type": "text",
+            "value": ""
+          },
+          {
+            "differentValues": true,
+            "id": "identifier",
+            "label": "EVENTS.EVENTS.DETAILS.METADATA.ID",
+            "readOnly": true,
+            "required": false,
+            "type": "text",
+            "value": ""
+          }
+        ],
+        "notFound": [],
+        "runningWorkflow": []
+      }
+    },
+    {
+      "step": "bulk-update-metadata",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "bulk-conflicts",
+      "status": 500
+    },
+    {
+      "step": "bulk-update",
+      "status": 200,
+      "body_kind": "empty"
+    },
+    {
+      "step": "scheduling-info",
+      "status": 200,
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "delete-multi",
+      "status": 200,
+      "body_kind": "json",
+      "body": {
+        "accepted": [],
+        "badRequest": [],
+        "error": [],
+        "notFound": [],
+        "ok": [
+          "<id:event_1>",
+          "<id:event_2>"
+        ],
+        "unauthorized": []
+      }
+    },
+    {
+      "step": "list-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 0,
+        "limit": 0,
+        "offset": 0,
+        "results": [],
+        "total": 0
+      }
+    }
+  ]
+}

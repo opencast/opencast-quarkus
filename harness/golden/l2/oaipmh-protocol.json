@@ -1,0 +1,675 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "oaipmh-protocol",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "oaipmh-identify",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"Identify\">/oaipmh/default</n0:request>",
+        "<n0:Identify>",
+        "<n0:repositoryName>Matterhorn OAI-PMH repository</n0:repositoryName>",
+        "<n0:baseURL>/oaipmh/default</n0:baseURL>",
+        "<n0:protocolVersion>2.0</n0:protocolVersion>",
+        "<n0:adminEmail>example@opencast.org</n0:adminEmail>",
+        "<n0:earliestDatestamp>2010-01-01</n0:earliestDatestamp>",
+        "<n0:deletedRecord>transient</n0:deletedRecord>",
+        "<n0:granularity>YYYY-MM-DDThh:mm:ssZ</n0:granularity>",
+        "</n0:Identify>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-formats",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListMetadataFormats\">/oaipmh/default</n0:request>",
+        "<n0:ListMetadataFormats>",
+        "<n0:metadataFormat>",
+        "<n0:metadataPrefix>oai_dc</n0:metadataPrefix>",
+        "<n0:schema>http://www.openarchives.org/OAI/2.0/oai_dc.xsd</n0:schema>",
+        "<n0:metadataNamespace>http://www.openarchives.org/OAI/2.0/oai_dc/</n0:metadataNamespace>",
+        "</n0:metadataFormat>",
+        "<n0:metadataFormat>",
+        "<n0:metadataPrefix>matterhorn</n0:metadataPrefix>",
+        "<n0:schema>http://www.opencastproject.org/oai/matterhorn.xsd</n0:schema>",
+        "<n0:metadataNamespace>http://www.opencastproject.org/oai/matterhorn</n0:metadataNamespace>",
+        "</n0:metadataFormat>",
+        "<n0:metadataFormat>",
+        "<n0:metadataPrefix>matterhorn-inlined</n0:metadataPrefix>",
+        "<n0:schema>http://www.opencastproject.org/oai/matterhorn-inlined.xsd</n0:schema>",
+        "<n0:metadataNamespace>http://www.opencastproject.org/oai/matterhorn-inlined</n0:metadataNamespace>",
+        "</n0:metadataFormat>",
+        "</n0:ListMetadataFormats>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-sets",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListSets\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"noSetHierarchy\">This repository does not support sets</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-identifiers",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListIdentifiers\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"noRecordsMatch\">The combination of the values of the from, until, and set arguments results in an empty list.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-records-dc",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListRecords\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"noRecordsMatch\">The combination of the values of the from, until, and set arguments results in an empty list.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-records-matterhorn",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListRecords\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"noRecordsMatch\">The combination of the values of the from, until, and set arguments results in an empty list.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-records-inlined",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListRecords\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"noRecordsMatch\">The combination of the values of the from, until, and set arguments results in an empty list.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-record-missing",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"GetRecord\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"idDoesNotExist\">The requested id oai:localhost:does-not-exist does not exist in the repository.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-record-no-id",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"GetRecord\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"badArgument\">The request includes illegal arguments or is missing required arguments.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-bad-verb",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request>/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"badVerb\">Illegal OAI verb or verb is missing.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-no-verb",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request>/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"badVerb\">Illegal OAI verb or verb is missing.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-bad-format",
+      "status": 500,
+      "headers": {
+        "content-type": "text/html;charset=iso-8859-1"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:html xmlns:n0=\"\">",
+        "<n0:head>",
+        "<n0:meta content=\"text/html;charset=ISO-8859-1\" http-equiv=\"Content-Type\">",
+        "</n0:meta>",
+        "<n0:title>Error 500 No MetadataProvider found for fallback</n0:title>",
+        "</n0:head>",
+        "<n0:body>",
+        "<n0:h2>HTTP ERROR 500 No MetadataProvider found for fallback</n0:h2>",
+        "<n0:table>",
+        "<n0:tr>",
+        "<n0:th>URI:</n0:th>",
+        "<n0:td>/oaipmh</n0:td>",
+        "</n0:tr>",
+        "<n0:tr>",
+        "<n0:th>STATUS:</n0:th>",
+        "<n0:td>500</n0:td>",
+        "</n0:tr>",
+        "<n0:tr>",
+        "<n0:th>MESSAGE:</n0:th>",
+        "<n0:td>No MetadataProvider found for fallback</n0:td>",
+        "</n0:tr>",
+        "<n0:tr>",
+        "<n0:th>SERVLET:</n0:th>",
+        "<n0:td>/oaipmh</n0:td>",
+        "</n0:tr>",
+        "</n0:table>",
+        "</n0:body>",
+        "</n0:html>"
+      ]
+    },
+    {
+      "step": "oaipmh-from-until",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListRecords\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"noRecordsMatch\">The combination of the values of the from, until, and set arguments results in an empty list.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-bad-date",
+      "status": 500,
+      "headers": {
+        "content-type": "text/html;charset=iso-8859-1"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:html xmlns:n0=\"\">",
+        "<n0:head>",
+        "<n0:meta content=\"text/html;charset=ISO-8859-1\" http-equiv=\"Content-Type\">",
+        "</n0:meta>",
+        "<n0:title>Error 500 Server Error</n0:title>",
+        "</n0:head>",
+        "<n0:body>",
+        "<n0:h2>HTTP ERROR 500 Server Error</n0:h2>",
+        "<n0:table>",
+        "<n0:tr>",
+        "<n0:th>URI:</n0:th>",
+        "<n0:td>/oaipmh</n0:td>",
+        "</n0:tr>",
+        "<n0:tr>",
+        "<n0:th>STATUS:</n0:th>",
+        "<n0:td>500</n0:td>",
+        "</n0:tr>",
+        "<n0:tr>",
+        "<n0:th>MESSAGE:</n0:th>",
+        "<n0:td>Server Error</n0:td>",
+        "</n0:tr>",
+        "<n0:tr>",
+        "<n0:th>SERVLET:</n0:th>",
+        "<n0:td>/oaipmh</n0:td>",
+        "</n0:tr>",
+        "</n0:table>",
+        "</n0:body>",
+        "</n0:html>"
+      ]
+    },
+    {
+      "step": "oaipmh-bad-token",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListRecords\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"cannotDisseminateFormat\">The metadata format identified by the value given for the metadataPrefix argument is not supported by the item or by the repository.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-illegal-arg",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"Identify\">/oaipmh/default</n0:request>",
+        "<n0:Identify>",
+        "<n0:repositoryName>Matterhorn OAI-PMH repository</n0:repositoryName>",
+        "<n0:baseURL>/oaipmh/default</n0:baseURL>",
+        "<n0:protocolVersion>2.0</n0:protocolVersion>",
+        "<n0:adminEmail>example@opencast.org</n0:adminEmail>",
+        "<n0:earliestDatestamp>2010-01-01</n0:earliestDatestamp>",
+        "<n0:deletedRecord>transient</n0:deletedRecord>",
+        "<n0:granularity>YYYY-MM-DDThh:mm:ssZ</n0:granularity>",
+        "</n0:Identify>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-identify",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"Identify\">/oaipmh/default</n0:request>",
+        "<n0:Identify>",
+        "<n0:repositoryName>Matterhorn OAI-PMH repository</n0:repositoryName>",
+        "<n0:baseURL>/oaipmh/default</n0:baseURL>",
+        "<n0:protocolVersion>2.0</n0:protocolVersion>",
+        "<n0:adminEmail>example@opencast.org</n0:adminEmail>",
+        "<n0:earliestDatestamp>2010-01-01</n0:earliestDatestamp>",
+        "<n0:deletedRecord>transient</n0:deletedRecord>",
+        "<n0:granularity>YYYY-MM-DDThh:mm:ssZ</n0:granularity>",
+        "</n0:Identify>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-formats",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListMetadataFormats\">/oaipmh/default</n0:request>",
+        "<n0:ListMetadataFormats>",
+        "<n0:metadataFormat>",
+        "<n0:metadataPrefix>oai_dc</n0:metadataPrefix>",
+        "<n0:schema>http://www.openarchives.org/OAI/2.0/oai_dc.xsd</n0:schema>",
+        "<n0:metadataNamespace>http://www.openarchives.org/OAI/2.0/oai_dc/</n0:metadataNamespace>",
+        "</n0:metadataFormat>",
+        "<n0:metadataFormat>",
+        "<n0:metadataPrefix>matterhorn</n0:metadataPrefix>",
+        "<n0:schema>http://www.opencastproject.org/oai/matterhorn.xsd</n0:schema>",
+        "<n0:metadataNamespace>http://www.opencastproject.org/oai/matterhorn</n0:metadataNamespace>",
+        "</n0:metadataFormat>",
+        "<n0:metadataFormat>",
+        "<n0:metadataPrefix>matterhorn-inlined</n0:metadataPrefix>",
+        "<n0:schema>http://www.opencastproject.org/oai/matterhorn-inlined.xsd</n0:schema>",
+        "<n0:metadataNamespace>http://www.opencastproject.org/oai/matterhorn-inlined</n0:metadataNamespace>",
+        "</n0:metadataFormat>",
+        "</n0:ListMetadataFormats>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-sets",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListSets\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"noSetHierarchy\">This repository does not support sets</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-identifiers",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListIdentifiers\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"noRecordsMatch\">The combination of the values of the from, until, and set arguments results in an empty list.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-records-dc",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListRecords\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"noRecordsMatch\">The combination of the values of the from, until, and set arguments results in an empty list.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-records-matterhorn",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListRecords\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"noRecordsMatch\">The combination of the values of the from, until, and set arguments results in an empty list.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-records-inlined",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListRecords\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"noRecordsMatch\">The combination of the values of the from, until, and set arguments results in an empty list.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-record-missing",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"GetRecord\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"idDoesNotExist\">The requested id oai:localhost:does-not-exist does not exist in the repository.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-record-no-id",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"GetRecord\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"badArgument\">The request includes illegal arguments or is missing required arguments.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-bad-verb",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request>/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"badVerb\">Illegal OAI verb or verb is missing.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-no-verb",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request>/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"badVerb\">Illegal OAI verb or verb is missing.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-bad-format",
+      "status": 500,
+      "headers": {
+        "content-type": "text/html;charset=iso-8859-1"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:html xmlns:n0=\"\">",
+        "<n0:head>",
+        "<n0:meta content=\"text/html;charset=ISO-8859-1\" http-equiv=\"Content-Type\">",
+        "</n0:meta>",
+        "<n0:title>Error 500 No MetadataProvider found for fallback</n0:title>",
+        "</n0:head>",
+        "<n0:body>",
+        "<n0:h2>HTTP ERROR 500 No MetadataProvider found for fallback</n0:h2>",
+        "<n0:table>",
+        "<n0:tr>",
+        "<n0:th>URI:</n0:th>",
+        "<n0:td>/oaipmh/default</n0:td>",
+        "</n0:tr>",
+        "<n0:tr>",
+        "<n0:th>STATUS:</n0:th>",
+        "<n0:td>500</n0:td>",
+        "</n0:tr>",
+        "<n0:tr>",
+        "<n0:th>MESSAGE:</n0:th>",
+        "<n0:td>No MetadataProvider found for fallback</n0:td>",
+        "</n0:tr>",
+        "<n0:tr>",
+        "<n0:th>SERVLET:</n0:th>",
+        "<n0:td>/oaipmh</n0:td>",
+        "</n0:tr>",
+        "</n0:table>",
+        "</n0:body>",
+        "</n0:html>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-from-until",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListRecords\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"noRecordsMatch\">The combination of the values of the from, until, and set arguments results in an empty list.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-bad-date",
+      "status": 500,
+      "headers": {
+        "content-type": "text/html;charset=iso-8859-1"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:html xmlns:n0=\"\">",
+        "<n0:head>",
+        "<n0:meta content=\"text/html;charset=ISO-8859-1\" http-equiv=\"Content-Type\">",
+        "</n0:meta>",
+        "<n0:title>Error 500 Server Error</n0:title>",
+        "</n0:head>",
+        "<n0:body>",
+        "<n0:h2>HTTP ERROR 500 Server Error</n0:h2>",
+        "<n0:table>",
+        "<n0:tr>",
+        "<n0:th>URI:</n0:th>",
+        "<n0:td>/oaipmh/default</n0:td>",
+        "</n0:tr>",
+        "<n0:tr>",
+        "<n0:th>STATUS:</n0:th>",
+        "<n0:td>500</n0:td>",
+        "</n0:tr>",
+        "<n0:tr>",
+        "<n0:th>MESSAGE:</n0:th>",
+        "<n0:td>Server Error</n0:td>",
+        "</n0:tr>",
+        "<n0:tr>",
+        "<n0:th>SERVLET:</n0:th>",
+        "<n0:td>/oaipmh</n0:td>",
+        "</n0:tr>",
+        "</n0:table>",
+        "</n0:body>",
+        "</n0:html>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-bad-token",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"ListRecords\">/oaipmh/default</n0:request>",
+        "<n0:error xmlns:n2=\"\" code=\"cannotDisseminateFormat\">The metadata format identified by the value given for the metadataPrefix argument is not supported by the item or by the repository.</n0:error>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "oaipmh-default-illegal-arg",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"Identify\">/oaipmh/default</n0:request>",
+        "<n0:Identify>",
+        "<n0:repositoryName>Matterhorn OAI-PMH repository</n0:repositoryName>",
+        "<n0:baseURL>/oaipmh/default</n0:baseURL>",
+        "<n0:protocolVersion>2.0</n0:protocolVersion>",
+        "<n0:adminEmail>example@opencast.org</n0:adminEmail>",
+        "<n0:earliestDatestamp>2010-01-01</n0:earliestDatestamp>",
+        "<n0:deletedRecord>transient</n0:deletedRecord>",
+        "<n0:granularity>YYYY-MM-DDThh:mm:ssZ</n0:granularity>",
+        "</n0:Identify>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "post-identify",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml;charset=utf-8"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n0:OAI-PMH xmlns:n0=\"http://www.openarchives.org/OAI/2.0/\" xmlns:n1=\"http://www.w3.org/2001/XMLSchema-instance\" n1:schemaLocation=\"http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd\">",
+        "<n0:responseDate><timestamp></n0:responseDate>",
+        "<n0:request xmlns:n2=\"\" verb=\"Identify\">/oaipmh/default</n0:request>",
+        "<n0:Identify>",
+        "<n0:repositoryName>Matterhorn OAI-PMH repository</n0:repositoryName>",
+        "<n0:baseURL>/oaipmh/default</n0:baseURL>",
+        "<n0:protocolVersion>2.0</n0:protocolVersion>",
+        "<n0:adminEmail>example@opencast.org</n0:adminEmail>",
+        "<n0:earliestDatestamp>2010-01-01</n0:earliestDatestamp>",
+        "<n0:deletedRecord>transient</n0:deletedRecord>",
+        "<n0:granularity>YYYY-MM-DDThh:mm:ssZ</n0:granularity>",
+        "</n0:Identify>",
+        "</n0:OAI-PMH>"
+      ]
+    },
+    {
+      "step": "info",
+      "status": 404
+    }
+  ]
+}

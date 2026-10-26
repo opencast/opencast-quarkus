@@ -1,0 +1,2037 @@
+{
+  "schema": 1,
+  "name": "adminng-resource-lists",
+  "description": "Every list provider through /admin-ng/resources/<name>.json and /api/listproviders/<name>.json (static lists compared fully; lists that depend on stored data compared by status and type only), plus the table filter definitions of every Admin UI page.",
+  "level": "L2",
+  "tags": [
+    "admin-ng",
+    "admin-ui",
+    "read-only",
+    "external-api"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "providers-list",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/providers.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "providers-list-set",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/providers.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-SERVICES.STATUS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/SERVICES.STATUS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-EVENTS.PUBLISHER",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/EVENTS.PUBLISHER.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-ROLES",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/ROLES.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-USERS.ROLE.ONLY",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/USERS.ROLE.ONLY.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-EVENTS.IS_PUBLISHED",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/EVENTS.IS_PUBLISHED.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-EVENTS.PRESENTERS_BIBLIOGRAPHIC",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/EVENTS.PRESENTERS_BIBLIOGRAPHIC.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-SERIES.WRITE_ONLY",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/SERIES.WRITE_ONLY.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-EVENTS.SUBJECT",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/EVENTS.SUBJECT.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-JOBS.STATUS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/JOBS.STATUS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-SERIES.TITLE_EXTENDED",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/SERIES.TITLE_EXTENDED.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-GROUPS.DESCRIPTION",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/GROUPS.DESCRIPTION.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-PUBLICATION.CHANNELS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/PUBLICATION.CHANNELS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-USERS.NAME.AND.USERNAME",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/USERS.NAME.AND.USERNAME.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-THEMES.NAME",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/THEMES.NAME.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-LICENSES",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/LICENSES.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-ACL.ID",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/ACL.ID.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-SERVERS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/SERVERS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-SERVERS.STATUS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/SERVERS.STATUS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-EVENTS.CONTRIBUTORS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/EVENTS.CONTRIBUTORS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-USERS.EMAIL.ONLY",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/USERS.EMAIL.ONLY.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-STATS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/STATS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-YES",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/YES.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-ACL.NAME",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/ACL.NAME.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-CONTRIBUTORS.NAMES.TO.USERNAMES",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/CONTRIBUTORS.NAMES.TO.USERNAMES.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-SERIES.CONTRIBUTORS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/SERIES.CONTRIBUTORS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-LANGUAGES",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/LANGUAGES.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-EVENTS.STATUS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/EVENTS.STATUS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-THEMES",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/THEMES.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-EVENTS.COMMENTS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/EVENTS.COMMENTS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-PLAYLISTS.CREATORS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/PLAYLISTS.CREATORS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-ACL.DEFAULTS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/ACL.DEFAULTS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-USERS.USERNAME",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/USERS.USERNAME.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-SERVICES.NAME",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/SERVICES.NAME.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-CONTRIBUTORS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/CONTRIBUTORS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-USERS.NAME.AND.EMAIL",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/USERS.NAME.AND.EMAIL.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-SERVERS.HOSTNAME",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/SERVERS.HOSTNAME.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-SERVICES",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/SERVICES.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-SERIES.ORGANIZERS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/SERIES.ORGANIZERS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-NO",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/NO.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-USERS.USERDIRECTORY.ONLY",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/USERS.USERDIRECTORY.ONLY.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-ACL.ACTIONS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/ACL.ACTIONS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-EVENTS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/EVENTS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-EVENTS.NEEDS_CUTTING",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/EVENTS.NEEDS_CUTTING.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-CONTRIBUTORS.USERNAMES",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/CONTRIBUTORS.USERNAMES.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-JOBS.WORKFLOW",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/JOBS.WORKFLOW.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-YES_NO",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/YES_NO.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-SERVERS.NODE_NAME",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/SERVERS.NODE_NAME.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-EVENTS.LOCATION",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/EVENTS.LOCATION.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-SERIES",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/SERIES.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-ACL",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/ACL.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-GROUPS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/GROUPS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-JOBS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/JOBS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-ROLES.TARGET.USER",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/ROLES.TARGET.USER.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-comments_resolution",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/comments_resolution.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-USERS.NAME",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/USERS.NAME.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-USERS.EMAIL",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/USERS.EMAIL.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-USERS.NAME.ONLY",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/USERS.NAME.ONLY.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-eventUploadAssetOptions",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/eventUploadAssetOptions.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-EVENTS.PRESENTERS_TECHNICAL",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/EVENTS.PRESENTERS_TECHNICAL.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-GROUPS.NAME",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/GROUPS.NAME.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-ROLES.TARGET.ACL",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/ROLES.TARGET.ACL.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-AGENTS.STATUS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/AGENTS.STATUS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-eventCommentReasons",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/eventCommentReasons.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-THEMES.DESCRIPTION",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/THEMES.DESCRIPTION.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-GROUPS.ROLE.ONLY",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/GROUPS.ROLE.ONLY.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-comments_reason",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/comments_reason.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-EVENTS.PROGRESS",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/EVENTS.PROGRESS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-AGENTS.NAME",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/AGENTS.NAME.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "api-LANGUAGES",
+      "request": {
+        "method": "GET",
+        "path": "/api/listproviders/LANGUAGES.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-LICENSES",
+      "request": {
+        "method": "GET",
+        "path": "/api/listproviders/LICENSES.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-YES_NO",
+      "request": {
+        "method": "GET",
+        "path": "/api/listproviders/YES_NO.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-ACL.ACTIONS",
+      "request": {
+        "method": "GET",
+        "path": "/api/listproviders/ACL.ACTIONS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-PUBLICATION.CHANNELS",
+      "request": {
+        "method": "GET",
+        "path": "/api/listproviders/PUBLICATION.CHANNELS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-STATS",
+      "request": {
+        "method": "GET",
+        "path": "/api/listproviders/STATS.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-eventCommentReasons",
+      "request": {
+        "method": "GET",
+        "path": "/api/listproviders/eventCommentReasons.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-comments_resolution",
+      "request": {
+        "method": "GET",
+        "path": "/api/listproviders/comments_resolution.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-unknown",
+      "request": {
+        "method": "GET",
+        "path": "/api/listproviders/NOPE.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "res-unknown",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/NOPE.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          404,
+          200
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-providers",
+      "request": {
+        "method": "GET",
+        "path": "/api/listproviders/providers.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "res-limit-offset",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/LANGUAGES.json",
+        "query": {
+          "limit": "3",
+          "offset": "2"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "api-filter-limit",
+      "request": {
+        "method": "GET",
+        "path": "/api/listproviders/LANGUAGES.json",
+        "query": {
+          "limit": "3",
+          "offset": "2",
+          "filter": "name:ger"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "filters-events",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/events/filters.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "filters-series",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/series/filters.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "filters-recordings",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/recordings/filters.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "filters-jobs",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/jobs/filters.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "filters-services",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/services/filters.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "filters-users",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/users/filters.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "filters-groups",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/groups/filters.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "filters-acls",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/acls/filters.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "filters-themes",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/themes/filters.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "filters-servers",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/servers/filters.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "filters-playlists",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/resources/playlists/filters.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    }
+  ]
+}

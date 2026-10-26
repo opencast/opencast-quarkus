@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "name": "ingest-schedule",
+  "description": "Ingest service /ingest/schedule: a media package with a DC temporal / spatial (agent) is scheduled instead of processed; read back through the External API, then deleted.",
+  "level": "L2",
+  "tags": [
+    "ingest",
+    "ingest",
+    "scheduler"
+  ],
+  "vars": {
+    "mp_id": {
+      "gen": "uuid",
+      "id": true
+    },
+    "agent": {
+      "gen": "hex8",
+      "id": true
+    }
+  },
+  "steps": [
+    {
+      "id": "register",
+      "request": {
+        "method": "POST",
+        "path": "/capture-admin/agents/agent-${agent}",
+        "form": {
+          "address": "http://10.0.0.9:8081",
+          "state": "idle"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "body": "text"
+      }
+    },
+    {
+      "id": "create-mp",
+      "request": {
+        "method": "PUT",
+        "path": "/ingest/createMediaPackageWithID/${mp_id}"
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      }
+    },
+    {
+      "id": "add-dc",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/addDCCatalog",
+        "form": {
+          "mediaPackage": "${mp}",
+          "flavor": "dublincore/episode",
+          "dublinCore": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\"><dcterms:title>Ingest scheduled</dcterms:title><dcterms:temporal xsi:type=\"dcterms:Period\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">start=2099-07-01T09:00:00Z; end=2099-07-01T10:00:00Z; scheme=W3C-DTF;</dcterms:temporal><dcterms:spatial>agent-${agent}</dcterms:spatial></dublincore>"
+        }
+      },
+      "expect": {
+        "status": 200
+      },
+      "capture": {
+        "mp": {
+          "regex": "(?s)^(.*)$",
+          "group": 1
+        }
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "schedule",
+      "request": {
+        "method": "POST",
+        "path": "/ingest/schedule/schedule-and-upload",
+        "form": {
+          "mediaPackage": "${mp}",
+          "org.opencastproject.workflow.config.flagForCutting": "false"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201,
+          204,
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "event",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${mp_id}",
+        "query": {
+          "withscheduling": "true"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "scheduling",
+      "request": {
+        "method": "GET",
+        "path": "/api/events/${mp_id}/scheduling",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/events/${mp_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204,
+          404
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "agent-delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/capture-admin/agents/agent-${agent}"
+      },
+      "expect": {
+        "status": 200
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "agent-update-times-xml",
+        "type": "xml-drop",
+        "doc": "Same value in the XML representation.",
+        "elements": [
+          "time-since-last-update",
+          "update"
+        ]
+      },
+      {
+        "id": "agent-update-times",
+        "type": "json-drop",
+        "doc": "Last-update time of a capture agent is wall-clock (ms since last heartbeat / timestamp of the last state report).",
+        "paths": [
+          "**.time-since-last-update",
+          "**.update",
+          "**.Update",
+          "**.lastHeardFrom"
+        ]
+      }
+    ]
+  }
+}

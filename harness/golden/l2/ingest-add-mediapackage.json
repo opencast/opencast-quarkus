@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "ingest-add-mediapackage",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "add-two-tracks",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n1:workflow xmlns:n0=\"\" xmlns:n1=\"http://workflow.opencastproject.org\" id=\"<id:wf1>\" state=\"INSTANTIATED\">",
+        "<n1:template>noop</n1:template>",
+        "<n1:title>Do nothing (mostly for debugging and maintenance purposes)</n1:title>",
+        "<n2:creator-id xmlns:n2=\"http://org.opencastproject.security\">admin</n2:creator-id>",
+        "<n2:organization-id xmlns:n2=\"http://org.opencastproject.security\">mh_default_org</n2:organization-id>",
+        "<n1:dateCreated><timestamp></n1:dateCreated>",
+        "<n3:mediapackage xmlns:n3=\"http://mediapackage.opencastproject.org\" id=\"<id:ev1>\" start=\"<timestamp>\">",
+        "<n3:title>One call ocharness-ingest-onecall</n3:title>",
+        "<n3:series><id:series_id></n3:series>",
+        "<n3:creators>",
+        "<n3:creator>Harness</n3:creator>",
+        "</n3:creators>",
+        "<n3:license>CC-BY</n3:license>",
+        "<n3:media>",
+        "<n3:track id=\"<uuid:1>\" type=\"presentation/source\">",
+        "<n3:mimetype>video/mp4</n3:mimetype>",
+        "<n3:tags>",
+        "</n3:tags>",
+        "<n3:url><base>/files/mediapackage/<id:ev1>/<uuid:1>/a.mp4</n3:url>",
+        "<n3:live>false</n3:live>",
+        "</n3:track>",
+        "<n3:track id=\"<uuid:2>\" type=\"presentation/source\">",
+        "<n3:mimetype>video/mp4</n3:mimetype>",
+        "<n3:tags>",
+        "</n3:tags>",
+        "<n3:url><base>/files/mediapackage/<id:ev1>/<uuid:2>/b.mp4</n3:url>",
+        "<n3:live>false</n3:live>",
+        "</n3:track>",
+        "</n3:media>",
+        "<n3:metadata>",
+        "<n3:catalog id=\"<uuid:3>\" type=\"dublincore/episode\">",
+        "<n3:mimetype>text/xml</n3:mimetype>",
+        "<n3:tags>",
+        "</n3:tags>",
+        "<n3:url><base>/files/mediapackage/<id:ev1>/<uuid:3>/dublincore.xml</n3:url>",
+        "</n3:catalog>",
+        "</n3:metadata>",
+        "<n3:attachments>",
+        "<n3:attachment id=\"security-policy-series\" type=\"security/xacml+series\">",
+        "<n3:mimetype>text/xml</n3:mimetype>",
+        "<n3:tags>",
+        "</n3:tags>",
+        "<n3:url><base>/files/mediapackage/<id:ev1>/security-policy-series/xacml.xml</n3:url>",
+        "</n3:attachment>",
+        "</n3:attachments>",
+        "<n3:publications>",
+        "</n3:publications>",
+        "</n3:mediapackage>",
+        "<n1:operations>",
+        "<n1:operation fail-on-error=\"true\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"defaults\">",
+        "<n1:configurations>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "</n1:operations>",
+        "<n1:configurations>",
+        "</n1:configurations>",
+        "<n1:mediaPackageId><id:ev1></n1:mediaPackageId>",
+        "<n1:seriesId><id:series_id></n1:seriesId>",
+        "</n1:workflow>"
+      ]
+    },
+    {
+      "step": "event-1",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "archive_version": 0,
+        "contributor": [],
+        "created": "<timestamp>",
+        "creator": "Administrator",
+        "description": "ingested in one call",
+        "has_previews": false,
+        "identifier": "<id:ev1>",
+        "is_part_of": "<id:series_id>",
+        "language": "",
+        "license": "CC-BY",
+        "location": "",
+        "metadata": [
+          {
+            "fields": [
+              {
+                "id": "title",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.TITLE",
+                "readOnly": false,
+                "required": true,
+                "type": "text",
+                "value": "One call ocharness-ingest-onecall"
+              },
+              {
+                "id": "subjects",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.SUBJECT",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": []
+              },
+              {
+                "id": "description",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.DESCRIPTION",
+                "readOnly": false,
+                "required": false,
+                "type": "text_long",
+                "value": "ingested in one call"
+              },
+              {
+                "id": "language",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.LANGUAGE",
+                "listprovider": "LANGUAGES",
+                "readOnly": false,
+                "required": false,
+                "translatable": true,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "rightsHolder",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.RIGHTS",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "license",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.LICENSE",
+                "listprovider": "LICENSES",
+                "readOnly": false,
+                "required": false,
+                "translatable": true,
+                "type": "ordered_text",
+                "value": "CC-BY"
+              },
+              {
+                "id": "isPartOf",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.SERIES",
+                "listprovider": "SERIES",
+                "readOnly": false,
+                "required": false,
+                "translatable": false,
+                "type": "text",
+                "value": "<id:series_id>"
+              },
+              {
+                "id": "creator",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.PRESENTERS",
+                "listprovider": "CONTRIBUTORS",
+                "readOnly": false,
+                "required": false,
+                "translatable": false,
+                "type": "mixed_text",
+                "value": [
+                  "Harness"
+                ]
+              },
+              {
+                "id": "contributor",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.CONTRIBUTORS",
+                "listprovider": "CONTRIBUTORS",
+                "readOnly": false,
+                "required": false,
+                "translatable": false,
+                "type": "mixed_text",
+                "value": []
+              },
+              {
+                "id": "startDate",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.START_DATE",
+                "readOnly": false,
+                "required": false,
+                "type": "date",
+                "value": "<timestamp>"
+              },
+              {
+                "id": "duration",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.DURATION",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": "00:00:00"
+              },
+              {
+                "id": "location",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.LOCATION",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "source",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.SOURCE",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "created",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.CREATED",
+                "readOnly": true,
+                "required": false,
+                "type": "date",
+                "value": "<timestamp>"
+              },
+              {
+                "id": "publisher",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.PUBLISHER",
+                "readOnly": true,
+                "required": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "identifier",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.ID",
+                "readOnly": true,
+                "required": false,
+                "type": "text",
+                "value": "<id:ev1>"
+              }
+            ],
+            "flavor": "dublincore/episode",
+            "title": "EVENTS.EVENTS.DETAILS.CATALOG.EPISODE"
+          }
+        ],
+        "presenter": [
+          "Harness"
+        ],
+        "processing_state": "SUCCEEDED",
+        "publication_status": [],
+        "rightsholder": "",
+        "series": "Ingest series ocharness-ingest-onecall",
+        "source": "",
+        "start": "<timestamp>",
+        "status": "EVENTS.EVENTS.STATUS.PROCESSED",
+        "subjects": [],
+        "title": "One call ocharness-ingest-onecall"
+      }
+    },
+    {
+      "step": "media-1",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "add-by-url",
+      "status": 200,
+      "headers": {
+        "content-type": "text/xml"
+      },
+      "body_kind": "xml",
+      "body": [
+        "<n1:workflow xmlns:n0=\"\" xmlns:n1=\"http://workflow.opencastproject.org\" id=\"<id:wf2>\" state=\"INSTANTIATED\">",
+        "<n1:template>noop</n1:template>",
+        "<n1:title>Do nothing (mostly for debugging and maintenance purposes)</n1:title>",
+        "<n2:creator-id xmlns:n2=\"http://org.opencastproject.security\">admin</n2:creator-id>",
+        "<n2:organization-id xmlns:n2=\"http://org.opencastproject.security\">mh_default_org</n2:organization-id>",
+        "<n1:dateCreated><timestamp></n1:dateCreated>",
+        "<n3:mediapackage xmlns:n3=\"http://mediapackage.opencastproject.org\" id=\"<id:ev2>\" start=\"<timestamp>\">",
+        "<n3:title>By URL ocharness-ingest-onecall</n3:title>",
+        "<n3:media>",
+        "<n3:track id=\"<uuid:4>\" type=\"attachment/page\">",
+        "<n3:mimetype>text/html</n3:mimetype>",
+        "<n3:tags>",
+        "</n3:tags>",
+        "<n3:url><base>/files/mediapackage/<uuid:5>/<uuid:4>/login.html</n3:url>",
+        "<n3:live>false</n3:live>",
+        "</n3:track>",
+        "</n3:media>",
+        "<n3:metadata>",
+        "<n3:catalog id=\"<uuid:6>\" type=\"dublincore/episode\">",
+        "<n3:mimetype>text/xml</n3:mimetype>",
+        "<n3:tags>",
+        "</n3:tags>",
+        "<n3:url><base>/files/mediapackage/<id:ev2>/<uuid:6>/dublincore.xml</n3:url>",
+        "</n3:catalog>",
+        "</n3:metadata>",
+        "<n3:attachments>",
+        "</n3:attachments>",
+        "<n3:publications>",
+        "</n3:publications>",
+        "</n3:mediapackage>",
+        "<n1:operations>",
+        "<n1:operation fail-on-error=\"true\" failed-attempts=\"0\" max-attempts=\"1\" retry-strategy=\"none\" state=\"INSTANTIATED\" template=\"defaults\">",
+        "<n1:configurations>",
+        "</n1:configurations>",
+        "</n1:operation>",
+        "</n1:operations>",
+        "<n1:configurations>",
+        "</n1:configurations>",
+        "<n1:mediaPackageId><id:ev2></n1:mediaPackageId>",
+        "</n1:workflow>"
+      ]
+    },
+    {
+      "step": "event-2",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "archive_version": 0,
+        "contributor": [],
+        "created": "<timestamp>",
+        "creator": "Administrator",
+        "description": "",
+        "has_previews": false,
+        "identifier": "<id:ev2>",
+        "is_part_of": "",
+        "language": "",
+        "license": "",
+        "location": "",
+        "presenter": [],
+        "processing_state": "SUCCEEDED",
+        "publication_status": [],
+        "rightsholder": "",
+        "series": "",
+        "source": "",
+        "start": "<timestamp>",
+        "status": "EVENTS.EVENTS.STATUS.PROCESSED",
+        "subjects": [],
+        "title": "By URL ocharness-ingest-onecall"
+      }
+    },
+    {
+      "step": "series-events",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "archive_version": 0,
+          "contributor": [],
+          "created": "<timestamp>",
+          "creator": "Administrator",
+          "description": "ingested in one call",
+          "has_previews": false,
+          "identifier": "<id:ev1>",
+          "is_part_of": "<id:series_id>",
+          "language": "",
+          "license": "CC-BY",
+          "location": "",
+          "presenter": [
+            "Harness"
+          ],
+          "processing_state": "SUCCEEDED",
+          "publication_status": [],
+          "rightsholder": "",
+          "series": "Ingest series ocharness-ingest-onecall",
+          "source": "",
+          "start": "<timestamp>",
+          "status": "EVENTS.EVENTS.STATUS.PROCESSED",
+          "subjects": [],
+          "title": "One call ocharness-ingest-onecall"
+        }
+      ]
+    },
+    {
+      "step": "delete-1",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "delete-2",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "series-delete",
+      "status": 204,
+      "body_kind": "empty"
+    }
+  ]
+}

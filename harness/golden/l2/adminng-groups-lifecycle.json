@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "adminng-groups-lifecycle",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "create",
+      "status": 201,
+      "body_kind": "empty"
+    },
+    {
+      "step": "list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "results": [
+          {
+            "description": "Harness group",
+            "id": "g<id:gname>",
+            "name": "g<id:gname>",
+            "role": "ROLE_GROUP_G<id:gname>",
+            "users": []
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "list-sorted",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "create-dup",
+      "status": 409,
+      "body_kind": "empty"
+    },
+    {
+      "step": "api-list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      }
+    },
+    {
+      "step": "get-admin",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "description": "Harness group",
+        "id": "g<id:gname>",
+        "name": "g<id:gname>",
+        "role": "ROLE_GROUP_G<id:gname>",
+        "roles": [
+          "ROLE_A",
+          "ROLE_B"
+        ],
+        "users": []
+      }
+    },
+    {
+      "step": "update",
+      "status": 200,
+      "body_kind": "empty"
+    },
+    {
+      "step": "get-after-update",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "description": "Changed",
+        "id": "g<id:gname>",
+        "name": "g<id:gname>",
+        "role": "ROLE_GROUP_G<id:gname>",
+        "roles": [
+          "ROLE_A"
+        ],
+        "users": []
+      }
+    },
+    {
+      "step": "api-get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "description": "Changed",
+        "identifier": "g<id:gname>",
+        "members": "{IndirectSet: not instantiated}",
+        "name": "g<id:gname>",
+        "organization": "mh_default_org",
+        "role": "ROLE_GROUP_G<id:gname>",
+        "roles": "[ROLE_A]"
+      }
+    },
+    {
+      "step": "api-create",
+      "status": 201,
+      "body_kind": "empty"
+    },
+    {
+      "step": "api-get-created",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "description": "via api",
+        "identifier": "g<id:gname>api",
+        "members": "{IndirectSet: not instantiated}",
+        "name": "g<id:gname>api",
+        "organization": "mh_default_org",
+        "role": "ROLE_GROUP_G<id:gname>API",
+        "roles": "[ROLE_C]"
+      }
+    },
+    {
+      "step": "api-add-member",
+      "status": 200,
+      "body_kind": "empty"
+    },
+    {
+      "step": "api-update",
+      "status": 200,
+      "body_kind": "empty"
+    },
+    {
+      "step": "api-remove-member",
+      "status": 200,
+      "body_kind": "empty"
+    },
+    {
+      "step": "api-delete",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "delete",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "get-after-delete",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    }
+  ]
+}

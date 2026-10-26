@@ -1,0 +1,879 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "series-admin-lifecycle",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "new-metadata",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "fields": [
+            {
+              "id": "title",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.TITLE",
+              "readOnly": false,
+              "required": true,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "subject",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.SUBJECT",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "description",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.DESCRIPTION",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "LANGUAGES.ARABIC": "ara",
+                "LANGUAGES.CHINESE": "zho",
+                "LANGUAGES.DANISH": "dan",
+                "LANGUAGES.DUTCH": "nld",
+                "LANGUAGES.ENGLISH": "eng",
+                "LANGUAGES.FINNISH": "fin",
+                "LANGUAGES.FRENCH": "fra",
+                "LANGUAGES.GERMAN": "deu",
+                "LANGUAGES.GERMAN_CH": "gsw",
+                "LANGUAGES.HINDI": "hin",
+                "LANGUAGES.ITALIAN": "ita",
+                "LANGUAGES.JAPANESE": "jpx",
+                "LANGUAGES.NORWEGIAN": "nor",
+                "LANGUAGES.POLISH": "pol",
+                "LANGUAGES.PORTUGESE": "por",
+                "LANGUAGES.ROMANSH": "roh",
+                "LANGUAGES.RUSSIAN": "rus",
+                "LANGUAGES.SLOVENIAN": "slv",
+                "LANGUAGES.SPANISH": "spa",
+                "LANGUAGES.SWEDISH": "swa",
+                "LANGUAGES.TURKISH": "tur",
+                "LANGUAGES.UKRAINIAN": "ukr"
+              },
+              "id": "language",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.LANGUAGE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "rightsHolder",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.RIGHTS",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}": "ALLRIGHTS",
+                "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}": "CC0",
+                "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}": "CC-BY",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}": "CC-BY-NC",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}": "CC-BY-NC-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}": "CC-BY-NC-SA",
+                "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}": "CC-BY-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}": "CC-BY-SA"
+              },
+              "id": "license",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.LICENSE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "ordered_text",
+              "value": ""
+            },
+            {
+              "id": "creator",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.ORGANIZERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "contributor",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.CONTRIBUTORS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "publisher",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.PUBLISHERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            }
+          ],
+          "flavor": "dublincore/series",
+          "title": "Opencast Series DublinCore"
+        }
+      ]
+    },
+    {
+      "step": "new-themes",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {}
+    },
+    {
+      "step": "configuration",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "deleteSeriesWithEventsAllowed": true
+      }
+    },
+    {
+      "step": "tobira-page-missing-path",
+      "status": 400,
+      "body_kind": "empty"
+    },
+    {
+      "step": "create",
+      "status": 201,
+      "headers": {
+        "content-type": "application/octet-stream"
+      },
+      "body_kind": "text",
+      "body": [
+        "{\"id\":\"<id:series_id>\",\"mounted\":false}"
+      ]
+    },
+    {
+      "step": "list-filtered",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "limit": 10,
+        "offset": 0,
+        "results": [
+          {
+            "contributors": [],
+            "createdBy": "Administrator",
+            "creation_date": "<timestamp>",
+            "id": "<id:series_id>",
+            "language": "deu",
+            "organizers": [
+              "Alice",
+              "Bob"
+            ],
+            "title": "Admin series ocharness-series-admin"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "list-by-title",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "limit": 0,
+        "offset": 0,
+        "results": [
+          {
+            "contributors": [],
+            "createdBy": "Administrator",
+            "creation_date": "<timestamp>",
+            "id": "<id:series_id>",
+            "language": "deu",
+            "organizers": [
+              "Alice",
+              "Bob"
+            ],
+            "title": "Admin series ocharness-series-admin"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "list-by-contributors",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 0,
+        "limit": 0,
+        "offset": 0,
+        "results": [],
+        "total": 0
+      }
+    },
+    {
+      "step": "metadata",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "fields": [
+            {
+              "id": "title",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.TITLE",
+              "readOnly": false,
+              "required": true,
+              "type": "text",
+              "value": "Admin series ocharness-series-admin"
+            },
+            {
+              "id": "subject",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.SUBJECT",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "description",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.DESCRIPTION",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": "desc"
+            },
+            {
+              "collection": {
+                "LANGUAGES.ARABIC": "ara",
+                "LANGUAGES.CHINESE": "zho",
+                "LANGUAGES.DANISH": "dan",
+                "LANGUAGES.DUTCH": "nld",
+                "LANGUAGES.ENGLISH": "eng",
+                "LANGUAGES.FINNISH": "fin",
+                "LANGUAGES.FRENCH": "fra",
+                "LANGUAGES.GERMAN": "deu",
+                "LANGUAGES.GERMAN_CH": "gsw",
+                "LANGUAGES.HINDI": "hin",
+                "LANGUAGES.ITALIAN": "ita",
+                "LANGUAGES.JAPANESE": "jpx",
+                "LANGUAGES.NORWEGIAN": "nor",
+                "LANGUAGES.POLISH": "pol",
+                "LANGUAGES.PORTUGESE": "por",
+                "LANGUAGES.ROMANSH": "roh",
+                "LANGUAGES.RUSSIAN": "rus",
+                "LANGUAGES.SLOVENIAN": "slv",
+                "LANGUAGES.SPANISH": "spa",
+                "LANGUAGES.SWEDISH": "swa",
+                "LANGUAGES.TURKISH": "tur",
+                "LANGUAGES.UKRAINIAN": "ukr"
+              },
+              "id": "language",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.LANGUAGE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "text",
+              "value": "deu"
+            },
+            {
+              "id": "rightsHolder",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.RIGHTS",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}": "ALLRIGHTS",
+                "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}": "CC0",
+                "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}": "CC-BY",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}": "CC-BY-NC",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}": "CC-BY-NC-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}": "CC-BY-NC-SA",
+                "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}": "CC-BY-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}": "CC-BY-SA"
+              },
+              "id": "license",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.LICENSE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "ordered_text",
+              "value": ""
+            },
+            {
+              "id": "creator",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.ORGANIZERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": [
+                "Alice",
+                "Bob"
+              ]
+            },
+            {
+              "id": "contributor",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.CONTRIBUTORS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "publisher",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.PUBLISHERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "createdBy",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.CREATED_BY",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": "Administrator"
+            },
+            {
+              "id": "identifier",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.ID",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": "<id:series_id>"
+            }
+          ],
+          "flavor": "dublincore/series",
+          "title": "Opencast Series DublinCore"
+        }
+      ]
+    },
+    {
+      "step": "metadata-update",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "fields": [
+            {
+              "id": "title",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.TITLE",
+              "readOnly": false,
+              "required": true,
+              "type": "text",
+              "value": "Admin series ocharness-series-admin edited"
+            },
+            {
+              "id": "subject",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.SUBJECT",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "description",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.DESCRIPTION",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "LANGUAGES.ARABIC": "ara",
+                "LANGUAGES.CHINESE": "zho",
+                "LANGUAGES.DANISH": "dan",
+                "LANGUAGES.DUTCH": "nld",
+                "LANGUAGES.ENGLISH": "eng",
+                "LANGUAGES.FINNISH": "fin",
+                "LANGUAGES.FRENCH": "fra",
+                "LANGUAGES.GERMAN": "deu",
+                "LANGUAGES.GERMAN_CH": "gsw",
+                "LANGUAGES.HINDI": "hin",
+                "LANGUAGES.ITALIAN": "ita",
+                "LANGUAGES.JAPANESE": "jpx",
+                "LANGUAGES.NORWEGIAN": "nor",
+                "LANGUAGES.POLISH": "pol",
+                "LANGUAGES.PORTUGESE": "por",
+                "LANGUAGES.ROMANSH": "roh",
+                "LANGUAGES.RUSSIAN": "rus",
+                "LANGUAGES.SLOVENIAN": "slv",
+                "LANGUAGES.SPANISH": "spa",
+                "LANGUAGES.SWEDISH": "swa",
+                "LANGUAGES.TURKISH": "tur",
+                "LANGUAGES.UKRAINIAN": "ukr"
+              },
+              "id": "language",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.LANGUAGE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "rightsHolder",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.RIGHTS",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}": "ALLRIGHTS",
+                "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}": "CC0",
+                "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}": "CC-BY",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}": "CC-BY-NC",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}": "CC-BY-NC-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}": "CC-BY-NC-SA",
+                "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}": "CC-BY-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}": "CC-BY-SA"
+              },
+              "id": "license",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.LICENSE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "ordered_text",
+              "value": ""
+            },
+            {
+              "id": "creator",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.ORGANIZERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "contributor",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.CONTRIBUTORS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "publisher",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.PUBLISHERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "identifier",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.ID",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": ""
+            }
+          ],
+          "flavor": "dublincore/series",
+          "title": "Opencast Series DublinCore"
+        }
+      ]
+    },
+    {
+      "step": "metadata-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "fields": [
+            {
+              "id": "title",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.TITLE",
+              "readOnly": false,
+              "required": true,
+              "type": "text",
+              "value": "Admin series ocharness-series-admin edited"
+            },
+            {
+              "id": "subject",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.SUBJECT",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "description",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.DESCRIPTION",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": "desc"
+            },
+            {
+              "collection": {
+                "LANGUAGES.ARABIC": "ara",
+                "LANGUAGES.CHINESE": "zho",
+                "LANGUAGES.DANISH": "dan",
+                "LANGUAGES.DUTCH": "nld",
+                "LANGUAGES.ENGLISH": "eng",
+                "LANGUAGES.FINNISH": "fin",
+                "LANGUAGES.FRENCH": "fra",
+                "LANGUAGES.GERMAN": "deu",
+                "LANGUAGES.GERMAN_CH": "gsw",
+                "LANGUAGES.HINDI": "hin",
+                "LANGUAGES.ITALIAN": "ita",
+                "LANGUAGES.JAPANESE": "jpx",
+                "LANGUAGES.NORWEGIAN": "nor",
+                "LANGUAGES.POLISH": "pol",
+                "LANGUAGES.PORTUGESE": "por",
+                "LANGUAGES.ROMANSH": "roh",
+                "LANGUAGES.RUSSIAN": "rus",
+                "LANGUAGES.SLOVENIAN": "slv",
+                "LANGUAGES.SPANISH": "spa",
+                "LANGUAGES.SWEDISH": "swa",
+                "LANGUAGES.TURKISH": "tur",
+                "LANGUAGES.UKRAINIAN": "ukr"
+              },
+              "id": "language",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.LANGUAGE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "text",
+              "value": "deu"
+            },
+            {
+              "id": "rightsHolder",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.RIGHTS",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}": "ALLRIGHTS",
+                "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}": "CC0",
+                "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}": "CC-BY",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}": "CC-BY-NC",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}": "CC-BY-NC-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}": "CC-BY-NC-SA",
+                "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}": "CC-BY-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}": "CC-BY-SA"
+              },
+              "id": "license",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.LICENSE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "ordered_text",
+              "value": ""
+            },
+            {
+              "id": "creator",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.ORGANIZERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": [
+                "Alice",
+                "Bob"
+              ]
+            },
+            {
+              "id": "contributor",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.CONTRIBUTORS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "publisher",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.PUBLISHERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "createdBy",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.CREATED_BY",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": "Administrator"
+            },
+            {
+              "id": "identifier",
+              "label": "EVENTS.SERIES.DETAILS.METADATA.ID",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": "<id:series_id>"
+            }
+          ],
+          "flavor": "dublincore/series",
+          "title": "Opencast Series DublinCore"
+        }
+      ]
+    },
+    {
+      "step": "access",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "series_access": {
+          "acl": [
+            {
+              "actions": [],
+              "read": true,
+              "role": "ROLE_USER",
+              "write": false
+            },
+            {
+              "actions": [],
+              "read": true,
+              "role": "ROLE_ADMIN",
+              "write": true
+            }
+          ],
+          "current_acl": "<epoch-ms>",
+          "locked": false,
+          "privileges": {
+            "ROLE_ADMIN": {
+              "read": true,
+              "write": true
+            },
+            "ROLE_USER": {
+              "read": true
+            }
+          }
+        },
+        "system_acls": [
+          {
+            "id": "<epoch-ms>",
+            "name": "authenticated"
+          },
+          {
+            "id": "<epoch-ms>",
+            "name": "private"
+          },
+          {
+            "id": "<epoch-ms>",
+            "name": "public"
+          }
+        ]
+      }
+    },
+    {
+      "step": "access-update",
+      "status": 200,
+      "body_kind": "empty"
+    },
+    {
+      "step": "access-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "series_access": {
+          "acl": [
+            {
+              "actions": [],
+              "read": true,
+              "role": "ROLE_ADMIN",
+              "write": true
+            },
+            {
+              "actions": [],
+              "read": true,
+              "role": "ROLE_ANONYMOUS",
+              "write": false
+            }
+          ],
+          "current_acl": "<epoch-ms>",
+          "locked": false,
+          "privileges": {
+            "ROLE_ADMIN": {
+              "read": true,
+              "write": true
+            },
+            "ROLE_ANONYMOUS": {
+              "read": true
+            }
+          }
+        },
+        "system_acls": [
+          {
+            "id": "<epoch-ms>",
+            "name": "authenticated"
+          },
+          {
+            "id": "<epoch-ms>",
+            "name": "private"
+          },
+          {
+            "id": "<epoch-ms>",
+            "name": "public"
+          }
+        ]
+      }
+    },
+    {
+      "step": "theme",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {}
+    },
+    {
+      "step": "theme-delete",
+      "status": 404
+    },
+    {
+      "step": "has-events",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "hasEvents": false
+      }
+    },
+    {
+      "step": "tobira-pages",
+      "status": 503,
+      "body_kind": "text",
+      "body": [
+        "Tobira is not configured (correctly)"
+      ]
+    },
+    {
+      "step": "property-set",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "property-get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": 1
+    },
+    {
+      "step": "properties",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "harness": "1"
+        }
+      ]
+    },
+    {
+      "step": "property-delete",
+      "status": 204
+    },
+    {
+      "step": "property-get-missing",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "delete",
+      "status": 200
+    },
+    {
+      "step": "get-metadata-after-delete",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "Cannot find a series with id '<id:series_id>'."
+      ]
+    },
+    {
+      "step": "delete-multiple-unknown",
+      "status": 200,
+      "body_kind": "json",
+      "body": {
+        "accepted": [],
+        "badRequest": [],
+        "error": [],
+        "notFound": [
+          "does-not-exist-1",
+          "does-not-exist-2"
+        ],
+        "ok": [],
+        "unauthorized": []
+      }
+    }
+  ]
+}

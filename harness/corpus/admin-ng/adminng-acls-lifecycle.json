@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "name": "adminng-acls-lifecycle",
+  "description": "Managed ACLs through the Admin UI (create, read, update, delete, list) and the authorization-manager endpoint.",
+  "level": "L2",
+  "tags": [
+    "admin-ng",
+    "admin-ui",
+    "crud",
+    "acl"
+  ],
+  "vars": {
+    "aname": {
+      "gen": "hex8",
+      "id": true
+    }
+  },
+  "steps": [
+    {
+      "id": "create",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/acl",
+        "form": {
+          "name": "acl-${aname}",
+          "acl": "{\"acl\": {\"ace\": [{\"action\": \"read\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}, {\"action\": \"write\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}, {\"action\": \"read\", \"allow\": true, \"role\": \"ROLE_USER_HARNESS\"}]}}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          201
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/acl/acls.json",
+        "query": {
+          "filter": "name:acl-${aname}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "description": "The name filter is ignored by the reference (all ACLs come back); only textFilter works.",
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "list-text",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/acl/acls.json",
+        "query": {
+          "filter": "textFilter:acl-${aname}",
+          "sort": "name:ASC",
+          "limit": "5",
+          "offset": "0"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "by-name",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/acl/acl/acl-${aname}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "roles",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/acl/roles.json",
+        "query": {
+          "query": "ROLE_ADM",
+          "limit": "5"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "create-dup",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/acl",
+        "form": {
+          "name": "acl-${aname}",
+          "acl": "{\"acl\": {\"ace\": [{\"action\": \"read\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}, {\"action\": \"write\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}, {\"action\": \"read\", \"allow\": true, \"role\": \"ROLE_USER_HARNESS\"}]}}"
+        }
+      },
+      "expect": {
+        "status": [
+          409,
+          400,
+          200,
+          201
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "create-bad",
+      "request": {
+        "method": "POST",
+        "path": "/admin-ng/acl",
+        "form": {
+          "name": "",
+          "acl": "not json"
+        }
+      },
+      "expect": {
+        "status": [
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "find-id",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/acl/acls.json",
+        "query": {
+          "filter": "name:acl-${aname}"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "capture": {
+        "acl_id": {
+          "json": "results[0].id",
+          "kind": "id"
+        }
+      }
+    },
+    {
+      "id": "get",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/acl/${acl_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "manager-get",
+      "request": {
+        "method": "GET",
+        "path": "/acl-manager/acl/${acl_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "update",
+      "request": {
+        "method": "PUT",
+        "path": "/admin-ng/acl/${acl_id}",
+        "form": {
+          "name": "acl-${aname}",
+          "acl": "{\"acl\": {\"ace\": [{\"action\": \"read\", \"allow\": true, \"role\": \"ROLE_ADMIN\"}]}}"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "get-after-update",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/acl/${acl_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "delete",
+      "request": {
+        "method": "DELETE",
+        "path": "/admin-ng/acl/${acl_id}"
+      },
+      "expect": {
+        "status": [
+          200,
+          204
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "get-after-delete",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/acl/${acl_id}",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    }
+  ],
+  "normalize": {
+    "rules": [
+      {
+        "id": "acl-row-ids",
+        "type": "json-epoch",
+        "doc": "Database ids of managed ACLs (sequence values), including the three default ACLs in the list.",
+        "paths": [
+          "results[*].id",
+          "id"
+        ]
+      }
+    ]
+  }
+}

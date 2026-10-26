@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "adminng-themes-lifecycle",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "create",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "bumperActive": false,
+        "bumperFile": "",
+        "creationDate": "<timestamp>",
+        "creator": "Administrator",
+        "default": false,
+        "description": "Harness theme",
+        "id": "<id:theme_id>",
+        "licenseSlideActive": false,
+        "licenseSlideBackground": "",
+        "licenseSlideDescription": "",
+        "name": "theme-<id:tname>",
+        "titleSlideActive": false,
+        "titleSlideBackground": "",
+        "titleSlideMetadata": "",
+        "trailerActive": false,
+        "trailerFile": "",
+        "watermarkActive": false,
+        "watermarkFile": "",
+        "watermarkPosition": ""
+      }
+    },
+    {
+      "step": "list",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "limit": 0,
+        "offset": 0,
+        "results": [
+          {
+            "bumperActive": false,
+            "bumperFile": "",
+            "creationDate": "<timestamp>",
+            "creator": "Administrator",
+            "default": false,
+            "description": "Harness theme",
+            "id": "<id:theme_id>",
+            "licenseSlideActive": false,
+            "licenseSlideBackground": "",
+            "licenseSlideDescription": "",
+            "name": "theme-<id:tname>",
+            "titleSlideActive": false,
+            "titleSlideBackground": "",
+            "titleSlideMetadata": "",
+            "trailerActive": false,
+            "trailerFile": "",
+            "watermarkActive": false,
+            "watermarkFile": "",
+            "watermarkPosition": ""
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "bumperActive": false,
+        "bumperFile": "",
+        "creationDate": "<timestamp>",
+        "creator": "Administrator",
+        "default": false,
+        "description": "Harness theme",
+        "id": "<id:theme_id>",
+        "licenseSlideActive": false,
+        "licenseSlideBackground": "",
+        "licenseSlideDescription": "",
+        "name": "theme-<id:tname>",
+        "titleSlideActive": false,
+        "titleSlideBackground": "",
+        "titleSlideMetadata": "",
+        "trailerActive": false,
+        "trailerFile": "",
+        "watermarkActive": false,
+        "watermarkFile": "",
+        "watermarkPosition": ""
+      }
+    },
+    {
+      "step": "usage",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "series": []
+      }
+    },
+    {
+      "step": "update",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "bumperActive": false,
+        "bumperFile": "",
+        "creationDate": "<timestamp>",
+        "creator": "Administrator",
+        "default": false,
+        "description": "Changed",
+        "id": "<id:theme_id>",
+        "licenseSlideActive": false,
+        "licenseSlideBackground": "",
+        "licenseSlideDescription": "",
+        "name": "theme-<id:tname>",
+        "titleSlideActive": false,
+        "titleSlideBackground": "",
+        "titleSlideMetadata": "",
+        "trailerActive": false,
+        "trailerFile": "",
+        "watermarkActive": false,
+        "watermarkFile": "",
+        "watermarkPosition": ""
+      }
+    },
+    {
+      "step": "get-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "bumperActive": false,
+        "bumperFile": "",
+        "creationDate": "<timestamp>",
+        "creator": "Administrator",
+        "default": false,
+        "description": "Changed",
+        "id": "<id:theme_id>",
+        "licenseSlideActive": false,
+        "licenseSlideBackground": "",
+        "licenseSlideDescription": "",
+        "name": "theme-<id:tname>",
+        "titleSlideActive": false,
+        "titleSlideBackground": "",
+        "titleSlideMetadata": "",
+        "trailerActive": false,
+        "trailerFile": "",
+        "watermarkActive": false,
+        "watermarkFile": "",
+        "watermarkPosition": ""
+      }
+    },
+    {
+      "step": "series-theme",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "<id:theme_id>": "theme-<id:tname>"
+      }
+    },
+    {
+      "step": "series-theme-put",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "<id:theme_id>": "theme-<id:tname>"
+      }
+    },
+    {
+      "step": "series-theme-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "<id:theme_id>": "theme-<id:tname>"
+      }
+    },
+    {
+      "step": "usage-after",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "series": [
+          {
+            "id": "<id:series_id>",
+            "title": "Themed <id:tname>"
+          }
+        ]
+      }
+    },
+    {
+      "step": "delete",
+      "status": 204,
+      "body_kind": "empty"
+    },
+    {
+      "step": "get-after-delete",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "Cannot find a theme with id '<id:theme_id>'"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "name": "static-docs-and-redirects",
+  "description": "REST docs pages every service gets, the player redirect, language list, health. Locations are compared, so the redirect targets are part of the contract.",
+  "level": "L2",
+  "tags": [
+    "static",
+    "docs",
+    "read-only"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "services-docs",
+      "request": {
+        "method": "GET",
+        "path": "/services/docs",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          302
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Location"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "series-docs",
+      "request": {
+        "method": "GET",
+        "path": "/series/docs",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          302
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Location"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "adopter-docs",
+      "request": {
+        "method": "GET",
+        "path": "/admin-ng/adopter/docs",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          302
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Location"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "play-redirect",
+      "request": {
+        "method": "GET",
+        "path": "/play/does-not-exist",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          301,
+          302,
+          307,
+          404
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    },
+    {
+      "id": "health",
+      "request": {
+        "method": "GET",
+        "path": "/info/health",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "rest-docs-index",
+      "request": {
+        "method": "GET",
+        "path": "/rest-docs/index.html",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "lti-root",
+      "request": {
+        "method": "GET",
+        "path": "/lti",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "welcome-resources",
+      "request": {
+        "method": "GET",
+        "path": "/welcome.html",
+        "headers": {
+          "Accept": "text/html"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          302,
+          404
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    }
+  ]
+}

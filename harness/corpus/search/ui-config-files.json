@@ -1,0 +1,451 @@
+{
+  "schema": 1,
+  "name": "ui-config-files",
+  "description": "Shipped UI configuration files (etc/ui-config/mh_default_org) served through /ui/config/<component>/<file>, plus unknown components / paths.",
+  "level": "L2",
+  "tags": [
+    "search",
+    "static",
+    "shipped-config",
+    "read-only"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "admin-ui-imprint.de.html",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/admin-ui/imprint.de.html",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-ui-imprint.en-US.html",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/admin-ui/imprint.en-US.html",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-ui-privacy.de.html",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/admin-ui/privacy.de.html",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-ui-privacy.en-US.html",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/admin-ui/privacy.en-US.html",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-ui-terms.de.html",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/admin-ui/terms.de.html",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "admin-ui-terms.en-US.html",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/admin-ui/terms.en-US.html",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "editor-editor-settings.toml",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/editor/editor-settings.toml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "engage-ui-config.yml",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/engage-ui/config.yml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "ltitools-config.json",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/ltitools/config.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "ltitools-lti.css",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/ltitools/lti.css",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "paella8-config.json",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/paella8/config.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "paella8-default_preview_landscape.jpg",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/paella8/default_preview_landscape.jpg",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "paella8-default_preview_portrait.jpg",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/paella8/default_preview_portrait.jpg",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "paella8-present-mode-1.svg",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/paella8/present-mode-1.svg",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "paella8-present-mode-2.svg",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/paella8/present-mode-2.svg",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "paella8-present-mode-3.svg",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/paella8/present-mode-3.svg",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "paella8-present-mode-4.svg",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/paella8/present-mode-4.svg",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "paella8-present-mode-pip.svg",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/paella8/present-mode-pip.svg",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "paella8-settings-icon.svg",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/paella8/settings-icon.svg",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "studio-readme.md",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/studio/readme.md",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "studio-settings.toml",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/studio/settings.toml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "unknown-component",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/nope/config.json",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": 404
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "path-traversal",
+      "request": {
+        "method": "GET",
+        "path": "/ui/config/paella8/../../etc/passwd",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          400,
+          403,
+          404,
+          500
+        ]
+      },
+      "observe": {
+        "body": "none"
+      }
+    }
+  ]
+}

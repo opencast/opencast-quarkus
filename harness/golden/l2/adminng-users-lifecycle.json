@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "adminng-users-lifecycle",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "create",
+      "status": 201,
+      "body_kind": "empty"
+    },
+    {
+      "step": "get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "email": "h@example.org",
+        "name": "Harness User",
+        "provider": "opencast",
+        "roles": [
+          {
+            "name": "ROLE_ANONYMOUS",
+            "type": "SYSTEM"
+          },
+          {
+            "name": "ROLE_API_SERIES_VIEW",
+            "type": "INTERNAL"
+          },
+          {
+            "name": "ROLE_USER",
+            "type": "SYSTEM"
+          },
+          {
+            "name": "ROLE_USER_HARNESS",
+            "type": "INTERNAL"
+          },
+          {
+            "name": "ROLE_USER_U<id:uname>",
+            "type": "SYSTEM"
+          }
+        ],
+        "username": "u<id:uname>"
+      }
+    },
+    {
+      "step": "list-by-name",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 3,
+        "limit": 10,
+        "offset": 0,
+        "results": [
+          {
+            "email": "example@opencast.org",
+            "name": "Administrator",
+            "provider": "opencast",
+            "roles": [
+              {
+                "name": "ROLE_ADMIN",
+                "type": "INTERNAL"
+              },
+              {
+                "name": "ROLE_OAUTH_USER",
+                "type": "INTERNAL"
+              }
+            ],
+            "username": "admin"
+          },
+          {
+            "email": "h@example.org",
+            "name": "Harness User",
+            "provider": "opencast",
+            "roles": [
+              {
+                "name": "ROLE_API_SERIES_VIEW",
+                "type": "INTERNAL"
+              },
+              {
+                "name": "ROLE_USER_HARNESS",
+                "type": "INTERNAL"
+              }
+            ],
+            "username": "u<id:uname>"
+          },
+          {
+            "name": "System User",
+            "provider": "system",
+            "roles": [
+              {
+                "name": "ROLE_ADMIN",
+                "type": "INTERNAL"
+              },
+              {
+                "name": "ROLE_SUDO",
+                "type": "INTERNAL"
+              }
+            ],
+            "username": "opencast_system_account"
+          }
+        ],
+        "total": 3
+      }
+    },
+    {
+      "step": "list-by-text",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "limit": 100,
+        "offset": 0,
+        "results": [
+          {
+            "email": "h@example.org",
+            "name": "Harness User",
+            "provider": "opencast",
+            "roles": [
+              {
+                "name": "ROLE_API_SERIES_VIEW",
+                "type": "INTERNAL"
+              },
+              {
+                "name": "ROLE_USER_HARNESS",
+                "type": "INTERNAL"
+              }
+            ],
+            "username": "u<id:uname>"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "list-by-provider",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 2,
+        "limit": 2,
+        "offset": 0,
+        "results": [
+          {
+            "email": "h@example.org",
+            "name": "Harness User",
+            "provider": "opencast",
+            "roles": [
+              {
+                "name": "ROLE_API_SERIES_VIEW",
+                "type": "INTERNAL"
+              },
+              {
+                "name": "ROLE_USER_HARNESS",
+                "type": "INTERNAL"
+              }
+            ],
+            "username": "u<id:uname>"
+          },
+          {
+            "name": "System User",
+            "provider": "system",
+            "roles": [
+              {
+                "name": "ROLE_ADMIN",
+                "type": "INTERNAL"
+              },
+              {
+                "name": "ROLE_SUDO",
+                "type": "INTERNAL"
+              }
+            ],
+            "username": "opencast_system_account"
+          }
+        ],
+        "total": 3
+      }
+    },
+    {
+      "step": "usersforroles",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {}
+    },
+    {
+      "step": "roles-search",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "create-duplicate",
+      "status": 409,
+      "body_kind": "empty"
+    },
+    {
+      "step": "update",
+      "status": 200,
+      "body_kind": "empty"
+    },
+    {
+      "step": "get-after-update",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "email": "h2@example.org",
+        "name": "Harness User 2",
+        "provider": "opencast",
+        "roles": [
+          {
+            "name": "ROLE_ANONYMOUS",
+            "type": "SYSTEM"
+          },
+          {
+            "name": "ROLE_USER",
+            "type": "SYSTEM"
+          },
+          {
+            "name": "ROLE_USER_HARNESS_2",
+            "type": "INTERNAL"
+          },
+          {
+            "name": "ROLE_USER_U<id:uname>",
+            "type": "SYSTEM"
+          }
+        ],
+        "username": "u<id:uname>"
+      }
+    },
+    {
+      "step": "api-roles-me",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        "ROLE_USER",
+        "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+        "ROLE_ADMIN",
+        "ROLE_SUDO",
+        "ROLE_USER_ADMIN",
+        "ROLE_ANONYMOUS",
+        "ROLE_OAUTH_USER"
+      ]
+    },
+    {
+      "step": "delete",
+      "status": 200
+    },
+    {
+      "step": "get-after-delete",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "delete-again",
+      "status": 404,
+      "body_kind": "empty"
+    }
+  ]
+}

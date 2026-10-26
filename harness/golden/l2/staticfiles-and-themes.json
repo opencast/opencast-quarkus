@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "staticfiles-and-themes",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "upload",
+      "status": 201,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "<id:file_id>"
+      ]
+    },
+    {
+      "step": "url",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "<base>/staticfiles/<id:file_id>"
+      ]
+    },
+    {
+      "step": "get-before-persist",
+      "status": 200,
+      "headers": {
+        "content-type": "image/png"
+      }
+    },
+    {
+      "step": "persist",
+      "status": 200
+    },
+    {
+      "step": "get",
+      "status": 200,
+      "headers": {
+        "content-type": "image/png"
+      }
+    },
+    {
+      "step": "theme",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "bumperActive": false,
+        "bumperFile": "",
+        "creationDate": "<timestamp>",
+        "creator": "Administrator",
+        "default": false,
+        "description": "with watermark",
+        "id": "<id:theme_id>",
+        "licenseSlideActive": false,
+        "licenseSlideBackground": "",
+        "licenseSlideDescription": "",
+        "name": "static-<id:tname>",
+        "titleSlideActive": false,
+        "titleSlideBackground": "",
+        "titleSlideMetadata": "",
+        "trailerActive": false,
+        "trailerFile": "",
+        "watermarkActive": true,
+        "watermarkFile": "<id:file_id>",
+        "watermarkPosition": "topRight"
+      }
+    },
+    {
+      "step": "theme-get",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "bumperActive": false,
+        "bumperFile": "",
+        "creationDate": "<timestamp>",
+        "creator": "Administrator",
+        "default": false,
+        "description": "with watermark",
+        "id": "<id:theme_id>",
+        "licenseSlideActive": false,
+        "licenseSlideBackground": "",
+        "licenseSlideDescription": "",
+        "name": "static-<id:tname>",
+        "titleSlideActive": false,
+        "titleSlideBackground": "",
+        "titleSlideMetadata": "",
+        "trailerActive": false,
+        "trailerFile": "",
+        "watermarkActive": true,
+        "watermarkFile": "<id:file_id>",
+        "watermarkFileName": "title.png",
+        "watermarkFileUrl": "<base>/staticfiles/<id:file_id>",
+        "watermarkPosition": "topRight"
+      }
+    },
+    {
+      "step": "theme-delete",
+      "status": 204
+    },
+    {
+      "step": "delete-file",
+      "status": 404
+    },
+    {
+      "step": "get-after-delete",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "upload-no-file",
+      "status": 400,
+      "body_kind": "empty"
+    },
+    {
+      "step": "url-unknown",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "<base>/staticfiles/<uuid:1>"
+      ]
+    }
+  ]
+}

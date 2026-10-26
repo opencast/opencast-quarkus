@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "api-agents-statistics-security",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "agents",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "agents-limit",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "agent-unknown",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "statistics-providers",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "statistics-providers-filter",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "statistics-provider-unknown",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "Cannot find a statistics provider with id 'nope'."
+      ]
+    },
+    {
+      "step": "statistics-query",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "statistics-export",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "sign-no-body",
+      "status": 200,
+      "body_kind": "json",
+      "body": {
+        "error": "Given URL cannot be signed"
+      }
+    },
+    {
+      "step": "sign-bad",
+      "status": 400,
+      "body_kind": "text",
+      "body": [
+        "Query parameter 'url' is mandatory"
+      ]
+    },
+    {
+      "step": "lifecycle-policies",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "lifecycle-actions",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "lifecycle-timings",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "lifecycle-targettypes",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "playlists",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "playlist-unknown",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "Cannot find playlist instance with id '<uuid:1>'."
+      ]
+    }
+  ]
+}

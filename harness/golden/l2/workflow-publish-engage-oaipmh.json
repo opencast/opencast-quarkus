@@ -1,0 +1,4638 @@
+{
+  "schema": 1,
+  "level": "L2",
+  "scenario": "workflow-publish-engage-oaipmh",
+  "harness": "0.1",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "note": "reference/ (ADR-0009); base URL and credentials are not recorded"
+  },
+  "observations": [
+    {
+      "step": "create",
+      "status": 201,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "identifier": "<id:event_id>"
+      }
+    },
+    {
+      "step": "event",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "archive_version": 3,
+        "contributor": [],
+        "created": "<timestamp>",
+        "creator": "Administrator",
+        "description": "published by the harness",
+        "duration": 0,
+        "has_previews": true,
+        "identifier": "<id:event_id>",
+        "is_part_of": "<id:series_id>",
+        "language": "",
+        "license": "",
+        "location": "",
+        "metadata": [
+          {
+            "fields": [
+              {
+                "id": "title",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.TITLE",
+                "readOnly": false,
+                "required": true,
+                "type": "text",
+                "value": "Published event ocharness-publish"
+              },
+              {
+                "id": "subjects",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.SUBJECT",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": [
+                  "[\"harness\"]"
+                ]
+              },
+              {
+                "id": "description",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.DESCRIPTION",
+                "readOnly": false,
+                "required": false,
+                "type": "text_long",
+                "value": "published by the harness"
+              },
+              {
+                "id": "language",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.LANGUAGE",
+                "listprovider": "LANGUAGES",
+                "readOnly": false,
+                "required": false,
+                "translatable": true,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "rightsHolder",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.RIGHTS",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "license",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.LICENSE",
+                "listprovider": "LICENSES",
+                "readOnly": false,
+                "required": false,
+                "translatable": true,
+                "type": "ordered_text",
+                "value": ""
+              },
+              {
+                "id": "isPartOf",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.SERIES",
+                "listprovider": "SERIES",
+                "readOnly": false,
+                "required": false,
+                "translatable": false,
+                "type": "text",
+                "value": "<id:series_id>"
+              },
+              {
+                "id": "creator",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.PRESENTERS",
+                "listprovider": "CONTRIBUTORS",
+                "readOnly": false,
+                "required": false,
+                "translatable": false,
+                "type": "mixed_text",
+                "value": [
+                  "Presenter One"
+                ]
+              },
+              {
+                "id": "contributor",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.CONTRIBUTORS",
+                "listprovider": "CONTRIBUTORS",
+                "readOnly": false,
+                "required": false,
+                "translatable": false,
+                "type": "mixed_text",
+                "value": []
+              },
+              {
+                "id": "startDate",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.START_DATE",
+                "readOnly": false,
+                "required": false,
+                "type": "date",
+                "value": "<timestamp>"
+              },
+              {
+                "id": "duration",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.DURATION",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": "00:00:00"
+              },
+              {
+                "id": "location",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.LOCATION",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "source",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.SOURCE",
+                "readOnly": false,
+                "required": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "created",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.CREATED",
+                "readOnly": true,
+                "required": false,
+                "type": "date",
+                "value": "<timestamp>"
+              },
+              {
+                "id": "publisher",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.PUBLISHER",
+                "readOnly": true,
+                "required": false,
+                "type": "text",
+                "value": ""
+              },
+              {
+                "id": "identifier",
+                "label": "EVENTS.EVENTS.DETAILS.METADATA.ID",
+                "readOnly": true,
+                "required": false,
+                "type": "text",
+                "value": "<id:event_id>"
+              }
+            ],
+            "flavor": "dublincore/episode",
+            "title": "EVENTS.EVENTS.DETAILS.CATALOG.EPISODE"
+          }
+        ],
+        "presenter": [
+          "Presenter One"
+        ],
+        "processing_state": "SUCCEEDED",
+        "publication_status": [
+          "engage-player",
+          "internal"
+        ],
+        "publications": [
+          {
+            "attachments": [
+              {
+                "flavor": "presentation/player+preview",
+                "id": "<uuid:1>",
+                "mediatype": "image/jpeg",
+                "ref": "track:<uuid:2>",
+                "tags": [
+                  "engage-download"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:3>/presentation_3.000s-player.jpg"
+              },
+              {
+                "flavor": "presentation/search+preview",
+                "id": "<uuid:4>",
+                "mediatype": "image/jpeg",
+                "ref": "track:<uuid:2>",
+                "tags": [
+                  "engage-download"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:5>/presentation_3.000s-search.jpg"
+              },
+              {
+                "flavor": "presentation/timeline+preview",
+                "id": "<uuid:6>",
+                "mediatype": "image/png",
+                "ref": "track:<uuid:2>",
+                "tags": [
+                  "engage-download"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:7>/presentation_<uuid:8>_timelinepreviews.png"
+              },
+              {
+                "flavor": "presenter/player+preview",
+                "id": "<uuid:9>",
+                "mediatype": "image/jpeg",
+                "ref": "track:<uuid:10>",
+                "tags": [
+                  "engage-download"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:11>/presenter_3.000s-player.jpg"
+              },
+              {
+                "flavor": "presenter/search+preview",
+                "id": "<uuid:12>",
+                "mediatype": "image/jpeg",
+                "ref": "track:<uuid:10>",
+                "tags": [
+                  "engage-download"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:13>/presenter_3.000s-search.jpg"
+              },
+              {
+                "flavor": "presenter/timeline+preview",
+                "id": "<uuid:14>",
+                "mediatype": "image/png",
+                "ref": "track:<uuid:10>",
+                "tags": [
+                  "engage-download"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:15>/presenter_<uuid:16>_timelinepreviews.png"
+              },
+              {
+                "flavor": "security/xacml+episode",
+                "id": "<uuid:17>",
+                "mediatype": "text/xml",
+                "ref": "",
+                "tags": [
+                  "archive"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-episode/xacml.xml"
+              },
+              {
+                "flavor": "security/xacml+series",
+                "id": "<uuid:18>",
+                "mediatype": "text/xml",
+                "ref": "",
+                "tags": [
+                  "archive"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-series/xacml.xml"
+              }
+            ],
+            "channel": "engage-player",
+            "id": "<id:publication_id>",
+            "media": [
+              {
+                "description": "",
+                "duration": 6000,
+                "flavor": "presentation/delivery",
+                "framerate": 25.0,
+                "has_audio": true,
+                "has_video": true,
+                "height": 960,
+                "id": "<uuid:19>",
+                "is_live": false,
+                "is_master_playlist": false,
+                "mediatype": "video/mp4",
+                "tags": [
+                  "engage-download",
+                  "engage-streaming"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:20>/presentation.mp4",
+                "width": 1280
+              },
+              {
+                "description": "",
+                "duration": 6000,
+                "flavor": "presentation/delivery",
+                "framerate": 25.0,
+                "has_audio": true,
+                "has_video": true,
+                "height": 640,
+                "id": "<uuid:21>",
+                "is_live": false,
+                "is_master_playlist": false,
+                "mediatype": "video/mp4",
+                "tags": [
+                  "engage-download",
+                  "engage-streaming"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:22>/presentation.mp4",
+                "width": 854
+              },
+              {
+                "description": "",
+                "duration": 6000,
+                "flavor": "presenter/delivery",
+                "framerate": 25.0,
+                "has_audio": true,
+                "has_video": true,
+                "height": 960,
+                "id": "<uuid:23>",
+                "is_live": false,
+                "is_master_playlist": false,
+                "mediatype": "video/mp4",
+                "tags": [
+                  "engage-download",
+                  "engage-streaming"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:24>/presenter.mp4",
+                "width": 1280
+              },
+              {
+                "description": "",
+                "duration": 6000,
+                "flavor": "presenter/delivery",
+                "framerate": 25.0,
+                "has_audio": true,
+                "has_video": true,
+                "height": 640,
+                "id": "<uuid:25>",
+                "is_live": false,
+                "is_master_playlist": false,
+                "mediatype": "video/mp4",
+                "tags": [
+                  "engage-download",
+                  "engage-streaming"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:26>/presenter.mp4",
+                "width": 854
+              }
+            ],
+            "mediatype": "text/html",
+            "metadata": [
+              {
+                "flavor": "dublincore/episode",
+                "id": "<uuid:27>",
+                "mediatype": "text/xml",
+                "tags": [
+                  "archive"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:28>/dublincore.xml"
+              },
+              {
+                "flavor": "dublincore/series",
+                "id": "<uuid:29>",
+                "mediatype": "text/xml",
+                "tags": [
+                  "archive"
+                ],
+                "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:30>/dublincore.xml"
+              }
+            ],
+            "url": "<base>/play/<id:event_id>"
+          }
+        ],
+        "rightsholder": "",
+        "series": "Published series ocharness-publish",
+        "source": "",
+        "start": "<timestamp>",
+        "status": "EVENTS.EVENTS.STATUS.PROCESSED",
+        "subjects": [
+          "[\"harness\"]"
+        ],
+        "title": "Published event ocharness-publish"
+      }
+    },
+    {
+      "step": "event-signed",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      }
+    },
+    {
+      "step": "publications",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "attachments": [
+            {
+              "flavor": "presentation/player+preview",
+              "id": "<uuid:1>",
+              "mediatype": "image/jpeg",
+              "ref": "track:<uuid:2>",
+              "tags": [
+                "engage-download"
+              ],
+              "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:3>/presentation_3.000s-player.jpg"
+            },
+            {
+              "flavor": "presentation/search+preview",
+              "id": "<uuid:4>",
+              "mediatype": "image/jpeg",
+              "ref": "track:<uuid:2>",
+              "tags": [
+                "engage-download"
+              ],
+              "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:5>/presentation_3.000s-search.jpg"
+            },
+            {
+              "flavor": "presentation/timeline+preview",
+              "id": "<uuid:6>",
+              "mediatype": "image/png",
+              "ref": "track:<uuid:2>",
+              "tags": [
+                "engage-download"
+              ],
+              "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:7>/presentation_<uuid:8>_timelinepreviews.png"
+            },
+            {
+              "flavor": "presenter/player+preview",
+              "id": "<uuid:9>",
+              "mediatype": "image/jpeg",
+              "ref": "track:<uuid:10>",
+              "tags": [
+                "engage-download"
+              ],
+              "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:11>/presenter_3.000s-player.jpg"
+            },
+            {
+              "flavor": "presenter/search+preview",
+              "id": "<uuid:12>",
+              "mediatype": "image/jpeg",
+              "ref": "track:<uuid:10>",
+              "tags": [
+                "engage-download"
+              ],
+              "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:13>/presenter_3.000s-search.jpg"
+            },
+            {
+              "flavor": "presenter/timeline+preview",
+              "id": "<uuid:14>",
+              "mediatype": "image/png",
+              "ref": "track:<uuid:10>",
+              "tags": [
+                "engage-download"
+              ],
+              "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:15>/presenter_<uuid:16>_timelinepreviews.png"
+            },
+            {
+              "flavor": "security/xacml+episode",
+              "id": "<uuid:17>",
+              "mediatype": "text/xml",
+              "ref": "",
+              "tags": [
+                "archive"
+              ],
+              "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-episode/xacml.xml"
+            },
+            {
+              "flavor": "security/xacml+series",
+              "id": "<uuid:18>",
+              "mediatype": "text/xml",
+              "ref": "",
+              "tags": [
+                "archive"
+              ],
+              "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-series/xacml.xml"
+            }
+          ],
+          "channel": "engage-player",
+          "id": "<id:publication_id>",
+          "media": [
+            {
+              "description": "",
+              "duration": 6000,
+              "flavor": "presentation/delivery",
+              "framerate": 25.0,
+              "has_audio": true,
+              "has_video": true,
+              "height": 960,
+              "id": "<uuid:19>",
+              "is_live": false,
+              "is_master_playlist": false,
+              "mediatype": "video/mp4",
+              "tags": [
+                "engage-download",
+                "engage-streaming"
+              ],
+              "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:20>/presentation.mp4",
+              "width": 1280
+            },
+            {
+              "description": "",
+              "duration": 6000,
+              "flavor": "presentation/delivery",
+              "framerate": 25.0,
+              "has_audio": true,
+              "has_video": true,
+              "height": 640,
+              "id": "<uuid:21>",
+              "is_live": false,
+              "is_master_playlist": false,
+              "mediatype": "video/mp4",
+              "tags": [
+                "engage-download",
+                "engage-streaming"
+              ],
+              "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:22>/presentation.mp4",
+              "width": 854
+            },
+            {
+              "description": "",
+              "duration": 6000,
+              "flavor": "presenter/delivery",
+              "framerate": 25.0,
+              "has_audio": true,
+              "has_video": true,
+              "height": 960,
+              "id": "<uuid:23>",
+              "is_live": false,
+              "is_master_playlist": false,
+              "mediatype": "video/mp4",
+              "tags": [
+                "engage-download",
+                "engage-streaming"
+              ],
+              "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:24>/presenter.mp4",
+              "width": 1280
+            },
+            {
+              "description": "",
+              "duration": 6000,
+              "flavor": "presenter/delivery",
+              "framerate": 25.0,
+              "has_audio": true,
+              "has_video": true,
+              "height": 640,
+              "id": "<uuid:25>",
+              "is_live": false,
+              "is_master_playlist": false,
+              "mediatype": "video/mp4",
+              "tags": [
+                "engage-download",
+                "engage-streaming"
+              ],
+              "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:26>/presenter.mp4",
+              "width": 854
+            }
+          ],
+          "mediatype": "text/html",
+          "metadata": [
+            {
+              "flavor": "dublincore/episode",
+              "id": "<uuid:27>",
+              "mediatype": "text/xml",
+              "tags": [
+                "archive"
+              ],
+              "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:28>/dublincore.xml"
+            },
+            {
+              "flavor": "dublincore/series",
+              "id": "<uuid:29>",
+              "mediatype": "text/xml",
+              "tags": [
+                "archive"
+              ],
+              "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:30>/dublincore.xml"
+            }
+          ],
+          "url": "<base>/play/<id:event_id>"
+        }
+      ]
+    },
+    {
+      "step": "publication-one",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "attachments": [
+          {
+            "flavor": "presentation/player+preview",
+            "id": "<uuid:1>",
+            "mediatype": "image/jpeg",
+            "ref": "track:<uuid:2>",
+            "tags": [
+              "engage-download"
+            ],
+            "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:3>/presentation_3.000s-player.jpg"
+          },
+          {
+            "flavor": "presentation/search+preview",
+            "id": "<uuid:4>",
+            "mediatype": "image/jpeg",
+            "ref": "track:<uuid:2>",
+            "tags": [
+              "engage-download"
+            ],
+            "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:5>/presentation_3.000s-search.jpg"
+          },
+          {
+            "flavor": "presentation/timeline+preview",
+            "id": "<uuid:6>",
+            "mediatype": "image/png",
+            "ref": "track:<uuid:2>",
+            "tags": [
+              "engage-download"
+            ],
+            "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:7>/presentation_<uuid:8>_timelinepreviews.png"
+          },
+          {
+            "flavor": "presenter/player+preview",
+            "id": "<uuid:9>",
+            "mediatype": "image/jpeg",
+            "ref": "track:<uuid:10>",
+            "tags": [
+              "engage-download"
+            ],
+            "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:11>/presenter_3.000s-player.jpg"
+          },
+          {
+            "flavor": "presenter/search+preview",
+            "id": "<uuid:12>",
+            "mediatype": "image/jpeg",
+            "ref": "track:<uuid:10>",
+            "tags": [
+              "engage-download"
+            ],
+            "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:13>/presenter_3.000s-search.jpg"
+          },
+          {
+            "flavor": "presenter/timeline+preview",
+            "id": "<uuid:14>",
+            "mediatype": "image/png",
+            "ref": "track:<uuid:10>",
+            "tags": [
+              "engage-download"
+            ],
+            "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:15>/presenter_<uuid:16>_timelinepreviews.png"
+          },
+          {
+            "flavor": "security/xacml+episode",
+            "id": "<uuid:17>",
+            "mediatype": "text/xml",
+            "ref": "",
+            "tags": [
+              "archive"
+            ],
+            "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-episode/xacml.xml"
+          },
+          {
+            "flavor": "security/xacml+series",
+            "id": "<uuid:18>",
+            "mediatype": "text/xml",
+            "ref": "",
+            "tags": [
+              "archive"
+            ],
+            "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-series/xacml.xml"
+          }
+        ],
+        "channel": "engage-player",
+        "id": "<id:publication_id>",
+        "media": [
+          {
+            "description": "",
+            "duration": 6000,
+            "flavor": "presentation/delivery",
+            "framerate": 25.0,
+            "has_audio": true,
+            "has_video": true,
+            "height": 960,
+            "id": "<uuid:19>",
+            "is_live": false,
+            "is_master_playlist": false,
+            "mediatype": "video/mp4",
+            "tags": [
+              "engage-download",
+              "engage-streaming"
+            ],
+            "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:20>/presentation.mp4",
+            "width": 1280
+          },
+          {
+            "description": "",
+            "duration": 6000,
+            "flavor": "presentation/delivery",
+            "framerate": 25.0,
+            "has_audio": true,
+            "has_video": true,
+            "height": 640,
+            "id": "<uuid:21>",
+            "is_live": false,
+            "is_master_playlist": false,
+            "mediatype": "video/mp4",
+            "tags": [
+              "engage-download",
+              "engage-streaming"
+            ],
+            "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:22>/presentation.mp4",
+            "width": 854
+          },
+          {
+            "description": "",
+            "duration": 6000,
+            "flavor": "presenter/delivery",
+            "framerate": 25.0,
+            "has_audio": true,
+            "has_video": true,
+            "height": 960,
+            "id": "<uuid:23>",
+            "is_live": false,
+            "is_master_playlist": false,
+            "mediatype": "video/mp4",
+            "tags": [
+              "engage-download",
+              "engage-streaming"
+            ],
+            "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:24>/presenter.mp4",
+            "width": 1280
+          },
+          {
+            "description": "",
+            "duration": 6000,
+            "flavor": "presenter/delivery",
+            "framerate": 25.0,
+            "has_audio": true,
+            "has_video": true,
+            "height": 640,
+            "id": "<uuid:25>",
+            "is_live": false,
+            "is_master_playlist": false,
+            "mediatype": "video/mp4",
+            "tags": [
+              "engage-download",
+              "engage-streaming"
+            ],
+            "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:26>/presenter.mp4",
+            "width": 854
+          }
+        ],
+        "mediatype": "text/html",
+        "metadata": [
+          {
+            "flavor": "dublincore/episode",
+            "id": "<uuid:27>",
+            "mediatype": "text/xml",
+            "tags": [
+              "archive"
+            ],
+            "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:28>/dublincore.xml"
+          },
+          {
+            "flavor": "dublincore/series",
+            "id": "<uuid:29>",
+            "mediatype": "text/xml",
+            "tags": [
+              "archive"
+            ],
+            "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:30>/dublincore.xml"
+          }
+        ],
+        "url": "<base>/play/<id:event_id>"
+      }
+    },
+    {
+      "step": "media",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "description": "",
+          "duration": 6000,
+          "element-description": "<base>/assets/assets/<id:event_id>/<uuid:31>/3/presentation.mp4",
+          "flavor": "presentation/source",
+          "has_audio": false,
+          "has_video": true,
+          "identifier": "<uuid:31>",
+          "is_live": false,
+          "is_master_playlist": false,
+          "mimetype": "video/mp4",
+          "streams": {
+            "video-1": {
+              "format": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "frameheight": 240,
+              "framerate": 5.0,
+              "framewidth": 320,
+              "identifier": "video-1"
+            }
+          },
+          "tags": [
+            "archive"
+          ],
+          "uri": "<base>/assets/assets/<id:event_id>/<uuid:31>/3/presentation.mp4"
+        },
+        {
+          "description": "",
+          "duration": 6000,
+          "element-description": "<base>/assets/assets/<id:event_id>/<uuid:32>/3/presenter.mp4",
+          "flavor": "presenter/source",
+          "has_audio": true,
+          "has_video": true,
+          "identifier": "<uuid:32>",
+          "is_live": false,
+          "is_master_playlist": false,
+          "mimetype": "video/mp4",
+          "streams": {
+            "audio-1": {
+              "channels": 1,
+              "format": "AAC (Advanced Audio Coding)",
+              "identifier": "audio-1",
+              "samplingrate": 44100
+            },
+            "video-1": {
+              "format": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "frameheight": 240,
+              "framerate": 25.0,
+              "framewidth": 320,
+              "identifier": "video-1"
+            }
+          },
+          "tags": [
+            "archive"
+          ],
+          "uri": "<base>/assets/assets/<id:event_id>/<uuid:32>/3/presenter.mp4"
+        }
+      ]
+    },
+    {
+      "step": "list-published",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "archive_version": 3,
+          "contributor": [],
+          "created": "<timestamp>",
+          "creator": "Administrator",
+          "description": "published by the harness",
+          "duration": 0,
+          "has_previews": true,
+          "identifier": "<id:event_id>",
+          "is_part_of": "<id:series_id>",
+          "language": "",
+          "license": "",
+          "location": "",
+          "presenter": [
+            "Presenter One"
+          ],
+          "processing_state": "SUCCEEDED",
+          "publication_status": [
+            "internal",
+            "engage-player"
+          ],
+          "publications": [
+            {
+              "attachments": [
+                {
+                  "flavor": "presentation/player+preview",
+                  "id": "<uuid:1>",
+                  "mediatype": "image/jpeg",
+                  "ref": "track:<uuid:2>",
+                  "tags": [
+                    "engage-download"
+                  ],
+                  "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:3>/presentation_3.000s-player.jpg"
+                },
+                {
+                  "flavor": "presentation/search+preview",
+                  "id": "<uuid:4>",
+                  "mediatype": "image/jpeg",
+                  "ref": "track:<uuid:2>",
+                  "tags": [
+                    "engage-download"
+                  ],
+                  "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:5>/presentation_3.000s-search.jpg"
+                },
+                {
+                  "flavor": "presentation/timeline+preview",
+                  "id": "<uuid:6>",
+                  "mediatype": "image/png",
+                  "ref": "track:<uuid:2>",
+                  "tags": [
+                    "engage-download"
+                  ],
+                  "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:7>/presentation_<uuid:8>_timelinepreviews.png"
+                },
+                {
+                  "flavor": "presenter/player+preview",
+                  "id": "<uuid:9>",
+                  "mediatype": "image/jpeg",
+                  "ref": "track:<uuid:10>",
+                  "tags": [
+                    "engage-download"
+                  ],
+                  "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:11>/presenter_3.000s-player.jpg"
+                },
+                {
+                  "flavor": "presenter/search+preview",
+                  "id": "<uuid:12>",
+                  "mediatype": "image/jpeg",
+                  "ref": "track:<uuid:10>",
+                  "tags": [
+                    "engage-download"
+                  ],
+                  "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:13>/presenter_3.000s-search.jpg"
+                },
+                {
+                  "flavor": "presenter/timeline+preview",
+                  "id": "<uuid:14>",
+                  "mediatype": "image/png",
+                  "ref": "track:<uuid:10>",
+                  "tags": [
+                    "engage-download"
+                  ],
+                  "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:15>/presenter_<uuid:16>_timelinepreviews.png"
+                },
+                {
+                  "flavor": "security/xacml+episode",
+                  "id": "<uuid:17>",
+                  "mediatype": "text/xml",
+                  "ref": "",
+                  "tags": [
+                    "archive"
+                  ],
+                  "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-episode/xacml.xml"
+                },
+                {
+                  "flavor": "security/xacml+series",
+                  "id": "<uuid:18>",
+                  "mediatype": "text/xml",
+                  "ref": "",
+                  "tags": [
+                    "archive"
+                  ],
+                  "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-series/xacml.xml"
+                }
+              ],
+              "channel": "engage-player",
+              "id": "<id:publication_id>",
+              "media": [
+                {
+                  "description": "",
+                  "duration": 6000,
+                  "flavor": "presentation/delivery",
+                  "framerate": 25.0,
+                  "has_audio": true,
+                  "has_video": true,
+                  "height": 960,
+                  "id": "<uuid:19>",
+                  "is_live": false,
+                  "is_master_playlist": false,
+                  "mediatype": "video/mp4",
+                  "tags": [
+                    "engage-download",
+                    "engage-streaming"
+                  ],
+                  "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:20>/presentation.mp4",
+                  "width": 1280
+                },
+                {
+                  "description": "",
+                  "duration": 6000,
+                  "flavor": "presentation/delivery",
+                  "framerate": 25.0,
+                  "has_audio": true,
+                  "has_video": true,
+                  "height": 640,
+                  "id": "<uuid:21>",
+                  "is_live": false,
+                  "is_master_playlist": false,
+                  "mediatype": "video/mp4",
+                  "tags": [
+                    "engage-download",
+                    "engage-streaming"
+                  ],
+                  "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:22>/presentation.mp4",
+                  "width": 854
+                },
+                {
+                  "description": "",
+                  "duration": 6000,
+                  "flavor": "presenter/delivery",
+                  "framerate": 25.0,
+                  "has_audio": true,
+                  "has_video": true,
+                  "height": 960,
+                  "id": "<uuid:23>",
+                  "is_live": false,
+                  "is_master_playlist": false,
+                  "mediatype": "video/mp4",
+                  "tags": [
+                    "engage-download",
+                    "engage-streaming"
+                  ],
+                  "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:24>/presenter.mp4",
+                  "width": 1280
+                },
+                {
+                  "description": "",
+                  "duration": 6000,
+                  "flavor": "presenter/delivery",
+                  "framerate": 25.0,
+                  "has_audio": true,
+                  "has_video": true,
+                  "height": 640,
+                  "id": "<uuid:25>",
+                  "is_live": false,
+                  "is_master_playlist": false,
+                  "mediatype": "video/mp4",
+                  "tags": [
+                    "engage-download",
+                    "engage-streaming"
+                  ],
+                  "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:26>/presenter.mp4",
+                  "width": 854
+                }
+              ],
+              "mediatype": "text/html",
+              "metadata": [
+                {
+                  "flavor": "dublincore/episode",
+                  "id": "<uuid:27>",
+                  "mediatype": "text/xml",
+                  "tags": [
+                    "archive"
+                  ],
+                  "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:28>/dublincore.xml"
+                },
+                {
+                  "flavor": "dublincore/series",
+                  "id": "<uuid:29>",
+                  "mediatype": "text/xml",
+                  "tags": [
+                    "archive"
+                  ],
+                  "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:30>/dublincore.xml"
+                }
+              ],
+              "url": "<base>/play/<id:event_id>"
+            }
+          ],
+          "rightsholder": "",
+          "series": "Published series ocharness-publish",
+          "source": "",
+          "start": "<timestamp>",
+          "status": "EVENTS.EVENTS.STATUS.PROCESSED",
+          "subjects": [
+            "[\"harness\"]"
+          ],
+          "title": "Published event ocharness-publish"
+        }
+      ]
+    },
+    {
+      "step": "admin-event",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "agent_id": "",
+        "displayable_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+        "end_date": "<timestamp>",
+        "event_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+        "has_comments": false,
+        "has_open_comments": false,
+        "has_preview": true,
+        "id": "<id:event_id>",
+        "language": "",
+        "language_translation_key": "",
+        "location": "",
+        "managedAcl": "",
+        "needs_cutting": false,
+        "presenters": [
+          "Presenter One"
+        ],
+        "publications": [
+          {
+            "id": "engage-player",
+            "name": "EVENTS.EVENTS.DETAILS.PUBLICATIONS.ENGAGE",
+            "url": "<base>/play/<id:event_id>"
+          }
+        ],
+        "series": {
+          "id": "<id:series_id>",
+          "title": "Published series ocharness-publish"
+        },
+        "source": "ARCHIVE",
+        "start_date": "<timestamp>",
+        "technical_end": "<timestamp>",
+        "technical_presenters": [],
+        "technical_start": "<timestamp>",
+        "title": "Published event ocharness-publish",
+        "workflow_state": "SUCCEEDED"
+      }
+    },
+    {
+      "step": "admin-publications",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "end-date": "<timestamp>",
+        "publications": [
+          {
+            "id": "engage-player",
+            "name": "EVENTS.EVENTS.DETAILS.PUBLICATIONS.ENGAGE",
+            "url": "<base>/play/<id:event_id>"
+          }
+        ],
+        "start-date": "<timestamp>"
+      }
+    },
+    {
+      "step": "admin-assets",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "attachments": 2,
+        "catalogs": 2,
+        "media": 2,
+        "publications": 2
+      }
+    },
+    {
+      "step": "admin-asset-publications",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "channel": "internal",
+          "id": "<id:admin_publication_id>",
+          "mimetype": "",
+          "tags": [
+            "archive"
+          ],
+          "url": "<base>/editor-ui/index.html?id=<id:event_id>"
+        },
+        {
+          "channel": "engage-player",
+          "id": "<id:publication_id>",
+          "mimetype": "text/html",
+          "tags": [
+            "archive"
+          ],
+          "url": "<base>/play/<id:event_id>"
+        }
+      ]
+    },
+    {
+      "step": "admin-asset-publication",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "channel": "internal",
+        "id": "<id:admin_publication_id>",
+        "mimetype": "",
+        "reference": "",
+        "tags": [
+          "archive"
+        ],
+        "url": "<base>/editor-ui/index.html?id=<id:event_id>"
+      }
+    },
+    {
+      "step": "workflows",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "results": [
+          {
+            "id": "<id:workflow_id>",
+            "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+            "submitted": "<timestamp>",
+            "submitter": "admin",
+            "submitterEmail": "example@opencast.org",
+            "submitterName": "Administrator",
+            "title": "Process upon upload and schedule"
+          }
+        ]
+      }
+    },
+    {
+      "step": "workflow-operations",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "configuration": [
+            "straightToPublishing"
+          ],
+          "description": "Applying default configuration values",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "defaults"
+        },
+        {
+          "configuration": [
+            "workflow-id"
+          ],
+          "description": "Finalize upload and ingest",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "include"
+        },
+        {
+          "configuration": [
+            "delete-external"
+          ],
+          "description": "Ingesting external elements",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "ingest-download"
+        },
+        {
+          "configuration": [
+            "accept-no-media",
+            "overwrite"
+          ],
+          "description": "Inspecting audio and video streams",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "inspect"
+        },
+        {
+          "configuration": [
+            "apply-acl",
+            "attach"
+          ],
+          "description": "Applying access control entries",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "series"
+        },
+        {
+          "configuration": [
+            "target-tags",
+            "source-flavors"
+          ],
+          "description": "Tagging source material for archival",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "source-tags"
+          ],
+          "description": "Archive raw recording after ingest",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "snapshot"
+        },
+        {
+          "configuration": [
+            "workflow-id"
+          ],
+          "description": "Prepare preview versions of the recording",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "include"
+        },
+        {
+          "configuration": [
+            "source-flavor"
+          ],
+          "description": "Analyze tracks in media package and set control variables",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "analyze-tracks"
+        },
+        {
+          "configuration": [
+            "source-flavors",
+            "target-flavor",
+            "encoding-profile",
+            "target-tags"
+          ],
+          "description": "Create single-stream video preview",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "encode"
+        },
+        {
+          "configuration": [
+            "source-flavor",
+            "target-tags",
+            "target-flavor"
+          ],
+          "description": "Generating waveform",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "waveform"
+        },
+        {
+          "configuration": [
+            "encoding-profile",
+            "target-tags",
+            "time",
+            "target-flavor",
+            "source-flavor"
+          ],
+          "description": "Create video preview images for presenter and presentation",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "image"
+        },
+        {
+          "configuration": [
+            "width",
+            "height",
+            "stylesheet",
+            "target-flavor"
+          ],
+          "description": "Create a cover image for audio-only files",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "cover-image"
+        },
+        {
+          "configuration": [
+            "width",
+            "height",
+            "stylesheet",
+            "target-flavor"
+          ],
+          "description": "Create a cover image for audio-only files",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "cover-image"
+        },
+        {
+          "configuration": [
+            "duration",
+            "source-flavor",
+            "profile",
+            "target-flavor"
+          ],
+          "description": "Composite",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "image-to-video"
+        },
+        {
+          "configuration": [
+            "duration",
+            "source-flavor",
+            "profile",
+            "target-flavor"
+          ],
+          "description": "Composite",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "image-to-video"
+        },
+        {
+          "configuration": [
+            "rewrite",
+            "source-flavor",
+            "audio-muxing-source-flavors",
+            "target-flavor"
+          ],
+          "description": "Preparing presenter audio and video work versions",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "prepare-av"
+        },
+        {
+          "configuration": [
+            "rewrite",
+            "source-flavor",
+            "audio-muxing-source-flavors",
+            "target-flavor"
+          ],
+          "description": "Preparing presenter audio and video work versions",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "prepare-av"
+        },
+        {
+          "configuration": [
+            "source-flavors",
+            "copy",
+            "target-tags"
+          ],
+          "description": "Tagging media package elements",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "source-flavors",
+            "reference-tracks-flavor",
+            "smil-flavor-subtype"
+          ],
+          "description": "Detecting silence",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "silence"
+        },
+        {
+          "configuration": [
+            "target-tags",
+            "source-flavors"
+          ],
+          "description": "Preparing silence detection for preview",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "download-source-tags",
+            "check-availability",
+            "url-pattern",
+            "channel-id"
+          ],
+          "description": "Publish to editor",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "publish-configure"
+        },
+        {
+          "configuration": [
+            "source-tags"
+          ],
+          "description": "Archive preview information",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "snapshot"
+        },
+        {
+          "configuration": [
+            "description",
+            "action",
+            "reason"
+          ],
+          "description": "Mark the recording for cutting",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "comment"
+        },
+        {
+          "configuration": [
+            "workflow-id"
+          ],
+          "description": "Publish the recording",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "include"
+        },
+        {
+          "configuration": [
+            "audio-muxing",
+            "source-flavor",
+            "target-flavor",
+            "target-tags"
+          ],
+          "description": "Selecting audio/video streams for processing",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "select-tracks"
+        },
+        {
+          "configuration": [
+            "source-flavor"
+          ],
+          "description": "Analyzing tracks in media package and setting control variables",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "analyze-tracks"
+        },
+        {
+          "configuration": [
+            "source-flavor",
+            "target-flavor"
+          ],
+          "description": "Creating working copy of the cutting information",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "clone"
+        },
+        {
+          "configuration": [
+            "interactive",
+            "target-flavor-subtype",
+            "smil-flavors",
+            "target-smil-flavor",
+            "source-flavors"
+          ],
+          "description": "Cutting the recording according to the edit decision list",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "editor"
+        },
+        {
+          "configuration": [
+            "encoding-profile",
+            "target-tags",
+            "time",
+            "target-flavor",
+            "source-flavor"
+          ],
+          "description": "Creating search result default thumbnails",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "image"
+        },
+        {
+          "configuration": [
+            "encoding-profile",
+            "target-tags",
+            "time",
+            "target-flavor",
+            "source-flavor"
+          ],
+          "description": "Creating player preview image for presentation video",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "image"
+        },
+        {
+          "configuration": [
+            "encoding-profile",
+            "target-tags",
+            "time",
+            "target-flavor",
+            "source-flavor"
+          ],
+          "description": "Creating player preview image for presentation video from editor timestamp",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "image"
+        },
+        {
+          "configuration": [
+            "target-tags",
+            "source-flavor"
+          ],
+          "description": "Prepare thumbnail for publication",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "encoding-profile",
+            "target-tags",
+            "time",
+            "target-flavor",
+            "source-flavor"
+          ],
+          "description": "Creating player preview image for presenter video",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "image"
+        },
+        {
+          "configuration": [
+            "encoding-profile",
+            "target-tags",
+            "time",
+            "target-flavor",
+            "source-flavor"
+          ],
+          "description": "Creating player preview image for presenter video from editor timestamp",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "image"
+        },
+        {
+          "configuration": [
+            "width",
+            "target-tags",
+            "height",
+            "posterimage-flavor",
+            "target-flavor",
+            "stylesheet"
+          ],
+          "description": "Create a cover image for audio-only files",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "cover-image"
+        },
+        {
+          "configuration": [
+            "target-tags",
+            "source-flavor"
+          ],
+          "description": "Prepare thumbnail for publication",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "source-flavors",
+            "image-count",
+            "target-flavor",
+            "target-tags"
+          ],
+          "description": "Creating timeline preview images",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "timelinepreviews"
+        },
+        {
+          "configuration": [
+            "workflow-id"
+          ],
+          "description": "Including theming operations",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "include"
+        },
+        {
+          "configuration": [
+            "watermark-tags",
+            "trailer-flavor",
+            "title-slide-tags",
+            "watermark-flavor",
+            "title-slide-flavor",
+            "bumper-flavor",
+            "watermark-layout",
+            "bumper-tags",
+            "trailer-tags",
+            "watermark-layout-variable"
+          ],
+          "description": "Apply the theme",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "theme"
+        },
+        {
+          "configuration": [
+            "accept-no-media",
+            "overwrite"
+          ],
+          "description": "Inspecting audio and video streams",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "inspect"
+        },
+        {
+          "configuration": [
+            "source-flavors",
+            "copy",
+            "target-flavor"
+          ],
+          "description": "If no shifting was necessary, mark the trimmed captions as shifted",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "source-flavors",
+            "copy",
+            "target-flavor"
+          ],
+          "description": "If no shifting was necessary, mark the trimmed chapters as shifted",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "source-flavors",
+            "copy",
+            "target-flavor"
+          ],
+          "description": "Tag elements as themed",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "source-flavor"
+          ],
+          "description": "Analyze trimmed tracks",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "analyze-tracks"
+        },
+        {
+          "configuration": [
+            "workflow-id"
+          ],
+          "description": "Including title slide operations",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "include"
+        },
+        {
+          "configuration": [
+            "workflow-id"
+          ],
+          "description": "Including watermark rendering operations",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "include"
+        },
+        {
+          "configuration": [
+            "output-framerate",
+            "encoding-profile",
+            "source-flavor-part-2-mandatory",
+            "source-flavor-part-3",
+            "source-flavor-part-0-mandatory",
+            "source-flavor-part-2",
+            "source-flavor-part-1",
+            "source-flavor-part-0",
+            "target-flavor",
+            "output-resolution",
+            "source-flavor-part-3-mandatory",
+            "source-flavor-part-1-mandatory"
+          ],
+          "description": "Concatenate presenter track with intro, title slide and outro videos",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "concat"
+        },
+        {
+          "configuration": [
+            "output-framerate",
+            "encoding-profile",
+            "source-flavor-part-2-mandatory",
+            "source-flavor-part-3",
+            "source-flavor-part-0-mandatory",
+            "source-flavor-part-2",
+            "source-flavor-part-1",
+            "source-flavor-part-0",
+            "target-flavor",
+            "output-resolution",
+            "source-flavor-part-3-mandatory",
+            "source-flavor-part-1-mandatory"
+          ],
+          "description": "Concatenate presentation track with intro, title slide and outro videos",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "concat"
+        },
+        {
+          "configuration": [
+            "video-source-flavors",
+            "subtitle-source-flavor",
+            "target-flavor"
+          ],
+          "description": "Create new captions with time offset",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "subtitle-timeshift"
+        },
+        {
+          "configuration": [
+            "source-flavors",
+            "target-flavor"
+          ],
+          "description": "If no shifting was necessary, mark the trimmed captions as shifted",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "video-source-flavors",
+            "subtitle-source-flavor",
+            "target-flavor"
+          ],
+          "description": "Create new chapters with time offset",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "subtitle-timeshift"
+        },
+        {
+          "configuration": [
+            "source-flavors",
+            "target-flavor"
+          ],
+          "description": "If no shifting was necessary, mark the trimmed chapters as shifted",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "source-flavors",
+            "target-tags",
+            "target-flavor"
+          ],
+          "description": "Mark captions for publication",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "source-flavors",
+            "target-tags",
+            "target-flavor"
+          ],
+          "description": "Mark chapters for publication",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "tag"
+        },
+        {
+          "configuration": [
+            "source-flavor",
+            "target-flavor",
+            "encoding-profile",
+            "target-tags"
+          ],
+          "description": "Encoding videos to mp4 delivery format",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "encode"
+        },
+        {
+          "configuration": [
+            "source-flavor",
+            "target-flavor",
+            "encoding-profile",
+            "target-tags"
+          ],
+          "description": "Encoding audio-only files to mp3 delivery format",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "encode"
+        },
+        {
+          "configuration": [
+            "target-tags",
+            "source-flavor"
+          ],
+          "description": "Detecting slide transitions in presentation track",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SKIPPED",
+          "title": "segment-video"
+        },
+        {
+          "configuration": [
+            "reference-flavor",
+            "reference-tags",
+            "target-tags",
+            "target-flavor",
+            "encoding-profile",
+            "source-flavor"
+          ],
+          "description": "Creating preview images for presentation segments",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "segmentpreviews"
+        },
+        {
+          "configuration": [
+            "target-tags",
+            "source-flavor"
+          ],
+          "description": "Extracting text from presentation segments",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "extract-text"
+        },
+        {
+          "configuration": [
+            "download-source-flavors",
+            "download-source-tags",
+            "check-availability",
+            "streaming-source-tags"
+          ],
+          "description": "Publishing to Opencast Media Module",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "publish-engage"
+        },
+        {
+          "configuration": [
+            "source-tags"
+          ],
+          "description": "Archive publishing information",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "snapshot"
+        },
+        {
+          "configuration": [
+            "preserve-flavors",
+            "delete-external"
+          ],
+          "description": "Remove temporary processing artifacts",
+          "id": "<epoch-ms>",
+          "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+          "title": "cleanup"
+        }
+      ]
+    },
+    {
+      "step": "workflow-detail",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "configuration": {
+          "comment": "harness",
+          "flagForCutting": "false",
+          "flagForReview": "false",
+          "presentation_source_aspect": "4/3",
+          "presentation_source_audio": "false",
+          "presentation_source_duration": "6.0",
+          "presentation_source_framerate": "5.0",
+          "presentation_source_media": "true",
+          "presentation_source_resolution_x": "320",
+          "presentation_source_resolution_y": "240",
+          "presentation_source_subtitle": "false",
+          "presentation_source_video": "true",
+          "presentation_work_aspect": "4/3",
+          "presentation_work_audio": "true",
+          "presentation_work_duration": "6.0",
+          "presentation_work_framerate": "5.0",
+          "presentation_work_media": "true",
+          "presentation_work_resolution_x": "320",
+          "presentation_work_resolution_y": "240",
+          "presentation_work_subtitle": "false",
+          "presentation_work_video": "true",
+          "presenter_source_aspect": "4/3",
+          "presenter_source_audio": "true",
+          "presenter_source_duration": "6.0",
+          "presenter_source_framerate": "25.0",
+          "presenter_source_media": "true",
+          "presenter_source_resolution_x": "320",
+          "presenter_source_resolution_y": "240",
+          "presenter_source_subtitle": "false",
+          "presenter_source_video": "true",
+          "presenter_work_aspect": "4/3",
+          "presenter_work_audio": "true",
+          "presenter_work_duration": "6.0",
+          "presenter_work_framerate": "25.0",
+          "presenter_work_media": "true",
+          "presenter_work_resolution_x": "320",
+          "presenter_work_resolution_y": "240",
+          "presenter_work_subtitle": "false",
+          "presenter_work_video": "true",
+          "publishToApi": "true",
+          "publishToEngage": "true",
+          "publishToOaiPmh": "true",
+          "straightToPublishing": "true",
+          "workflowDefinitionId": "schedule-and-upload"
+        },
+        "creator": "admin",
+        "description": "The default workflow for processing media.\n\nIf straight to publishing is checked, then the uploaded media will be published without cutting.",
+        "status": "EVENTS.EVENTS.DETAILS.WORKFLOWS.OPERATION_STATUS.SUCCEEDED",
+        "submittedAt": "<timestamp>",
+        "title": "Process upon upload and schedule",
+        "wdid": "schedule-and-upload",
+        "wiid": "<id:workflow_id>"
+      }
+    },
+    {
+      "step": "admin-list-published",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "count": 1,
+        "limit": 0,
+        "offset": 0,
+        "results": [
+          {
+            "agent_id": "",
+            "displayable_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "end_date": "<timestamp>",
+            "event_status": "EVENTS.EVENTS.STATUS.PROCESSED",
+            "has_comments": false,
+            "has_open_comments": false,
+            "has_preview": true,
+            "id": "<id:event_id>",
+            "language": "",
+            "language_translation_key": "",
+            "location": "",
+            "managedAcl": "",
+            "needs_cutting": false,
+            "presenters": [
+              "Presenter One"
+            ],
+            "publications": [
+              {
+                "id": "engage-player",
+                "name": "EVENTS.EVENTS.DETAILS.PUBLICATIONS.ENGAGE",
+                "url": "<base>/play/<id:event_id>"
+              }
+            ],
+            "series": {
+              "id": "<id:series_id>",
+              "title": "Published series ocharness-publish"
+            },
+            "source": "ARCHIVE",
+            "start_date": "<timestamp>",
+            "technical_end": "<timestamp>",
+            "technical_presenters": [],
+            "technical_start": "<timestamp>",
+            "title": "Published event ocharness-publish",
+            "workflow_state": "SUCCEEDED"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "search-episode-id",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 20,
+        "offset": 0,
+        "result": [
+          {
+            "acl": [
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_ADMIN"
+              },
+              {
+                "action": "write",
+                "allow": true,
+                "role": "ROLE_ADMIN"
+              },
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_ANONYMOUS"
+              },
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_EPISODE_<id:event_id>_READ"
+              },
+              {
+                "action": "write",
+                "allow": true,
+                "role": "ROLE_EPISODE_<id:event_id>_WRITE"
+              }
+            ],
+            "dc": {
+              "created": [
+                "<timestamp>"
+              ],
+              "creator": [
+                "Presenter One"
+              ],
+              "description": [
+                "published by the harness"
+              ],
+              "extent": [
+                "PT6S"
+              ],
+              "isPartOf": [
+                "<id:series_id>"
+              ],
+              "subject": [
+                "[\"harness\"]"
+              ],
+              "temporal": [
+                "start=<timestamp>; end=<timestamp>; scheme=W3C-DTF;"
+              ],
+              "title": [
+                "Published event ocharness-publish"
+              ]
+            },
+            "live": false,
+            "mediapackage": {
+              "attachments": {
+                "attachment": [
+                  {
+                    "id": "<uuid:1>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presentation/player+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:3>/presentation_3.000s-player.jpg"
+                  },
+                  {
+                    "id": "<uuid:4>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presentation/search+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:5>/presentation_3.000s-search.jpg"
+                  },
+                  {
+                    "additionalProperties": {
+                      "property": [
+                        {
+                          "$": "-1",
+                          "key": "resolutionY"
+                        },
+                        {
+                          "$": "100",
+                          "key": "imageCount"
+                        },
+                        {
+                          "$": "160",
+                          "key": "resolutionX"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeY"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeX"
+                        }
+                      ]
+                    },
+                    "id": "<uuid:6>",
+                    "mimetype": "image/png",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presentation/timeline+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:7>/presentation_<uuid:8>_timelinepreviews.png"
+                  },
+                  {
+                    "id": "<uuid:9>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presenter/player+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:11>/presenter_3.000s-player.jpg"
+                  },
+                  {
+                    "id": "<uuid:12>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presenter/search+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:13>/presenter_3.000s-search.jpg"
+                  },
+                  {
+                    "additionalProperties": {
+                      "property": [
+                        {
+                          "$": "-1",
+                          "key": "resolutionY"
+                        },
+                        {
+                          "$": "100",
+                          "key": "imageCount"
+                        },
+                        {
+                          "$": "160",
+                          "key": "resolutionX"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeY"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeX"
+                        }
+                      ]
+                    },
+                    "id": "<uuid:14>",
+                    "mimetype": "image/png",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presenter/timeline+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:15>/presenter_<uuid:16>_timelinepreviews.png"
+                  },
+                  {
+                    "id": "<uuid:17>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "security/xacml+episode",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-episode/xacml.xml"
+                  },
+                  {
+                    "id": "<uuid:18>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "security/xacml+series",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-series/xacml.xml"
+                  }
+                ]
+              },
+              "creators": {
+                "creator": "Presenter One"
+              },
+              "duration": 6000.0,
+              "id": "<id:event_id>",
+              "media": {
+                "track": [
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:19>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presentation/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:20>/presentation.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "1280x960"
+                    }
+                  },
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:21>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presentation/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:22>/presentation.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "854x640"
+                    }
+                  },
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:23>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presenter/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:24>/presenter.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "1280x960"
+                    }
+                  },
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:25>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presenter/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:26>/presenter.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "854x640"
+                    }
+                  }
+                ]
+              },
+              "metadata": {
+                "catalog": [
+                  {
+                    "id": "<uuid:27>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "dublincore/episode",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:28>/dublincore.xml"
+                  },
+                  {
+                    "id": "<uuid:29>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "dublincore/series",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:30>/dublincore.xml"
+                  }
+                ]
+              },
+              "publications": "",
+              "series": "<id:series_id>",
+              "seriestitle": "Published series ocharness-publish",
+              "start": "<timestamp>",
+              "subjects": {
+                "subject": "[\"harness\"]"
+              },
+              "title": "Published event ocharness-publish"
+            },
+            "modified": "<timestamp>",
+            "org": "mh_default_org",
+            "type": "Episode"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "search-episode-q",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 5,
+        "offset": 0,
+        "result": [
+          {
+            "acl": [
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_ADMIN"
+              },
+              {
+                "action": "write",
+                "allow": true,
+                "role": "ROLE_ADMIN"
+              },
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_ANONYMOUS"
+              },
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_EPISODE_<id:event_id>_READ"
+              },
+              {
+                "action": "write",
+                "allow": true,
+                "role": "ROLE_EPISODE_<id:event_id>_WRITE"
+              }
+            ],
+            "dc": {
+              "created": [
+                "<timestamp>"
+              ],
+              "creator": [
+                "Presenter One"
+              ],
+              "description": [
+                "published by the harness"
+              ],
+              "extent": [
+                "PT6S"
+              ],
+              "isPartOf": [
+                "<id:series_id>"
+              ],
+              "subject": [
+                "[\"harness\"]"
+              ],
+              "temporal": [
+                "start=<timestamp>; end=<timestamp>; scheme=W3C-DTF;"
+              ],
+              "title": [
+                "Published event ocharness-publish"
+              ]
+            },
+            "live": false,
+            "mediapackage": {
+              "attachments": {
+                "attachment": [
+                  {
+                    "id": "<uuid:1>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presentation/player+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:3>/presentation_3.000s-player.jpg"
+                  },
+                  {
+                    "id": "<uuid:4>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presentation/search+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:5>/presentation_3.000s-search.jpg"
+                  },
+                  {
+                    "additionalProperties": {
+                      "property": [
+                        {
+                          "$": "-1",
+                          "key": "resolutionY"
+                        },
+                        {
+                          "$": "100",
+                          "key": "imageCount"
+                        },
+                        {
+                          "$": "160",
+                          "key": "resolutionX"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeY"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeX"
+                        }
+                      ]
+                    },
+                    "id": "<uuid:6>",
+                    "mimetype": "image/png",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presentation/timeline+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:7>/presentation_<uuid:8>_timelinepreviews.png"
+                  },
+                  {
+                    "id": "<uuid:9>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presenter/player+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:11>/presenter_3.000s-player.jpg"
+                  },
+                  {
+                    "id": "<uuid:12>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presenter/search+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:13>/presenter_3.000s-search.jpg"
+                  },
+                  {
+                    "additionalProperties": {
+                      "property": [
+                        {
+                          "$": "-1",
+                          "key": "resolutionY"
+                        },
+                        {
+                          "$": "100",
+                          "key": "imageCount"
+                        },
+                        {
+                          "$": "160",
+                          "key": "resolutionX"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeY"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeX"
+                        }
+                      ]
+                    },
+                    "id": "<uuid:14>",
+                    "mimetype": "image/png",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presenter/timeline+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:15>/presenter_<uuid:16>_timelinepreviews.png"
+                  },
+                  {
+                    "id": "<uuid:17>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "security/xacml+episode",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-episode/xacml.xml"
+                  },
+                  {
+                    "id": "<uuid:18>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "security/xacml+series",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-series/xacml.xml"
+                  }
+                ]
+              },
+              "creators": {
+                "creator": "Presenter One"
+              },
+              "duration": 6000.0,
+              "id": "<id:event_id>",
+              "media": {
+                "track": [
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:19>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presentation/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:20>/presentation.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "1280x960"
+                    }
+                  },
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:21>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presentation/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:22>/presentation.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "854x640"
+                    }
+                  },
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:23>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presenter/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:24>/presenter.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "1280x960"
+                    }
+                  },
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:25>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presenter/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:26>/presenter.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "854x640"
+                    }
+                  }
+                ]
+              },
+              "metadata": {
+                "catalog": [
+                  {
+                    "id": "<uuid:27>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "dublincore/episode",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:28>/dublincore.xml"
+                  },
+                  {
+                    "id": "<uuid:29>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "dublincore/series",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:30>/dublincore.xml"
+                  }
+                ]
+              },
+              "publications": "",
+              "series": "<id:series_id>",
+              "seriestitle": "Published series ocharness-publish",
+              "start": "<timestamp>",
+              "subjects": {
+                "subject": "[\"harness\"]"
+              },
+              "title": "Published event ocharness-publish"
+            },
+            "modified": "<timestamp>",
+            "org": "mh_default_org",
+            "type": "Episode"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "search-episode-series",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 20,
+        "offset": 0,
+        "result": [
+          {
+            "acl": [
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_ADMIN"
+              },
+              {
+                "action": "write",
+                "allow": true,
+                "role": "ROLE_ADMIN"
+              },
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_ANONYMOUS"
+              },
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_EPISODE_<id:event_id>_READ"
+              },
+              {
+                "action": "write",
+                "allow": true,
+                "role": "ROLE_EPISODE_<id:event_id>_WRITE"
+              }
+            ],
+            "dc": {
+              "created": [
+                "<timestamp>"
+              ],
+              "creator": [
+                "Presenter One"
+              ],
+              "description": [
+                "published by the harness"
+              ],
+              "extent": [
+                "PT6S"
+              ],
+              "isPartOf": [
+                "<id:series_id>"
+              ],
+              "subject": [
+                "[\"harness\"]"
+              ],
+              "temporal": [
+                "start=<timestamp>; end=<timestamp>; scheme=W3C-DTF;"
+              ],
+              "title": [
+                "Published event ocharness-publish"
+              ]
+            },
+            "live": false,
+            "mediapackage": {
+              "attachments": {
+                "attachment": [
+                  {
+                    "id": "<uuid:1>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presentation/player+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:3>/presentation_3.000s-player.jpg"
+                  },
+                  {
+                    "id": "<uuid:4>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presentation/search+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:5>/presentation_3.000s-search.jpg"
+                  },
+                  {
+                    "additionalProperties": {
+                      "property": [
+                        {
+                          "$": "-1",
+                          "key": "resolutionY"
+                        },
+                        {
+                          "$": "100",
+                          "key": "imageCount"
+                        },
+                        {
+                          "$": "160",
+                          "key": "resolutionX"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeY"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeX"
+                        }
+                      ]
+                    },
+                    "id": "<uuid:6>",
+                    "mimetype": "image/png",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presentation/timeline+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:7>/presentation_<uuid:8>_timelinepreviews.png"
+                  },
+                  {
+                    "id": "<uuid:9>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presenter/player+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:11>/presenter_3.000s-player.jpg"
+                  },
+                  {
+                    "id": "<uuid:12>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presenter/search+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:13>/presenter_3.000s-search.jpg"
+                  },
+                  {
+                    "additionalProperties": {
+                      "property": [
+                        {
+                          "$": "-1",
+                          "key": "resolutionY"
+                        },
+                        {
+                          "$": "100",
+                          "key": "imageCount"
+                        },
+                        {
+                          "$": "160",
+                          "key": "resolutionX"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeY"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeX"
+                        }
+                      ]
+                    },
+                    "id": "<uuid:14>",
+                    "mimetype": "image/png",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presenter/timeline+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:15>/presenter_<uuid:16>_timelinepreviews.png"
+                  },
+                  {
+                    "id": "<uuid:17>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "security/xacml+episode",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-episode/xacml.xml"
+                  },
+                  {
+                    "id": "<uuid:18>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "security/xacml+series",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-series/xacml.xml"
+                  }
+                ]
+              },
+              "creators": {
+                "creator": "Presenter One"
+              },
+              "duration": 6000.0,
+              "id": "<id:event_id>",
+              "media": {
+                "track": [
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:19>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presentation/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:20>/presentation.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "1280x960"
+                    }
+                  },
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:21>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presentation/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:22>/presentation.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "854x640"
+                    }
+                  },
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:23>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presenter/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:24>/presenter.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "1280x960"
+                    }
+                  },
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:25>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presenter/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:26>/presenter.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "854x640"
+                    }
+                  }
+                ]
+              },
+              "metadata": {
+                "catalog": [
+                  {
+                    "id": "<uuid:27>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "dublincore/episode",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:28>/dublincore.xml"
+                  },
+                  {
+                    "id": "<uuid:29>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "dublincore/series",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:30>/dublincore.xml"
+                  }
+                ]
+              },
+              "publications": "",
+              "series": "<id:series_id>",
+              "seriestitle": "Published series ocharness-publish",
+              "start": "<timestamp>",
+              "subjects": {
+                "subject": "[\"harness\"]"
+              },
+              "title": "Published event ocharness-publish"
+            },
+            "modified": "<timestamp>",
+            "org": "mh_default_org",
+            "type": "Episode"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "search-episode-none",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 20,
+        "offset": 0,
+        "result": [],
+        "total": 0
+      }
+    },
+    {
+      "step": "search-episode-sort",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 20,
+        "offset": 0,
+        "result": [
+          {
+            "acl": [
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_ADMIN"
+              },
+              {
+                "action": "write",
+                "allow": true,
+                "role": "ROLE_ADMIN"
+              },
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_ANONYMOUS"
+              },
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_EPISODE_<id:event_id>_READ"
+              },
+              {
+                "action": "write",
+                "allow": true,
+                "role": "ROLE_EPISODE_<id:event_id>_WRITE"
+              }
+            ],
+            "dc": {
+              "created": [
+                "<timestamp>"
+              ],
+              "creator": [
+                "Presenter One"
+              ],
+              "description": [
+                "published by the harness"
+              ],
+              "extent": [
+                "PT6S"
+              ],
+              "isPartOf": [
+                "<id:series_id>"
+              ],
+              "subject": [
+                "[\"harness\"]"
+              ],
+              "temporal": [
+                "start=<timestamp>; end=<timestamp>; scheme=W3C-DTF;"
+              ],
+              "title": [
+                "Published event ocharness-publish"
+              ]
+            },
+            "live": false,
+            "mediapackage": {
+              "attachments": {
+                "attachment": [
+                  {
+                    "id": "<uuid:1>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presentation/player+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:3>/presentation_3.000s-player.jpg"
+                  },
+                  {
+                    "id": "<uuid:4>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presentation/search+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:5>/presentation_3.000s-search.jpg"
+                  },
+                  {
+                    "additionalProperties": {
+                      "property": [
+                        {
+                          "$": "-1",
+                          "key": "resolutionY"
+                        },
+                        {
+                          "$": "100",
+                          "key": "imageCount"
+                        },
+                        {
+                          "$": "160",
+                          "key": "resolutionX"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeY"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeX"
+                        }
+                      ]
+                    },
+                    "id": "<uuid:6>",
+                    "mimetype": "image/png",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presentation/timeline+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:7>/presentation_<uuid:8>_timelinepreviews.png"
+                  },
+                  {
+                    "id": "<uuid:9>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presenter/player+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:11>/presenter_3.000s-player.jpg"
+                  },
+                  {
+                    "id": "<uuid:12>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presenter/search+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:13>/presenter_3.000s-search.jpg"
+                  },
+                  {
+                    "additionalProperties": {
+                      "property": [
+                        {
+                          "$": "-1",
+                          "key": "resolutionY"
+                        },
+                        {
+                          "$": "100",
+                          "key": "imageCount"
+                        },
+                        {
+                          "$": "160",
+                          "key": "resolutionX"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeY"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeX"
+                        }
+                      ]
+                    },
+                    "id": "<uuid:14>",
+                    "mimetype": "image/png",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presenter/timeline+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:15>/presenter_<uuid:16>_timelinepreviews.png"
+                  },
+                  {
+                    "id": "<uuid:17>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "security/xacml+episode",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-episode/xacml.xml"
+                  },
+                  {
+                    "id": "<uuid:18>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "security/xacml+series",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-series/xacml.xml"
+                  }
+                ]
+              },
+              "creators": {
+                "creator": "Presenter One"
+              },
+              "duration": 6000.0,
+              "id": "<id:event_id>",
+              "media": {
+                "track": [
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:19>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presentation/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:20>/presentation.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "1280x960"
+                    }
+                  },
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:21>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presentation/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:22>/presentation.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "854x640"
+                    }
+                  },
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:23>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presenter/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:24>/presenter.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "1280x960"
+                    }
+                  },
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:25>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presenter/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:26>/presenter.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "854x640"
+                    }
+                  }
+                ]
+              },
+              "metadata": {
+                "catalog": [
+                  {
+                    "id": "<uuid:27>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "dublincore/episode",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:28>/dublincore.xml"
+                  },
+                  {
+                    "id": "<uuid:29>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "dublincore/series",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:30>/dublincore.xml"
+                  }
+                ]
+              },
+              "publications": "",
+              "series": "<id:series_id>",
+              "seriestitle": "Published series ocharness-publish",
+              "start": "<timestamp>",
+              "subjects": {
+                "subject": "[\"harness\"]"
+              },
+              "title": "Published event ocharness-publish"
+            },
+            "modified": "<timestamp>",
+            "org": "mh_default_org",
+            "type": "Episode"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "search-episode-bad-sort",
+      "status": 400,
+      "body_kind": "text",
+      "body": [
+        "Invalid sort parameter"
+      ]
+    },
+    {
+      "step": "search-episode-sign",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "search-episode-live",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 20,
+        "offset": 0,
+        "result": [],
+        "total": 0
+      }
+    },
+    {
+      "step": "search-series",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 5,
+        "offset": 0,
+        "result": [
+          {
+            "dc": {
+              "created": [
+                "<timestamp>"
+              ],
+              "creator": [
+                "Series Owner"
+              ],
+              "identifier": [
+                "<id:series_id>"
+              ],
+              "title": [
+                "Published series ocharness-publish"
+              ]
+            },
+            "modified": "<timestamp>",
+            "org": "mh_default_org",
+            "searchable_acl": {
+              "read": [
+                "ROLE_ADMIN",
+                "ROLE_ANONYMOUS",
+                "ROLE_EPISODE_<id:event_id>_READ"
+              ],
+              "write": [
+                "ROLE_ADMIN",
+                "ROLE_EPISODE_<id:event_id>_WRITE"
+              ]
+            }
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "search-series-bad-sort",
+      "status": 400,
+      "body_kind": "text",
+      "body": [
+        "Invalid sort parameter"
+      ]
+    },
+    {
+      "step": "search-series-id",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 20,
+        "offset": 0,
+        "result": [
+          {
+            "dc": {
+              "created": [
+                "<timestamp>"
+              ],
+              "creator": [
+                "Series Owner"
+              ],
+              "identifier": [
+                "<id:series_id>"
+              ],
+              "title": [
+                "Published series ocharness-publish"
+              ]
+            },
+            "modified": "<timestamp>",
+            "org": "mh_default_org",
+            "searchable_acl": {
+              "read": [
+                "ROLE_ADMIN",
+                "ROLE_ANONYMOUS",
+                "ROLE_EPISODE_<id:event_id>_READ"
+              ],
+              "write": [
+                "ROLE_ADMIN",
+                "ROLE_EPISODE_<id:event_id>_WRITE"
+              ]
+            }
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "search-episode-xml",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "play-redirect",
+      "status": 307,
+      "headers": {
+        "location": "/paella8/ui/watch.html?id=<id:event_id>"
+      }
+    },
+    {
+      "step": "player-watch",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html"
+      }
+    },
+    {
+      "step": "engage-watch",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html"
+      }
+    },
+    {
+      "step": "media-get",
+      "status": 200,
+      "headers": {
+        "content-type": "video/mp4",
+        "accept-ranges": "bytes"
+      }
+    },
+    {
+      "step": "media-range",
+      "status": 206,
+      "headers": {
+        "content-type": "video/mp4"
+      }
+    },
+    {
+      "step": "media-head",
+      "status": 200,
+      "headers": {
+        "content-type": "video/mp4"
+      }
+    },
+    {
+      "step": "image-get",
+      "status": 200,
+      "headers": {
+        "content-type": "image/jpeg"
+      }
+    },
+    {
+      "step": "static-missing",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "<html>",
+        "<head>",
+        "<meta http-equiv=\"Content-Type\" content=\"text/html;charset=ISO-8859-1\"/>",
+        "<title>Error 404 Not Found</title>",
+        "</head>",
+        "<body><h2>HTTP ERROR 404 Not Found</h2>",
+        "<table>",
+        "<tr><th>URI:</th><td>/static/mh_default_org/engage-player/<id:event_id>/nope/nothing.mp4</td></tr>",
+        "<tr><th>STATUS:</th><td>404</td></tr>",
+        "<tr><th>MESSAGE:</th><td>Not Found</td></tr>",
+        "<tr><th>SERVLET:</th><td>/static</td></tr>",
+        "</table>",
+        "",
+        "</body>",
+        "</html>",
+        ""
+      ]
+    },
+    {
+      "step": "editor-edit",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "chapters": [],
+        "date": "<timestamp>",
+        "duration": 6000,
+        "local": true,
+        "lock_refresh": 60000,
+        "lock_user": "admin",
+        "lock_uuid": "<uuid:33>",
+        "locking_active": false,
+        "metadataJSON": "",
+        "segments": [],
+        "series": {
+          "id": "<id:series_id>",
+          "title": "Published series ocharness-publish"
+        },
+        "subtitles": [],
+        "title": "Published event ocharness-publish",
+        "tracks": [
+          {
+            "audio_stream": {
+              "available": false,
+              "enabled": true,
+              "thumbnail_uri": null
+            },
+            "flavor": {
+              "subtype": "preview",
+              "type": "presentation"
+            },
+            "id": "<uuid:34>",
+            "thumbnailPriority": -1,
+            "thumbnailTime": null,
+            "thumbnailUri": null,
+            "uri": "<base>/static/mh_default_org/internal/<id:event_id>/<uuid:35>/presentation.mp4",
+            "video_stream": {
+              "available": true,
+              "enabled": true,
+              "thumbnail_uri": "<base>/static/mh_default_org/internal/<id:event_id>/<uuid:36>/presentation_50.0p-preview.jpg"
+            }
+          },
+          {
+            "audio_stream": {
+              "available": true,
+              "enabled": true,
+              "thumbnail_uri": null
+            },
+            "flavor": {
+              "subtype": "preview",
+              "type": "presenter"
+            },
+            "id": "<uuid:37>",
+            "thumbnailPriority": -1,
+            "thumbnailTime": null,
+            "thumbnailUri": null,
+            "uri": "<base>/static/mh_default_org/internal/<id:event_id>/<uuid:38>/presenter.mp4",
+            "video_stream": {
+              "available": true,
+              "enabled": true,
+              "thumbnail_uri": "<base>/static/mh_default_org/internal/<id:event_id>/<uuid:39>/presenter_50.0p-preview.jpg"
+            }
+          }
+        ],
+        "waveformURIs": [
+          "<base>/static/mh_default_org/internal/<id:event_id>/<uuid:40>/waveform.png"
+        ],
+        "workflow_active": false,
+        "workflows": [
+          {
+            "description": "Process media files and publish them.",
+            "displayOrder": 1000,
+            "id": "publish",
+            "name": "Publish"
+          }
+        ]
+      }
+    },
+    {
+      "step": "editor-metadata",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": [
+        {
+          "fields": [
+            {
+              "id": "title",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.TITLE",
+              "readOnly": false,
+              "required": true,
+              "type": "text",
+              "value": "Published event ocharness-publish"
+            },
+            {
+              "id": "subject",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SUBJECT",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": "[\"harness\"]"
+            },
+            {
+              "id": "description",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.DESCRIPTION",
+              "readOnly": false,
+              "required": false,
+              "type": "text_long",
+              "value": "published by the harness"
+            },
+            {
+              "collection": {
+                "LANGUAGES.ARABIC": "ara",
+                "LANGUAGES.CHINESE": "zho",
+                "LANGUAGES.DANISH": "dan",
+                "LANGUAGES.DUTCH": "nld",
+                "LANGUAGES.ENGLISH": "eng",
+                "LANGUAGES.FINNISH": "fin",
+                "LANGUAGES.FRENCH": "fra",
+                "LANGUAGES.GERMAN": "deu",
+                "LANGUAGES.GERMAN_CH": "gsw",
+                "LANGUAGES.HINDI": "hin",
+                "LANGUAGES.ITALIAN": "ita",
+                "LANGUAGES.JAPANESE": "jpx",
+                "LANGUAGES.NORWEGIAN": "nor",
+                "LANGUAGES.POLISH": "pol",
+                "LANGUAGES.PORTUGESE": "por",
+                "LANGUAGES.ROMANSH": "roh",
+                "LANGUAGES.RUSSIAN": "rus",
+                "LANGUAGES.SLOVENIAN": "slv",
+                "LANGUAGES.SPANISH": "spa",
+                "LANGUAGES.SWEDISH": "swa",
+                "LANGUAGES.TURKISH": "tur",
+                "LANGUAGES.UKRAINIAN": "ukr"
+              },
+              "id": "language",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LANGUAGE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "rightsHolder",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.RIGHTS",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "collection": {
+                "{\"label\":\"EVENTS.LICENSE.ALLRIGHTS\", \"order\":1, \"selectable\": true}": "ALLRIGHTS",
+                "{\"label\":\"EVENTS.LICENSE.CC0\", \"order\":8, \"selectable\": true}": "CC0",
+                "{\"label\":\"EVENTS.LICENSE.CCBY\", \"order\":2, \"selectable\": true}": "CC-BY",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNC\", \"order\":5, \"selectable\": true}": "CC-BY-NC",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCND\", \"order\":7, \"selectable\": true}": "CC-BY-NC-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYNCSA\", \"order\":6, \"selectable\": true}": "CC-BY-NC-SA",
+                "{\"label\":\"EVENTS.LICENSE.CCBYND\", \"order\":4, \"selectable\": true}": "CC-BY-ND",
+                "{\"label\":\"EVENTS.LICENSE.CCBYSA\", \"order\":3, \"selectable\": true}": "CC-BY-SA"
+              },
+              "id": "license",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LICENSE",
+              "readOnly": false,
+              "required": false,
+              "translatable": true,
+              "type": "ordered_text",
+              "value": ""
+            },
+            {
+              "id": "isPartOf",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SERIES",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "text",
+              "value": "<id:series_id>"
+            },
+            {
+              "id": "creator",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PRESENTERS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": [
+                "Presenter One"
+              ]
+            },
+            {
+              "id": "contributor",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.CONTRIBUTORS",
+              "readOnly": false,
+              "required": false,
+              "translatable": false,
+              "type": "mixed_text",
+              "value": []
+            },
+            {
+              "id": "startDate",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.START_DATE",
+              "readOnly": false,
+              "required": false,
+              "type": "date",
+              "value": "<timestamp>"
+            },
+            {
+              "id": "duration",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.DURATION",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": "00:00:00"
+            },
+            {
+              "id": "location",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.LOCATION",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "source",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.SOURCE",
+              "readOnly": false,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "created",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.CREATED",
+              "readOnly": true,
+              "required": false,
+              "type": "date",
+              "value": "<timestamp>"
+            },
+            {
+              "id": "publisher",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.PUBLISHER",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": ""
+            },
+            {
+              "id": "identifier",
+              "label": "EVENTS.EVENTS.DETAILS.METADATA.ID",
+              "readOnly": true,
+              "required": false,
+              "type": "text",
+              "value": "<id:event_id>"
+            }
+          ],
+          "flavor": "dublincore/episode",
+          "title": "EVENTS.EVENTS.DETAILS.CATALOG.EPISODE"
+        }
+      ]
+    },
+    {
+      "step": "editor-lock",
+      "status": 201,
+      "body_kind": "empty"
+    },
+    {
+      "step": "editor-unlock",
+      "status": 200
+    },
+    {
+      "step": "editor-save-invalid",
+      "status": 400
+    },
+    {
+      "step": "asset-get",
+      "status": 200,
+      "headers": {
+        "content-type": "video/mp4"
+      }
+    },
+    {
+      "step": "player-config",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "player-custom-theme",
+      "status": 404,
+      "body_kind": "text",
+      "body": [
+        "The resource you requested does not exist."
+      ]
+    },
+    {
+      "step": "player-episode-one",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 1,
+        "offset": 0,
+        "result": [
+          {
+            "acl": [
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_ADMIN"
+              },
+              {
+                "action": "write",
+                "allow": true,
+                "role": "ROLE_ADMIN"
+              },
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_ANONYMOUS"
+              },
+              {
+                "action": "read",
+                "allow": true,
+                "role": "ROLE_EPISODE_<id:event_id>_READ"
+              },
+              {
+                "action": "write",
+                "allow": true,
+                "role": "ROLE_EPISODE_<id:event_id>_WRITE"
+              }
+            ],
+            "dc": {
+              "created": [
+                "<timestamp>"
+              ],
+              "creator": [
+                "Presenter One"
+              ],
+              "description": [
+                "published by the harness"
+              ],
+              "extent": [
+                "PT6S"
+              ],
+              "isPartOf": [
+                "<id:series_id>"
+              ],
+              "subject": [
+                "[\"harness\"]"
+              ],
+              "temporal": [
+                "start=<timestamp>; end=<timestamp>; scheme=W3C-DTF;"
+              ],
+              "title": [
+                "Published event ocharness-publish"
+              ]
+            },
+            "live": false,
+            "mediapackage": {
+              "attachments": {
+                "attachment": [
+                  {
+                    "id": "<uuid:1>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presentation/player+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:3>/presentation_3.000s-player.jpg"
+                  },
+                  {
+                    "id": "<uuid:4>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presentation/search+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:5>/presentation_3.000s-search.jpg"
+                  },
+                  {
+                    "additionalProperties": {
+                      "property": [
+                        {
+                          "$": "-1",
+                          "key": "resolutionY"
+                        },
+                        {
+                          "$": "100",
+                          "key": "imageCount"
+                        },
+                        {
+                          "$": "160",
+                          "key": "resolutionX"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeY"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeX"
+                        }
+                      ]
+                    },
+                    "id": "<uuid:6>",
+                    "mimetype": "image/png",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presentation/timeline+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:7>/presentation_<uuid:8>_timelinepreviews.png"
+                  },
+                  {
+                    "id": "<uuid:9>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presenter/player+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:11>/presenter_3.000s-player.jpg"
+                  },
+                  {
+                    "id": "<uuid:12>",
+                    "mimetype": "image/jpeg",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presenter/search+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:13>/presenter_3.000s-search.jpg"
+                  },
+                  {
+                    "additionalProperties": {
+                      "property": [
+                        {
+                          "$": "-1",
+                          "key": "resolutionY"
+                        },
+                        {
+                          "$": "100",
+                          "key": "imageCount"
+                        },
+                        {
+                          "$": "160",
+                          "key": "resolutionX"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeY"
+                        },
+                        {
+                          "$": "10",
+                          "key": "imageSizeX"
+                        }
+                      ]
+                    },
+                    "id": "<uuid:14>",
+                    "mimetype": "image/png",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": "engage-download"
+                    },
+                    "type": "presenter/timeline+preview",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:15>/presenter_<uuid:16>_timelinepreviews.png"
+                  },
+                  {
+                    "id": "<uuid:17>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "security/xacml+episode",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-episode/xacml.xml"
+                  },
+                  {
+                    "id": "<uuid:18>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "security/xacml+series",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/security-policy-series/xacml.xml"
+                  }
+                ]
+              },
+              "creators": {
+                "creator": "Presenter One"
+              },
+              "duration": 6000.0,
+              "id": "<id:event_id>",
+              "media": {
+                "track": [
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:19>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presentation/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:20>/presentation.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "1280x960"
+                    }
+                  },
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:21>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:2>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presentation/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:22>/presentation.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "854x640"
+                    }
+                  },
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:23>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presenter/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:24>/presenter.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "1280x960"
+                    }
+                  },
+                  {
+                    "audio": {
+                      "channels": 2.0,
+                      "device": "",
+                      "encoder": {
+                        "type": "AAC (Advanced Audio Coding)"
+                      },
+                      "id": "audio-1",
+                      "samplingrate": 44100.0
+                    },
+                    "duration": 6000.0,
+                    "id": "<uuid:25>",
+                    "live": false,
+                    "master": false,
+                    "mimetype": "video/mp4",
+                    "ref": "track:<uuid:10>",
+                    "tags": {
+                      "tag": [
+                        "engage-download",
+                        "engage-streaming"
+                      ]
+                    },
+                    "type": "presenter/delivery",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:26>/presenter.mp4",
+                    "video": {
+                      "device": "",
+                      "encoder": {
+                        "type": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10"
+                      },
+                      "framerate": 25.0,
+                      "id": "video-1",
+                      "resolution": "854x640"
+                    }
+                  }
+                ]
+              },
+              "metadata": {
+                "catalog": [
+                  {
+                    "id": "<uuid:27>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "dublincore/episode",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:28>/dublincore.xml"
+                  },
+                  {
+                    "id": "<uuid:29>",
+                    "mimetype": "text/xml",
+                    "tags": {
+                      "tag": "archive"
+                    },
+                    "type": "dublincore/series",
+                    "url": "<base>/static/mh_default_org/engage-player/<id:event_id>/<uuid:30>/dublincore.xml"
+                  }
+                ]
+              },
+              "publications": "",
+              "series": "<id:series_id>",
+              "seriestitle": "Published series ocharness-publish",
+              "start": "<timestamp>",
+              "subjects": {
+                "subject": "[\"harness\"]"
+              },
+              "title": "Published event ocharness-publish"
+            },
+            "modified": "<timestamp>",
+            "org": "mh_default_org",
+            "type": "Episode"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "step": "signing-accepts",
+      "status": 200,
+      "body_kind": "text",
+      "body": [
+        "false"
+      ]
+    },
+    {
+      "step": "api-sign",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      }
+    },
+    {
+      "step": "republish",
+      "status": 201,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "creator": "admin",
+        "description": "Updates the publications with the latest metadata.",
+        "event_identifier": "<id:event_id>",
+        "identifier": "<id:republish_id>",
+        "state": "instantiated",
+        "title": "Republish metadata",
+        "workflow_definition_identifier": "republish-metadata"
+      }
+    },
+    {
+      "step": "republish-result",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "creator": "admin",
+        "description": "Updates the publications with the latest metadata.",
+        "event_identifier": "<id:event_id>",
+        "identifier": "<id:republish_id>",
+        "operations": [
+          {
+            "completion": "<timestamp>",
+            "configuration": {
+              "check-availability": "false",
+              "download-source-flavors": "dublincore/*,security/*",
+              "strategy": "merge"
+            },
+            "description": "Update recording in Opencast Media Module",
+            "error_handler_workflow": "partial-error",
+            "fail_workflow_on_error": true,
+            "failed_attempts": 0,
+            "host": "<base>",
+            "identifier": "<epoch-ms>",
+            "if": "",
+            "max_attempts": 1,
+            "operation": "publish-engage",
+            "retry_strategy": "none",
+            "start": "<timestamp>",
+            "state": "succeeded",
+            "time_in_queue": 0
+          },
+          {
+            "completion": "<timestamp>",
+            "configuration": {
+              "delete-external": "true",
+              "preserve-flavors": "security/*"
+            },
+            "description": "Remove temporary processing artifacts",
+            "error_handler_workflow": "",
+            "fail_workflow_on_error": false,
+            "failed_attempts": 0,
+            "host": "<base>",
+            "identifier": "<epoch-ms>",
+            "if": "",
+            "max_attempts": 1,
+            "operation": "cleanup",
+            "retry_strategy": "none",
+            "start": "<timestamp>",
+            "state": "succeeded",
+            "time_in_queue": 0
+          }
+        ],
+        "state": "succeeded",
+        "title": "Republish metadata",
+        "workflow_definition_identifier": "republish-metadata"
+      }
+    },
+    {
+      "step": "retract",
+      "status": 201,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": {
+        "creator": "admin",
+        "description": "Retract a recording",
+        "event_identifier": "<id:event_id>",
+        "identifier": "<id:retract_id>",
+        "state": "instantiated",
+        "title": "Retract",
+        "workflow_definition_identifier": "retract"
+      }
+    },
+    {
+      "step": "after-retract-publications",
+      "status": 200,
+      "headers": {
+        "content-type": "application/v1.12.0+json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "after-retract-search",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "limit": 20,
+        "offset": 0,
+        "result": [],
+        "total": 0
+      }
+    },
+    {
+      "step": "delete",
+      "status": 202,
+      "body_kind": "empty"
+    },
+    {
+      "step": "series-delete",
+      "status": 204,
+      "body_kind": "empty"
+    }
+  ]
+}

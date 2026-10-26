@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "name": "search-service-queries",
+  "description": "Search service parameter handling on data-independent queries (unknown ids, bad paging, sorting); data-dependent queries are in workflow-publish-engage-oaipmh.",
+  "level": "L2",
+  "tags": [
+    "search",
+    "search",
+    "read-only"
+  ],
+  "vars": {},
+  "steps": [
+    {
+      "id": "episode-none",
+      "request": {
+        "method": "GET",
+        "path": "/search/episode.json",
+        "query": {
+          "id": "00000000-0000-0000-0000-000000000000"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "episode-no-args-limit",
+      "request": {
+        "method": "GET",
+        "path": "/search/episode.json",
+        "query": {
+          "limit": "0"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "episode-bad-limit",
+      "request": {
+        "method": "GET",
+        "path": "/search/episode.json",
+        "query": {
+          "limit": "abc"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "episode-negative-offset",
+      "request": {
+        "method": "GET",
+        "path": "/search/episode.json",
+        "query": {
+          "offset": "-1"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          400,
+          500
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "none"
+      }
+    },
+    {
+      "id": "episode-xml",
+      "request": {
+        "method": "GET",
+        "path": "/search/episode.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          406
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    },
+    {
+      "id": "episode-text",
+      "request": {
+        "method": "GET",
+        "path": "/search/episode.json",
+        "query": {
+          "q": "ocharness-no-such-text-anywhere"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "episode-sort-title",
+      "request": {
+        "method": "GET",
+        "path": "/search/episode.json",
+        "query": {
+          "q": "ocharness-no-such-text-anywhere",
+          "sort": "title asc"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "episode-sort-bad-order",
+      "request": {
+        "method": "GET",
+        "path": "/search/episode.json",
+        "query": {
+          "sort": "title sideways"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 400
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "series-none",
+      "request": {
+        "method": "GET",
+        "path": "/search/series.json",
+        "query": {
+          "id": "does-not-exist"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "series-text",
+      "request": {
+        "method": "GET",
+        "path": "/search/series.json",
+        "query": {
+          "q": "ocharness-no-such-text-anywhere",
+          "limit": "3",
+          "offset": "0"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": "2xx"
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "auto"
+      }
+    },
+    {
+      "id": "series-sort-bad",
+      "request": {
+        "method": "GET",
+        "path": "/search/series.json",
+        "query": {
+          "sort": "bogus"
+        },
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "expect": {
+        "status": 400
+      },
+      "observe": {
+        "body": "auto"
+      }
+    },
+    {
+      "id": "series-xml",
+      "request": {
+        "method": "GET",
+        "path": "/search/series.xml",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "expect": {
+        "status": [
+          200,
+          404,
+          406
+        ]
+      },
+      "observe": {
+        "headers": [
+          "Content-Type"
+        ],
+        "body": "xml"
+      }
+    }
+  ]
+}
