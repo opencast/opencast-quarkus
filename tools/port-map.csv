@@ -1,0 +1,36 @@
+# Pairing hints for tools/port-report.py. Lines starting with # are comments.
+# kind,new_module,old_modules,new_file,old_file,subst,note
+# module: old_modules (space separated) searched first for files with the same package path; subst applied to the old text
+#         ("a=>b;c=>d", plain strings). Without a module row the old module of the same name is tried, then any old module.
+# file:   explicit pairing; new_file is relative to src/{main,test}/java, old_file is <old-module>:<path relative to src/{main,test}/java>
+# new:    module without original (reported as added code only)
+module,common,common,,,,
+module,common-jpa-impl,common-jpa-impl,,,,
+module,message-broker-api,message-broker-api,,,,
+module,persistence,,,,,DBSession seam extracted from common/db (ADR-0005)
+file,persistence,,org/opencastproject/persistence/DBSession.java,common:org/opencastproject/db/DBSession.java,org.opencastproject.db=>org.opencastproject.persistence,
+file,persistence,,org/opencastproject/persistence/DBSessionImpl.java,common:org/opencastproject/db/DBSessionImpl.java,org.opencastproject.db=>org.opencastproject.persistence,
+file,persistence,,org/opencastproject/persistence/DBSessionFactory.java,common:org/opencastproject/db/DBSessionFactory.java,org.opencastproject.db=>org.opencastproject.persistence,
+file,persistence,,org/opencastproject/persistence/DefaultDBSessionFactory.java,common:org/opencastproject/db/DBSessionFactoryImpl.java,org.opencastproject.db=>org.opencastproject.persistence,
+module,serviceregistry-impl,serviceregistry common-jpa-impl,,,,
+file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/jpa/JpaJob.java,common-jpa-impl:org/opencastproject/job/jpa/JpaJob.java,,
+file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/jpa/IncidentDto.java,serviceregistry:org/opencastproject/serviceregistry/impl/IncidentDto.java,,
+file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/jpa/IncidentTextDto.java,serviceregistry:org/opencastproject/serviceregistry/impl/IncidentTextDto.java,,
+file,serviceregistry-impl,,org/opencastproject/serviceregistry/tmp/ServiceState.java,common:org/opencastproject/serviceregistry/api/ServiceState.java,,
+file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/ServiceRegistryRepository.java,serviceregistry:org/opencastproject/serviceregistry/impl/ServiceRegistryJpaImpl.java,,best guess: the new repository replaces the JPA-backed registry implementation
+module,workflow-definition-api,workflow-service-api,,,org.opencastproject.workflow.api=>org.opencastproject.workflowdefinition,
+file,workflow-definition-api,,org/opencastproject/workflowdefinition/WorkflowDefinition.java,workflow-service-api:org/opencastproject/workflow/api/WorkflowDefinition.java,,
+file,workflow-definition-api,,org/opencastproject/workflowdefinition/WorkflowOperationDefinition.java,workflow-service-api:org/opencastproject/workflow/api/WorkflowOperationDefinition.java,,
+file,workflow-definition-api,,org/opencastproject/workflowdefinition/WorkflowStateMapping.java,workflow-service-api:org/opencastproject/workflow/api/WorkflowStateMapping.java,,
+file,workflow-definition-api,,org/opencastproject/workflowdefinition/WorkflowIdentifier.java,workflow-service-api:org/opencastproject/workflow/api/WorkflowIdentifier.java,,
+module,workflow-definition-impl,workflow-service-impl workflow-service-api,,,org.opencastproject.workflow.api=>org.opencastproject.workflowdefinition,
+file,workflow-definition-impl,,org/opencastproject/workflowdefinition/impl/YamlWorkflowParser.java,workflow-service-api:org/opencastproject/workflow/api/YamlWorkflowParser.java,,
+file,workflow-definition-impl,,org/opencastproject/workflowdefinition/impl/WorkflowDefinitionServiceImpl.java,workflow-service-impl:org/opencastproject/workflow/impl/WorkflowDefinitionScanner.java,,"the scanner is replaced by a ContentChange driven service (see its Javadoc)"
+new,security-stub,,,,,new for ADR-0008 (no original)
+new,content-api,,,,,new for ADR-0004 (no original)
+new,content-impl,,,,,new for ADR-0004 (no original)
+new,mtls-spike,,,,,new spike (ADR-0006), no original
+new,example-api,,,,,sample module, no original
+new,example-impl,,,,,sample module, no original
+new,example-remote,,,,,sample module, no original
+new,build-tools,,,,,new build tooling, no original

@@ -1,0 +1,44 @@
+{
+  "_doc": "Mechanical conversion rules applied to the OLD Opencast file to predict the port. Whatever still differs from the actual new file is 'residue'. Source of the rules: decisions/0003-dependency-injection.md and ADR-0011. Extend this file; the same rules can later seed OpenRewrite recipes / playbooks.",
+
+  "license_header_marker": "Licensed to The Apereo Foundation",
+
+  "rename_prefix": [
+    {"id": "javax-xml-bind",     "from": "javax\\.xml\\.bind\\b",       "to": "jakarta.xml.bind"},
+    {"id": "javax-persistence",  "from": "javax\\.persistence\\b",      "to": "jakarta.persistence"},
+    {"id": "javax-ws-rs",        "from": "javax\\.ws\\.rs\\b",          "to": "jakarta.ws.rs"},
+    {"id": "javax-servlet",      "from": "javax\\.servlet\\b",          "to": "jakarta.servlet"},
+    {"id": "javax-inject",       "from": "javax\\.inject\\b",           "to": "jakarta.inject"},
+    {"id": "javax-enterprise",   "from": "javax\\.enterprise\\b",       "to": "jakarta.enterprise"},
+    {"id": "javax-validation",   "from": "javax\\.validation\\b",       "to": "jakarta.validation"},
+    {"id": "javax-mail",         "from": "javax\\.mail\\b",             "to": "jakarta.mail"},
+    {"id": "javax-activation",   "from": "javax\\.activation\\b",       "to": "jakarta.activation"},
+    {"id": "javax-jms",          "from": "javax\\.jms\\b",              "to": "jakarta.jms"},
+    {"id": "javax-transaction",  "from": "javax\\.transaction\\b",      "to": "jakarta.transaction"},
+    {"id": "javax-annotation",   "from": "javax\\.annotation\\.(?=PostConstruct|PreDestroy|Resource|Priority|Generated|security\\.)", "to": "jakarta.annotation."}
+  ],
+
+  "annotations": [
+    {"id": "component-to-applicationscoped", "name": "Component",  "requires_import": "org.osgi.service.component.annotations.",
+     "replace": "@ApplicationScoped", "add_import": "jakarta.enterprise.context.ApplicationScoped", "adr": "0003"},
+    {"id": "reference-to-inject",            "name": "Reference",  "requires_import": "org.osgi.service.component.annotations.",
+     "replace": "@Inject", "add_import": "jakarta.inject.Inject", "adr": "0003",
+     "_note": "Only the annotation is converted; add/remove bind methods and cardinality stay visible as residue."},
+    {"id": "activate-to-postconstruct",      "name": "Activate",   "requires_import": "org.osgi.service.component.annotations.",
+     "replace": "@PostConstruct", "add_import": "jakarta.annotation.PostConstruct", "adr": "0003",
+     "_note": "Signature changes (ComponentContext parameter) are residue."},
+    {"id": "deactivate-to-predestroy",       "name": "Deactivate", "requires_import": "org.osgi.service.component.annotations.",
+     "replace": "@PreDestroy", "add_import": "jakarta.annotation.PreDestroy", "adr": "0003"}
+  ],
+
+  "import_drop_prefixes": [
+    "org.osgi.service.component.annotations."
+  ],
+
+  "_line_rules_doc": "Regex rules applied per whitespace-normalised code line of the old file (comments and imports excluded). Example: {\"id\": \"x\", \"pattern\": \"Foo\\\\.bar\\\\(\", \"replace\": \"Foo.baz(\"}",
+  "line_rules": [],
+
+  "osgi_patterns": "\\b(BundleContext|ServiceTracker\\w*|ComponentContext|ServiceReference|ServiceRegistration|FrameworkUtil|ConfigurationAdmin|ManagedService\\w*|BundleActivator|Bundle)\\b|org\\.osgi\\.[\\w.]+",
+
+  "disabled_test_markers": ["@Disabled", "@Ignore"]
+}
