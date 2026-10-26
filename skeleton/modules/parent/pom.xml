@@ -93,6 +93,9 @@
             <systemPropertyVariables>
               <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
               <maven.home>${maven.home}</maven.home>
+              <!-- lets the Quarkus test bootstrap find the sibling subprojects of the reactor (needed by every
+                   module with a @QuarkusTest; a missing line shows up as "Failed to resolve artifact opencast-...") -->
+              <maven.top-level-basedir>${maven.multiModuleProjectDirectory}</maven.top-level-basedir>
             </systemPropertyVariables>
           </configuration>
         </plugin>

@@ -61,6 +61,7 @@
     <module>modules/inspection-service-api</module>
     <module>modules/working-file-repository-service-api</module>
     <module>modules/workspace-api</module>
+    <module>modules/message-broker-api</module>
     <module>modules/metadata-api</module>
     <module>modules/mpeg7</module>
     <module>modules/list-providers-api</module>
