@@ -50,3 +50,4 @@ module,search-service-api,search-service-api,,,,
 module,series-service-api,series-service-api,,,,
 module,scheduler-api,scheduler-api,,,,
 module,dublincore,dublincore,,,,
+module,mpeg7,mpeg7,,,,golden test added
