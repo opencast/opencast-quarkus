@@ -62,3 +62,7 @@ new,authorization-xacml,,,,,XACMLAuthorizationConfig is new for ADR-0004 (old ke
 new,node-security,,,,,"productised from mtls-spike (ADR-0006): DevCertificates, DevCertificateConfigSource, NodeRoleAugmentor; no original"
 file,node-client,kernel,org/opencastproject/node/client/NodeHttpClient.java,kernel:org/opencastproject/kernel/security/TrustedHttpClientImpl.java,,"rewrite: digest handshake, nonce retry and per-request client dropped; pooled client with the TLS registry SSLContext (ADR-0006)"
 new,node-client,,,,,"NodeClientConfig, NodeHosts, RequestCustomizer are new; RemoteBase stays in common (getRemotePath added)"
+module,shared-filesystem-utils,shared-filesystem-utils,,,,"OSGi ComponentContext replaced by SharedFilesystemConfig"
+new,shared-filesystem-utils,,,,,SharedFilesystemConfig is new for ADR-0004 (keys storage.dir, episode.rootdir[.n], download.directory/url)
+module,workspace-impl,workspace-impl,,,,"Quartz job -> Quarkus scheduler; TrustedHttpClient -> WorkspaceHttpClient"
+new,workspace-impl,,,,,"WorkspaceConfig, WorkspaceHttpClient, JdkWorkspaceHttpClient are new; tests use hand-written fakes instead of EasyMock"
