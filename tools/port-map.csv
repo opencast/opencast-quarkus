@@ -34,3 +34,8 @@ new,example-api,,,,,sample module, no original
 new,example-impl,,,,,sample module, no original
 new,example-remote,,,,,sample module, no original
 new,build-tools,,,,,new build tooling, no original
+module,subtitle-parser,subtitle-parser,,,,
+module,smil-api,smil-api,,,,
+module,search-service-api,search-service-api,,,,
+module,series-service-api,series-service-api,,,,
+module,scheduler-api,scheduler-api,,,,
