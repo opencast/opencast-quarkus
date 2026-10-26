@@ -1,11 +1,11 @@
 package org.opencastproject.serviceregistry.impl;
 
+import org.opencastproject.job.api.Job.Status;
 import org.opencastproject.persistence.DBSession;
 import org.opencastproject.persistence.DBSessionFactory;
 import org.opencastproject.serviceregistry.impl.jpa.HostRegistrationJpaImpl;
 import org.opencastproject.serviceregistry.impl.jpa.JpaJob;
 import org.opencastproject.serviceregistry.impl.jpa.ServiceRegistrationJpaImpl;
-import org.opencastproject.serviceregistry.tmp.JobStatus;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -65,7 +65,7 @@ public class ServiceRegistryRepository {
     return db.exec(em -> Optional.ofNullable(em.find(JpaJob.class, id)));
   }
 
-  public List<JpaJob> jobsWithStatus(Collection<JobStatus> statuses) {
+  public List<JpaJob> jobsWithStatus(Collection<Status> statuses) {
     var ordinals = statuses.stream().map(Enum::ordinal).toList();
     return db.exec(em -> em.createNamedQuery("Job.statuses", JpaJob.class)
         .setParameter("statuses", ordinals).getResultList());

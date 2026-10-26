@@ -1,6 +1,5 @@
 package org.opencastproject.serviceregistry.impl.jpa;
 
-import org.opencastproject.serviceregistry.tmp.JobStatus;
 
 import jakarta.persistence.Access;
 import jakarta.persistence.AccessType;
@@ -26,15 +25,23 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 import jakarta.persistence.Version;
 
+import org.opencastproject.job.api.Job;
+import org.opencastproject.job.api.Job.FailureReason;
+import org.opencastproject.job.api.Job.Status;
+import org.opencastproject.job.api.JobImpl;
+
 import org.jboss.logging.Logger;
 
+import java.net.URI;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 /**
- * A job in the queue. TEMPORARY: the conversion from and to {@code Job} / {@code JobImpl} (of {@code common}) and the
- * {@code FailureReason} / {@code URI} transients are left out until {@code common} exists. The organisation column
- * and the two named queries grouping by organisation are dropped (ADR-0005).
+ * A job in the queue. Times are {@link Instant}s (ADR-0005); {@link #toJob()} and {@link #from(Job)} convert to and from
+ * the {@code Job} of {@code common}, which still uses {@link Date}. The organisation column and the two named queries
+ * grouping by organisation are dropped (ADR-0005); {@link #getOrganization()} is a transient the registry fills in.
  */
 @Entity(name = "Job")
 @Access(AccessType.FIELD)
@@ -127,9 +134,13 @@ public class JpaJob {
   @Column(name = "creator", nullable = false, length = 255)
   private String creator;
 
+  /**
+   * Starts at 1 like it did with EclipseLink (Hibernate would start at 0): the version is part of the job that clients
+   * see, and the first update used to make it 2.
+   */
   @Version
   @Column(name = "instance_version")
-  private long version;
+  private long version = 1;
 
   @Column(name = "status")
   private int status;
@@ -214,6 +225,15 @@ public class JpaJob {
   @Transient
   private String jobType;
 
+  @Transient
+  private FailureReason failureReason = FailureReason.NONE;
+
+  @Transient
+  private URI uri;
+
+  @Transient
+  private String organization;
+
   public JpaJob() {
   }
 
@@ -223,11 +243,11 @@ public class JpaJob {
     this.creatorServiceRegistration = creatingService;
     this.jobType = creatingService.getServiceType();
     this.operation = operation;
-    this.arguments = arguments;
+    setArguments(arguments);
     this.payload = payload;
     this.dispatchable = dispatchable;
     this.jobLoad = load;
-    this.status = JobStatus.INSTANTIATED.ordinal();
+    this.status = Status.INSTANTIATED.ordinal();
   }
 
   @PostLoad
@@ -271,8 +291,86 @@ public class JpaJob {
     return payload;
   }
 
-  public void setStatus(JobStatus status) {
+  public void setStatus(Status status) {
     this.status = status.ordinal();
+  }
+
+  public void setStatus(Status status, FailureReason failureReason) {
+    this.status = status.ordinal();
+    this.failureReason = failureReason;
+  }
+
+  public FailureReason getFailureReason() {
+    return failureReason;
+  }
+
+  public URI getUri() {
+    return uri;
+  }
+
+  public void setUri(URI uri) {
+    this.uri = uri;
+  }
+
+  /** The organisation of the creator; not persisted (ADR-0005), set by the registry from the security service. */
+  public String getOrganization() {
+    return organization;
+  }
+
+  public void setOrganization(String organization) {
+    this.organization = organization;
+  }
+
+  public Long getQueueTime() {
+    return queueTime;
+  }
+
+  public Long getRunTime() {
+    return runTime;
+  }
+
+  public void setJobLoad(Float jobLoad) {
+    this.jobLoad = jobLoad;
+  }
+
+  /** A detached copy of the given job (not yet attached to service registrations), as the old {@code from}. */
+  public static JpaJob from(Job job) {
+    JpaJob newJob = new JpaJob();
+    newJob.id = job.getId() == 0 ? null : job.getId();
+    newJob.dateCompleted = toInstant(job.getDateCompleted());
+    newJob.dateCreated = toInstant(job.getDateCreated());
+    newJob.dateStarted = toInstant(job.getDateStarted());
+    newJob.queueTime = job.getQueueTime();
+    newJob.runTime = job.getRunTime();
+    newJob.version = job.getVersion();
+    newJob.payload = job.getPayload();
+    newJob.jobType = job.getJobType();
+    newJob.operation = job.getOperation();
+    newJob.setArguments(job.getArguments());
+    newJob.status = job.getStatus().ordinal();
+    newJob.failureReason = job.getFailureReason();
+    newJob.parentJobId = job.getParentJobId();
+    newJob.rootJobId = job.getRootJobId();
+    newJob.dispatchable = job.isDispatchable();
+    newJob.uri = job.getUri();
+    newJob.creator = job.getCreator();
+    newJob.organization = job.getOrganization();
+    newJob.jobLoad = job.getJobLoad();
+    return newJob;
+  }
+
+  public Job toJob() {
+    return new JobImpl(id == null ? 0 : id, creator, organization, version, jobType, operation, arguments,
+        Status.values()[status], createdHost, processingHost, toDate(dateCreated), toDate(dateStarted),
+        toDate(dateCompleted), queueTime, runTime, payload, parentJobId, rootJobId, dispatchable, uri, jobLoad);
+  }
+
+  private static Instant toInstant(Date date) {
+    return date == null ? null : date.toInstant();
+  }
+
+  private static Date toDate(Instant instant) {
+    return instant == null ? null : Date.from(instant);
   }
 
   public void setDispatchable(boolean dispatchable) {
@@ -292,7 +390,9 @@ public class JpaJob {
   }
 
   public void setArguments(List<String> arguments) {
-    this.arguments = arguments;
+    // a copy: Hibernate replaces the elements of the persistent collection on merge, which fails on the unmodifiable
+    // lists of JobImpl
+    this.arguments = arguments == null ? null : new ArrayList<>(arguments);
   }
 
   public List<String> getArguments() {
@@ -353,8 +453,8 @@ public class JpaJob {
     return jobLoad;
   }
 
-  public JobStatus getStatus() {
-    return JobStatus.values()[status];
+  public Status getStatus() {
+    return Status.values()[status];
   }
 
   public boolean isDispatchable() {

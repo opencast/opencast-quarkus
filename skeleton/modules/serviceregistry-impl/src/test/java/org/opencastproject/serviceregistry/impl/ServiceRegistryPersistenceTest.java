@@ -5,15 +5,15 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.opencastproject.job.api.Job.Status;
 import org.opencastproject.persistence.DBSessionFactory;
+import org.opencastproject.serviceregistry.api.ServiceState;
 import org.opencastproject.serviceregistry.impl.jpa.DispatchLockJpaImpl;
 import org.opencastproject.serviceregistry.impl.jpa.HostRegistrationJpaImpl;
 import org.opencastproject.serviceregistry.impl.jpa.IncidentDto;
 import org.opencastproject.serviceregistry.impl.jpa.IncidentTextDto;
 import org.opencastproject.serviceregistry.impl.jpa.JpaJob;
 import org.opencastproject.serviceregistry.impl.jpa.ServiceRegistrationJpaImpl;
-import org.opencastproject.serviceregistry.tmp.JobStatus;
-import org.opencastproject.serviceregistry.tmp.ServiceState;
 
 import io.quarkus.test.junit.QuarkusTest;
 
@@ -85,14 +85,14 @@ class ServiceRegistryPersistenceTest {
     var child = new JpaJob("admin", service, "child-op", new ArrayList<>(), null, true, 1f);
     child.setParentJob(root);
     child.setRootJob(root);
-    child.setStatus(JobStatus.QUEUED);
+    child.setStatus(Status.QUEUED);
     final var savedChild = repo.saveJob(child);
 
     var loadedRoot = repo.findJob(root.getId()).orElseThrow();
     assertEquals(List.of("a", "b", "c"), loadedRoot.getArguments());
     assertEquals(bigPayload, loadedRoot.getPayload());
     assertEquals(created, loadedRoot.getDateCreated());
-    assertEquals(JobStatus.INSTANTIATED, loadedRoot.getStatus());
+    assertEquals(Status.INSTANTIATED, loadedRoot.getStatus());
     assertEquals(host.getBaseUrl(), loadedRoot.getCreatedHost());
     assertEquals(2.5f, loadedRoot.getJobLoad());
 
@@ -100,11 +100,11 @@ class ServiceRegistryPersistenceTest {
     assertEquals(root.getId(), loadedChild.getParentJobId());
     assertEquals(root.getId(), loadedChild.getRootJobId());
     assertEquals(List.of(savedChild.getId()), repo.childrenOf(root.getId()).stream().map(JpaJob::getId).toList());
-    assertTrue(repo.jobsWithStatus(List.of(JobStatus.QUEUED)).stream().anyMatch(j -> j.getId().equals(savedChild.getId())));
+    assertTrue(repo.jobsWithStatus(List.of(Status.QUEUED)).stream().anyMatch(j -> j.getId().equals(savedChild.getId())));
 
     // optimistic locking: @Version is incremented on every update
     var v0 = loadedChild.getVersion();
-    loadedChild.setStatus(JobStatus.RUNNING);
+    loadedChild.setStatus(Status.RUNNING);
     assertEquals(v0 + 1, repo.saveJob(loadedChild).getVersion());
   }
 

@@ -1,5 +1,7 @@
 package org.opencastproject.serviceregistry.impl.jpa;
 
+import org.opencastproject.serviceregistry.api.HostRegistration;
+
 import jakarta.persistence.Access;
 import jakarta.persistence.AccessType;
 import jakarta.persistence.Column;
@@ -14,7 +16,7 @@ import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
-/** A node (host) of the cluster. TEMPORARY: should implement {@code HostRegistration} from {@code common}. */
+/** A node (host) of the cluster. */
 @Entity(name = "HostRegistration")
 @Access(AccessType.FIELD)
 @Table(
@@ -51,7 +53,7 @@ import jakarta.persistence.UniqueConstraint;
         query = "SELECT hr FROM HostRegistration hr where hr.active = true"
     ),
 })
-public class HostRegistrationJpaImpl {
+public class HostRegistrationJpaImpl implements HostRegistration {
 
   @Id
   @Column(name = "id")
@@ -110,6 +112,7 @@ public class HostRegistrationJpaImpl {
     this.active = true;
   }
 
+  @Override
   public Long getId() {
     return id;
   }
@@ -118,74 +121,92 @@ public class HostRegistrationJpaImpl {
     this.id = id;
   }
 
+  @Override
   public String getBaseUrl() {
     return baseUrl;
   }
 
+  @Override
   public void setBaseUrl(String baseUrl) {
     this.baseUrl = baseUrl;
   }
 
+  @Override
   public String getIpAddress() {
     return ipAddress;
   }
 
+  @Override
   public void setIpAddress(String address) {
     this.ipAddress = address;
   }
 
+  @Override
   public String getNodeName() {
     return nodeName;
   }
 
+  @Override
   public void setNodeName(String nodeName) {
     this.nodeName = nodeName;
   }
 
+  @Override
   public long getMemory() {
     return memory;
   }
 
+  @Override
   public void setMemory(long memory) {
     this.memory = memory;
   }
 
+  @Override
   public int getCores() {
     return cores;
   }
 
+  @Override
   public void setCores(int cores) {
     this.cores = cores;
   }
 
+  @Override
   public float getMaxLoad() {
     return maxLoad;
   }
 
+  @Override
   public void setMaxLoad(float maxLoad) {
     this.maxLoad = maxLoad;
   }
 
+  @Override
   public boolean isOnline() {
     return online;
   }
 
+  @Override
   public void setOnline(boolean online) {
     this.online = online;
   }
 
+  @Override
   public boolean isActive() {
     return active;
   }
 
+  @Override
   public void setActive(boolean active) {
     this.active = active;
   }
 
+  @Override
   public boolean isMaintenanceMode() {
     return maintenanceMode;
   }
 
+  @Override
   public void setMaintenanceMode(boolean maintenanceMode) {
     this.maintenanceMode = maintenanceMode;
   }

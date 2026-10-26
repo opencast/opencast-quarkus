@@ -1,6 +1,5 @@
 package org.opencastproject.serviceregistry.impl.jpa;
 
-import org.opencastproject.serviceregistry.tmp.ServiceState;
 
 import jakarta.persistence.Access;
 import jakarta.persistence.AccessType;
@@ -20,11 +19,18 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 import jakarta.persistence.UniqueConstraint;
 
+import org.opencastproject.serviceregistry.api.ServiceRegistration;
+import org.opencastproject.serviceregistry.api.ServiceState;
+
 import org.jboss.logging.Logger;
 
 import java.time.Instant;
+import java.util.Date;
 
-/** A service on a host. TEMPORARY: should implement {@code ServiceRegistration} from {@code common}. */
+/**
+ * A service on a host. The interface still has {@link Date} accessors, so the {@link Instant} fields are read through
+ * {@link #getOnlineFromInstant()} and {@link #getStateChangedInstant()}.
+ */
 @Entity(name = "ServiceRegistration")
 @Access(AccessType.FIELD)
 @Table(
@@ -98,7 +104,7 @@ import java.time.Instant;
         + "WHERE rh.serviceType = :serviceType AND rh.serviceState = 1"
     ),
 })
-public class ServiceRegistrationJpaImpl {
+public class ServiceRegistrationJpaImpl implements ServiceRegistration {
 
   private static final Logger logger = Logger.getLogger(ServiceRegistrationJpaImpl.class);
 
@@ -169,7 +175,12 @@ public class ServiceRegistrationJpaImpl {
     this.id = id;
   }
 
-  public Instant getOnlineFrom() {
+  @Override
+  public Date getOnlineFrom() {
+    return Date.from(onlineFrom);
+  }
+
+  public Instant getOnlineFromInstant() {
     return onlineFrom;
   }
 
@@ -177,10 +188,12 @@ public class ServiceRegistrationJpaImpl {
     this.onlineFrom = onlineFrom;
   }
 
+  @Override
   public String getServiceType() {
     return serviceType;
   }
 
+  @Override
   public String getPath() {
     return path;
   }
@@ -189,6 +202,7 @@ public class ServiceRegistrationJpaImpl {
     this.path = path;
   }
 
+  @Override
   public ServiceState getServiceState() {
     return ServiceState.values()[serviceState];
   }
@@ -207,7 +221,12 @@ public class ServiceRegistrationJpaImpl {
     }
   }
 
-  public Instant getStateChanged() {
+  @Override
+  public Date getStateChanged() {
+    return Date.from(stateChanged);
+  }
+
+  public Instant getStateChangedInstant() {
     return stateChanged;
   }
 
@@ -215,6 +234,7 @@ public class ServiceRegistrationJpaImpl {
     this.stateChanged = stateChanged;
   }
 
+  @Override
   public int getWarningStateTrigger() {
     return warningStateTrigger;
   }
@@ -223,6 +243,7 @@ public class ServiceRegistrationJpaImpl {
     this.warningStateTrigger = warningStateTrigger;
   }
 
+  @Override
   public int getErrorStateTrigger() {
     return errorStateTrigger;
   }
@@ -231,6 +252,7 @@ public class ServiceRegistrationJpaImpl {
     this.errorStateTrigger = errorStateTrigger;
   }
 
+  @Override
   public boolean isActive() {
     return active;
   }
@@ -239,6 +261,7 @@ public class ServiceRegistrationJpaImpl {
     this.active = isActive;
   }
 
+  @Override
   public boolean isOnline() {
     return online;
   }
@@ -250,6 +273,7 @@ public class ServiceRegistrationJpaImpl {
     this.online = online;
   }
 
+  @Override
   public boolean isJobProducer() {
     return isJobProducer;
   }
@@ -258,10 +282,12 @@ public class ServiceRegistrationJpaImpl {
     this.isJobProducer = isJobProducer;
   }
 
+  @Override
   public boolean isInMaintenanceMode() {
     return maintenanceMode;
   }
 
+  @Override
   public String getHost() {
     return host;
   }
