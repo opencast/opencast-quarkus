@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "id": "audio-mp3",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "file": "golden/l1/inputs/audio-mp3.json"
+      }
+    },
+    {
+      "id": "audio-wav",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "file": "golden/l1/inputs/audio-wav.json"
+      }
+    },
+    {
+      "id": "av-mp4",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "file": "golden/l1/inputs/av-mp4.json"
+      }
+    },
+    {
+      "id": "master.m3u8",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "file": "golden/l1/inputs/master.m3u8.json"
+      }
+    },
+    {
+      "id": "nostreams.mp4",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "file": "golden/l1/inputs/nostreams.mp4.json"
+      }
+    },
+    {
+      "id": "rot-mp4",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "file": "golden/l1/inputs/rot-mp4.json"
+      }
+    },
+    {
+      "id": "segments_0.mp4",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "file": "golden/l1/inputs/segments_0.mp4.json"
+      }
+    },
+    {
+      "id": "sub-mkv",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "file": "golden/l1/inputs/sub-mkv.json"
+      }
+    },
+    {
+      "id": "test.mp4-counted",
+      "op": "parse-counted",
+      "input": {
+        "kind": "text",
+        "file": "golden/l1/inputs/test.mp4-counted.json"
+      }
+    },
+    {
+      "id": "test.mp4",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "file": "golden/l1/inputs/test.mp4.json"
+      }
+    },
+    {
+      "id": "video-avi",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "file": "golden/l1/inputs/video-avi.json"
+      }
+    },
+    {
+      "id": "not-json",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "this is not json"
+      }
+    },
+    {
+      "id": "empty-object",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{}"
+      }
+    },
+    {
+      "id": "ffprobe-fails",
+      "op": "exit:1",
+      "input": {
+        "kind": "text",
+        "value": "{}"
+      }
+    }
+  ]
+}

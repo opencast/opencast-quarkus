@@ -1,0 +1,23 @@
+{
+    "streams": [
+
+    ],
+    "format": {
+        "filename": "nostreams.mp4",
+        "nb_streams": 0,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "format_long_name": "QuickTime / MOV",
+        "size": "335",
+        "probe_score": 100,
+        "tags": {
+            "major_brand": "isom",
+            "minor_version": "0",
+            "compatible_brands": "mp41avc1qt  ",
+            "creation_time": "2013-08-26T02:05:16.000000Z",
+            "encoder": "vlc 1.2.0-git stream output",
+            "encoder-eng": "vlc 1.2.0-git stream output"
+        }
+    }
+}

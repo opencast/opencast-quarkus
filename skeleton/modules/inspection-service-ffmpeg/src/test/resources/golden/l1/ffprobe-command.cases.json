@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "id": "cmd-0",
+      "input": {
+        "kind": "json",
+        "value": {
+          "file": "/media/test.mp4",
+          "accurate": false
+        }
+      }
+    },
+    {
+      "id": "cmd-1",
+      "input": {
+        "kind": "json",
+        "value": {
+          "file": "/media/test.mp4",
+          "accurate": true
+        }
+      }
+    },
+    {
+      "id": "cmd-2",
+      "input": {
+        "kind": "json",
+        "value": {
+          "file": "/media/my video file.mp4",
+          "accurate": false
+        }
+      }
+    },
+    {
+      "id": "cmd-3",
+      "input": {
+        "kind": "json",
+        "value": {
+          "file": "/var/opencast/files/mediapackage/\u00e4 \u00f6/track 1.webm",
+          "accurate": true
+        }
+      }
+    },
+    {
+      "id": "cmd-4",
+      "input": {
+        "kind": "json",
+        "value": {
+          "file": "/a/b c/d e.mkv",
+          "accurate": false
+        }
+      }
+    }
+  ]
+}

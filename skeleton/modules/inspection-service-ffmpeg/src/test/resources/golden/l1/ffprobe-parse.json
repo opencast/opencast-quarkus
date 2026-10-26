@@ -1,0 +1,455 @@
+{
+  "schema": 1,
+  "level": "L1",
+  "suite": "ffprobe-parse",
+  "subject": "org.opencastproject.inspection.ffmpeg.FFmpegAnalyzer#analyze (ffprobe output)",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "recorder": "org.opencastproject.golden.Recorder"
+  },
+  "cases": [
+    {
+      "id": "audio-mp3",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\n    \"streams\": [\n        {\n            \"index\": 0,\n            \"codec_name\": \"mp3\",\n            \"codec_long_name\": \"MP3 (MPEG audio layer 3)\",\n            \"codec_type\": \"audio\",\n            \"codec_tag_string\": \"[0][0][0][0]\",\n            \"codec_tag\": \"0x0000\",\n            \"mime_codec_string\": \"mp4a.40.34\",\n            \"sample_fmt\": \"fltp\",\n            \"sample_rate\": \"44100\",\n            \"channels\": 1,\n            \"channel_layout\": \"mono\",\n            \"bits_per_sample\": 0,\n            \"initial_padding\": 0,\n            \"r_frame_rate\": \"0/0\",\n            \"avg_frame_rate\": \"0/0\",\n            \"time_base\": \"1/14112000\",\n            \"start_pts\": 353600,\n            \"start_time\": \"0.025057\",\n            \"duration_ts\": 14112000,\n            \"duration\": \"1.000000\",\n            \"bit_rate\": \"64000\",\n            \"disposition\": {\n                \"default\": 0,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/golden/audio.mp3\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mp3\",\n        \"format_long_name\": \"MP2/3 (MPEG audio layer 2/3)\",\n        \"start_time\": \"0.025057\",\n        \"duration\": \"1.000000\",\n        \"size\": \"8585\",\n        \"bit_rate\": \"68680\",\n        \"probe_score\": 52,\n        \"tags\": {\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "getBitRate": "68680.0",
+          "getDuration": "1000",
+          "getFileName": "/golden/audio.mp3",
+          "getFormat": "MP2/3 (MPEG audio layer 2/3)",
+          "getSize": "8585",
+          "videoStreams": [],
+          "audioStreams": [
+            {
+              "getBitRate": "64000.0",
+              "getChannels": "1",
+              "getDuration": "1000",
+              "getFormat": "MP3 (MPEG audio layer 3)",
+              "getSamplingRate": "44100"
+            }
+          ],
+          "subtitleStreams": []
+        }
+      }
+    },
+    {
+      "id": "audio-wav",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\n    \"streams\": [\n        {\n            \"index\": 0,\n            \"codec_name\": \"pcm_s16le\",\n            \"codec_long_name\": \"PCM signed 16-bit little-endian\",\n            \"codec_type\": \"audio\",\n            \"codec_tag_string\": \"[1][0][0][0]\",\n            \"codec_tag\": \"0x0001\",\n            \"sample_fmt\": \"s16\",\n            \"sample_rate\": \"44100\",\n            \"channels\": 2,\n            \"bits_per_sample\": 16,\n            \"initial_padding\": 0,\n            \"r_frame_rate\": \"0/0\",\n            \"avg_frame_rate\": \"0/0\",\n            \"time_base\": \"1/44100\",\n            \"duration_ts\": 44100,\n            \"duration\": \"1.000000\",\n            \"bit_rate\": \"1411200\",\n            \"disposition\": {\n                \"default\": 0,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/golden/audio.wav\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"wav\",\n        \"format_long_name\": \"WAV / WAVE (Waveform Audio)\",\n        \"duration\": \"1.000000\",\n        \"size\": \"176478\",\n        \"bit_rate\": \"1411824\",\n        \"probe_score\": 99,\n        \"tags\": {\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "getBitRate": "1411824.0",
+          "getDuration": "1000",
+          "getFileName": "/golden/audio.wav",
+          "getFormat": "WAV / WAVE (Waveform Audio)",
+          "getSize": "176478",
+          "videoStreams": [],
+          "audioStreams": [
+            {
+              "getBitRate": "1411200.0",
+              "getChannels": "2",
+              "getDuration": "1000",
+              "getFormat": "PCM signed 16-bit little-endian",
+              "getSamplingRate": "44100"
+            }
+          ],
+          "subtitleStreams": []
+        }
+      }
+    },
+    {
+      "id": "av-mp4",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\n    \"streams\": [\n        {\n            \"index\": 0,\n            \"codec_name\": \"h264\",\n            \"codec_long_name\": \"H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10\",\n            \"profile\": \"High\",\n            \"codec_type\": \"video\",\n            \"codec_tag_string\": \"avc1\",\n            \"codec_tag\": \"0x31637661\",\n            \"mime_codec_string\": \"avc1.64000d\",\n            \"width\": 320,\n            \"height\": 240,\n            \"coded_width\": 320,\n            \"coded_height\": 240,\n            \"has_b_frames\": 2,\n            \"sample_aspect_ratio\": \"1:1\",\n            \"display_aspect_ratio\": \"4:3\",\n            \"pix_fmt\": \"yuv420p\",\n            \"level\": 13,\n            \"chroma_location\": \"left\",\n            \"field_order\": \"progressive\",\n            \"is_avc\": \"true\",\n            \"nal_length_size\": \"4\",\n            \"id\": \"0x1\",\n            \"r_frame_rate\": \"25/1\",\n            \"avg_frame_rate\": \"25/1\",\n            \"time_base\": \"1/12800\",\n            \"start_pts\": 0,\n            \"start_time\": \"0.000000\",\n            \"duration_ts\": 25600,\n            \"duration\": \"2.000000\",\n            \"bit_rate\": \"45428\",\n            \"bits_per_raw_sample\": \"8\",\n            \"nb_frames\": \"50\",\n            \"extradata_size\": 46,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"VideoHandler\",\n                \"encoder\": \"Lavc63.1.102 libx264\"\n            }\n        },\n        {\n            \"index\": 1,\n            \"codec_name\": \"aac\",\n            \"codec_long_name\": \"AAC (Advanced Audio Coding)\",\n            \"profile\": \"LC\",\n            \"codec_type\": \"audio\",\n            \"codec_tag_string\": \"mp4a\",\n            \"codec_tag\": \"0x6134706d\",\n            \"mime_codec_string\": \"mp4a.40.2\",\n            \"sample_fmt\": \"fltp\",\n            \"sample_rate\": \"44100\",\n            \"channels\": 1,\n            \"channel_layout\": \"mono\",\n            \"bits_per_sample\": 0,\n            \"initial_padding\": 1024,\n            \"id\": \"0x2\",\n            \"r_frame_rate\": \"0/0\",\n            \"avg_frame_rate\": \"0/0\",\n            \"time_base\": \"1/44100\",\n            \"start_pts\": 0,\n            \"start_time\": \"0.000000\",\n            \"duration_ts\": 88200,\n            \"duration\": \"2.000000\",\n            \"bit_rate\": \"69734\",\n            \"nb_frames\": \"88\",\n            \"extradata_size\": 5,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"SoundHandler\"\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/golden/av.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"2.000000\",\n        \"size\": \"32076\",\n        \"bit_rate\": \"128304\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "getBitRate": "128304.0",
+          "getDuration": "2000",
+          "getFileName": "/golden/av.mp4",
+          "getFormat": "QuickTime / MOV",
+          "getSize": "32076",
+          "videoStreams": [
+            {
+              "getBitRate": "45428.0",
+              "getDuration": "2000",
+              "getFormat": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "getFormatProfile": "High",
+              "getFrameHeight": "240",
+              "getFrameRate": "25.0",
+              "getFrameWidth": "320",
+              "getFrames": "50",
+              "getPixelAspectRatio": "1.0"
+            }
+          ],
+          "audioStreams": [
+            {
+              "getBitRate": "69734.0",
+              "getChannels": "1",
+              "getDuration": "2000",
+              "getFormat": "AAC (Advanced Audio Coding)",
+              "getFrames": "88",
+              "getSamplingRate": "44100"
+            }
+          ],
+          "subtitleStreams": []
+        }
+      }
+    },
+    {
+      "id": "master.m3u8",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\n    \"streams\": [\n        {\n            \"index\": 0,\n            \"codec_name\": \"h264\",\n            \"codec_long_name\": \"H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10\",\n            \"profile\": \"High\",\n            \"codec_type\": \"video\",\n            \"codec_tag_string\": \"avc1\",\n            \"codec_tag\": \"0x31637661\",\n            \"mime_codec_string\": \"avc1.640016\",\n            \"width\": 640,\n            \"height\": 360,\n            \"coded_width\": 640,\n            \"coded_height\": 360,\n            \"has_b_frames\": 2,\n            \"pix_fmt\": \"yuv420p\",\n            \"level\": 22,\n            \"chroma_location\": \"left\",\n            \"is_avc\": \"true\",\n            \"nal_length_size\": \"4\",\n            \"id\": \"0x0\",\n            \"r_frame_rate\": \"10/1\",\n            \"avg_frame_rate\": \"10/1\",\n            \"time_base\": \"1/10240\",\n            \"start_pts\": 2048,\n            \"start_time\": \"0.200000\",\n            \"bit_rate\": \"86448\",\n            \"bits_per_raw_sample\": \"8\",\n            \"extradata_size\": 41,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"variant_bitrate\": \"162800\",\n                \"language\": \"eng\",\n                \"handler_name\": \"VideoHandler\",\n                \"compatible_brands\": \"iso6mp41\",\n                \"major_brand\": \"iso5\",\n                \"minor_version\": \"512\",\n                \"encoder\": \"Lavf58.27.103\"\n            }\n        },\n        {\n            \"index\": 1,\n            \"codec_name\": \"aac\",\n            \"codec_long_name\": \"AAC (Advanced Audio Coding)\",\n            \"profile\": \"LC\",\n            \"codec_type\": \"audio\",\n            \"codec_tag_string\": \"mp4a\",\n            \"codec_tag\": \"0x6134706d\",\n            \"mime_codec_string\": \"mp4a.40.2\",\n            \"sample_fmt\": \"fltp\",\n            \"sample_rate\": \"22050\",\n            \"channels\": 2,\n            \"channel_layout\": \"stereo\",\n            \"bits_per_sample\": 0,\n            \"initial_padding\": 0,\n            \"id\": \"0x0\",\n            \"r_frame_rate\": \"0/0\",\n            \"avg_frame_rate\": \"0/0\",\n            \"time_base\": \"1/22050\",\n            \"start_pts\": 3374,\n            \"start_time\": \"0.153016\",\n            \"bit_rate\": \"47667\",\n            \"extradata_size\": 5,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"variant_bitrate\": \"162800\",\n                \"language\": \"eng\",\n                \"handler_name\": \"SoundHandler\"\n            }\n        },\n        {\n            \"index\": 2,\n            \"codec_name\": \"h264\",\n            \"codec_long_name\": \"H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10\",\n            \"profile\": \"High\",\n            \"codec_type\": \"video\",\n            \"codec_tag_string\": \"avc1\",\n            \"codec_tag\": \"0x31637661\",\n            \"mime_codec_string\": \"avc1.640016\",\n            \"width\": 640,\n            \"height\": 360,\n            \"coded_width\": 640,\n            \"coded_height\": 360,\n            \"has_b_frames\": 2,\n            \"pix_fmt\": \"yuv420p\",\n            \"level\": 22,\n            \"chroma_location\": \"left\",\n            \"is_avc\": \"true\",\n            \"nal_length_size\": \"4\",\n            \"id\": \"0x1\",\n            \"r_frame_rate\": \"10/1\",\n            \"avg_frame_rate\": \"10/1\",\n            \"time_base\": \"1/10240\",\n            \"start_pts\": 2048,\n            \"start_time\": \"0.200000\",\n            \"bit_rate\": \"42508\",\n            \"bits_per_raw_sample\": \"8\",\n            \"extradata_size\": 41,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"variant_bitrate\": \"90200\",\n                \"language\": \"eng\",\n                \"handler_name\": \"VideoHandler\",\n                \"compatible_brands\": \"iso6mp41\",\n                \"major_brand\": \"iso5\",\n                \"minor_version\": \"512\",\n                \"encoder\": \"Lavf58.27.103\"\n            }\n        },\n        {\n            \"index\": 3,\n            \"codec_name\": \"aac\",\n            \"codec_long_name\": \"AAC (Advanced Audio Coding)\",\n            \"profile\": \"LC\",\n            \"codec_type\": \"audio\",\n            \"codec_tag_string\": \"mp4a\",\n            \"codec_tag\": \"0x6134706d\",\n            \"mime_codec_string\": \"mp4a.40.2\",\n            \"sample_fmt\": \"fltp\",\n            \"sample_rate\": \"22050\",\n            \"channels\": 2,\n            \"channel_layout\": \"stereo\",\n            \"bits_per_sample\": 0,\n            \"initial_padding\": 0,\n            \"id\": \"0x1\",\n            \"r_frame_rate\": \"0/0\",\n            \"avg_frame_rate\": \"0/0\",\n            \"time_base\": \"1/22050\",\n            \"start_pts\": 3374,\n            \"start_time\": \"0.153016\",\n            \"bit_rate\": \"32168\",\n            \"extradata_size\": 5,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"variant_bitrate\": \"90200\",\n                \"language\": \"eng\",\n                \"handler_name\": \"SoundHandler\"\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"master.m3u8\",\n        \"nb_streams\": 4,\n        \"nb_programs\": 2,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"hls\",\n        \"format_long_name\": \"Apple HTTP Live Streaming\",\n        \"start_time\": \"0.153016\",\n        \"duration\": \"2.000000\",\n        \"size\": \"226\",\n        \"bit_rate\": \"904\",\n        \"probe_score\": 100\n    }\n}\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "getBitRate": "904.0",
+          "getDuration": "2000",
+          "getFileName": "master.m3u8",
+          "getFormat": "Apple HTTP Live Streaming",
+          "getSize": "226",
+          "videoStreams": [
+            {
+              "getBitRate": "86448.0",
+              "getDuration": "2000",
+              "getFormat": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "getFormatProfile": "High",
+              "getFrameHeight": "360",
+              "getFrameRate": "10.0",
+              "getFrameWidth": "640",
+              "getFrames": "20"
+            },
+            {
+              "getBitRate": "42508.0",
+              "getDuration": "2000",
+              "getFormat": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "getFormatProfile": "High",
+              "getFrameHeight": "360",
+              "getFrameRate": "10.0",
+              "getFrameWidth": "640",
+              "getFrames": "20"
+            }
+          ],
+          "audioStreams": [
+            {
+              "getBitRate": "47667.0",
+              "getChannels": "2",
+              "getDuration": "2000",
+              "getFormat": "AAC (Advanced Audio Coding)",
+              "getSamplingRate": "22050"
+            },
+            {
+              "getBitRate": "32168.0",
+              "getChannels": "2",
+              "getDuration": "2000",
+              "getFormat": "AAC (Advanced Audio Coding)",
+              "getSamplingRate": "22050"
+            }
+          ],
+          "subtitleStreams": []
+        }
+      }
+    },
+    {
+      "id": "nostreams.mp4",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\n    \"streams\": [\n\n    ],\n    \"format\": {\n        \"filename\": \"nostreams.mp4\",\n        \"nb_streams\": 0,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"size\": \"335\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"0\",\n            \"compatible_brands\": \"mp41avc1qt  \",\n            \"creation_time\": \"2013-08-26T02:05:16.000000Z\",\n            \"encoder\": \"vlc 1.2.0-git stream output\",\n            \"encoder-eng\": \"vlc 1.2.0-git stream output\"\n        }\n    }\n}\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "getFileName": "nostreams.mp4",
+          "getFormat": "QuickTime / MOV",
+          "getSize": "335",
+          "videoStreams": [],
+          "audioStreams": [],
+          "subtitleStreams": []
+        }
+      }
+    },
+    {
+      "id": "rot-mp4",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\n    \"streams\": [\n        {\n            \"index\": 0,\n            \"codec_name\": \"h264\",\n            \"codec_long_name\": \"H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10\",\n            \"profile\": \"High\",\n            \"codec_type\": \"video\",\n            \"codec_tag_string\": \"avc1\",\n            \"codec_tag\": \"0x31637661\",\n            \"mime_codec_string\": \"avc1.64000d\",\n            \"width\": 320,\n            \"height\": 240,\n            \"coded_width\": 320,\n            \"coded_height\": 240,\n            \"has_b_frames\": 2,\n            \"sample_aspect_ratio\": \"1:1\",\n            \"display_aspect_ratio\": \"4:3\",\n            \"pix_fmt\": \"yuv420p\",\n            \"level\": 13,\n            \"chroma_location\": \"left\",\n            \"field_order\": \"progressive\",\n            \"is_avc\": \"true\",\n            \"nal_length_size\": \"4\",\n            \"id\": \"0x1\",\n            \"r_frame_rate\": \"25/1\",\n            \"avg_frame_rate\": \"25/1\",\n            \"time_base\": \"1/12800\",\n            \"start_pts\": 0,\n            \"start_time\": \"0.000000\",\n            \"duration_ts\": 12800,\n            \"duration\": \"1.000000\",\n            \"bit_rate\": \"57776\",\n            \"bits_per_raw_sample\": \"8\",\n            \"nb_frames\": \"25\",\n            \"extradata_size\": 46,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"VideoHandler\",\n                \"encoder\": \"Lavc63.1.102 libx264\"\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/golden/rot.mp4\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"1.000000\",\n        \"size\": \"8372\",\n        \"bit_rate\": \"66976\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "getBitRate": "66976.0",
+          "getDuration": "1000",
+          "getFileName": "/golden/rot.mp4",
+          "getFormat": "QuickTime / MOV",
+          "getSize": "8372",
+          "videoStreams": [
+            {
+              "getBitRate": "57776.0",
+              "getDuration": "1000",
+              "getFormat": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "getFormatProfile": "High",
+              "getFrameHeight": "240",
+              "getFrameRate": "25.0",
+              "getFrameWidth": "320",
+              "getFrames": "25",
+              "getPixelAspectRatio": "1.0"
+            }
+          ],
+          "audioStreams": [],
+          "subtitleStreams": []
+        }
+      }
+    },
+    {
+      "id": "segments_0.mp4",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\n    \"streams\": [\n        {\n            \"index\": 0,\n            \"codec_name\": \"h264\",\n            \"codec_long_name\": \"H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10\",\n            \"profile\": \"High\",\n            \"codec_type\": \"video\",\n            \"codec_tag_string\": \"avc1\",\n            \"codec_tag\": \"0x31637661\",\n            \"mime_codec_string\": \"avc1.640016\",\n            \"width\": 640,\n            \"height\": 360,\n            \"coded_width\": 640,\n            \"coded_height\": 360,\n            \"has_b_frames\": 2,\n            \"pix_fmt\": \"yuv420p\",\n            \"level\": 22,\n            \"chroma_location\": \"left\",\n            \"field_order\": \"progressive\",\n            \"is_avc\": \"true\",\n            \"nal_length_size\": \"4\",\n            \"id\": \"0x1\",\n            \"r_frame_rate\": \"10/1\",\n            \"avg_frame_rate\": \"10/1\",\n            \"time_base\": \"1/10240\",\n            \"start_pts\": 2048,\n            \"start_time\": \"0.200000\",\n            \"duration_ts\": 22528,\n            \"duration\": \"2.200000\",\n            \"bit_rate\": \"86448\",\n            \"bits_per_raw_sample\": \"8\",\n            \"extradata_size\": 41,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"eng\",\n                \"handler_name\": \"VideoHandler\"\n            }\n        },\n        {\n            \"index\": 1,\n            \"codec_name\": \"aac\",\n            \"codec_long_name\": \"AAC (Advanced Audio Coding)\",\n            \"profile\": \"LC\",\n            \"codec_type\": \"audio\",\n            \"codec_tag_string\": \"mp4a\",\n            \"codec_tag\": \"0x6134706d\",\n            \"mime_codec_string\": \"mp4a.40.2\",\n            \"sample_fmt\": \"fltp\",\n            \"sample_rate\": \"22050\",\n            \"channels\": 2,\n            \"channel_layout\": \"stereo\",\n            \"bits_per_sample\": 0,\n            \"initial_padding\": 0,\n            \"id\": \"0x2\",\n            \"r_frame_rate\": \"0/0\",\n            \"avg_frame_rate\": \"0/0\",\n            \"time_base\": \"1/22050\",\n            \"start_pts\": 3374,\n            \"start_time\": \"0.153016\",\n            \"duration_ts\": 48852,\n            \"duration\": \"2.215510\",\n            \"bit_rate\": \"47667\",\n            \"extradata_size\": 5,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"eng\",\n                \"handler_name\": \"SoundHandler\"\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"segments_0.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.153016\",\n        \"duration\": \"2.246984\",\n        \"size\": \"36019\",\n        \"bit_rate\": \"128239\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"iso5\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"iso6mp41\",\n            \"encoder\": \"Lavf58.27.103\"\n        }\n    }\n}\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "getBitRate": "128239.0",
+          "getDuration": "2246",
+          "getFileName": "segments_0.mp4",
+          "getFormat": "QuickTime / MOV",
+          "getSize": "36019",
+          "videoStreams": [
+            {
+              "getBitRate": "86448.0",
+              "getDuration": "2200",
+              "getFormat": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "getFormatProfile": "High",
+              "getFrameHeight": "360",
+              "getFrameRate": "10.0",
+              "getFrameWidth": "640",
+              "getFrames": "22"
+            }
+          ],
+          "audioStreams": [
+            {
+              "getBitRate": "47667.0",
+              "getChannels": "2",
+              "getDuration": "2215",
+              "getFormat": "AAC (Advanced Audio Coding)",
+              "getSamplingRate": "22050"
+            }
+          ],
+          "subtitleStreams": []
+        }
+      }
+    },
+    {
+      "id": "sub-mkv",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\n    \"streams\": [\n        {\n            \"index\": 0,\n            \"codec_name\": \"vp8\",\n            \"codec_long_name\": \"On2 VP8\",\n            \"profile\": \"0\",\n            \"codec_type\": \"video\",\n            \"codec_tag_string\": \"[0][0][0][0]\",\n            \"codec_tag\": \"0x0000\",\n            \"mime_codec_string\": \"vp8\",\n            \"width\": 160,\n            \"height\": 120,\n            \"coded_width\": 160,\n            \"coded_height\": 120,\n            \"has_b_frames\": 0,\n            \"sample_aspect_ratio\": \"1:1\",\n            \"display_aspect_ratio\": \"4:3\",\n            \"pix_fmt\": \"yuv420p\",\n            \"level\": -99,\n            \"color_range\": \"tv\",\n            \"field_order\": \"progressive\",\n            \"r_frame_rate\": \"10/1\",\n            \"avg_frame_rate\": \"10/1\",\n            \"time_base\": \"1/1000\",\n            \"start_pts\": 0,\n            \"start_time\": \"0.000000\",\n            \"disposition\": {\n                \"default\": 0,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"ENCODER\": \"Lavc63.1.102 libvpx\",\n                \"DURATION\": \"00:00:01.000000000\"\n            }\n        },\n        {\n            \"index\": 1,\n            \"codec_name\": \"webvtt\",\n            \"codec_long_name\": \"WebVTT subtitle\",\n            \"codec_type\": \"subtitle\",\n            \"codec_tag_string\": \"[0][0][0][0]\",\n            \"codec_tag\": \"0x0000\",\n            \"r_frame_rate\": \"0/0\",\n            \"avg_frame_rate\": \"0/0\",\n            \"time_base\": \"1/1000\",\n            \"start_pts\": 0,\n            \"start_time\": \"0.000000\",\n            \"duration_ts\": 1000,\n            \"duration\": \"1.000000\",\n            \"disposition\": {\n                \"default\": 0,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"deu\",\n                \"ENCODER\": \"Lavc63.1.102 webvtt\",\n                \"DURATION\": \"00:00:01.000000000\"\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/golden/sub.mkv\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"matroska,webm\",\n        \"format_long_name\": \"Matroska / WebM\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"1.000000\",\n        \"size\": \"8861\",\n        \"bit_rate\": \"70888\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"ENCODER\": \"Lavf63.1.102\"\n        }\n    }\n}\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "getBitRate": "70888.0",
+          "getDuration": "1000",
+          "getFileName": "/golden/sub.mkv",
+          "getFormat": "Matroska / WebM",
+          "getSize": "8861",
+          "videoStreams": [
+            {
+              "getDuration": "1000",
+              "getFormat": "On2 VP8",
+              "getFormatProfile": "0",
+              "getFrameHeight": "120",
+              "getFrameRate": "10.0",
+              "getFrameWidth": "160",
+              "getFrames": "10",
+              "getPixelAspectRatio": "1.0"
+            }
+          ],
+          "audioStreams": [],
+          "subtitleStreams": [
+            {
+              "getFormat": "WebVTT subtitle"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "test.mp4-counted",
+      "op": "parse-counted",
+      "input": {
+        "kind": "text",
+        "value": "{\n    \"streams\": [\n        {\n            \"index\": 0,\n            \"codec_name\": \"h264\",\n            \"codec_long_name\": \"H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10\",\n            \"profile\": \"High\",\n            \"codec_type\": \"video\",\n            \"codec_tag_string\": \"avc1\",\n            \"codec_tag\": \"0x31637661\",\n            \"mime_codec_string\": \"avc1.64000a\",\n            \"width\": 224,\n            \"height\": 50,\n            \"coded_width\": 224,\n            \"coded_height\": 64,\n            \"has_b_frames\": 2,\n            \"sample_aspect_ratio\": \"1:1\",\n            \"display_aspect_ratio\": \"112:25\",\n            \"pix_fmt\": \"yuv420p\",\n            \"level\": 10,\n            \"chroma_location\": \"left\",\n            \"field_order\": \"progressive\",\n            \"refs\": 4,\n            \"is_avc\": \"true\",\n            \"nal_length_size\": \"4\",\n            \"id\": \"0x1\",\n            \"r_frame_rate\": \"1/1\",\n            \"avg_frame_rate\": \"1/1\",\n            \"time_base\": \"1/16384\",\n            \"start_pts\": 0,\n            \"start_time\": \"0.000000\",\n            \"duration_ts\": 16384,\n            \"duration\": \"1.000000\",\n            \"bit_rate\": \"27000\",\n            \"bits_per_raw_sample\": \"8\",\n            \"nb_frames\": \"1\",\n            \"nb_read_frames\": \"1\",\n            \"extradata_size\": 43,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"VideoHandler\"\n            }\n        },\n        {\n            \"index\": 1,\n            \"codec_name\": \"aac\",\n            \"codec_long_name\": \"AAC (Advanced Audio Coding)\",\n            \"profile\": \"LC\",\n            \"codec_type\": \"audio\",\n            \"codec_tag_string\": \"mp4a\",\n            \"codec_tag\": \"0x6134706d\",\n            \"mime_codec_string\": \"mp4a.40.2\",\n            \"sample_fmt\": \"fltp\",\n            \"sample_rate\": \"44100\",\n            \"channels\": 1,\n            \"channel_layout\": \"mono\",\n            \"bits_per_sample\": 0,\n            \"initial_padding\": 2048,\n            \"id\": \"0x2\",\n            \"r_frame_rate\": \"0/0\",\n            \"avg_frame_rate\": \"0/0\",\n            \"time_base\": \"1/44100\",\n            \"start_pts\": 0,\n            \"start_time\": \"0.000000\",\n            \"duration_ts\": 45070,\n            \"duration\": \"1.021995\",\n            \"bit_rate\": \"10672\",\n            \"nb_frames\": \"46\",\n            \"nb_read_frames\": \"44\",\n            \"extradata_size\": 2,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"SoundHandler\"\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"test.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"1.021995\",\n        \"size\": \"6284\",\n        \"bit_rate\": \"49190\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf54.63.104\"\n        }\n    }\n}\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "getBitRate": "49190.0",
+          "getDuration": "1021",
+          "getFileName": "test.mp4",
+          "getFormat": "QuickTime / MOV",
+          "getSize": "6284",
+          "videoStreams": [
+            {
+              "getBitRate": "27000.0",
+              "getDuration": "1000",
+              "getFormat": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "getFormatProfile": "High",
+              "getFrameHeight": "50",
+              "getFrameRate": "1.0",
+              "getFrameWidth": "224",
+              "getFrames": "1",
+              "getPixelAspectRatio": "1.0"
+            }
+          ],
+          "audioStreams": [
+            {
+              "getBitRate": "10672.0",
+              "getChannels": "1",
+              "getDuration": "1021",
+              "getFormat": "AAC (Advanced Audio Coding)",
+              "getFrames": "44",
+              "getSamplingRate": "44100"
+            }
+          ],
+          "subtitleStreams": []
+        }
+      }
+    },
+    {
+      "id": "test.mp4",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\n    \"streams\": [\n        {\n            \"index\": 0,\n            \"codec_name\": \"h264\",\n            \"codec_long_name\": \"H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10\",\n            \"profile\": \"High\",\n            \"codec_type\": \"video\",\n            \"codec_tag_string\": \"avc1\",\n            \"codec_tag\": \"0x31637661\",\n            \"mime_codec_string\": \"avc1.64000a\",\n            \"width\": 224,\n            \"height\": 50,\n            \"coded_width\": 224,\n            \"coded_height\": 50,\n            \"has_b_frames\": 2,\n            \"sample_aspect_ratio\": \"1:1\",\n            \"display_aspect_ratio\": \"112:25\",\n            \"pix_fmt\": \"yuv420p\",\n            \"level\": 10,\n            \"chroma_location\": \"left\",\n            \"field_order\": \"progressive\",\n            \"is_avc\": \"true\",\n            \"nal_length_size\": \"4\",\n            \"id\": \"0x1\",\n            \"r_frame_rate\": \"1/1\",\n            \"avg_frame_rate\": \"1/1\",\n            \"time_base\": \"1/16384\",\n            \"start_pts\": 0,\n            \"start_time\": \"0.000000\",\n            \"duration_ts\": 16384,\n            \"duration\": \"1.000000\",\n            \"bit_rate\": \"27000\",\n            \"bits_per_raw_sample\": \"8\",\n            \"nb_frames\": \"1\",\n            \"extradata_size\": 43,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"VideoHandler\"\n            }\n        },\n        {\n            \"index\": 1,\n            \"codec_name\": \"aac\",\n            \"codec_long_name\": \"AAC (Advanced Audio Coding)\",\n            \"profile\": \"LC\",\n            \"codec_type\": \"audio\",\n            \"codec_tag_string\": \"mp4a\",\n            \"codec_tag\": \"0x6134706d\",\n            \"mime_codec_string\": \"mp4a.40.2\",\n            \"sample_fmt\": \"fltp\",\n            \"sample_rate\": \"44100\",\n            \"channels\": 1,\n            \"channel_layout\": \"mono\",\n            \"bits_per_sample\": 0,\n            \"initial_padding\": 2048,\n            \"id\": \"0x2\",\n            \"r_frame_rate\": \"0/0\",\n            \"avg_frame_rate\": \"0/0\",\n            \"time_base\": \"1/44100\",\n            \"start_pts\": 0,\n            \"start_time\": \"0.000000\",\n            \"duration_ts\": 45070,\n            \"duration\": \"1.021995\",\n            \"bit_rate\": \"10672\",\n            \"nb_frames\": \"46\",\n            \"extradata_size\": 2,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"SoundHandler\"\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"test.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"1.021995\",\n        \"size\": \"6284\",\n        \"bit_rate\": \"49190\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf54.63.104\"\n        }\n    }\n}\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "getBitRate": "49190.0",
+          "getDuration": "1021",
+          "getFileName": "test.mp4",
+          "getFormat": "QuickTime / MOV",
+          "getSize": "6284",
+          "videoStreams": [
+            {
+              "getBitRate": "27000.0",
+              "getDuration": "1000",
+              "getFormat": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "getFormatProfile": "High",
+              "getFrameHeight": "50",
+              "getFrameRate": "1.0",
+              "getFrameWidth": "224",
+              "getFrames": "1",
+              "getPixelAspectRatio": "1.0"
+            }
+          ],
+          "audioStreams": [
+            {
+              "getBitRate": "10672.0",
+              "getChannels": "1",
+              "getDuration": "1021",
+              "getFormat": "AAC (Advanced Audio Coding)",
+              "getFrames": "46",
+              "getSamplingRate": "44100"
+            }
+          ],
+          "subtitleStreams": []
+        }
+      }
+    },
+    {
+      "id": "video-avi",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\n    \"streams\": [\n        {\n            \"index\": 0,\n            \"codec_name\": \"mpeg4\",\n            \"codec_long_name\": \"MPEG-4 part 2\",\n            \"profile\": \"Simple Profile\",\n            \"codec_type\": \"video\",\n            \"codec_tag_string\": \"FMP4\",\n            \"codec_tag\": \"0x34504d46\",\n            \"mime_codec_string\": \"mp4v.20\",\n            \"width\": 160,\n            \"height\": 120,\n            \"coded_width\": 160,\n            \"coded_height\": 120,\n            \"has_b_frames\": 0,\n            \"sample_aspect_ratio\": \"1:1\",\n            \"display_aspect_ratio\": \"4:3\",\n            \"pix_fmt\": \"yuv420p\",\n            \"level\": 1,\n            \"chroma_location\": \"left\",\n            \"quarter_sample\": \"false\",\n            \"divx_packed\": \"false\",\n            \"r_frame_rate\": \"30000/1001\",\n            \"avg_frame_rate\": \"30000/1001\",\n            \"time_base\": \"1001/30000\",\n            \"start_pts\": 0,\n            \"start_time\": \"0.000000\",\n            \"duration_ts\": 30,\n            \"duration\": \"1.001000\",\n            \"nb_frames\": \"30\",\n            \"extradata_size\": 46,\n            \"disposition\": {\n                \"default\": 0,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/golden/video.avi\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"avi\",\n        \"format_long_name\": \"AVI (Audio Video Interleaved)\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"1.001000\",\n        \"size\": \"36952\",\n        \"bit_rate\": \"295320\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"software\": \"Lavf63.1.102\"\n        }\n    }\n}\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "getBitRate": "295320.0",
+          "getDuration": "1000",
+          "getFileName": "/golden/video.avi",
+          "getFormat": "AVI (Audio Video Interleaved)",
+          "getSize": "36952",
+          "videoStreams": [
+            {
+              "getDuration": "1000",
+              "getFormat": "MPEG-4 part 2",
+              "getFormatProfile": "Simple Profile",
+              "getFrameHeight": "120",
+              "getFrameRate": "29.97003",
+              "getFrameWidth": "160",
+              "getFrames": "30",
+              "getPixelAspectRatio": "1.0"
+            }
+          ],
+          "audioStreams": [],
+          "subtitleStreams": []
+        }
+      }
+    },
+    {
+      "id": "not-json",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "this is not json"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "videoStreams": [],
+          "audioStreams": [],
+          "subtitleStreams": []
+        }
+      }
+    },
+    {
+      "id": "empty-object",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{}"
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.lang.NullPointerException",
+        "message": "Cannot invoke \"org.json.simple.JSONObject.get(Object)\" because \"jsonFormat\" is null"
+      }
+    },
+    {
+      "id": "ffprobe-fails",
+      "op": "exit:1",
+      "input": {
+        "kind": "text",
+        "value": "{}"
+      },
+      "output": {
+        "kind": "exception",
+        "class": "org.opencastproject.inspection.ffmpeg.api.MediaAnalyzerException",
+        "message": "Frame analyzer <binary> exited with code 1"
+      }
+    }
+  ]
+}

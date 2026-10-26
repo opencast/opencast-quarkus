@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "level": "L1",
+  "suite": "ffprobe-command",
+  "subject": "org.opencastproject.inspection.ffmpeg.FFmpegAnalyzer#analyze (command line)",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "recorder": "org.opencastproject.golden.Recorder"
+  },
+  "cases": [
+    {
+      "id": "cmd-0",
+      "input": {
+        "kind": "json",
+        "value": {
+          "file": "/media/test.mp4",
+          "accurate": false
+        }
+      },
+      "output": {
+        "kind": "text",
+        "value": "-show_format\n-show_streams\n-of\njson\n/media/test.mp4\n"
+      }
+    },
+    {
+      "id": "cmd-1",
+      "input": {
+        "kind": "json",
+        "value": {
+          "file": "/media/test.mp4",
+          "accurate": true
+        }
+      },
+      "output": {
+        "kind": "text",
+        "value": "-show_format\n-show_streams\n-count_frames\n-of\njson\n/media/test.mp4\n"
+      }
+    },
+    {
+      "id": "cmd-2",
+      "input": {
+        "kind": "json",
+        "value": {
+          "file": "/media/my video file.mp4",
+          "accurate": false
+        }
+      },
+      "output": {
+        "kind": "text",
+        "value": "-show_format\n-show_streams\n-of\njson\n/media/my video file.mp4\n"
+      }
+    },
+    {
+      "id": "cmd-3",
+      "input": {
+        "kind": "json",
+        "value": {
+          "file": "/var/opencast/files/mediapackage/ä ö/track 1.webm",
+          "accurate": true
+        }
+      },
+      "output": {
+        "kind": "text",
+        "value": "-show_format\n-show_streams\n-count_frames\n-of\njson\n/var/opencast/files/mediapackage/ä ö/track 1.webm\n"
+      }
+    },
+    {
+      "id": "cmd-4",
+      "input": {
+        "kind": "json",
+        "value": {
+          "file": "/a/b c/d e.mkv",
+          "accurate": false
+        }
+      },
+      "output": {
+        "kind": "text",
+        "value": "-show_format\n-show_streams\n-of\njson\n/a/b c/d e.mkv\n"
+      }
+    }
+  ]
+}

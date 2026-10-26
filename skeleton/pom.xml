@@ -85,6 +85,8 @@
     <module>modules/working-file-repository-service-impl</module>
     <module>modules/list-providers-impl</module>
     <module>modules/smil-impl</module>
+    <module>modules/inspection-service-ffmpeg</module>
+    <module>modules/inspection-service-remote</module>
   </modules>
 
   <profiles>
