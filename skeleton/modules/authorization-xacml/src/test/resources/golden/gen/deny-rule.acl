@@ -1,0 +1,4 @@
+mp-3
+ROLE_STUDENT	read	true
+ROLE_STUDENT	comment	false
+ROLE_ANONYMOUS	read	false

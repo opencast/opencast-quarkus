@@ -1,0 +1,4 @@
+ROLE_ADMIN	read	true
+ROLE_ADMIN	write	true
+ROLE_USER_BOB	read	true
+ROLE_ANONYMOUS	read	true

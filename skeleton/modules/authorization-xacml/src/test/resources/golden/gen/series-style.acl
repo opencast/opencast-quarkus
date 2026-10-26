@@ -1,0 +1,5 @@
+series-7
+ROLE_GROUP_STUDENTS	read	true
+ROLE_GROUP_TEACHERS	read	true
+ROLE_GROUP_TEACHERS	write	true
+ROLE_GROUP_TEACHERS	contribute	true

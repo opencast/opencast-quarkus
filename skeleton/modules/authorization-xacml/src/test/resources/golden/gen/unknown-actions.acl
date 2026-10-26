@@ -1,0 +1,5 @@
+mp-5
+ROLE_X	custom-action	true
+ROLE_X		true
+ROLE_X	READ	false
+ROLE_X	a b	true

@@ -49,3 +49,5 @@ module,smil-api,smil-api,,,,
 module,search-service-api,search-service-api,,,,
 module,series-service-api,series-service-api,,,,
 module,scheduler-api,scheduler-api,,,,
+module,authorization-xacml,authorization-xacml,,,,"rewrite of XACMLUtils (jboss-xacml dropped, tasks/proposals/xacml.md); service is a CDI port"
+new,authorization-xacml,,,,,XACMLAuthorizationConfig is new for ADR-0004 (old key merge.mode)
