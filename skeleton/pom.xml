@@ -82,6 +82,8 @@
     <module>modules/shared-filesystem-utils</module>
     <module>modules/workspace-impl</module>
     <module>modules/working-file-repository-service-impl</module>
+    <module>modules/list-providers-impl</module>
+    <module>modules/smil-impl</module>
   </modules>
 
   <profiles>

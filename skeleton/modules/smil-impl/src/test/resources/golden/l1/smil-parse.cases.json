@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "suite": "smil-parse",
+  "cases": [
+    {
+      "id": "roundtrip-service-test",
+      "op": "roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "smil/service-test.smil"
+      }
+    },
+    {
+      "id": "describe-service-test",
+      "op": "describe",
+      "input": {
+        "kind": "xml",
+        "file": "smil/service-test.smil"
+      }
+    },
+    {
+      "id": "roundtrip-workflowoperation",
+      "op": "roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "smil/workflowoperation.smil"
+      }
+    },
+    {
+      "id": "describe-workflowoperation",
+      "op": "describe",
+      "input": {
+        "kind": "xml",
+        "file": "smil/workflowoperation.smil"
+      }
+    },
+    {
+      "id": "roundtrip-editor-filled",
+      "op": "roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "smil/editor-filled.smil"
+      }
+    },
+    {
+      "id": "describe-editor-filled",
+      "op": "describe",
+      "input": {
+        "kind": "xml",
+        "file": "smil/editor-filled.smil"
+      }
+    },
+    {
+      "id": "roundtrip-silencedetection-filled",
+      "op": "roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "smil/silencedetection-filled.smil"
+      }
+    },
+    {
+      "id": "describe-silencedetection-filled",
+      "op": "describe",
+      "input": {
+        "kind": "xml",
+        "file": "smil/silencedetection-filled.smil"
+      }
+    },
+    {
+      "id": "roundtrip-editor-service",
+      "op": "roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "smil/editor-service.smil"
+      }
+    },
+    {
+      "id": "describe-editor-service",
+      "op": "describe",
+      "input": {
+        "kind": "xml",
+        "file": "smil/editor-service.smil"
+      }
+    },
+    {
+      "id": "roundtrip-ingest-partial-import",
+      "op": "roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "smil/ingest-partial-import.smil"
+      }
+    },
+    {
+      "id": "describe-ingest-partial-import",
+      "op": "describe",
+      "input": {
+        "kind": "xml",
+        "file": "smil/ingest-partial-import.smil"
+      }
+    },
+    {
+      "id": "roundtrip-videoeditor-ffmpeg",
+      "op": "roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "smil/videoeditor-ffmpeg.smil"
+      }
+    },
+    {
+      "id": "describe-videoeditor-ffmpeg",
+      "op": "describe",
+      "input": {
+        "kind": "xml",
+        "file": "smil/videoeditor-ffmpeg.smil"
+      }
+    },
+    {
+      "id": "smil-toxml-service-test",
+      "op": "smil-toxml",
+      "input": {
+        "kind": "xml",
+        "file": "smil/service-test.smil"
+      }
+    },
+    {
+      "id": "roundtrip-empty-smil",
+      "op": "roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": "<smil xmlns=\"http://www.w3.org/ns/SMIL\" version=\"3.0\" baseProfile=\"Language\"><head/><body/></smil>"
+      }
+    },
+    {
+      "id": "roundtrip-no-head-body",
+      "op": "roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": "<smil xmlns=\"http://www.w3.org/ns/SMIL\" version=\"3.0\"/>"
+      }
+    },
+    {
+      "id": "roundtrip-unknown-attributes",
+      "op": "roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": "<smil xmlns=\"http://www.w3.org/ns/SMIL\" version=\"3.0\" foo=\"bar\"><head><meta name=\"a\" content=\"b\"/></head><body><seq><par><audio src=\"a.mp3\" clipBegin=\"1s\" clipEnd=\"2s\"/></par></seq></body></smil>"
+      }
+    },
+    {
+      "id": "describe-clip-units",
+      "op": "describe",
+      "input": {
+        "kind": "xml",
+        "value": "<smil xmlns=\"http://www.w3.org/ns/SMIL\" version=\"3.0\"><head/><body><par><video src=\"a.mp4\" clipBegin=\"1500ms\" clipEnd=\"00:00:10\"/><audio src=\"b.mp3\" clipBegin=\"2s\" clipEnd=\"3.5s\"/></par></body></smil>"
+      }
+    },
+    {
+      "id": "describe-bad-clip",
+      "op": "describe",
+      "input": {
+        "kind": "xml",
+        "value": "<smil xmlns=\"http://www.w3.org/ns/SMIL\" version=\"3.0\"><head/><body><par><video src=\"a.mp4\" clipBegin=\"abc\" clipEnd=\"10ms\"/></par></body></smil>"
+      }
+    },
+    {
+      "id": "describe-image-and-ref",
+      "op": "describe",
+      "input": {
+        "kind": "xml",
+        "value": "<smil xmlns=\"http://www.w3.org/ns/SMIL\" version=\"3.0\"><head/><body><par><img src=\"a.png\"/><ref src=\"r.xml\"/></par></body></smil>"
+      }
+    },
+    {
+      "id": "invalid-not-xml",
+      "op": "roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": "this is no xml"
+      }
+    },
+    {
+      "id": "invalid-empty",
+      "op": "roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": ""
+      }
+    },
+    {
+      "id": "invalid-other-root",
+      "op": "roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": "<foo/>"
+      }
+    },
+    {
+      "id": "invalid-unclosed",
+      "op": "roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": "<smil xmlns=\"http://www.w3.org/ns/SMIL\"><head>"
+      }
+    },
+    {
+      "id": "get-par-701b-e804",
+      "op": "get",
+      "input": {
+        "kind": "text",
+        "value": "par-701ba9dc-d96e-404c-b286-6670f572e804\n<smil xmlns=\"http://www.w3.org/ns/SMIL\" baseProfile=\"Language\" version=\"3.0\" xml:id=\"s-c4af7197-8496-46ae-a80b-bc15ead58c87\">\n  <head xml:id=\"h-37abdf0c-95e8-4d39-a574-a71c927e7381\">\n    <paramGroup xml:id=\"pg-19fc18d1-e94b-401a-91a7-08f8242642a8\">\n      <param value=\"track-1\" name=\"track-id\" valuetype=\"data\" xml:id=\"param-04677935-3868-404c-bf1e-0f0559d718b3\"/>\n      <param value=\"http://hostname/video.mp4\" name=\"track-src\" valuetype=\"data\" xml:id=\"param-08f9c91c-7593-4073-b0c5-82148468b03d\"/>\n      <param value=\"source/presentation\" name=\"track-flavor\" valuetype=\"data\" xml:id=\"param-fe788faa-96c1-4c10-b3bd-a2dc5f6c5516\"/>\n    </paramGroup>\n    <paramGroup xml:id=\"pg-4a65ad2b-5380-4722-8a41-a82597a490a2\">\n      <param value=\"track-2\" name=\"track-id\" valuetype=\"data\" xml:id=\"param-e4e55e4f-1432-4bf7-b7fa-3377b6337a2a\"/>\n      <param value=\"http://hostname/audio.mp3\" name=\"track-src\" valuetype=\"data\" xml:id=\"param-313a5bff-f93a-41e2-b191-8c173d5d965a\"/>\n      <param value=\"source/presenter\" name=\"track-flavor\" valuetype=\"data\" xml:id=\"param-073b2769-391c-42bd-a740-c30b75abbf12\"/>\n    </paramGroup>\n  </head>\n  <body xml:id=\"b-135a51f4-0849-48ee-89d1-c420825ff73d\">\n    <par xml:id=\"par-701ba9dc-d96e-404c-b286-6670f572e804\">\n      <video src=\"http://hostname/video.mp4\" paramGroup=\"pg-19fc18d1-e94b-401a-91a7-08f8242642a8\" clipEnd=\"1001000ms\" clipBegin=\"1000ms\" xml:id=\"v-321fd617-15ed-4a05-8c62-fd1332cb66d8\"/>\n      <audio src=\"http://hostname/audio.mp3\" paramGroup=\"pg-4a65ad2b-5380-4722-8a41-a82597a490a2\" clipEnd=\"1001000ms\" clipBegin=\"1000ms\" xml:id=\"a-65999c74-b713-4fc0-bab3-c45f4fc22280\"/>\n    </par>\n    <par xml:id=\"par-e9d14e26-cf32-45a1-8c4f-e986db9005b1\">\n      <audio src=\"http://hostname/audio.mp3\" paramGroup=\"pg-4a65ad2b-5380-4722-8a41-a82597a490a2\" clipEnd=\"16000ms\" clipBegin=\"15000ms\" xml:id=\"a-f661b039-3b77-4c64-ae1d-e5f3afeaf174\"/>\n      <video src=\"http://hostname/video.mp4\" paramGroup=\"pg-19fc18d1-e94b-401a-91a7-08f8242642a8\" clipEnd=\"16000ms\" clipBegin=\"15000ms\" xml:id=\"v-56880f2b-2d29-4717-aba6-491eea06a2c0\"/>\n    </par>\n  </body>\n</smil>"
+      }
+    },
+    {
+      "id": "get-a-65999c-2280",
+      "op": "get",
+      "input": {
+        "kind": "text",
+        "value": "a-65999c74-b713-4fc0-bab3-c45f4fc22280\n<smil xmlns=\"http://www.w3.org/ns/SMIL\" baseProfile=\"Language\" version=\"3.0\" xml:id=\"s-c4af7197-8496-46ae-a80b-bc15ead58c87\">\n  <head xml:id=\"h-37abdf0c-95e8-4d39-a574-a71c927e7381\">\n    <paramGroup xml:id=\"pg-19fc18d1-e94b-401a-91a7-08f8242642a8\">\n      <param value=\"track-1\" name=\"track-id\" valuetype=\"data\" xml:id=\"param-04677935-3868-404c-bf1e-0f0559d718b3\"/>\n      <param value=\"http://hostname/video.mp4\" name=\"track-src\" valuetype=\"data\" xml:id=\"param-08f9c91c-7593-4073-b0c5-82148468b03d\"/>\n      <param value=\"source/presentation\" name=\"track-flavor\" valuetype=\"data\" xml:id=\"param-fe788faa-96c1-4c10-b3bd-a2dc5f6c5516\"/>\n    </paramGroup>\n    <paramGroup xml:id=\"pg-4a65ad2b-5380-4722-8a41-a82597a490a2\">\n      <param value=\"track-2\" name=\"track-id\" valuetype=\"data\" xml:id=\"param-e4e55e4f-1432-4bf7-b7fa-3377b6337a2a\"/>\n      <param value=\"http://hostname/audio.mp3\" name=\"track-src\" valuetype=\"data\" xml:id=\"param-313a5bff-f93a-41e2-b191-8c173d5d965a\"/>\n      <param value=\"source/presenter\" name=\"track-flavor\" valuetype=\"data\" xml:id=\"param-073b2769-391c-42bd-a740-c30b75abbf12\"/>\n    </paramGroup>\n  </head>\n  <body xml:id=\"b-135a51f4-0849-48ee-89d1-c420825ff73d\">\n    <par xml:id=\"par-701ba9dc-d96e-404c-b286-6670f572e804\">\n      <video src=\"http://hostname/video.mp4\" paramGroup=\"pg-19fc18d1-e94b-401a-91a7-08f8242642a8\" clipEnd=\"1001000ms\" clipBegin=\"1000ms\" xml:id=\"v-321fd617-15ed-4a05-8c62-fd1332cb66d8\"/>\n      <audio src=\"http://hostname/audio.mp3\" paramGroup=\"pg-4a65ad2b-5380-4722-8a41-a82597a490a2\" clipEnd=\"1001000ms\" clipBegin=\"1000ms\" xml:id=\"a-65999c74-b713-4fc0-bab3-c45f4fc22280\"/>\n    </par>\n    <par xml:id=\"par-e9d14e26-cf32-45a1-8c4f-e986db9005b1\">\n      <audio src=\"http://hostname/audio.mp3\" paramGroup=\"pg-4a65ad2b-5380-4722-8a41-a82597a490a2\" clipEnd=\"16000ms\" clipBegin=\"15000ms\" xml:id=\"a-f661b039-3b77-4c64-ae1d-e5f3afeaf174\"/>\n      <video src=\"http://hostname/video.mp4\" paramGroup=\"pg-19fc18d1-e94b-401a-91a7-08f8242642a8\" clipEnd=\"16000ms\" clipBegin=\"15000ms\" xml:id=\"v-56880f2b-2d29-4717-aba6-491eea06a2c0\"/>\n    </par>\n  </body>\n</smil>"
+      }
+    },
+    {
+      "id": "get-pg-19fc1-42a8",
+      "op": "get",
+      "input": {
+        "kind": "text",
+        "value": "pg-19fc18d1-e94b-401a-91a7-08f8242642a8\n<smil xmlns=\"http://www.w3.org/ns/SMIL\" baseProfile=\"Language\" version=\"3.0\" xml:id=\"s-c4af7197-8496-46ae-a80b-bc15ead58c87\">\n  <head xml:id=\"h-37abdf0c-95e8-4d39-a574-a71c927e7381\">\n    <paramGroup xml:id=\"pg-19fc18d1-e94b-401a-91a7-08f8242642a8\">\n      <param value=\"track-1\" name=\"track-id\" valuetype=\"data\" xml:id=\"param-04677935-3868-404c-bf1e-0f0559d718b3\"/>\n      <param value=\"http://hostname/video.mp4\" name=\"track-src\" valuetype=\"data\" xml:id=\"param-08f9c91c-7593-4073-b0c5-82148468b03d\"/>\n      <param value=\"source/presentation\" name=\"track-flavor\" valuetype=\"data\" xml:id=\"param-fe788faa-96c1-4c10-b3bd-a2dc5f6c5516\"/>\n    </paramGroup>\n    <paramGroup xml:id=\"pg-4a65ad2b-5380-4722-8a41-a82597a490a2\">\n      <param value=\"track-2\" name=\"track-id\" valuetype=\"data\" xml:id=\"param-e4e55e4f-1432-4bf7-b7fa-3377b6337a2a\"/>\n      <param value=\"http://hostname/audio.mp3\" name=\"track-src\" valuetype=\"data\" xml:id=\"param-313a5bff-f93a-41e2-b191-8c173d5d965a\"/>\n      <param value=\"source/presenter\" name=\"track-flavor\" valuetype=\"data\" xml:id=\"param-073b2769-391c-42bd-a740-c30b75abbf12\"/>\n    </paramGroup>\n  </head>\n  <body xml:id=\"b-135a51f4-0849-48ee-89d1-c420825ff73d\">\n    <par xml:id=\"par-701ba9dc-d96e-404c-b286-6670f572e804\">\n      <video src=\"http://hostname/video.mp4\" paramGroup=\"pg-19fc18d1-e94b-401a-91a7-08f8242642a8\" clipEnd=\"1001000ms\" clipBegin=\"1000ms\" xml:id=\"v-321fd617-15ed-4a05-8c62-fd1332cb66d8\"/>\n      <audio src=\"http://hostname/audio.mp3\" paramGroup=\"pg-4a65ad2b-5380-4722-8a41-a82597a490a2\" clipEnd=\"1001000ms\" clipBegin=\"1000ms\" xml:id=\"a-65999c74-b713-4fc0-bab3-c45f4fc22280\"/>\n    </par>\n    <par xml:id=\"par-e9d14e26-cf32-45a1-8c4f-e986db9005b1\">\n      <audio src=\"http://hostname/audio.mp3\" paramGroup=\"pg-4a65ad2b-5380-4722-8a41-a82597a490a2\" clipEnd=\"16000ms\" clipBegin=\"15000ms\" xml:id=\"a-f661b039-3b77-4c64-ae1d-e5f3afeaf174\"/>\n      <video src=\"http://hostname/video.mp4\" paramGroup=\"pg-19fc18d1-e94b-401a-91a7-08f8242642a8\" clipEnd=\"16000ms\" clipBegin=\"15000ms\" xml:id=\"v-56880f2b-2d29-4717-aba6-491eea06a2c0\"/>\n    </par>\n  </body>\n</smil>"
+      }
+    },
+    {
+      "id": "get-missing-",
+      "op": "get",
+      "input": {
+        "kind": "text",
+        "value": "missing-id\n<smil xmlns=\"http://www.w3.org/ns/SMIL\" baseProfile=\"Language\" version=\"3.0\" xml:id=\"s-c4af7197-8496-46ae-a80b-bc15ead58c87\">\n  <head xml:id=\"h-37abdf0c-95e8-4d39-a574-a71c927e7381\">\n    <paramGroup xml:id=\"pg-19fc18d1-e94b-401a-91a7-08f8242642a8\">\n      <param value=\"track-1\" name=\"track-id\" valuetype=\"data\" xml:id=\"param-04677935-3868-404c-bf1e-0f0559d718b3\"/>\n      <param value=\"http://hostname/video.mp4\" name=\"track-src\" valuetype=\"data\" xml:id=\"param-08f9c91c-7593-4073-b0c5-82148468b03d\"/>\n      <param value=\"source/presentation\" name=\"track-flavor\" valuetype=\"data\" xml:id=\"param-fe788faa-96c1-4c10-b3bd-a2dc5f6c5516\"/>\n    </paramGroup>\n    <paramGroup xml:id=\"pg-4a65ad2b-5380-4722-8a41-a82597a490a2\">\n      <param value=\"track-2\" name=\"track-id\" valuetype=\"data\" xml:id=\"param-e4e55e4f-1432-4bf7-b7fa-3377b6337a2a\"/>\n      <param value=\"http://hostname/audio.mp3\" name=\"track-src\" valuetype=\"data\" xml:id=\"param-313a5bff-f93a-41e2-b191-8c173d5d965a\"/>\n      <param value=\"source/presenter\" name=\"track-flavor\" valuetype=\"data\" xml:id=\"param-073b2769-391c-42bd-a740-c30b75abbf12\"/>\n    </paramGroup>\n  </head>\n  <body xml:id=\"b-135a51f4-0849-48ee-89d1-c420825ff73d\">\n    <par xml:id=\"par-701ba9dc-d96e-404c-b286-6670f572e804\">\n      <video src=\"http://hostname/video.mp4\" paramGroup=\"pg-19fc18d1-e94b-401a-91a7-08f8242642a8\" clipEnd=\"1001000ms\" clipBegin=\"1000ms\" xml:id=\"v-321fd617-15ed-4a05-8c62-fd1332cb66d8\"/>\n      <audio src=\"http://hostname/audio.mp3\" paramGroup=\"pg-4a65ad2b-5380-4722-8a41-a82597a490a2\" clipEnd=\"1001000ms\" clipBegin=\"1000ms\" xml:id=\"a-65999c74-b713-4fc0-bab3-c45f4fc22280\"/>\n    </par>\n    <par xml:id=\"par-e9d14e26-cf32-45a1-8c4f-e986db9005b1\">\n      <audio src=\"http://hostname/audio.mp3\" paramGroup=\"pg-4a65ad2b-5380-4722-8a41-a82597a490a2\" clipEnd=\"16000ms\" clipBegin=\"15000ms\" xml:id=\"a-f661b039-3b77-4c64-ae1d-e5f3afeaf174\"/>\n      <video src=\"http://hostname/video.mp4\" paramGroup=\"pg-19fc18d1-e94b-401a-91a7-08f8242642a8\" clipEnd=\"16000ms\" clipBegin=\"15000ms\" xml:id=\"v-56880f2b-2d29-4717-aba6-491eea06a2c0\"/>\n    </par>\n  </body>\n</smil>"
+      }
+    }
+  ]
+}

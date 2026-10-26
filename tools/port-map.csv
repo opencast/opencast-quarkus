@@ -68,3 +68,5 @@ module,workspace-impl,workspace-impl,,,,"Quartz job -> Quarkus scheduler; Truste
 new,workspace-impl,,,,,"WorkspaceConfig, WorkspaceHttpClient, JdkWorkspaceHttpClient are new; tests use hand-written fakes instead of EasyMock"
 module,working-file-repository-service-impl,working-file-repository-service-impl,,,,
 file,working-file-repository-service-impl,,org/opencastproject/workingfilerepository/impl/WorkingFileRepositoryReadEndpoint.java,working-file-repository-service-impl:org/opencastproject/workingfilerepository/impl/WorkingFileRepositoryRestEndpoint.java,javax.ws.rs=>jakarta.ws.rs,read half of the old endpoint; writes in WorkingFileRepositoryInternalEndpoint
+module,list-providers-impl,list-providers-impl,,,,
+module,smil-impl,smil-impl,,,,

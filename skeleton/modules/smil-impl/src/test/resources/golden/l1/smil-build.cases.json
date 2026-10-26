@@ -1,0 +1,552 @@
+{
+  "schema": 1,
+  "suite": "smil-build",
+  "cases": [
+    {
+      "id": "create-empty",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "create-with-mediapackage",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create",
+              "mediaPackage": "eb18ea5d-d948-4c18-9566-1cf929563493"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "meta-added",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "meta",
+              "name": "media-package-id",
+              "content": "mp-1"
+            },
+            {
+              "do": "meta",
+              "name": "track-duration",
+              "content": "217751ms"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "par-in-body",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "par"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "seq-in-body",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "seq"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "par-in-par",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "par"
+            },
+            {
+              "do": "par",
+              "parent": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "seq-in-par",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "par"
+            },
+            {
+              "do": "seq",
+              "parent": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "par-with-parent-id-missing",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "par",
+              "parentId": "nonexistent"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clip-video",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "par"
+            },
+            {
+              "do": "clip",
+              "parent": 1,
+              "track": {
+                "id": "track-1",
+                "flavor": "source/presentation",
+                "uri": "http://hostname/video.mp4",
+                "kind": "video",
+                "duration": 1000000000000
+              },
+              "start": 1000,
+              "duration": 1000000
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clips-video-audio-in-par",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "par"
+            },
+            {
+              "do": "clip",
+              "parent": 1,
+              "track": {
+                "id": "track-1",
+                "flavor": "source/presentation",
+                "uri": "http://hostname/video.mp4",
+                "kind": "video",
+                "duration": 1000000000000
+              },
+              "start": 1000,
+              "duration": 1000000
+            },
+            {
+              "do": "clip",
+              "parent": 1,
+              "track": {
+                "id": "track-2",
+                "flavor": "source/presenter",
+                "uri": "http://hostname/audio.mp3",
+                "kind": "audio",
+                "duration": 1000000000000
+              },
+              "start": 1000,
+              "duration": 1000000
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clip-same-track-twice-shares-param-group",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "par"
+            },
+            {
+              "do": "clip",
+              "parent": 1,
+              "track": {
+                "id": "track-1",
+                "flavor": "source/presentation",
+                "uri": "http://hostname/video.mp4",
+                "kind": "video",
+                "duration": 1000000000000
+              },
+              "start": 0,
+              "duration": 5000
+            },
+            {
+              "do": "par"
+            },
+            {
+              "do": "clip",
+              "parent": 3,
+              "track": {
+                "id": "track-1",
+                "flavor": "source/presentation",
+                "uri": "http://hostname/video.mp4",
+                "kind": "video",
+                "duration": 1000000000000
+              },
+              "start": 15000,
+              "duration": 1000
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clip-with-explicit-param-group",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "par"
+            },
+            {
+              "do": "clip",
+              "parent": 1,
+              "track": {
+                "id": "track-1",
+                "flavor": "source/presentation",
+                "uri": "http://hostname/video.mp4",
+                "kind": "video",
+                "duration": 1000000000000
+              },
+              "start": 0,
+              "duration": 5000
+            },
+            {
+              "do": "par"
+            },
+            {
+              "do": "clip",
+              "parent": 3,
+              "track": {
+                "id": "track-1",
+                "flavor": "source/presentation",
+                "uri": "http://hostname/video.mp4",
+                "kind": "video",
+                "duration": 1000000000000
+              },
+              "start": 7000,
+              "duration": 1000,
+              "paramGroup": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clips-array",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "par"
+            },
+            {
+              "do": "clips",
+              "parent": 1,
+              "tracks": [
+                {
+                  "id": "track-1",
+                  "flavor": "source/presentation",
+                  "uri": "http://hostname/video.mp4",
+                  "kind": "video",
+                  "duration": 1000000000000
+                },
+                {
+                  "id": "track-2",
+                  "flavor": "source/presenter",
+                  "uri": "http://hostname/audio.mp3",
+                  "kind": "audio",
+                  "duration": 1000000000000
+                },
+                {
+                  "id": "track-3",
+                  "flavor": "presenter/work",
+                  "uri": "http://hostname/both.mp4",
+                  "kind": "video+audio",
+                  "duration": 60000
+                }
+              ],
+              "start": 500,
+              "duration": 4000
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clip-both-streams-track",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "seq"
+            },
+            {
+              "do": "clip",
+              "parent": 1,
+              "track": {
+                "id": "track-3",
+                "flavor": "presenter/work",
+                "uri": "http://hostname/both.mp4",
+                "kind": "video+audio",
+                "duration": 60000
+              },
+              "start": 0,
+              "duration": 60000
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clip-into-body",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "clip",
+              "track": {
+                "id": "track-1",
+                "flavor": "source/presentation",
+                "uri": "http://hostname/video.mp4",
+                "kind": "video",
+                "duration": 1000000000000
+              },
+              "start": 0,
+              "duration": 1000
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clip-missing-parent",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "clip",
+              "parentId": "nonexistent",
+              "track": {
+                "id": "track-1",
+                "flavor": "source/presentation",
+                "uri": "http://hostname/video.mp4",
+                "kind": "video",
+                "duration": 1000000000000
+              },
+              "start": 0,
+              "duration": 1000
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "remove-par",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "par"
+            },
+            {
+              "do": "par"
+            },
+            {
+              "do": "remove",
+              "ref": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "remove-missing",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create"
+            },
+            {
+              "do": "par"
+            },
+            {
+              "do": "remove",
+              "id": "nonexistent"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "full-editor-like-document",
+      "input": {
+        "kind": "json",
+        "value": {
+          "steps": [
+            {
+              "do": "create",
+              "mediaPackage": "mp-xyz"
+            },
+            {
+              "do": "meta",
+              "name": "track-duration",
+              "content": "217751ms"
+            },
+            {
+              "do": "par"
+            },
+            {
+              "do": "clip",
+              "parent": 2,
+              "track": {
+                "id": "track-1",
+                "flavor": "source/presentation",
+                "uri": "http://hostname/video.mp4",
+                "kind": "video",
+                "duration": 1000000000000
+              },
+              "start": 0,
+              "duration": 10000
+            },
+            {
+              "do": "clip",
+              "parent": 2,
+              "track": {
+                "id": "track-2",
+                "flavor": "source/presenter",
+                "uri": "http://hostname/audio.mp3",
+                "kind": "audio",
+                "duration": 1000000000000
+              },
+              "start": 0,
+              "duration": 10000
+            },
+            {
+              "do": "par"
+            },
+            {
+              "do": "clip",
+              "parent": 5,
+              "track": {
+                "id": "track-1",
+                "flavor": "source/presentation",
+                "uri": "http://hostname/video.mp4",
+                "kind": "video",
+                "duration": 1000000000000
+              },
+              "start": 20000,
+              "duration": 15000
+            },
+            {
+              "do": "clip",
+              "parent": 5,
+              "track": {
+                "id": "track-2",
+                "flavor": "source/presenter",
+                "uri": "http://hostname/audio.mp3",
+                "kind": "audio",
+                "duration": 1000000000000
+              },
+              "start": 20000,
+              "duration": 15000
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
