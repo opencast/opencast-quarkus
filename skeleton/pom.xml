@@ -57,6 +57,11 @@
     <module>modules/working-file-repository-service-api</module>
     <module>modules/workspace-api</module>
     <module>modules/metadata-api</module>
+    <module>modules/list-providers-api</module>
+    <module>modules/urlsigning-common</module>
+    <module>modules/urlsigning-service-api</module>
+    <module>modules/elasticsearch-api</module>
+    <module>modules/workflow-condition-parser</module>
   </modules>
 
   <profiles>
