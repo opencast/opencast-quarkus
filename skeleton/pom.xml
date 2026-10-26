@@ -81,6 +81,7 @@
     <module>modules/authorization-xacml</module>
     <module>modules/shared-filesystem-utils</module>
     <module>modules/workspace-impl</module>
+    <module>modules/working-file-repository-service-impl</module>
   </modules>
 
   <profiles>
