@@ -52,6 +52,7 @@
     <module>modules/security-stub</module>
     <module>modules/mtls-spike</module>
     <module>modules/common-jpa-impl</module>
+    <module>modules/publication-service-api</module>
   </modules>
 
   <profiles>
