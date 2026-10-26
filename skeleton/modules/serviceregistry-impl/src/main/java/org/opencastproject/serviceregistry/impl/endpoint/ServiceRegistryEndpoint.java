@@ -24,8 +24,6 @@ package org.opencastproject.serviceregistry.impl.endpoint;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 import static org.opencastproject.serviceregistry.impl.endpoint.StatusCodes.SC_BAD_REQUEST;
-import static org.opencastproject.serviceregistry.impl.endpoint.StatusCodes.SC_CREATED;
-import static org.opencastproject.serviceregistry.impl.endpoint.StatusCodes.SC_INTERNAL_SERVER_ERROR;
 import static org.opencastproject.serviceregistry.impl.endpoint.StatusCodes.SC_NOT_FOUND;
 import static org.opencastproject.serviceregistry.impl.endpoint.StatusCodes.SC_NO_CONTENT;
 import static org.opencastproject.serviceregistry.impl.endpoint.StatusCodes.SC_OK;

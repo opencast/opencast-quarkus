@@ -45,7 +45,6 @@ import org.opencastproject.job.api.JobParser;
 import org.opencastproject.serviceregistry.api.IncidentL10n;
 import org.opencastproject.serviceregistry.api.IncidentService;
 import org.opencastproject.serviceregistry.api.IncidentServiceException;
-import org.opencastproject.serviceregistry.api.ServiceRegistry;
 import org.opencastproject.serviceregistry.ext.RegisteredService;
 import org.opencastproject.serviceregistry.impl.ServiceRegistryConfig;
 import org.opencastproject.util.DateTimeSupport;

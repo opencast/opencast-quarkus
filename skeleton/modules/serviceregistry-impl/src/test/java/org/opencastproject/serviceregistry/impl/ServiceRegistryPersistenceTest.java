@@ -20,6 +20,7 @@ import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import jakarta.persistence.Query;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
@@ -41,6 +42,12 @@ class ServiceRegistryPersistenceTest {
   ServiceRegistryRepository repo;
   @Inject
   DBSessionFactory sessions;
+
+  @BeforeEach
+  void freeTheLease() {
+    // the tests of the other classes share the database of the application and may hold the dispatcher lease
+    RegistryFixture.releaseDispatchLease(sessions);
+  }
 
   private HostRegistrationJpaImpl host() {
     return repo.saveHost(new HostRegistrationJpaImpl("http://" + UUID.randomUUID() + ":8080", "10.0.0.1", "node",

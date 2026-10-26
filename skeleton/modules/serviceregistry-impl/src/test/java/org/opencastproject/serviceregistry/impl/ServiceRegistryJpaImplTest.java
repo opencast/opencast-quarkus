@@ -460,4 +460,39 @@ public class ServiceRegistryJpaImplTest {
     JUnit4Asserts.assertEquals(dateCompleted, updatedJob.getDateCompleted());
     JUnit4Asserts.assertEquals(runTime, updatedJob.getRunTime());
   }
+
+  @Test
+  public void testServiceStatistics() throws Exception {
+    config.collectJobStatistics = true;
+    Job finished = serviceRegistryJpaImpl.createJob(TEST_HOST, TEST_SERVICE_2, TEST_OPERATION, null, null, false, null);
+    finished.setProcessingHost(TEST_HOST);
+    finished.setJobType(TEST_SERVICE_2);
+    finished.setStatus(Status.RUNNING);
+    finished = serviceRegistryJpaImpl.updateJob(finished);
+    finished.setStatus(Status.FINISHED);
+    serviceRegistryJpaImpl.updateJob(finished);
+    Job running = serviceRegistryJpaImpl.createJob(TEST_HOST, TEST_SERVICE_2, TEST_OPERATION, null, null, false, null);
+    running.setProcessingHost(TEST_HOST);
+    running.setJobType(TEST_SERVICE_2);
+    running.setStatus(Status.RUNNING);
+    serviceRegistryJpaImpl.updateJob(running);
+
+    var statistics = serviceRegistryJpaImpl.getServiceStatistics().stream()
+        .filter(s -> s.getServiceRegistration().getServiceType().equals(TEST_SERVICE_2)).findFirst().orElseThrow();
+    assertEquals(1, statistics.getFinishedJobs());
+    assertEquals(1, statistics.getRunningJobs());
+    assertEquals(0, statistics.getQueuedJobs());
+    // all services are listed, also those without jobs
+    assertEquals(6, serviceRegistryJpaImpl.getServiceStatistics().size());
+
+    var hostStatistics = serviceRegistryJpaImpl.getHostStatistics();
+    long hostId = serviceRegistryJpaImpl.getHostRegistration(TEST_HOST).getId();
+    assertEquals(1, hostStatistics.runningJobs(hostId));
+
+    // switched off, only the registrations are listed
+    config.collectJobStatistics = false;
+    var plain = serviceRegistryJpaImpl.getServiceStatistics().stream()
+        .filter(s -> s.getServiceRegistration().getServiceType().equals(TEST_SERVICE_2)).findFirst().orElseThrow();
+    assertEquals(0, plain.getFinishedJobs());
+  }
 }

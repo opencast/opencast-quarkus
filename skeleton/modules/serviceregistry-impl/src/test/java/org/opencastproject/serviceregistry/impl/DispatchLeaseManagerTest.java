@@ -45,9 +45,7 @@ public class DispatchLeaseManagerTest {
   @BeforeEach
   public void setUp() {
     db = sessions.createSession();
-    // free the lease that an earlier test may still hold
-    db.execTx(em -> em.createNativeQuery("UPDATE oc_dispatch_lock SET owner = NULL, lease_expires = ?1")
-        .setParameter(1, java.sql.Timestamp.from(java.time.Instant.EPOCH)).executeUpdate());
+    RegistryFixture.releaseDispatchLease(sessions);
   }
 
   @Test

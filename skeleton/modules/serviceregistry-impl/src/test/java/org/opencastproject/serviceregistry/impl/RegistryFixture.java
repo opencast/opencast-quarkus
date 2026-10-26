@@ -87,6 +87,14 @@ public final class RegistryFixture {
       em.createNativeQuery("DELETE FROM oc_host_registration").executeUpdate();
       return null;
     });
+    releaseDispatchLease(sessions);
+  }
+
+  /** Frees the dispatcher lease that an earlier test may still hold (a lease is valid for minutes). */
+  public static void releaseDispatchLease(DBSessionFactory sessions) {
+    sessions.createSession().execTx(em -> em.createNativeQuery(
+        "UPDATE oc_dispatch_lock SET owner = NULL, lease_expires = ?1")
+        .setParameter(1, java.sql.Timestamp.from(java.time.Instant.parse("2000-01-01T00:00:00Z"))).executeUpdate());
   }
 
   /** A registry for the node with the given URL (not started by CDI, activated by this call). */

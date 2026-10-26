@@ -16,8 +16,18 @@ module,serviceregistry-impl,serviceregistry common-jpa-impl,,,,
 file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/jpa/JpaJob.java,common-jpa-impl:org/opencastproject/job/jpa/JpaJob.java,,
 file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/jpa/IncidentDto.java,serviceregistry:org/opencastproject/serviceregistry/impl/IncidentDto.java,,
 file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/jpa/IncidentTextDto.java,serviceregistry:org/opencastproject/serviceregistry/impl/IncidentTextDto.java,,
-file,serviceregistry-impl,,org/opencastproject/serviceregistry/tmp/ServiceState.java,common:org/opencastproject/serviceregistry/api/ServiceState.java,,
-file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/ServiceRegistryRepository.java,serviceregistry:org/opencastproject/serviceregistry/impl/ServiceRegistryJpaImpl.java,,best guess: the new repository replaces the JPA-backed registry implementation
+file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/ServiceRegistryRepository.java,serviceregistry:org/opencastproject/serviceregistry/impl/ServiceRegistryJpaImpl.java,,best guess: the P0-8 repository slice replaces the JPA-backed registry implementation (the registry itself is ServiceRegistryJpaImpl)
+file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/jpa/ServiceRegistrationJpaImpl.java,common-jpa-impl:org/opencastproject/serviceregistry/impl/jpa/ServiceRegistrationJpaImpl.java,,
+file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/jpa/HostRegistrationJpaImpl.java,common-jpa-impl:org/opencastproject/serviceregistry/impl/jpa/HostRegistrationJpaImpl.java,,
+file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/jpa/DispatchLockJpaImpl.java,common-jpa-impl:org/opencastproject/serviceregistry/impl/jpa/DispatchLockJpaImpl.java,,
+file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/IncidentServiceImpl.java,serviceregistry:org/opencastproject/serviceregistry/impl/OsgiIncidentService.java,,
+file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/ServiceRegistrar.java,serviceregistry:org/opencastproject/serviceregistry/internal/RestServiceTracker.java,,replaces the OSGi service tracker (ADR-0006 decision 2)
+file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/endpoint/ServiceRegistryInternalEndpoint.java,serviceregistry:org/opencastproject/serviceregistry/impl/endpoint/ServiceRegistryEndpoint.java,,second half of the endpoint: the node-to-node endpoints below /internal
+file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/ServiceRegistryConfig.java,serviceregistry:org/opencastproject/serviceregistry/impl/ServiceRegistryJpaImpl.java,,config mapping replaces ManagedService.updated and the bundle context properties
+file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/Db.java,common:org/opencastproject/db/DBSession.java,,checked exception variants of the old DBSession methods on top of the persistence seam
+file,serviceregistry-impl,,org/opencastproject/serviceregistry/impl/JUnit4Asserts.java,common:org/opencastproject/db/DBSession.java,,test helper, no original
+new,serviceregistry-api-ext,,,,,new for ADR-0006 decision 2 (annotation), no original
+new,rest-support,,,,,new: XML and JSON providers and the exception mappers of the old RestPublisher (kernel), see tasks/proposals/l3a-serviceregistry.md
 new,workflow-definition-api,,,,,only WorkflowDefinitionService (ADR-0004), types live in workflow-service-api
 module,workflow-definition-impl,workflow-service-impl workflow-service-api,,,org.opencastproject.workflow.api=>org.opencastproject.workflowdefinition,
 module,workflow-service-api,workflow-service-api,,,,types and entities; WorkflowServiceDatabaseImpl is left for workflow-service-impl

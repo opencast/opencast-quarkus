@@ -29,7 +29,6 @@ import static org.opencastproject.serviceregistry.impl.endpoint.StatusCodes.SC_I
 import static org.opencastproject.serviceregistry.impl.endpoint.StatusCodes.SC_NOT_FOUND;
 import static org.opencastproject.serviceregistry.impl.endpoint.StatusCodes.SC_NO_CONTENT;
 import static org.opencastproject.serviceregistry.impl.endpoint.StatusCodes.SC_OK;
-import static org.opencastproject.serviceregistry.impl.endpoint.StatusCodes.SC_SERVICE_UNAVAILABLE;
 
 import org.opencastproject.job.api.JaxbJob;
 import org.opencastproject.job.api.JaxbJobList;

@@ -49,6 +49,7 @@
     <module>modules/workflow-service-api</module>
     <module>modules/persistence</module>
     <module>modules/serviceregistry-api-ext</module>
+    <module>modules/rest-support</module>
     <module>modules/serviceregistry-impl</module>
     <module>modules/common</module>
     <module>modules/security-stub</module>

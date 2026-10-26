@@ -674,7 +674,8 @@ public class ServiceRegistryJpaImpl implements ServiceRegistry {
 
   protected JpaJob setJobUri(JpaJob job) {
     try {
-      job.setUri(new URI(jobHost + "/services/job/" + job.getId() + ".xml"));
+      // the job resource of the registry is called by nodes, so it is below /internal (ADR-0006)
+      job.setUri(new URI(jobHost + InternalPaths.of("/services/job/" + job.getId() + ".xml")));
     } catch (URISyntaxException e) {
       logger.warn("Can not set the job URI", e);
     }

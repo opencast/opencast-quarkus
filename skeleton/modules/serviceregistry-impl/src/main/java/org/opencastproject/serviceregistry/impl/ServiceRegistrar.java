@@ -75,7 +75,7 @@ public class ServiceRegistrar {
   }
 
   /** All annotated beans of the application. */
-  List<Registration> discover() {
+  public List<Registration> discover() {
     Map<String, Registration> byType = new LinkedHashMap<>();
     for (Bean<?> bean : Arc.container().beanManager().getBeans(Object.class, Any.Literal.INSTANCE)) {
       Class<?> clazz = bean.getBeanClass();
@@ -113,7 +113,7 @@ public class ServiceRegistrar {
     return new Registration(annotation.type(), path, annotation.jobProducer(), clazz);
   }
 
-  synchronized void registerAll(List<Registration> registrations) {
+  public synchronized void registerAll(List<Registration> registrations) {
     String host = serviceRegistry.getRegistryHostname();
     for (Registration r : registrations) {
       try {
@@ -126,7 +126,7 @@ public class ServiceRegistrar {
     }
   }
 
-  synchronized void unregisterAll() {
+  public synchronized void unregisterAll() {
     String host = serviceRegistry.getRegistryHostname();
     for (Registration r : registered) {
       try {
