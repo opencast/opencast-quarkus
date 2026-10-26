@@ -1,5 +1,8 @@
 package org.opencastproject.spike.mtls;
 
+import org.opencastproject.node.security.dev.DevCertificateConfigSource;
+import org.opencastproject.node.security.dev.DevCertificates;
+
 import javax.net.ssl.KeyManagerFactory;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManagerFactory;

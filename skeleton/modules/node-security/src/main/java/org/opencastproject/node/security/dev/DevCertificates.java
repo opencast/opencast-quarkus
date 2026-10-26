@@ -1,4 +1,4 @@
-package org.opencastproject.spike.mtls;
+package org.opencastproject.node.security.dev;
 
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x509.BasicConstraints;
@@ -123,13 +123,13 @@ public final class DevCertificates {
     Files.writeString(file, "-----BEGIN " + type + "-----\n" + body + "\n-----END " + type + "-----\n");
   }
 
-  static X509Certificate readCertificate(Path pem) throws Exception {
+  public static X509Certificate readCertificate(Path pem) throws Exception {
     try (var in = Files.newInputStream(pem)) {
       return (X509Certificate) CertificateFactory.getInstance("X.509").generateCertificate(in);
     }
   }
 
-  static PrivateKey readKey(Path pem) throws Exception {
+  public static PrivateKey readKey(Path pem) throws Exception {
     byte[] der = Base64.getMimeDecoder().decode(Files.readString(pem)
         .replaceAll("-----(BEGIN|END) PRIVATE KEY-----", ""));
     for (String algorithm : List.of("EC", "RSA")) {

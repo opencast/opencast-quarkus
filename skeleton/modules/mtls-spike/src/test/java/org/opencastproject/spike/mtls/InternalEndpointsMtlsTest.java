@@ -1,5 +1,8 @@
 package org.opencastproject.spike.mtls;
 
+import org.opencastproject.node.security.dev.DevCertificateConfigSource;
+import org.opencastproject.node.security.dev.DevCertificates;
+
 import io.quarkus.test.common.http.TestHTTPResource;
 import io.quarkus.test.junit.QuarkusTest;
 import org.junit.jupiter.api.BeforeEach;

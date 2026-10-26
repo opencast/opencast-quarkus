@@ -52,6 +52,8 @@
     <module>modules/common</module>
     <module>modules/security-stub</module>
     <module>modules/mtls-spike</module>
+    <module>modules/node-security</module>
+    <module>modules/node-client</module>
     <module>modules/common-jpa-impl</module>
     <module>modules/asset-manager-api</module>
     <module>modules/inspection-service-api</module>
