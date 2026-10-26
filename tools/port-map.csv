@@ -70,3 +70,6 @@ module,working-file-repository-service-impl,working-file-repository-service-impl
 file,working-file-repository-service-impl,,org/opencastproject/workingfilerepository/impl/WorkingFileRepositoryReadEndpoint.java,working-file-repository-service-impl:org/opencastproject/workingfilerepository/impl/WorkingFileRepositoryRestEndpoint.java,javax.ws.rs=>jakarta.ws.rs,read half of the old endpoint; writes in WorkingFileRepositoryInternalEndpoint
 module,list-providers-impl,list-providers-impl,,,,
 module,smil-impl,smil-impl,,,,
+module,distribution-service-download,distribution-service-download,,,,"OSGi/ManagedService -> CDI + DownloadDistributionConfig; endpoint at /internal alias"
+new,distribution-service-download,,,,,"DownloadDistributionConfig, EndpointContractTest, DownloadDistributionConfigTest, DownloadDistributionQuarkusTest, TestBeans are new"
+module,distribution-service-download-remote,distribution-service-download-remote,,,,"OSGi component properties dropped; RemoteBase CDI setters"

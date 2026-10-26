@@ -85,6 +85,8 @@
     <module>modules/working-file-repository-service-impl</module>
     <module>modules/list-providers-impl</module>
     <module>modules/smil-impl</module>
+    <module>modules/distribution-service-download</module>
+    <module>modules/distribution-service-download-remote</module>
   </modules>
 
   <profiles>
