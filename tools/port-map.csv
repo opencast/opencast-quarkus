@@ -59,3 +59,6 @@ module,dublincore,dublincore,,,,
 module,mpeg7,mpeg7,,,,golden test added
 module,authorization-xacml,authorization-xacml,,,,"rewrite of XACMLUtils (jboss-xacml dropped, tasks/proposals/xacml.md); service is a CDI port"
 new,authorization-xacml,,,,,XACMLAuthorizationConfig is new for ADR-0004 (old key merge.mode)
+new,node-security,,,,,"productised from mtls-spike (ADR-0006): DevCertificates, DevCertificateConfigSource, NodeRoleAugmentor; no original"
+file,node-client,kernel,org/opencastproject/node/client/NodeHttpClient.java,kernel:org/opencastproject/kernel/security/TrustedHttpClientImpl.java,,"rewrite: digest handshake, nonce retry and per-request client dropped; pooled client with the TLS registry SSLContext (ADR-0006)"
+new,node-client,,,,,"NodeClientConfig, NodeHosts, RequestCustomizer are new; RemoteBase stays in common (getRemotePath added)"

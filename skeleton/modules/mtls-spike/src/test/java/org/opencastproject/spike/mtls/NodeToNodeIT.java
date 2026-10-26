@@ -1,5 +1,8 @@
 package org.opencastproject.spike.mtls;
 
+import org.opencastproject.node.security.dev.DevCertificateConfigSource;
+import org.opencastproject.node.security.dev.DevCertificates;
+
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;

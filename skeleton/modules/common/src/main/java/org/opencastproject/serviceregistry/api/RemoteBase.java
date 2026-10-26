@@ -58,6 +58,13 @@ public class RemoteBase {
 
   private static final int TIMEOUT = 10000;
 
+  /**
+   * Prefix of the node-to-node alias of every endpoint that nodes call (ADR-0006, {@code internal_path} in
+   * contract/endpoints.yaml): a service registered at {@code /workflow} is called at {@code /internal/workflow}.
+   * Requests to other nodes carry a client certificate (mTLS) instead of digest credentials.
+   */
+  public static final String INTERNAL_PATH_PREFIX = "/internal";
+
   /** The logger */
   private static final Logger logger = LoggerFactory.getLogger(RemoteBase.class);
 
@@ -125,6 +132,20 @@ public class RemoteBase {
       logger.error("Error parsing MediaPackage elements from HTTP response", e);
       return Optional.empty();
     }
+  }
+
+  /**
+   * The path below the host at which node-to-node requests reach the given service: its registered path behind
+   * {@link #INTERNAL_PATH_PREFIX}. A subclass whose endpoints are not (yet) aliased may override it with
+   * {@code service.getPath()}.
+   */
+  protected String getRemotePath(ServiceRegistration service) {
+    String path = service.getPath();
+    if (path == null || path.isEmpty() || path.equals(INTERNAL_PATH_PREFIX)
+        || path.startsWith(INTERNAL_PATH_PREFIX + "/")) {
+      return path;
+    }
+    return INTERNAL_PATH_PREFIX + (path.startsWith("/") ? path : "/" + path);
   }
 
   /**
@@ -201,9 +222,10 @@ public class RemoteBase {
         HttpResponse response = null;
         try {
           if (uriSuffix == null) {
-            fullUrl = UrlSupport.concat(remoteService.getHost(), remoteService.getPath());
+            fullUrl = UrlSupport.concat(remoteService.getHost(), getRemotePath(remoteService));
           } else {
-            fullUrl = UrlSupport.concat(new String[] { remoteService.getHost(), remoteService.getPath(), uriSuffix });
+            fullUrl = UrlSupport.concat(
+                new String[] { remoteService.getHost(), getRemotePath(remoteService), uriSuffix });
           }
 
           logger.debug("Connecting to remote service of type '{}' at {}", serviceType, fullUrl);

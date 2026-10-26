@@ -1,4 +1,4 @@
-package org.opencastproject.spike.mtls;
+package org.opencastproject.node.security.dev;
 
 import org.eclipse.microprofile.config.spi.ConfigSource;
 import org.eclipse.microprofile.config.spi.ConfigSourceProvider;
@@ -15,9 +15,9 @@ import java.util.Set;
  */
 public class DevCertificateConfigSource implements ConfigSourceProvider {
 
-  static final String DIR = "opencast.dev-certs.dir";
-  static final String CA = "opencast.dev-certs.ca";
-  static final String NODE = "opencast.node.name";
+  public static final String DIR = "opencast.dev-certs.dir";
+  public static final String CA = "opencast.dev-certs.ca";
+  public static final String NODE = "opencast.node.name";
 
   @Override
   public Iterable<ConfigSource> getConfigSources(ClassLoader classLoader) {

@@ -29,10 +29,16 @@
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-security</artifactId>
     </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-node-security</artifactId>
+      <version>${project.version}</version>
+    </dependency>
     <!-- development / test certificate generation (CA + node certificates) -->
     <dependency>
       <groupId>org.bouncycastle</groupId>
       <artifactId>bcpkix-jdk18on</artifactId>
+      <scope>runtime</scope>
     </dependency>
 
     <dependency>
