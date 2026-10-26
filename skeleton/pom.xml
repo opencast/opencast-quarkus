@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- Base project: project metadata, the subproject list and the distribution profiles.
+       Technical configuration (versions, plugins, enforcement) lives in modules/parent. -->
+
+  <artifactId>opencast</artifactId>
+  <packaging>pom</packaging>
+  <name>Opencast</name>
+  <description>Opencast, rewritten on Quarkus</description>
+  <url>https://opencast.org</url>
+
+  <licenses>
+    <license>
+      <name>Educational Community License, Version 2.0</name>
+      <url>https://opensource.org/licenses/ECL-2.0</url>
+    </license>
+  </licenses>
+
+  <scm>
+    <url>https://github.com/opencast/opencast-quarkus</url>
+  </scm>
+
+  <issueManagement>
+    <system>GitHub</system>
+    <url>https://github.com/opencast/opencast-quarkus/issues</url>
+  </issueManagement>
+
+  <parent>
+    <groupId>org.opencastproject</groupId>
+    <artifactId>opencast-parent</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <relativePath>./modules/parent/pom.xml</relativePath>
+  </parent>
+
+  <modules>
+    <module>modules/parent</module>
+    <module>modules/build-tools</module>
+    <!-- Placeholder service (api, impl, remote); delete once real services exist, see modules/README.md -->
+    <module>modules/example-api</module>
+    <module>modules/example-impl</module>
+    <module>modules/example-remote</module>
+    <module>modules/content-api</module>
+    <module>modules/content-impl</module>
+    <module>modules/workflow-definition-api</module>
+    <module>modules/workflow-definition-impl</module>
+    <module>modules/persistence</module>
+    <module>modules/serviceregistry-impl</module>
+    <module>modules/common</module>
+    <module>modules/security-stub</module>
+    <module>modules/mtls-spike</module>
+    <module>modules/common-jpa-impl</module>
+  </modules>
+
+  <profiles>
+    <!-- Distributions: pick with -P<name>[,<name>…]. allinone is the default, as in the Karaf build. -->
+    <profile>
+      <id>allinone</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <modules>
+        <module>distributions/allinone</module>
+      </modules>
+    </profile>
+    <profile>
+      <id>admin</id>
+      <modules>
+        <module>distributions/admin</module>
+      </modules>
+    </profile>
+    <profile>
+      <id>adminpresentation</id>
+      <modules>
+        <module>distributions/adminpresentation</module>
+      </modules>
+    </profile>
+    <profile>
+      <id>ingest</id>
+      <modules>
+        <module>distributions/ingest</module>
+      </modules>
+    </profile>
+    <profile>
+      <id>presentation</id>
+      <modules>
+        <module>distributions/presentation</module>
+      </modules>
+    </profile>
+    <profile>
+      <id>worker</id>
+      <modules>
+        <module>distributions/worker</module>
+      </modules>
+    </profile>
+    <!-- Builds every distribution -->
+    <profile>
+      <id>all-distributions</id>
+      <modules>
+        <module>distributions/admin</module>
+        <module>distributions/adminpresentation</module>
+        <module>distributions/allinone</module>
+        <module>distributions/ingest</module>
+        <module>distributions/presentation</module>
+        <module>distributions/worker</module>
+      </modules>
+    </profile>
+    <!-- Integration tests of the build rules: deliberately broken projects that must fail the build. -->
+    <profile>
+      <id>its</id>
+      <modules>
+        <module>its</module>
+      </modules>
+    </profile>
+  </profiles>
+</project>

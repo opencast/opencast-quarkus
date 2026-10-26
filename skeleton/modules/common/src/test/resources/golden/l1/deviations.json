@@ -1,0 +1,12 @@
+[
+  {
+    "suite": "util",
+    "case": "config-int-missing",
+    "reason": "OsgiUtil throws org.opencastproject.util.ConfigurationException (unchecked) instead of org.osgi.service.cm.ConfigurationException (checked); the message has the form 'Configuration property <key> does not exist'"
+  },
+  {
+    "suite": "util",
+    "case": "config-int-bad",
+    "reason": "same as config-int-missing"
+  }
+]

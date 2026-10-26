@@ -1,0 +1,412 @@
+{
+  "schema": 1,
+  "suite": "mediapackage",
+  "cases": [
+    {
+      "id": "manifest-roundtrip",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "file": "manifest.xml"
+      }
+    },
+    {
+      "id": "manifest-json",
+      "op": "to-json",
+      "input": {
+        "kind": "xml",
+        "file": "manifest.xml"
+      }
+    },
+    {
+      "id": "manifest-summary",
+      "op": "summary",
+      "input": {
+        "kind": "xml",
+        "file": "manifest.xml"
+      }
+    },
+    {
+      "id": "manifest-simple-roundtrip",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "file": "manifest-simple.xml"
+      }
+    },
+    {
+      "id": "manifest-simple-json",
+      "op": "to-json",
+      "input": {
+        "kind": "xml",
+        "file": "manifest-simple.xml"
+      }
+    },
+    {
+      "id": "manifest-simple-summary",
+      "op": "summary",
+      "input": {
+        "kind": "xml",
+        "file": "manifest-simple.xml"
+      }
+    },
+    {
+      "id": "manifest-insane-roundtrip",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "file": "manifest-insane.xml"
+      }
+    },
+    {
+      "id": "manifest-insane-json",
+      "op": "to-json",
+      "input": {
+        "kind": "xml",
+        "file": "manifest-insane.xml"
+      }
+    },
+    {
+      "id": "manifest-insane-summary",
+      "op": "summary",
+      "input": {
+        "kind": "xml",
+        "file": "manifest-insane.xml"
+      }
+    },
+    {
+      "id": "source-manifest-roundtrip",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "file": "source-manifest.xml"
+      }
+    },
+    {
+      "id": "source-manifest-json",
+      "op": "to-json",
+      "input": {
+        "kind": "xml",
+        "file": "source-manifest.xml"
+      }
+    },
+    {
+      "id": "source-manifest-summary",
+      "op": "summary",
+      "input": {
+        "kind": "xml",
+        "file": "source-manifest.xml"
+      }
+    },
+    {
+      "id": "target-manifest-roundtrip",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "file": "target-manifest.xml"
+      }
+    },
+    {
+      "id": "target-manifest-json",
+      "op": "to-json",
+      "input": {
+        "kind": "xml",
+        "file": "target-manifest.xml"
+      }
+    },
+    {
+      "id": "target-manifest-summary",
+      "op": "summary",
+      "input": {
+        "kind": "xml",
+        "file": "target-manifest.xml"
+      }
+    },
+    {
+      "id": "publication-with-elements-roundtrip",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "file": "publication-with-elements.xml"
+      }
+    },
+    {
+      "id": "publication-with-elements-json",
+      "op": "to-json",
+      "input": {
+        "kind": "xml",
+        "file": "publication-with-elements.xml"
+      }
+    },
+    {
+      "id": "publication-with-elements-summary",
+      "op": "summary",
+      "input": {
+        "kind": "xml",
+        "file": "publication-with-elements.xml"
+      }
+    },
+    {
+      "id": "source-hls-manifest-roundtrip",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "file": "source-hls-manifest.xml"
+      }
+    },
+    {
+      "id": "source-hls-manifest-json",
+      "op": "to-json",
+      "input": {
+        "kind": "xml",
+        "file": "source-hls-manifest.xml"
+      }
+    },
+    {
+      "id": "source-hls-manifest-summary",
+      "op": "summary",
+      "input": {
+        "kind": "xml",
+        "file": "source-hls-manifest.xml"
+      }
+    },
+    {
+      "id": "manifest-array",
+      "op": "array-xml",
+      "input": {
+        "kind": "xml",
+        "file": "manifest.xml"
+      }
+    },
+    {
+      "id": "publication-element",
+      "op": "element-roundtrip",
+      "input": {
+        "kind": "xml",
+        "file": "publicationElement.xml"
+      }
+    },
+    {
+      "id": "track-element",
+      "op": "element-roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:track xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"track-1\" type=\"presenter/source\" ref=\"track:other\">\n  <oc:tags><oc:tag>archive</oc:tag><oc:tag>rss</oc:tag></oc:tags>\n  <oc:mimetype>video/mp4</oc:mimetype>\n  <oc:url>http://localhost:8080/files/a%20b.mp4</oc:url>\n  <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n  <oc:duration>60000</oc:duration>\n  <oc:live>false</oc:live>\n  <oc:video id=\"video-1\"><oc:device/><oc:encoder type=\"H.264\"/><oc:framerate>25.0</oc:framerate><oc:resolution>1280x720</oc:resolution></oc:video>\n  <oc:audio id=\"audio-1\"><oc:device/><oc:encoder type=\"AAC\"/><oc:channels>2</oc:channels><oc:samplingrate>44100</oc:samplingrate></oc:audio>\n</oc:track>"
+      }
+    },
+    {
+      "id": "catalog-element",
+      "op": "element-roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:catalog xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"catalog-1\" type=\"dublincore/episode\">\n  <oc:mimetype>text/xml</oc:mimetype>\n  <oc:url>http://localhost/dublincore.xml</oc:url>\n</oc:catalog>"
+      }
+    },
+    {
+      "id": "attachment-element",
+      "op": "element-roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:attachment xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"attachment-1\" type=\"presentation/player+preview\">\n  <oc:mimetype>image/jpeg</oc:mimetype>\n  <oc:url>http://localhost/cover.jpg</oc:url>\n</oc:attachment>"
+      }
+    },
+    {
+      "id": "not-a-mediapackage",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "value": "<foo/>"
+      }
+    },
+    {
+      "id": "broken-xml",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\""
+      }
+    },
+    {
+      "id": "empty",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "value": ""
+      }
+    },
+    {
+      "id": "unicode-title",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<mediapackage xmlns=\"http://mediapackage.opencastproject.org\" id=\"mp-ü-1\" start=\"2020-01-02T03:04:05Z\" duration=\"123456\">\n  <title>Vorlesung über Äpfel &amp; Birnen – 日本語</title>\n  <series>series-1</series>\n  <seriestitle>Series \"one\"</seriestitle>\n  <creators><creator>Ä Ö</creator></creators>\n  <media><track id=\"t1\" type=\"presenter/source\"><mimetype>video/mp4</mimetype><url>t1.mp4</url></track></media>\n</mediapackage>"
+      }
+    },
+    {
+      "id": "build-simple",
+      "op": "build",
+      "input": {
+        "kind": "json",
+        "value": {
+          "id": "mp-1",
+          "title": "Built",
+          "series": "s-1",
+          "date": 1577934245000,
+          "elements": [
+            {
+              "type": "Track",
+              "id": "track-1",
+              "uri": "http://localhost/t.mp4",
+              "flavor": "presenter/source",
+              "mimetype": "video/mp4",
+              "tags": [
+                "a",
+                "b"
+              ],
+              "checksum": "2b8a52878c536e64e20e309b5d7c1070"
+            },
+            {
+              "type": "Catalog",
+              "id": "catalog-1",
+              "uri": "http://localhost/dc.xml",
+              "flavor": "dublincore/episode",
+              "mimetype": "text/xml"
+            },
+            {
+              "type": "Attachment",
+              "id": "attachment-1",
+              "uri": "http://localhost/a.png",
+              "flavor": "presenter/search+preview",
+              "mimetype": "image/png"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "build-empty",
+      "op": "build",
+      "input": {
+        "kind": "json",
+        "value": {
+          "id": "mp-2",
+          "elements": []
+        }
+      }
+    },
+    {
+      "id": "flavor-0",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "presenter/source",
+          "matches": [
+            "presenter/source",
+            "*/source",
+            "presenter/*",
+            "*/*",
+            "presentation/source"
+          ]
+        }
+      }
+    },
+    {
+      "id": "flavor-1",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "*/source",
+          "matches": [
+            "presenter/source",
+            "*/source",
+            "presenter/*"
+          ]
+        }
+      }
+    },
+    {
+      "id": "flavor-2",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "presenter/*",
+          "matches": [
+            "presenter/source",
+            "presenter/x",
+            "a/b"
+          ]
+        }
+      }
+    },
+    {
+      "id": "flavor-3",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "a/b+c",
+          "matches": [
+            "a/b",
+            "a/b+c",
+            "a/b+d"
+          ]
+        }
+      }
+    },
+    {
+      "id": "flavor-4",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "*/*",
+          "matches": [
+            "a/b"
+          ]
+        }
+      }
+    },
+    {
+      "id": "flavor-5",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "no-slash",
+          "matches": [
+            "a/b"
+          ]
+        }
+      }
+    },
+    {
+      "id": "flavor-6",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "a/b/c",
+          "matches": [
+            "a/b"
+          ]
+        }
+      }
+    },
+    {
+      "id": "flavor-7",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "",
+          "matches": [
+            "a/b"
+          ]
+        }
+      }
+    }
+  ]
+}

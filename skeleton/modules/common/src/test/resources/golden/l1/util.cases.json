@@ -1,0 +1,610 @@
+{
+  "schema": 1,
+  "suite": "util",
+  "cases": [
+    {
+      "id": "url-concat-0",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "http://localhost:8080",
+          "/a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "url-concat-1",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "http://localhost/",
+          "/a/",
+          "/b/"
+        ]
+      }
+    },
+    {
+      "id": "url-concat-2",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "url-concat-3",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "http://h",
+          "",
+          "x"
+        ]
+      }
+    },
+    {
+      "id": "url-concat-4",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "http://h/",
+          null,
+          "x"
+        ]
+      }
+    },
+    {
+      "id": "url-concat-5",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "/",
+          "/"
+        ]
+      }
+    },
+    {
+      "id": "url-concat-6",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "http://h",
+          "a//b"
+        ]
+      }
+    },
+    {
+      "id": "url-concat-7",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "http://h/a/",
+          "b/c/",
+          "d.xml"
+        ]
+      }
+    },
+    {
+      "id": "url-concat-8",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "file:///tmp",
+          "x y"
+        ]
+      }
+    },
+    {
+      "id": "url-double-sep-0",
+      "op": "url-double-separator",
+      "input": {
+        "kind": "text",
+        "value": "http://a//b///c"
+      }
+    },
+    {
+      "id": "url-double-sep-1",
+      "op": "url-double-separator",
+      "input": {
+        "kind": "text",
+        "value": "//a"
+      }
+    },
+    {
+      "id": "url-double-sep-2",
+      "op": "url-double-separator",
+      "input": {
+        "kind": "text",
+        "value": "a/b"
+      }
+    },
+    {
+      "id": "url-double-sep-3",
+      "op": "url-double-separator",
+      "input": {
+        "kind": "text",
+        "value": "a////b/"
+      }
+    },
+    {
+      "id": "utc-0",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "millis": 0
+        }
+      }
+    },
+    {
+      "id": "utc-1",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "millis": 1577934245123
+        }
+      }
+    },
+    {
+      "id": "utc-2",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "millis": -1
+        }
+      }
+    },
+    {
+      "id": "utc-3",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "utc": "2020-01-02T03:04:05Z"
+        }
+      }
+    },
+    {
+      "id": "utc-4",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "utc": "2020-01-02T03:04:05.123Z"
+        }
+      }
+    },
+    {
+      "id": "utc-5",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "utc": "2020-01-02"
+        }
+      }
+    },
+    {
+      "id": "utc-6",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "utc": "garbage"
+        }
+      }
+    },
+    {
+      "id": "utc-7",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "utc": "2020-01-02T03:04:05+02:00"
+        }
+      }
+    },
+    {
+      "id": "human-time-0",
+      "op": "human-readable-time",
+      "input": {
+        "kind": "text",
+        "value": "0"
+      }
+    },
+    {
+      "id": "human-time-1",
+      "op": "human-readable-time",
+      "input": {
+        "kind": "text",
+        "value": "59"
+      }
+    },
+    {
+      "id": "human-time-2",
+      "op": "human-readable-time",
+      "input": {
+        "kind": "text",
+        "value": "60"
+      }
+    },
+    {
+      "id": "human-time-3",
+      "op": "human-readable-time",
+      "input": {
+        "kind": "text",
+        "value": "3599"
+      }
+    },
+    {
+      "id": "human-time-4",
+      "op": "human-readable-time",
+      "input": {
+        "kind": "text",
+        "value": "3600"
+      }
+    },
+    {
+      "id": "human-time-5",
+      "op": "human-readable-time",
+      "input": {
+        "kind": "text",
+        "value": "86399"
+      }
+    },
+    {
+      "id": "human-time-6",
+      "op": "human-readable-time",
+      "input": {
+        "kind": "text",
+        "value": "90000"
+      }
+    },
+    {
+      "id": "mime-0",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "parse": "video/mp4",
+          "suffix": "mp4",
+          "fileName": "a.mp4"
+        }
+      }
+    },
+    {
+      "id": "mime-1",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "parse": "application/xml",
+          "suffix": "xml",
+          "fileName": "x.XML"
+        }
+      }
+    },
+    {
+      "id": "mime-2",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "parse": "text/vtt",
+          "suffix": "vtt",
+          "fileName": "s.vtt"
+        }
+      }
+    },
+    {
+      "id": "mime-3",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "parse": "image/png",
+          "suffix": "png",
+          "fileName": "a.b.png"
+        }
+      }
+    },
+    {
+      "id": "mime-4",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "parse": "audio/x-m4a",
+          "suffix": "m4a",
+          "fileName": "noext"
+        }
+      }
+    },
+    {
+      "id": "mime-5",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "parse": "nonsense"
+        }
+      }
+    },
+    {
+      "id": "mime-6",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "suffix": "unknownsuffix"
+        }
+      }
+    },
+    {
+      "id": "mime-7",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "parse": "video/mp4+x",
+          "fileName": "x.mkv"
+        }
+      }
+    },
+    {
+      "id": "mime-8",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "fileName": "x.m3u8"
+        }
+      }
+    },
+    {
+      "id": "mime-9",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "fileName": "x.mpd"
+        }
+      }
+    },
+    {
+      "id": "mime-10",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "fileName": "x.json"
+        }
+      }
+    },
+    {
+      "id": "mime-11",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "fileName": "x.ics"
+        }
+      }
+    },
+    {
+      "id": "checksum-0",
+      "op": "checksum",
+      "input": {
+        "kind": "json",
+        "value": {
+          "type": "md5",
+          "value": "2b8a52878c536e64e20e309b5d7c1070"
+        }
+      }
+    },
+    {
+      "id": "checksum-1",
+      "op": "checksum",
+      "input": {
+        "kind": "json",
+        "value": {
+          "type": "sha-256",
+          "value": "abc"
+        }
+      }
+    },
+    {
+      "id": "checksum-2",
+      "op": "checksum",
+      "input": {
+        "kind": "json",
+        "value": {
+          "type": "SHA-1",
+          "value": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+        }
+      }
+    },
+    {
+      "id": "checksum-3",
+      "op": "checksum",
+      "input": {
+        "kind": "json",
+        "value": {
+          "type": "crc32",
+          "value": "1"
+        }
+      }
+    },
+    {
+      "id": "xprops-simple",
+      "op": "xproperties",
+      "input": {
+        "kind": "json",
+        "value": {
+          "a": "1",
+          "b": "${a}-x",
+          "c": "${b}/${a}"
+        }
+      }
+    },
+    {
+      "id": "xprops-missing",
+      "op": "xproperties",
+      "input": {
+        "kind": "json",
+        "value": {
+          "a": "${nonexistent.property.name}",
+          "b": "ok"
+        }
+      }
+    },
+    {
+      "id": "xprops-nested-start",
+      "op": "xproperties",
+      "input": {
+        "kind": "json",
+        "value": {
+          "a": "${${b}}",
+          "b": "x"
+        }
+      }
+    },
+    {
+      "id": "config-0",
+      "op": "config",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {
+            "k": "12",
+            "p.a": "1",
+            "p.b": "2",
+            "q": "x"
+          },
+          "key": "k",
+          "prefix": "p."
+        }
+      }
+    },
+    {
+      "id": "config-1",
+      "op": "config",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {
+            "k": " 3.5 "
+          },
+          "key": "k",
+          "prefix": "k"
+        }
+      }
+    },
+    {
+      "id": "config-2",
+      "op": "config",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {
+            "k": "true"
+          },
+          "key": "k",
+          "prefix": "z"
+        }
+      }
+    },
+    {
+      "id": "config-3",
+      "op": "config",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {
+            "k": "  "
+          },
+          "key": "k",
+          "prefix": "z"
+        }
+      }
+    },
+    {
+      "id": "config-4",
+      "op": "config",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {},
+          "key": "k",
+          "prefix": "z"
+        }
+      }
+    },
+    {
+      "id": "config-5",
+      "op": "config",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {
+            "k": "abc"
+          },
+          "key": "k",
+          "prefix": ""
+        }
+      }
+    },
+    {
+      "id": "config-int-ok",
+      "op": "config-mandatory-int",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {
+            "k": "7"
+          },
+          "key": "k"
+        }
+      }
+    },
+    {
+      "id": "config-int-missing",
+      "op": "config-mandatory-int",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {},
+          "key": "k"
+        }
+      }
+    },
+    {
+      "id": "config-int-bad",
+      "op": "config-mandatory-int",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {
+            "k": "x"
+          },
+          "key": "k"
+        }
+      }
+    }
+  ]
+}

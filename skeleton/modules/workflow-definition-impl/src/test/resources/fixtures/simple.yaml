@@ -1,0 +1,26 @@
+id: simple
+title: Simple
+description: |-
+  Two operations.
+tags:
+  - archive
+roles:
+  - ROLE_X
+displayOrder: 5
+state-mappings:
+  - state: running
+    value: LABEL.RUNNING
+operations:
+  - id: first
+    description: First
+    exception-handler-workflow: partial-error
+    configurations:
+      - flag: true
+      - number: 3
+      - flag: ignored-duplicate
+  - id: second
+    fail-on-error: false
+    if: ${something}
+    unless: NOT ${other}
+    max-attempts: 3
+    retry-strategy: hold

@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "suite": "job",
+  "cases": [
+    {
+      "id": "job-minimal",
+      "op": "build-to-xml",
+      "input": {
+        "kind": "json",
+        "value": {
+          "id": 1,
+          "creator": "admin",
+          "organization": "mh_default_org",
+          "jobType": "org.opencastproject.test",
+          "operation": "Op",
+          "status": "QUEUED",
+          "createdHost": "http://localhost:8080"
+        }
+      }
+    },
+    {
+      "id": "job-full",
+      "op": "build-to-xml",
+      "input": {
+        "kind": "json",
+        "value": {
+          "id": 42,
+          "creator": "admin",
+          "organization": "mh_default_org",
+          "jobType": "org.opencastproject.test",
+          "operation": "Op",
+          "status": "FINISHED",
+          "createdHost": "http://localhost:8080",
+          "arguments": [
+            "a",
+            "<b>&",
+            "ü"
+          ],
+          "processingHost": "http://remote:8080",
+          "dateCreated": 1577934245000,
+          "dateStarted": 1577934246000,
+          "dateCompleted": 1577934247000,
+          "queueTime": 1000,
+          "runTime": 1000,
+          "payload": "<result>ok</result>",
+          "parentJobId": 7,
+          "rootJobId": 3,
+          "dispatchable": true,
+          "uri": "http://localhost:8080/job/42",
+          "load": 1.5
+        }
+      }
+    },
+    {
+      "id": "job-failed",
+      "op": "build-to-xml",
+      "input": {
+        "kind": "json",
+        "value": {
+          "id": 43,
+          "creator": "admin",
+          "organization": "mh_default_org",
+          "jobType": "org.opencastproject.test",
+          "operation": "Op",
+          "status": "FAILED",
+          "createdHost": "http://localhost:8080",
+          "payload": "boom"
+        }
+      }
+    },
+    {
+      "id": "parse-job-full",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><ns2:job id=\"42\" version=\"0\" type=\"org.opencastproject.test\" status=\"FINISHED\" xmlns:ns2=\"http://job.opencastproject.org\" xmlns:ns3=\"http://serviceregistry.opencastproject.org\"><ns2:creator>admin</ns2:creator><ns2:organization>mh_default_org</ns2:organization><ns2:url>http://localhost:8080/job/42</ns2:url><ns2:operation>Op</ns2:operation><ns2:args><ns2:arg>a</ns2:arg><ns2:arg>&lt;b&gt;&amp;</ns2:arg><ns2:arg>ü</ns2:arg></ns2:args><ns2:createdHost>http://localhost:8080</ns2:createdHost><ns2:processingHost>http://remote:8080</ns2:processingHost><ns2:dateCreated>2020-01-02T04:04:05+01:00</ns2:dateCreated><ns2:dateStarted>2020-01-02T04:04:06+01:00</ns2:dateStarted><ns2:dateCompleted>2020-01-02T04:04:07+01:00</ns2:dateCompleted><ns2:parentJobId>7</ns2:parentJobId><ns2:rootJobId>3</ns2:rootJobId><ns2:queueTime>1000</ns2:queueTime><ns2:runTime>1000</ns2:runTime><ns2:payload>&lt;result&gt;ok&lt;/result&gt;</ns2:payload><ns2:dispatchable>true</ns2:dispatchable><ns2:jobLoad>1.5</ns2:jobLoad></ns2:job>"
+      }
+    },
+    {
+      "id": "parse-list-of-two",
+      "op": "parse-list",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><ns2:jobs xmlns:ns2=\"http://job.opencastproject.org\"><ns2:job id=\"42\" version=\"0\" type=\"org.opencastproject.test\" status=\"FINISHED\"><ns2:creator>admin</ns2:creator><ns2:organization>mh_default_org</ns2:organization><ns2:url>http://localhost:8080/job/42</ns2:url><ns2:operation>Op</ns2:operation><ns2:args><ns2:arg>a</ns2:arg><ns2:arg>&lt;b&gt;&amp;</ns2:arg><ns2:arg>ü</ns2:arg></ns2:args><ns2:createdHost>http://localhost:8080</ns2:createdHost><ns2:processingHost>http://remote:8080</ns2:processingHost><ns2:dateCreated>2020-01-02T04:04:05+01:00</ns2:dateCreated><ns2:dateStarted>2020-01-02T04:04:06+01:00</ns2:dateStarted><ns2:dateCompleted>2020-01-02T04:04:07+01:00</ns2:dateCompleted><ns2:parentJobId>7</ns2:parentJobId><ns2:rootJobId>3</ns2:rootJobId><ns2:queueTime>1000</ns2:queueTime><ns2:runTime>1000</ns2:runTime><ns2:payload>&lt;result&gt;ok&lt;/result&gt;</ns2:payload><ns2:dispatchable>true</ns2:dispatchable><ns2:jobLoad>1.5</ns2:jobLoad></ns2:job><ns2:job id=\"42\" version=\"0\" type=\"org.opencastproject.test\" status=\"FINISHED\"><ns2:creator>admin</ns2:creator><ns2:organization>mh_default_org</ns2:organization><ns2:url>http://localhost:8080/job/42</ns2:url><ns2:operation>Op</ns2:operation><ns2:args><ns2:arg>a</ns2:arg><ns2:arg>&lt;b&gt;&amp;</ns2:arg><ns2:arg>ü</ns2:arg></ns2:args><ns2:createdHost>http://localhost:8080</ns2:createdHost><ns2:processingHost>http://remote:8080</ns2:processingHost><ns2:dateCreated>2020-01-02T04:04:05+01:00</ns2:dateCreated><ns2:dateStarted>2020-01-02T04:04:06+01:00</ns2:dateStarted><ns2:dateCompleted>2020-01-02T04:04:07+01:00</ns2:dateCompleted><ns2:parentJobId>7</ns2:parentJobId><ns2:rootJobId>3</ns2:rootJobId><ns2:queueTime>1000</ns2:queueTime><ns2:runTime>1000</ns2:runTime><ns2:payload>&lt;result&gt;ok&lt;/result&gt;</ns2:payload><ns2:dispatchable>true</ns2:dispatchable><ns2:jobLoad>1.5</ns2:jobLoad></ns2:job></ns2:jobs>"
+      }
+    },
+    {
+      "id": "parse-broken",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "value": "<ns2:job"
+      }
+    },
+    {
+      "id": "parse-wrong-root",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "value": "<foo/>"
+      }
+    }
+  ]
+}

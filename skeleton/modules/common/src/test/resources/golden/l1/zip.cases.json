@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "suite": "zip",
+  "cases": [
+    {
+      "id": "zip-simple",
+      "op": "zip-and-unzip",
+      "input": {
+        "kind": "json",
+        "value": {
+          "files": {
+            "a.txt": "hello",
+            "b.txt": "world"
+          },
+          "recursive": true,
+          "level": 5
+        }
+      }
+    },
+    {
+      "id": "zip-nested",
+      "op": "zip-and-unzip",
+      "input": {
+        "kind": "json",
+        "value": {
+          "files": {
+            "a.txt": "x",
+            "d1/b.txt": "y",
+            "d1/d2/c.txt": "z",
+            "empty.txt": ""
+          },
+          "emptyDirs": [
+            "e1"
+          ],
+          "recursive": true,
+          "level": 9
+        }
+      }
+    },
+    {
+      "id": "zip-non-recursive",
+      "op": "zip-and-unzip",
+      "input": {
+        "kind": "json",
+        "value": {
+          "files": {
+            "a.txt": "x",
+            "d1/b.txt": "y"
+          },
+          "recursive": false,
+          "level": 0
+        }
+      }
+    },
+    {
+      "id": "zip-default-level",
+      "op": "zip-and-unzip",
+      "input": {
+        "kind": "json",
+        "value": {
+          "files": {
+            "a.txt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "recursive": true,
+          "level": -1
+        }
+      }
+    },
+    {
+      "id": "zip-invalid-level",
+      "op": "zip-and-unzip",
+      "input": {
+        "kind": "json",
+        "value": {
+          "files": {
+            "a.txt": "x"
+          },
+          "recursive": true,
+          "level": 42
+        }
+      }
+    },
+    {
+      "id": "zip-upper-case-suffix",
+      "op": "zip-and-unzip",
+      "input": {
+        "kind": "json",
+        "value": {
+          "files": {
+            "a.txt": "x"
+          },
+          "recursive": true,
+          "level": 5,
+          "zipName": "OUT.ZIP"
+        }
+      }
+    },
+    {
+      "id": "zip-spaces-in-names",
+      "op": "zip-and-unzip",
+      "input": {
+        "kind": "json",
+        "value": {
+          "files": {
+            "a b.txt": "x",
+            "d d/e f.txt": "y"
+          },
+          "recursive": true,
+          "level": 5
+        }
+      }
+    },
+    {
+      "id": "zip-bad-destination-suffix",
+      "op": "zip-bad-destination",
+      "input": {
+        "kind": "text",
+        "value": "out.tar"
+      }
+    },
+    {
+      "id": "unzip-not-a-zip",
+      "op": "unzip-not-a-zip",
+      "input": {
+        "kind": "text",
+        "value": "x.zip"
+      }
+    },
+    {
+      "id": "unzip-wrong-suffix",
+      "op": "unzip-wrong-suffix",
+      "input": {
+        "kind": "text",
+        "value": "x.txt"
+      }
+    },
+    {
+      "id": "unzip-missing",
+      "op": "unzip-missing",
+      "input": {
+        "kind": "text",
+        "value": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "suite": "security-jaxb",
+  "cases": [
+    {
+      "id": "organization-file",
+      "op": "organization",
+      "input": {
+        "kind": "xml",
+        "file": "organization.xml"
+      }
+    },
+    {
+      "id": "user-file",
+      "op": "user",
+      "input": {
+        "kind": "xml",
+        "file": "user.xml"
+      }
+    },
+    {
+      "id": "organization-broken",
+      "op": "organization",
+      "input": {
+        "kind": "xml",
+        "value": "<organization"
+      }
+    },
+    {
+      "id": "user-broken",
+      "op": "user",
+      "input": {
+        "kind": "xml",
+        "value": "<user"
+      }
+    },
+    {
+      "id": "organization-wrong-root",
+      "op": "organization",
+      "input": {
+        "kind": "xml",
+        "value": "<foo/>"
+      }
+    }
+  ]
+}

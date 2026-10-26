@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "level": "L1",
+  "suite": "xml-utils",
+  "subject": "XmlSafeParser#parse, XmlUtil#toXmlString / parseNs",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "recorder": "org.opencastproject.golden.Recorder"
+  },
+  "cases": [
+    {
+      "id": "safe-parse-dublincore",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n            xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:oc=\"http://www.opencastproject.org/matterhorn/\">\n\n  <dcterms:title xml:lang=\"en\">\n    Land and Vegetation: Key players on the Climate Scene\n    </dcterms:title>\n  <dcterms:subject>\n    climate, land, vegetation\n    </dcterms:subject>\n  <dcterms:description xml:lang=\"en\">\n    Introduction lecture from the Institute for\n    Atmospheric and Climate Science.\n    </dcterms:description>\n  <dcterms:publisher>\n    ETH Zurich, Switzerland\n    </dcterms:publisher>\n  <dcterms:identifier>\n    10.0000/5819\n    </dcterms:identifier>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n    </dcterms:modified>\n  <dcterms:format xsi:type=\"dcterms:IMT\">\n    video/x-dv\n    </dcterms:format>\n  <oc:promoted>\n    true\n  </oc:promoted>\n</dublincore>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "root": "dublincore",
+          "namespace": "http://www.opencastproject.org/xsd/1.0/dublincore/",
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:oc=\"http://www.opencastproject.org/matterhorn/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\n  <dcterms:title xml:lang=\"en\">\n    Land and Vegetation: Key players on the Climate Scene\n    </dcterms:title>\n  <dcterms:subject>\n    climate, land, vegetation\n    </dcterms:subject>\n  <dcterms:description xml:lang=\"en\">\n    Introduction lecture from the Institute for\n    Atmospheric and Climate Science.\n    </dcterms:description>\n  <dcterms:publisher>\n    ETH Zurich, Switzerland\n    </dcterms:publisher>\n  <dcterms:identifier>\n    10.0000/5819\n    </dcterms:identifier>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n    </dcterms:modified>\n  <dcterms:format xsi:type=\"dcterms:IMT\">\n    video/x-dv\n    </dcterms:format>\n  <oc:promoted>\n    true\n  </oc:promoted>\n</dublincore>"
+        }
+      }
+    },
+    {
+      "id": "safe-parse-dublincore-safe",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <dcterms:description>A normal description</dcterms:description>\n <dcterms:title>Safe dublincore</dcterms:title>\n</dublincore>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "root": "dublincore",
+          "namespace": "http://www.opencastproject.org/xsd/1.0/dublincore/",
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <dcterms:description>A normal description</dcterms:description>\n <dcterms:title>Safe dublincore</dcterms:title>\n</dublincore>"
+        }
+      }
+    },
+    {
+      "id": "safe-parse-dublincore-unsafe",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!DOCTYPE foo [ <!ENTITY xxe SYSTEM \"file:///etc/passwd\"> ]>\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <dcterms:description>&xxe;</dcterms:description>\n <dcterms:title>Unsafe dublincore</dcterms:title>\n</dublincore>\n\n"
+      },
+      "output": {
+        "kind": "exception",
+        "class": "org.xml.sax.SAXParseException",
+        "message": "DOCTYPE is disallowed when the feature \"http://apache.org/xml/features/disallow-doctype-decl\" set to true."
+      }
+    },
+    {
+      "id": "safe-parse-dublincore-unsafe2",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!DOCTYPE foo [\n <!ELEMENT lolz (#PCDATA)>\n <!ENTITY lol1 \"lol\">\n <!ENTITY lol \"&lol1;&lol1;\">\n]>\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <lolz>&lol;</lolz>\n <dcterms:title>Unsafe dublincore</dcterms:title>\n</dublincore>\n\n"
+      },
+      "output": {
+        "kind": "exception",
+        "class": "org.xml.sax.SAXParseException",
+        "message": "DOCTYPE is disallowed when the feature \"http://apache.org/xml/features/disallow-doctype-decl\" set to true."
+      }
+    },
+    {
+      "id": "safe-parse-series-dublincore",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n            xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:dcterms=\"http://purl.org/dc/terms/\">\n\n  <dc:title xml:lang=\"en\">\n    Land and Vegetation: Key players on the Climate Scene\n  </dc:title>\n  <dc:subject>\n    climate, land, vegetation\n  </dc:subject>\n  <dc:description xml:lang=\"en\">\n    Introduction lecture from the Institute for Atmospheric\n    and Climate Science.\n  </dc:description>\n  <dc:publisher>\n    ETH Zurich, Switzerland\n  </dc:publisher>\n  <dc:identifier>\n    10.0000/5819\n  </dc:identifier>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n  </dcterms:modified>\n  <dc:format xsi:type=\"dcterms:IMT\">\n    video/x-dv\n  </dc:format>\n</dublincore>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "root": "dublincore",
+          "namespace": "http://www.opencastproject.org/xsd/1.0/dublincore/",
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\n  <dc:title xml:lang=\"en\">\n    Land and Vegetation: Key players on the Climate Scene\n  </dc:title>\n  <dc:subject>\n    climate, land, vegetation\n  </dc:subject>\n  <dc:description xml:lang=\"en\">\n    Introduction lecture from the Institute for Atmospheric\n    and Climate Science.\n  </dc:description>\n  <dc:publisher>\n    ETH Zurich, Switzerland\n  </dc:publisher>\n  <dc:identifier>\n    10.0000/5819\n  </dc:identifier>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n  </dcterms:modified>\n  <dc:format xsi:type=\"dcterms:IMT\">\n    video/x-dv\n  </dc:format>\n</dublincore>"
+        }
+      }
+    },
+    {
+      "id": "safe-parse-catalog-dublincore",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": ""
+      },
+      "output": {
+        "kind": "exception",
+        "class": "org.xml.sax.SAXParseException",
+        "message": "Premature end of file."
+      }
+    },
+    {
+      "id": "safe-parse-mpeg-7",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n<Mpeg7 />"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "root": "Mpeg7",
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?><Mpeg7/>"
+        }
+      }
+    },
+    {
+      "id": "safe-parse-mpeg7",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Mpeg7 xmlns=\"urn:mpeg:mpeg7:schema:2001\" xmlns:mpeg7=\"urn:mpeg:mpeg7:schema:2001\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n  <Description xsi:type=\"ContentEntityType\">\n    <MultimediaContent xsi:type=\"AudioType\">\n      <Audio id=\"track-1\">\n        <MediaLocator>\n          <MediaUri>file:tracks/audio.pcm</MediaUri>\n        </MediaLocator>\n        <MediaTime>\n          <MediaTimePoint>T00:00:00:0F25</MediaTimePoint>\n          <MediaDuration>PT01H30M</MediaDuration>\n        </MediaTime>\n      </Audio>\n    </MultimediaContent>\n    <MultimediaContent xsi:type=\"VideoType\">\n      <Video id=\"track-2\">\n        <MediaLocator>\n          <MediaUri>file:tracks/presentation.mp4</MediaUri>\n        </MediaLocator>\n        <MediaTime>\n          <MediaTimePoint>T00:00:00:0F25</MediaTimePoint>\n          <MediaDuration>PT01H30M</MediaDuration>\n        </MediaTime>\n        <TemporalDecomposition gap=\"false\" overlap=\"false\" criteria=\"temporal\">\n          <VideoSegment id=\"track-2.segment-1\">\n            <MediaTime>\n              <MediaRelTimePoint>T00:00:00:0F25</MediaRelTimePoint>\n              <MediaDuration>PT01H07M35S</MediaDuration>\n            </MediaTime>\n            <TextAnnotation confidence=\"0.37\" relevance=\"0.75\" xml:lang=\"en\">\n              <KeywordAnnotation>\n                <Keyword>Armin</Keyword>\n              </KeywordAnnotation>\n              <FreeTextAnnotation>Hint Armin</FreeTextAnnotation>\n            </TextAnnotation>\n            <TextAnnotation confidence=\"0.5\" relevance=\"0.66\" xml:lang=\"de\">\n              <KeywordAnnotation>\n                <Keyword>Olaf</Keyword>\n              </KeywordAnnotation>\n              <FreeTextAnnotation>Hint Olaf</FreeTextAnnotation>\n            </TextAnnotation>\n            <TextAnnotation confidence=\"1.0\" relevance=\"0.50\">\n              <KeywordAnnotation>\n                <Keyword>Géri</Keyword>\n                <Keyword>Robi</Keyword>\n                <Keyword>Tomy</Keyword>\n                <Keyword>Tobias</Keyword>\n                <Keyword>Jörg</Keyword>\n                <Keyword>Christoph</Keyword>\n                <Keyword>Francesco</Keyword>\n              </KeywordAnnotation>\n            </TextAnnotation>\n          </VideoSegment>\n          <VideoSegment id=\"track-2.segment-2\">\n            <MediaTime>\n              <MediaRelTimePoint>T01:07:35,0F25</MediaRelTimePoint>\n              <MediaDuration>PT0H22M25S</MediaDuration>\n            </MediaTime>\n            <TextAnnotation confidence=\"1.0\" relevance=\"1.0\">\n              <KeywordAnnotation>\n                <Keyword>Hello</Keyword>\n              </KeywordAnnotation>\n              <FreeTextAnnotation>Hint Hello</FreeTextAnnotation>\n              <KeywordAnnotation>\n                <Keyword>World</Keyword>\n              </KeywordAnnotation>\n              <FreeTextAnnotation>Hint World</FreeTextAnnotation>\n            </TextAnnotation>\n          </VideoSegment>\n        </TemporalDecomposition>\n      </Video>\n    </MultimediaContent>\n    <MultimediaContent xsi:type=\"VideoType\">\n      <Video id=\"track-3\">\n        <MediaLocator>\n          <MediaUri>file:tracks/presenter.mpg</MediaUri>\n        </MediaLocator>\n        <MediaTime>\n          <MediaTimePoint>T00:00:00,0F25</MediaTimePoint>\n          <MediaDuration>PT01H30M</MediaDuration>\n        </MediaTime>\n      </Video>\n    </MultimediaContent>\n  </Description>\n</Mpeg7>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "root": "Mpeg7",
+          "namespace": "urn:mpeg:mpeg7:schema:2001",
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?><Mpeg7 xmlns=\"urn:mpeg:mpeg7:schema:2001\" xmlns:mpeg7=\"urn:mpeg:mpeg7:schema:2001\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n  <Description xsi:type=\"ContentEntityType\">\n    <MultimediaContent xsi:type=\"AudioType\">\n      <Audio id=\"track-1\">\n        <MediaLocator>\n          <MediaUri>file:tracks/audio.pcm</MediaUri>\n        </MediaLocator>\n        <MediaTime>\n          <MediaTimePoint>T00:00:00:0F25</MediaTimePoint>\n          <MediaDuration>PT01H30M</MediaDuration>\n        </MediaTime>\n      </Audio>\n    </MultimediaContent>\n    <MultimediaContent xsi:type=\"VideoType\">\n      <Video id=\"track-2\">\n        <MediaLocator>\n          <MediaUri>file:tracks/presentation.mp4</MediaUri>\n        </MediaLocator>\n        <MediaTime>\n          <MediaTimePoint>T00:00:00:0F25</MediaTimePoint>\n          <MediaDuration>PT01H30M</MediaDuration>\n        </MediaTime>\n        <TemporalDecomposition criteria=\"temporal\" gap=\"false\" overlap=\"false\">\n          <VideoSegment id=\"track-2.segment-1\">\n            <MediaTime>\n              <MediaRelTimePoint>T00:00:00:0F25</MediaRelTimePoint>\n              <MediaDuration>PT01H07M35S</MediaDuration>\n            </MediaTime>\n            <TextAnnotation confidence=\"0.37\" relevance=\"0.75\" xml:lang=\"en\">\n              <KeywordAnnotation>\n                <Keyword>Armin</Keyword>\n              </KeywordAnnotation>\n              <FreeTextAnnotation>Hint Armin</FreeTextAnnotation>\n            </TextAnnotation>\n            <TextAnnotation confidence=\"0.5\" relevance=\"0.66\" xml:lang=\"de\">\n              <KeywordAnnotation>\n                <Keyword>Olaf</Keyword>\n              </KeywordAnnotation>\n              <FreeTextAnnotation>Hint Olaf</FreeTextAnnotation>\n            </TextAnnotation>\n            <TextAnnotation confidence=\"1.0\" relevance=\"0.50\">\n              <KeywordAnnotation>\n                <Keyword>Géri</Keyword>\n                <Keyword>Robi</Keyword>\n                <Keyword>Tomy</Keyword>\n                <Keyword>Tobias</Keyword>\n                <Keyword>Jörg</Keyword>\n                <Keyword>Christoph</Keyword>\n                <Keyword>Francesco</Keyword>\n              </KeywordAnnotation>\n            </TextAnnotation>\n          </VideoSegment>\n          <VideoSegment id=\"track-2.segment-2\">\n            <MediaTime>\n              <MediaRelTimePoint>T01:07:35,0F25</MediaRelTimePoint>\n              <MediaDuration>PT0H22M25S</MediaDuration>\n            </MediaTime>\n            <TextAnnotation confidence=\"1.0\" relevance=\"1.0\">\n              <KeywordAnnotation>\n                <Keyword>Hello</Keyword>\n              </KeywordAnnotation>\n              <FreeTextAnnotation>Hint Hello</FreeTextAnnotation>\n              <KeywordAnnotation>\n                <Keyword>World</Keyword>\n              </KeywordAnnotation>\n              <FreeTextAnnotation>Hint World</FreeTextAnnotation>\n            </TextAnnotation>\n          </VideoSegment>\n        </TemporalDecomposition>\n      </Video>\n    </MultimediaContent>\n    <MultimediaContent xsi:type=\"VideoType\">\n      <Video id=\"track-3\">\n        <MediaLocator>\n          <MediaUri>file:tracks/presenter.mpg</MediaUri>\n        </MediaLocator>\n        <MediaTime>\n          <MediaTimePoint>T00:00:00,0F25</MediaTimePoint>\n          <MediaDuration>PT01H30M</MediaDuration>\n        </MediaTime>\n      </Video>\n    </MultimediaContent>\n  </Description>\n</Mpeg7>"
+        }
+      }
+    },
+    {
+      "id": "safe-parse-manifest",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"597d0b42-5af6-450e-ac0b-c2cb619fc2be\" start=\"2007-12-05T13:40:00\" duration=\"1004400000\">\n  <oc:title>I &#128420; Opencast</oc:title>\n  <oc:seriestitle>s1</oc:seriestitle>\n  <oc:creators>\n    <oc:creator>p1</oc:creator>\n  </oc:creators>\n  <oc:contributors>\n    <oc:contributor>sd1</oc:contributor>\n  </oc:contributors>\n  <oc:subjects>\n    <oc:subject>Ökologie</oc:subject>\n  </oc:subjects>\n  <oc:license>cc</oc:license>\n  <oc:media>\n    <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/vonly.mov</oc:url>\n      <oc:checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</oc:checksum>\n      <oc:duration>1004400000</oc:duration>\n      <oc:video>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:resolution>640x480</oc:resolution>\n        <oc:scanType type=\"progressive\" />\n        <oc:bitrate>540520</oc:bitrate>\n        <oc:frameRate>2</oc:frameRate>\n      </oc:video>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-2\" type=\"presenter/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/aonly.mov</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:duration>1004400000</oc:duration>\n      <oc:audio>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:channels>2</oc:channels>\n        <oc:bitdepth>16</oc:bitdepth>\n        <oc:samplingrate>44100</oc:samplingrate>\n      </oc:audio>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-3\" type=\"caption/source\">\n      <oc:mimetype>text/vtt</oc:mimetype>\n      <oc:url>tracks/sub.vtt</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:subtitle>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"WebVTT\" version=\"1.0\" vendor=\"Example Inc\" />\n      </oc:subtitle>\n    </oc:track>\n  </oc:media>\n  <oc:metadata>\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/series-dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/mpeg-7.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n  <oc:attachments>\n    <oc:attachment id=\"cover\" type=\"cover/source\">\n      <oc:mimetype>image/png</oc:mimetype>\n      <oc:url>attachments/cover.png</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n    <oc:attachment id=\"slides\" type=\"attachment/slides\">\n      <oc:mimetype>application/vnd.ms-powerpoint</oc:mimetype>\n      <oc:url>attachments/slides.ppt</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n  </oc:attachments>\n  <oc:publications>\n    <oc:publication id=\"p-1\" channel=\"engage\">\n      <oc:mimetype>text/html</oc:mimetype>\n      <oc:url>http://engage.opencast.org/engage/ui/player.html?id=597d0b42-5af6-450e-ac0b-c2cb619fc2be</oc:url>\n      <oc:media>\n        <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n          <oc:mimetype>video/quicktime</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/vonly.mov</oc:url>\n          <oc:checksum type=\"md5\">100a109f83bc6085bb18473aa6d3efa4</oc:checksum>\n          <oc:duration>1004400000</oc:duration>\n          <oc:video>\n            <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n            <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n            <oc:resolution>640x480</oc:resolution>\n            <oc:scanType type=\"progressive\" />\n            <oc:bitrate>540520</oc:bitrate>\n            <oc:frameRate>2</oc:frameRate>\n          </oc:video>\n        </oc:track>\n        <oc:track transport=\"FILE\" id=\"track-2\" type=\"presenter/source\">\n          <oc:mimetype>video/quicktime</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/aonly.mov</oc:url>\n          <oc:checksum type=\"md5\">19c4fb19650cc816509b428ea6bd77fe</oc:checksum>\n          <oc:duration>1004400000</oc:duration>\n          <oc:audio>\n            <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n            <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n            <oc:channels>2</oc:channels>\n            <oc:bitdepth>16</oc:bitdepth>\n            <oc:samplingrate>44100</oc:samplingrate>\n          </oc:audio>\n        </oc:track>\n      </oc:media>\n      <oc:metadata>\n        <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/dublincore.xml</oc:url>\n          <oc:checksum type=\"md5\">00d4bd5c43af8043e759a0a1503626d8</oc:checksum>\n        </oc:catalog>\n        <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/series-dublincore.xml</oc:url>\n          <oc:checksum type=\"md5\">686d03d4710cd4e47b2d11d02672d90b</oc:checksum>\n        </oc:catalog>\n        <oc:catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/mpeg-7.xml</oc:url>\n          <oc:checksum type=\"md5\">47d1bf0a527ff6856cf656e32fa0ed99</oc:checksum>\n        </oc:catalog>\n      </oc:metadata>\n      <oc:attachments>\n        <oc:attachment id=\"cover\" type=\"cover/source\">\n          <oc:mimetype>image/png</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/attachments/cover.png</oc:url>\n          <oc:checksum type=\"md5\">1d45997e800d504388b6e031dc82a99b</oc:checksum>\n        </oc:attachment>\n      </oc:attachments>\n    </oc:publication>\n  </oc:publications>\n</oc:mediapackage>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "root": "oc:mediapackage",
+          "namespace": "http://mediapackage.opencastproject.org",
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?><oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" duration=\"1004400000\" id=\"597d0b42-5af6-450e-ac0b-c2cb619fc2be\" start=\"2007-12-05T13:40:00\">\n  <oc:title>I &#128420; Opencast</oc:title>\n  <oc:seriestitle>s1</oc:seriestitle>\n  <oc:creators>\n    <oc:creator>p1</oc:creator>\n  </oc:creators>\n  <oc:contributors>\n    <oc:contributor>sd1</oc:contributor>\n  </oc:contributors>\n  <oc:subjects>\n    <oc:subject>Ökologie</oc:subject>\n  </oc:subjects>\n  <oc:license>cc</oc:license>\n  <oc:media>\n    <oc:track id=\"track-1\" transport=\"FILE\" type=\"presentation/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/vonly.mov</oc:url>\n      <oc:checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</oc:checksum>\n      <oc:duration>1004400000</oc:duration>\n      <oc:video>\n        <oc:device type=\"UFG03\" vendor=\"Unigraf\" version=\"30112007\"/>\n        <oc:encoder type=\"H.264\" vendor=\"Apple Inc\" version=\"7.4\"/>\n        <oc:resolution>640x480</oc:resolution>\n        <oc:scanType type=\"progressive\"/>\n        <oc:bitrate>540520</oc:bitrate>\n        <oc:frameRate>2</oc:frameRate>\n      </oc:video>\n    </oc:track>\n    <oc:track id=\"track-2\" transport=\"FILE\" type=\"presenter/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/aonly.mov</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:duration>1004400000</oc:duration>\n      <oc:audio>\n        <oc:device type=\"UFG03\" vendor=\"Unigraf\" version=\"30112007\"/>\n        <oc:encoder type=\"AAC\" vendor=\"Apple Inc\" version=\"7.4\"/>\n        <oc:channels>2</oc:channels>\n        <oc:bitdepth>16</oc:bitdepth>\n        <oc:samplingrate>44100</oc:samplingrate>\n      </oc:audio>\n    </oc:track>\n    <oc:track id=\"track-3\" transport=\"FILE\" type=\"caption/source\">\n      <oc:mimetype>text/vtt</oc:mimetype>\n      <oc:url>tracks/sub.vtt</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:subtitle>\n        <oc:device type=\"UFG03\" vendor=\"Unigraf\" version=\"30112007\"/>\n        <oc:encoder type=\"WebVTT\" vendor=\"Example Inc\" version=\"1.0\"/>\n      </oc:subtitle>\n    </oc:track>\n  </oc:media>\n  <oc:metadata>\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-2\" ref=\"series:1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/series-dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-3\" ref=\"track:track-1\" type=\"metadata/mpeg-7\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/mpeg-7.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n  <oc:attachments>\n    <oc:attachment id=\"cover\" type=\"cover/source\">\n      <oc:mimetype>image/png</oc:mimetype>\n      <oc:url>attachments/cover.png</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n    <oc:attachment id=\"slides\" type=\"attachment/slides\">\n      <oc:mimetype>application/vnd.ms-powerpoint</oc:mimetype>\n      <oc:url>attachments/slides.ppt</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n  </oc:attachments>\n  <oc:publications>\n    <oc:publication channel=\"engage\" id=\"p-1\">\n      <oc:mimetype>text/html</oc:mimetype>\n      <oc:url>http://engage.opencast.org/engage/ui/player.html?id=597d0b42-5af6-450e-ac0b-c2cb619fc2be</oc:url>\n      <oc:media>\n        <oc:track id=\"track-1\" transport=\"FILE\" type=\"presentation/source\">\n          <oc:mimetype>video/quicktime</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/vonly.mov</oc:url>\n          <oc:checksum type=\"md5\">100a109f83bc6085bb18473aa6d3efa4</oc:checksum>\n          <oc:duration>1004400000</oc:duration>\n          <oc:video>\n            <oc:device type=\"UFG03\" vendor=\"Unigraf\" version=\"30112007\"/>\n            <oc:encoder type=\"H.264\" vendor=\"Apple Inc\" version=\"7.4\"/>\n            <oc:resolution>640x480</oc:resolution>\n            <oc:scanType type=\"progressive\"/>\n            <oc:bitrate>540520</oc:bitrate>\n            <oc:frameRate>2</oc:frameRate>\n          </oc:video>\n        </oc:track>\n        <oc:track id=\"track-2\" transport=\"FILE\" type=\"presenter/source\">\n          <oc:mimetype>video/quicktime</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/aonly.mov</oc:url>\n          <oc:checksum type=\"md5\">19c4fb19650cc816509b428ea6bd77fe</oc:checksum>\n          <oc:duration>1004400000</oc:duration>\n          <oc:audio>\n            <oc:device type=\"UFG03\" vendor=\"Unigraf\" version=\"30112007\"/>\n            <oc:encoder type=\"AAC\" vendor=\"Apple Inc\" version=\"7.4\"/>\n            <oc:channels>2</oc:channels>\n            <oc:bitdepth>16</oc:bitdepth>\n            <oc:samplingrate>44100</oc:samplingrate>\n          </oc:audio>\n        </oc:track>\n      </oc:media>\n      <oc:metadata>\n        <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/dublincore.xml</oc:url>\n          <oc:checksum type=\"md5\">00d4bd5c43af8043e759a0a1503626d8</oc:checksum>\n        </oc:catalog>\n        <oc:catalog id=\"catalog-2\" ref=\"series:1\" type=\"dublincore/episode\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/series-dublincore.xml</oc:url>\n          <oc:checksum type=\"md5\">686d03d4710cd4e47b2d11d02672d90b</oc:checksum>\n        </oc:catalog>\n        <oc:catalog id=\"catalog-3\" ref=\"track:track-1\" type=\"metadata/mpeg-7\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/mpeg-7.xml</oc:url>\n          <oc:checksum type=\"md5\">47d1bf0a527ff6856cf656e32fa0ed99</oc:checksum>\n        </oc:catalog>\n      </oc:metadata>\n      <oc:attachments>\n        <oc:attachment id=\"cover\" type=\"cover/source\">\n          <oc:mimetype>image/png</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/attachments/cover.png</oc:url>\n          <oc:checksum type=\"md5\">1d45997e800d504388b6e031dc82a99b</oc:checksum>\n        </oc:attachment>\n      </oc:attachments>\n    </oc:publication>\n  </oc:publications>\n</oc:mediapackage>"
+        }
+      }
+    },
+    {
+      "id": "safe-parse-doctype",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<!DOCTYPE foo [<!ENTITY xxe SYSTEM \"file:///etc/passwd\">]><foo>&xxe;</foo>"
+      },
+      "output": {
+        "kind": "exception",
+        "class": "org.xml.sax.SAXParseException",
+        "message": "DOCTYPE is disallowed when the feature \"http://apache.org/xml/features/disallow-doctype-decl\" set to true."
+      }
+    },
+    {
+      "id": "safe-parse-billion-laughs",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?><!DOCTYPE lolz [<!ENTITY lol \"lol\"><!ENTITY lol2 \"&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;\">]><lolz>&lol2;</lolz>"
+      },
+      "output": {
+        "kind": "exception",
+        "class": "org.xml.sax.SAXParseException",
+        "message": "DOCTYPE is disallowed when the feature \"http://apache.org/xml/features/disallow-doctype-decl\" set to true."
+      }
+    },
+    {
+      "id": "safe-parse-broken",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<a><b></a>"
+      },
+      "output": {
+        "kind": "exception",
+        "class": "org.xml.sax.SAXParseException",
+        "message": "The element type \"b\" must be terminated by the matching end-tag \"</b>\"."
+      }
+    },
+    {
+      "id": "safe-parse-namespaces",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<a:root xmlns:a=\"urn:a\" xmlns:b=\"urn:b\" b:attr=\"1\"><b:child>text &amp; more</b:child><!-- comment --></a:root>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "root": "a:root",
+          "namespace": "urn:a",
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?><a:root xmlns:a=\"urn:a\" xmlns:b=\"urn:b\" b:attr=\"1\"><b:child>text &amp; more</b:child><!-- comment --></a:root>"
+        }
+      }
+    },
+    {
+      "id": "parse-ns-dublincore",
+      "op": "parse-ns",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?>\n<dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n            xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:oc=\"http://www.opencastproject.org/matterhorn/\">\n\n  <dcterms:title xml:lang=\"en\">\n    Land and Vegetation: Key players on the Climate Scene\n    </dcterms:title>\n  <dcterms:subject>\n    climate, land, vegetation\n    </dcterms:subject>\n  <dcterms:description xml:lang=\"en\">\n    Introduction lecture from the Institute for\n    Atmospheric and Climate Science.\n    </dcterms:description>\n  <dcterms:publisher>\n    ETH Zurich, Switzerland\n    </dcterms:publisher>\n  <dcterms:identifier>\n    10.0000/5819\n    </dcterms:identifier>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n    </dcterms:modified>\n  <dcterms:format xsi:type=\"dcterms:IMT\">\n    video/x-dv\n    </dcterms:format>\n  <oc:promoted>\n    true\n  </oc:promoted>\n</dublincore>"
+      },
+      "output": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?><dublincore xmlns=\"http://www.opencastproject.org/xsd/1.0/dublincore/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:oc=\"http://www.opencastproject.org/matterhorn/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\n  <dcterms:title xml:lang=\"en\">\n    Land and Vegetation: Key players on the Climate Scene\n    </dcterms:title>\n  <dcterms:subject>\n    climate, land, vegetation\n    </dcterms:subject>\n  <dcterms:description xml:lang=\"en\">\n    Introduction lecture from the Institute for\n    Atmospheric and Climate Science.\n    </dcterms:description>\n  <dcterms:publisher>\n    ETH Zurich, Switzerland\n    </dcterms:publisher>\n  <dcterms:identifier>\n    10.0000/5819\n    </dcterms:identifier>\n  <dcterms:modified xsi:type=\"dcterms:W3CDTF\">\n    2007-12-05\n    </dcterms:modified>\n  <dcterms:format xsi:type=\"dcterms:IMT\">\n    video/x-dv\n    </dcterms:format>\n  <oc:promoted>\n    true\n  </oc:promoted>\n</dublincore>"
+      }
+    },
+    {
+      "id": "parse-ns-broken",
+      "op": "parse-ns",
+      "input": {
+        "kind": "xml",
+        "value": "<a><b></a>"
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.lang.IllegalStateException",
+        "message": "org.xml.sax.SAXParseException: The element type \"b\" must be terminated by the matching end-tag \"</b>\"."
+      }
+    }
+  ]
+}

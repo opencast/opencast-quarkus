@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "level": "L1",
+  "suite": "security-jaxb",
+  "subject": "OrganizationParser, UserParser (JAXB)",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "recorder": "org.opencastproject.golden.Recorder"
+  },
+  "cases": [
+    {
+      "id": "organization-file",
+      "op": "organization",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><organization id=\"mh_default_org\" xmlns=\"http://org.opencastproject.security\"><name>Opencast Project</name><servers><server port=\"80\" name=\"http://localhost\"/></servers><adminRole>ROLE_ADMIN</adminRole><anonymousRole>ROLE_ANONYMOUS</anonymousRole><properties><property key=\"logo_large\">/admin/img/logo/opencast.svg</property><property key=\"logo_small\">/admin/img/logo/opencast-icon.svg</property></properties></organization>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "id": "mh_default_org",
+          "name": "Opencast Project",
+          "adminRole": "ROLE_ADMIN",
+          "anonymousRole": "ROLE_ANONYMOUS",
+          "servers": "{http://localhost=80}",
+          "properties": "{logo_large=/admin/img/logo/opencast.svg, logo_small=/admin/img/logo/opencast-icon.svg}",
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><organization id=\"mh_default_org\" xmlns=\"http://org.opencastproject.security\"><name>Opencast Project</name><servers><server name=\"http://localhost\" port=\"80\"/></servers><adminRole>ROLE_ADMIN</adminRole><anonymousRole>ROLE_ANONYMOUS</anonymousRole><properties><property key=\"logo_large\">/admin/img/logo/opencast.svg</property><property key=\"logo_small\">/admin/img/logo/opencast-icon.svg</property></properties></organization>"
+        }
+      }
+    },
+    {
+      "id": "user-file",
+      "op": "user",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><user xmlns=\"http://org.opencastproject.security\"><username>admin</username><provider>test</provider><manageable>false</manageable><roles><role><name>ROLE_COURSE_ADMIN</name><organization id=\"mh_default_org\"><name>Opencast Project</name><servers><server name=\"http://localhost\" port=\"80\"/></servers><adminRole>ROLE_ADMIN</adminRole><anonymousRole>ROLE_ANONYMOUS</anonymousRole><properties><property key=\"logo_large\">/admin/img/mh_logos/MatterhornLogo_large.png</property><property key=\"logo_small\">/admin/img/mh_logos/OpencastLogo.png</property></properties></organization></role><role><name>ROLE_USER</name><organization id=\"mh_default_org\"><name>Opencast Project</name><servers><server name=\"http://localhost\" port=\"80\"/></servers><adminRole>ROLE_ADMIN</adminRole><anonymousRole>ROLE_ANONYMOUS</anonymousRole><properties><property key=\"logo_large\">/admin/img/mh_logos/MatterhornLogo_large.png</property><property key=\"logo_small\">/admin/img/mh_logos/OpencastLogo.png</property></properties></organization></role><role><name>SERIES_1_ADMIN</name><organization id=\"mh_default_org\"><name>Opencast Project</name><servers><server name=\"http://localhost\" port=\"80\"/></servers><adminRole>ROLE_ADMIN</adminRole><anonymousRole>ROLE_ANONYMOUS</anonymousRole><properties><property key=\"logo_large\">/admin/img/mh_logos/MatterhornLogo_large.png</property><property key=\"logo_small\">/admin/img/mh_logos/OpencastLogo.png</property></properties></organization></role></roles><organization id=\"mh_default_org\"><name>Opencast Project</name><servers><server name=\"http://localhost\" port=\"80\"/></servers><adminRole>ROLE_ADMIN</adminRole><anonymousRole>ROLE_ANONYMOUS</anonymousRole><properties><property key=\"logo_large\">/admin/img/mh_logos/MatterhornLogo_large.png</property><property key=\"logo_small\">/admin/img/mh_logos/OpencastLogo.png</property></properties></organization></user>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "username": "admin",
+          "provider": "test",
+          "manageable": false,
+          "organization": "mh_default_org",
+          "roles": [
+            "ROLE_COURSE_ADMIN",
+            "ROLE_USER",
+            "SERIES_1_ADMIN"
+          ],
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><user xmlns=\"http://org.opencastproject.security\"><username>admin</username><provider>test</provider><manageable>false</manageable><roles><role><name>SERIES_1_ADMIN</name><organization id=\"mh_default_org\"><name>Opencast Project</name><servers><server name=\"http://localhost\" port=\"80\"/></servers><adminRole>ROLE_ADMIN</adminRole><anonymousRole>ROLE_ANONYMOUS</anonymousRole><properties><property key=\"logo_large\">/admin/img/mh_logos/MatterhornLogo_large.png</property><property key=\"logo_small\">/admin/img/mh_logos/OpencastLogo.png</property></properties></organization><type>INTERNAL</type></role><role><name>ROLE_USER</name><organization id=\"mh_default_org\"><name>Opencast Project</name><servers><server name=\"http://localhost\" port=\"80\"/></servers><adminRole>ROLE_ADMIN</adminRole><anonymousRole>ROLE_ANONYMOUS</anonymousRole><properties><property key=\"logo_large\">/admin/img/mh_logos/MatterhornLogo_large.png</property><property key=\"logo_small\">/admin/img/mh_logos/OpencastLogo.png</property></properties></organization><type>INTERNAL</type></role><role><name>ROLE_COURSE_ADMIN</name><organization id=\"mh_default_org\"><name>Opencast Project</name><servers><server name=\"http://localhost\" port=\"80\"/></servers><adminRole>ROLE_ADMIN</adminRole><anonymousRole>ROLE_ANONYMOUS</anonymousRole><properties><property key=\"logo_large\">/admin/img/mh_logos/MatterhornLogo_large.png</property><property key=\"logo_small\">/admin/img/mh_logos/OpencastLogo.png</property></properties></organization><type>INTERNAL</type></role></roles><organization id=\"mh_default_org\"><name>Opencast Project</name><servers><server name=\"http://localhost\" port=\"80\"/></servers><adminRole>ROLE_ADMIN</adminRole><anonymousRole>ROLE_ANONYMOUS</anonymousRole><properties><property key=\"logo_large\">/admin/img/mh_logos/MatterhornLogo_large.png</property><property key=\"logo_small\">/admin/img/mh_logos/OpencastLogo.png</property></properties></organization></user>"
+        }
+      }
+    },
+    {
+      "id": "organization-broken",
+      "op": "organization",
+      "input": {
+        "kind": "xml",
+        "value": "<organization"
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.lang.IllegalStateException",
+        "message": "org.xml.sax.SAXParseException; lineNumber: 1; columnNumber: 14; XML document structures must start and end within the same entity."
+      }
+    },
+    {
+      "id": "user-broken",
+      "op": "user",
+      "input": {
+        "kind": "xml",
+        "value": "<user"
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.lang.IllegalStateException",
+        "message": "org.xml.sax.SAXParseException; lineNumber: 1; columnNumber: 6; XML document structures must start and end within the same entity."
+      }
+    },
+    {
+      "id": "organization-wrong-root",
+      "op": "organization",
+      "input": {
+        "kind": "xml",
+        "value": "<foo/>"
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.lang.NullPointerException",
+        "message": "Cannot invoke \"java.util.List.iterator()\" because \"this.properties\" is null"
+      }
+    }
+  ]
+}

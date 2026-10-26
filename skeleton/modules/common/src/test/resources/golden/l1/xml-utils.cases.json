@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "suite": "xml-utils",
+  "cases": [
+    {
+      "id": "safe-parse-dublincore",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore.xml"
+      }
+    },
+    {
+      "id": "safe-parse-dublincore-safe",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-safe.xml"
+      }
+    },
+    {
+      "id": "safe-parse-dublincore-unsafe",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-unsafe.xml"
+      }
+    },
+    {
+      "id": "safe-parse-dublincore-unsafe2",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore-unsafe2.xml"
+      }
+    },
+    {
+      "id": "safe-parse-series-dublincore",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "file": "series-dublincore.xml"
+      }
+    },
+    {
+      "id": "safe-parse-catalog-dublincore",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "file": "catalog/dublincore.xml"
+      }
+    },
+    {
+      "id": "safe-parse-mpeg-7",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "file": "mpeg-7.xml"
+      }
+    },
+    {
+      "id": "safe-parse-mpeg7",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "file": "mpeg7.xml"
+      }
+    },
+    {
+      "id": "safe-parse-manifest",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "file": "manifest.xml"
+      }
+    },
+    {
+      "id": "safe-parse-doctype",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<!DOCTYPE foo [<!ENTITY xxe SYSTEM \"file:///etc/passwd\">]><foo>&xxe;</foo>"
+      }
+    },
+    {
+      "id": "safe-parse-billion-laughs",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\"?><!DOCTYPE lolz [<!ENTITY lol \"lol\"><!ENTITY lol2 \"&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;\">]><lolz>&lol2;</lolz>"
+      }
+    },
+    {
+      "id": "safe-parse-broken",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<a><b></a>"
+      }
+    },
+    {
+      "id": "safe-parse-namespaces",
+      "op": "safe-parse",
+      "input": {
+        "kind": "xml",
+        "value": "<a:root xmlns:a=\"urn:a\" xmlns:b=\"urn:b\" b:attr=\"1\"><b:child>text &amp; more</b:child><!-- comment --></a:root>"
+      }
+    },
+    {
+      "id": "parse-ns-dublincore",
+      "op": "parse-ns",
+      "input": {
+        "kind": "xml",
+        "file": "dublincore.xml"
+      }
+    },
+    {
+      "id": "parse-ns-broken",
+      "op": "parse-ns",
+      "input": {
+        "kind": "xml",
+        "value": "<a><b></a>"
+      }
+    }
+  ]
+}

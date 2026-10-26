@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "suite": "acl",
+  "cases": [
+    {
+      "id": "json-simple",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": false, \"role\": \"ROLE_USER\", \"action\": \"read\"}]}}"
+      }
+    },
+    {
+      "id": "json-single-ace-object",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\":{\"ace\":{\"allow\":true,\"role\":\"ROLE_X\",\"action\":\"read\"}}}"
+      }
+    },
+    {
+      "id": "json-empty",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\":{}}"
+      }
+    },
+    {
+      "id": "json-empty-ace",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\":{\"ace\":[]}}"
+      }
+    },
+    {
+      "id": "json-unicode",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_\\u00c4\\u00d6\\u00dc\", \"action\": \"read\"}]}}"
+      }
+    },
+    {
+      "id": "json-duplicates",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"R\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"R\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"R\", \"action\": \"read\"}]}}"
+      }
+    },
+    {
+      "id": "json-invalid",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\":"
+      }
+    },
+    {
+      "id": "json-not-acl",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"foo\":1}"
+      }
+    },
+    {
+      "id": "json-missing-fields",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\":{\"ace\":[{\"role\":\"R\"}]}}"
+      }
+    },
+    {
+      "id": "xml-acl1-1",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/acl1-1.xml"
+      }
+    },
+    {
+      "id": "checksum-acl1-1",
+      "op": "checksum",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/acl1-1.xml"
+      }
+    },
+    {
+      "id": "xml-acl1-2",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/acl1-2.xml"
+      }
+    },
+    {
+      "id": "checksum-acl1-2",
+      "op": "checksum",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/acl1-2.xml"
+      }
+    },
+    {
+      "id": "xml-acl1-3",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/acl1-3.xml"
+      }
+    },
+    {
+      "id": "checksum-acl1-3",
+      "op": "checksum",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/acl1-3.xml"
+      }
+    },
+    {
+      "id": "xml-acl1-4",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/acl1-4.xml"
+      }
+    },
+    {
+      "id": "checksum-acl1-4",
+      "op": "checksum",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/acl1-4.xml"
+      }
+    },
+    {
+      "id": "xml-acl1-5",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/acl1-5.xml"
+      }
+    },
+    {
+      "id": "checksum-acl1-5",
+      "op": "checksum",
+      "input": {
+        "kind": "xml",
+        "file": "checksum/acl1-5.xml"
+      }
+    },
+    {
+      "id": "xml-inline",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><role>ROLE_A</role><action>read</action><allow>false</allow></ace></acl>"
+      }
+    },
+    {
+      "id": "xml-wrong-namespace",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "value": "<acl xmlns=\"http://example.org\"><ace><role>ROLE_A</role><action>read</action><allow>false</allow></ace></acl>"
+      }
+    },
+    {
+      "id": "merge-roles",
+      "op": "merge",
+      "input": {
+        "kind": "json",
+        "value": {
+          "a": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_A\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_A\", \"action\": \"write\"}, {\"allow\": false, \"role\": \"ROLE_B\", \"action\": \"read\"}]}}",
+          "b": "{\"acl\": {\"ace\": [{\"allow\": false, \"role\": \"ROLE_A\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_C\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_C\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_B\", \"action\": \"write\"}]}}"
+        }
+      }
+    },
+    {
+      "id": "merge-actions",
+      "op": "merge-actions",
+      "input": {
+        "kind": "json",
+        "value": {
+          "a": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_A\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_A\", \"action\": \"write\"}, {\"allow\": false, \"role\": \"ROLE_B\", \"action\": \"read\"}]}}",
+          "b": "{\"acl\": {\"ace\": [{\"allow\": false, \"role\": \"ROLE_A\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_C\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_C\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_B\", \"action\": \"write\"}]}}"
+        }
+      }
+    },
+    {
+      "id": "merge-with-empty",
+      "op": "merge",
+      "input": {
+        "kind": "json",
+        "value": {
+          "a": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_A\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_A\", \"action\": \"write\"}, {\"allow\": false, \"role\": \"ROLE_B\", \"action\": \"read\"}]}}",
+          "b": "{\"acl\": {\"ace\": []}}"
+        }
+      }
+    },
+    {
+      "id": "merge-actions-with-empty",
+      "op": "merge-actions",
+      "input": {
+        "kind": "json",
+        "value": {
+          "a": "{\"acl\": {\"ace\": []}}",
+          "b": "{\"acl\": {\"ace\": [{\"allow\": false, \"role\": \"ROLE_A\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_C\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_C\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_B\", \"action\": \"write\"}]}}"
+        }
+      }
+    },
+    {
+      "id": "authorized-0",
+      "op": "authorized",
+      "input": {
+        "kind": "json",
+        "value": {
+          "acl": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_STUDENT\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_ORG_ADMIN\", \"action\": \"read\"}]}}",
+          "roles": [
+            "ROLE_ADMIN"
+          ],
+          "actions": [
+            "read",
+            "write",
+            "delete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "authorized-1",
+      "op": "authorized",
+      "input": {
+        "kind": "json",
+        "value": {
+          "acl": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_STUDENT\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_ORG_ADMIN\", \"action\": \"read\"}]}}",
+          "roles": [
+            "ROLE_STUDENT"
+          ],
+          "actions": [
+            "read",
+            "write",
+            "delete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "authorized-2",
+      "op": "authorized",
+      "input": {
+        "kind": "json",
+        "value": {
+          "acl": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_STUDENT\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_ORG_ADMIN\", \"action\": \"read\"}]}}",
+          "roles": [
+            "ROLE_STUDENT",
+            "ROLE_BANNED"
+          ],
+          "actions": [
+            "read",
+            "write",
+            "delete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "authorized-3",
+      "op": "authorized",
+      "input": {
+        "kind": "json",
+        "value": {
+          "acl": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_STUDENT\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_ORG_ADMIN\", \"action\": \"read\"}]}}",
+          "roles": [
+            "ROLE_NOBODY"
+          ],
+          "actions": [
+            "read",
+            "write",
+            "delete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "authorized-4",
+      "op": "authorized",
+      "input": {
+        "kind": "json",
+        "value": {
+          "acl": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_STUDENT\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_ORG_ADMIN\", \"action\": \"read\"}]}}",
+          "roles": [],
+          "actions": [
+            "read",
+            "write",
+            "delete"
+          ]
+        }
+      }
+    },
+    {
+      "id": "authorized-5",
+      "op": "authorized",
+      "input": {
+        "kind": "json",
+        "value": {
+          "acl": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_STUDENT\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_ORG_ADMIN\", \"action\": \"read\"}]}}",
+          "roles": [
+            "ROLE_ANONYMOUS"
+          ],
+          "actions": [
+            "read",
+            "write",
+            "delete"
+          ]
+        }
+      }
+    }
+  ]
+}

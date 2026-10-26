@@ -1,0 +1,962 @@
+{
+  "schema": 1,
+  "level": "L1",
+  "suite": "util",
+  "subject": "UrlSupport, DateTimeSupport, MimeTypes, ChecksumType / Checksum, XProperties, OsgiUtil",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "recorder": "org.opencastproject.golden.Recorder"
+  },
+  "cases": [
+    {
+      "id": "url-concat-0",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "http://localhost:8080",
+          "/a",
+          "b"
+        ]
+      },
+      "output": {
+        "kind": "text",
+        "value": "http://localhost:8080/a/b"
+      }
+    },
+    {
+      "id": "url-concat-1",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "http://localhost/",
+          "/a/",
+          "/b/"
+        ]
+      },
+      "output": {
+        "kind": "text",
+        "value": "http://localhost/a/b/"
+      }
+    },
+    {
+      "id": "url-concat-2",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "output": {
+        "kind": "text",
+        "value": "a/b/c"
+      }
+    },
+    {
+      "id": "url-concat-3",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "http://h",
+          "",
+          "x"
+        ]
+      },
+      "output": {
+        "kind": "text",
+        "value": "http://h/x"
+      }
+    },
+    {
+      "id": "url-concat-4",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "http://h/",
+          null,
+          "x"
+        ]
+      },
+      "output": {
+        "kind": "text",
+        "value": "http://h/x"
+      }
+    },
+    {
+      "id": "url-concat-5",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "/",
+          "/"
+        ]
+      },
+      "output": {
+        "kind": "text",
+        "value": "/"
+      }
+    },
+    {
+      "id": "url-concat-6",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "http://h",
+          "a//b"
+        ]
+      },
+      "output": {
+        "kind": "text",
+        "value": "http://h/a/b"
+      }
+    },
+    {
+      "id": "url-concat-7",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "http://h/a/",
+          "b/c/",
+          "d.xml"
+        ]
+      },
+      "output": {
+        "kind": "text",
+        "value": "http://h/a/b/c/d.xml"
+      }
+    },
+    {
+      "id": "url-concat-8",
+      "op": "url-concat",
+      "input": {
+        "kind": "json",
+        "value": [
+          "file:///tmp",
+          "x y"
+        ]
+      },
+      "output": {
+        "kind": "text",
+        "value": "file:///tmp/x y"
+      }
+    },
+    {
+      "id": "url-double-sep-0",
+      "op": "url-double-separator",
+      "input": {
+        "kind": "text",
+        "value": "http://a//b///c"
+      },
+      "output": {
+        "kind": "text",
+        "value": "http://a//b/c"
+      }
+    },
+    {
+      "id": "url-double-sep-1",
+      "op": "url-double-separator",
+      "input": {
+        "kind": "text",
+        "value": "//a"
+      },
+      "output": {
+        "kind": "text",
+        "value": "/a"
+      }
+    },
+    {
+      "id": "url-double-sep-2",
+      "op": "url-double-separator",
+      "input": {
+        "kind": "text",
+        "value": "a/b"
+      },
+      "output": {
+        "kind": "text",
+        "value": "a/b"
+      }
+    },
+    {
+      "id": "url-double-sep-3",
+      "op": "url-double-separator",
+      "input": {
+        "kind": "text",
+        "value": "a////b/"
+      },
+      "output": {
+        "kind": "text",
+        "value": "a/b/"
+      }
+    },
+    {
+      "id": "utc-0",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "millis": 0
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "toUTC": "1970-01-01T00:00:00Z",
+          "roundtrip": 0
+        }
+      }
+    },
+    {
+      "id": "utc-1",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "millis": 1577934245123
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "toUTC": "2020-01-02T03:04:05Z",
+          "roundtrip": 1577934245000
+        }
+      }
+    },
+    {
+      "id": "utc-2",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "millis": -1
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "toUTC": "1969-12-31T23:59:59Z",
+          "roundtrip": -1000
+        }
+      }
+    },
+    {
+      "id": "utc-3",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "utc": "2020-01-02T03:04:05Z"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "fromUTC": 1577934245000
+        }
+      }
+    },
+    {
+      "id": "utc-4",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "utc": "2020-01-02T03:04:05.123Z"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "fromUTC": 1577934245123
+        }
+      }
+    },
+    {
+      "id": "utc-5",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "utc": "2020-01-02"
+        }
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.text.ParseException",
+        "message": "Text '2020-01-02' could not be parsed at index 10"
+      }
+    },
+    {
+      "id": "utc-6",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "utc": "garbage"
+        }
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.text.ParseException",
+        "message": "Text 'garbage' could not be parsed at index 0"
+      }
+    },
+    {
+      "id": "utc-7",
+      "op": "utc",
+      "input": {
+        "kind": "json",
+        "value": {
+          "utc": "2020-01-02T03:04:05+02:00"
+        }
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.text.ParseException",
+        "message": "Text '2020-01-02T03:04:05+02:00' could not be parsed, unparsed text found at index 19"
+      }
+    },
+    {
+      "id": "human-time-0",
+      "op": "human-readable-time",
+      "input": {
+        "kind": "text",
+        "value": "0"
+      },
+      "output": {
+        "kind": "text",
+        "value": "0:00:00"
+      }
+    },
+    {
+      "id": "human-time-1",
+      "op": "human-readable-time",
+      "input": {
+        "kind": "text",
+        "value": "59"
+      },
+      "output": {
+        "kind": "text",
+        "value": "0:00:59"
+      }
+    },
+    {
+      "id": "human-time-2",
+      "op": "human-readable-time",
+      "input": {
+        "kind": "text",
+        "value": "60"
+      },
+      "output": {
+        "kind": "text",
+        "value": "0:01:00"
+      }
+    },
+    {
+      "id": "human-time-3",
+      "op": "human-readable-time",
+      "input": {
+        "kind": "text",
+        "value": "3599"
+      },
+      "output": {
+        "kind": "text",
+        "value": "0:59:59"
+      }
+    },
+    {
+      "id": "human-time-4",
+      "op": "human-readable-time",
+      "input": {
+        "kind": "text",
+        "value": "3600"
+      },
+      "output": {
+        "kind": "text",
+        "value": "1:00:00"
+      }
+    },
+    {
+      "id": "human-time-5",
+      "op": "human-readable-time",
+      "input": {
+        "kind": "text",
+        "value": "86399"
+      },
+      "output": {
+        "kind": "text",
+        "value": "23:59:59"
+      }
+    },
+    {
+      "id": "human-time-6",
+      "op": "human-readable-time",
+      "input": {
+        "kind": "text",
+        "value": "90000"
+      },
+      "output": {
+        "kind": "text",
+        "value": "25:00:00"
+      }
+    },
+    {
+      "id": "mime-0",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "parse": "video/mp4",
+          "suffix": "mp4",
+          "fileName": "a.mp4"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "string": "video/mp4",
+          "type": "video",
+          "subtype": "mp4",
+          "suffix": "mp4",
+          "fromSuffix": "video/mp4",
+          "forFile": "video/mp4"
+        }
+      }
+    },
+    {
+      "id": "mime-1",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "parse": "application/xml",
+          "suffix": "xml",
+          "fileName": "x.XML"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "string": "application/xml",
+          "type": "application",
+          "subtype": "xml",
+          "fromSuffix": "text/xml",
+          "forFile": "text/xml"
+        }
+      }
+    },
+    {
+      "id": "mime-2",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "parse": "text/vtt",
+          "suffix": "vtt",
+          "fileName": "s.vtt"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "string": "text/vtt",
+          "type": "text",
+          "subtype": "vtt",
+          "suffix": "vtt",
+          "fromSuffix": "text/vtt",
+          "forFile": "text/vtt"
+        }
+      }
+    },
+    {
+      "id": "mime-3",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "parse": "image/png",
+          "suffix": "png",
+          "fileName": "a.b.png"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "string": "image/png",
+          "type": "image",
+          "subtype": "png",
+          "suffix": "png",
+          "fromSuffix": "image/png",
+          "forFile": "image/png"
+        }
+      }
+    },
+    {
+      "id": "mime-4",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "parse": "audio/x-m4a",
+          "suffix": "m4a",
+          "fileName": "noext"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "string": "audio/x-m4a",
+          "type": "audio",
+          "subtype": "x-m4a",
+          "suffix": "m4a",
+          "fromSuffix": "audio/m4a",
+          "forFile": "application/octet-stream"
+        }
+      }
+    },
+    {
+      "id": "mime-5",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "parse": "nonsense"
+        }
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.lang.IllegalArgumentException",
+        "message": "Malformed mime type 'nonsense'"
+      }
+    },
+    {
+      "id": "mime-6",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "suffix": "unknownsuffix"
+        }
+      },
+      "output": {
+        "kind": "exception",
+        "class": "org.opencastproject.util.UnknownFileTypeException",
+        "message": "File suffix 'unknownsuffix' cannot be matched to any mime type"
+      }
+    },
+    {
+      "id": "mime-7",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "parse": "video/mp4+x",
+          "fileName": "x.mkv"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "string": "video/mp4+x",
+          "type": "video",
+          "subtype": "mp4+x",
+          "forFile": "video/x-matroska"
+        }
+      }
+    },
+    {
+      "id": "mime-8",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "fileName": "x.m3u8"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "forFile": "application/x-mpegURL"
+        }
+      }
+    },
+    {
+      "id": "mime-9",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "fileName": "x.mpd"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "forFile": "application/dash+xml"
+        }
+      }
+    },
+    {
+      "id": "mime-10",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "fileName": "x.json"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "forFile": "application/json"
+        }
+      }
+    },
+    {
+      "id": "mime-11",
+      "op": "mime-type",
+      "input": {
+        "kind": "json",
+        "value": {
+          "fileName": "x.ics"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "forFile": "text/calendar"
+        }
+      }
+    },
+    {
+      "id": "checksum-0",
+      "op": "checksum",
+      "input": {
+        "kind": "json",
+        "value": {
+          "type": "md5",
+          "value": "2b8a52878c536e64e20e309b5d7c1070"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "type": "md5",
+          "string": "2b8a52878c536e64e20e309b5d7c1070 (md5)",
+          "parsed": true
+        }
+      }
+    },
+    {
+      "id": "checksum-1",
+      "op": "checksum",
+      "input": {
+        "kind": "json",
+        "value": {
+          "type": "sha-256",
+          "value": "abc"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "type": "sha-256",
+          "string": "abc (sha-256)",
+          "parsed": true
+        }
+      }
+    },
+    {
+      "id": "checksum-2",
+      "op": "checksum",
+      "input": {
+        "kind": "json",
+        "value": {
+          "type": "SHA-1",
+          "value": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "type": "sha-1",
+          "string": "da39a3ee5e6b4b0d3255bfef95601890afd80709 (sha-1)",
+          "parsed": true
+        }
+      }
+    },
+    {
+      "id": "checksum-3",
+      "op": "checksum",
+      "input": {
+        "kind": "json",
+        "value": {
+          "type": "crc32",
+          "value": "1"
+        }
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.security.NoSuchAlgorithmException",
+        "message": "crc32 MessageDigest not available"
+      }
+    },
+    {
+      "id": "xprops-simple",
+      "op": "xproperties",
+      "input": {
+        "kind": "json",
+        "value": {
+          "a": "1",
+          "b": "${a}-x",
+          "c": "${b}/${a}"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "a": "1",
+          "b": "1-x",
+          "c": "1-x/1"
+        }
+      }
+    },
+    {
+      "id": "xprops-missing",
+      "op": "xproperties",
+      "input": {
+        "kind": "json",
+        "value": {
+          "a": "${nonexistent.property.name}",
+          "b": "ok"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "b": "ok"
+        }
+      }
+    },
+    {
+      "id": "xprops-nested-start",
+      "op": "xproperties",
+      "input": {
+        "kind": "json",
+        "value": {
+          "a": "${${b}}",
+          "b": "x"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "b": "x"
+        }
+      }
+    },
+    {
+      "id": "config-0",
+      "op": "config",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {
+            "k": "12",
+            "p.a": "1",
+            "p.b": "2",
+            "q": "x"
+          },
+          "key": "k",
+          "prefix": "p."
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "optCfg": "12",
+          "optCfgDict": "12",
+          "optInt": "12",
+          "optDouble": "12.0",
+          "optBoolean": "false",
+          "filtered": {
+            "a": "1",
+            "b": "2"
+          }
+        }
+      }
+    },
+    {
+      "id": "config-1",
+      "op": "config",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {
+            "k": " 3.5 "
+          },
+          "key": "k",
+          "prefix": "k"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "optCfg": "3.5",
+          "optCfgDict": "3.5",
+          "optDouble": "3.5",
+          "optBoolean": "false",
+          "filtered": {
+            "": " 3.5 "
+          }
+        }
+      }
+    },
+    {
+      "id": "config-2",
+      "op": "config",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {
+            "k": "true"
+          },
+          "key": "k",
+          "prefix": "z"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "optCfg": "true",
+          "optCfgDict": "true",
+          "optBoolean": "true",
+          "filtered": {}
+        }
+      }
+    },
+    {
+      "id": "config-3",
+      "op": "config",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {
+            "k": "  "
+          },
+          "key": "k",
+          "prefix": "z"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "filtered": {}
+        }
+      }
+    },
+    {
+      "id": "config-4",
+      "op": "config",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {},
+          "key": "k",
+          "prefix": "z"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "filtered": {}
+        }
+      }
+    },
+    {
+      "id": "config-5",
+      "op": "config",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {
+            "k": "abc"
+          },
+          "key": "k",
+          "prefix": ""
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "optCfg": "abc",
+          "optCfgDict": "abc",
+          "optBoolean": "false",
+          "filtered": {
+            "k": "abc"
+          }
+        }
+      }
+    },
+    {
+      "id": "config-int-ok",
+      "op": "config-mandatory-int",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {
+            "k": "7"
+          },
+          "key": "k"
+        }
+      },
+      "output": {
+        "kind": "text",
+        "value": "7"
+      }
+    },
+    {
+      "id": "config-int-missing",
+      "op": "config-mandatory-int",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {},
+          "key": "k"
+        }
+      },
+      "output": {
+        "kind": "exception",
+        "class": "org.osgi.service.cm.ConfigurationException",
+        "message": "k : does not exist"
+      }
+    },
+    {
+      "id": "config-int-bad",
+      "op": "config-mandatory-int",
+      "input": {
+        "kind": "json",
+        "value": {
+          "values": {
+            "k": "x"
+          },
+          "key": "k"
+        }
+      },
+      "output": {
+        "kind": "exception",
+        "class": "org.osgi.service.cm.ConfigurationException",
+        "message": "k : not an integer"
+      }
+    }
+  ]
+}

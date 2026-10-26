@@ -1,0 +1,1870 @@
+{
+  "schema": 1,
+  "level": "L1",
+  "suite": "mediapackage",
+  "subject": "MediaPackageParser, MediaPackageElementParser, MediaPackageBuilder, MediaPackageElementFlavor",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "recorder": "org.opencastproject.golden.Recorder"
+  },
+  "cases": [
+    {
+      "id": "manifest-roundtrip",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"597d0b42-5af6-450e-ac0b-c2cb619fc2be\" start=\"2007-12-05T13:40:00\" duration=\"1004400000\">\n  <oc:title>I &#128420; Opencast</oc:title>\n  <oc:seriestitle>s1</oc:seriestitle>\n  <oc:creators>\n    <oc:creator>p1</oc:creator>\n  </oc:creators>\n  <oc:contributors>\n    <oc:contributor>sd1</oc:contributor>\n  </oc:contributors>\n  <oc:subjects>\n    <oc:subject>Ökologie</oc:subject>\n  </oc:subjects>\n  <oc:license>cc</oc:license>\n  <oc:media>\n    <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/vonly.mov</oc:url>\n      <oc:checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</oc:checksum>\n      <oc:duration>1004400000</oc:duration>\n      <oc:video>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:resolution>640x480</oc:resolution>\n        <oc:scanType type=\"progressive\" />\n        <oc:bitrate>540520</oc:bitrate>\n        <oc:frameRate>2</oc:frameRate>\n      </oc:video>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-2\" type=\"presenter/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/aonly.mov</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:duration>1004400000</oc:duration>\n      <oc:audio>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:channels>2</oc:channels>\n        <oc:bitdepth>16</oc:bitdepth>\n        <oc:samplingrate>44100</oc:samplingrate>\n      </oc:audio>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-3\" type=\"caption/source\">\n      <oc:mimetype>text/vtt</oc:mimetype>\n      <oc:url>tracks/sub.vtt</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:subtitle>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"WebVTT\" version=\"1.0\" vendor=\"Example Inc\" />\n      </oc:subtitle>\n    </oc:track>\n  </oc:media>\n  <oc:metadata>\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/series-dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/mpeg-7.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n  <oc:attachments>\n    <oc:attachment id=\"cover\" type=\"cover/source\">\n      <oc:mimetype>image/png</oc:mimetype>\n      <oc:url>attachments/cover.png</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n    <oc:attachment id=\"slides\" type=\"attachment/slides\">\n      <oc:mimetype>application/vnd.ms-powerpoint</oc:mimetype>\n      <oc:url>attachments/slides.ppt</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n  </oc:attachments>\n  <oc:publications>\n    <oc:publication id=\"p-1\" channel=\"engage\">\n      <oc:mimetype>text/html</oc:mimetype>\n      <oc:url>http://engage.opencast.org/engage/ui/player.html?id=597d0b42-5af6-450e-ac0b-c2cb619fc2be</oc:url>\n      <oc:media>\n        <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n          <oc:mimetype>video/quicktime</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/vonly.mov</oc:url>\n          <oc:checksum type=\"md5\">100a109f83bc6085bb18473aa6d3efa4</oc:checksum>\n          <oc:duration>1004400000</oc:duration>\n          <oc:video>\n            <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n            <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n            <oc:resolution>640x480</oc:resolution>\n            <oc:scanType type=\"progressive\" />\n            <oc:bitrate>540520</oc:bitrate>\n            <oc:frameRate>2</oc:frameRate>\n          </oc:video>\n        </oc:track>\n        <oc:track transport=\"FILE\" id=\"track-2\" type=\"presenter/source\">\n          <oc:mimetype>video/quicktime</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/aonly.mov</oc:url>\n          <oc:checksum type=\"md5\">19c4fb19650cc816509b428ea6bd77fe</oc:checksum>\n          <oc:duration>1004400000</oc:duration>\n          <oc:audio>\n            <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n            <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n            <oc:channels>2</oc:channels>\n            <oc:bitdepth>16</oc:bitdepth>\n            <oc:samplingrate>44100</oc:samplingrate>\n          </oc:audio>\n        </oc:track>\n      </oc:media>\n      <oc:metadata>\n        <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/dublincore.xml</oc:url>\n          <oc:checksum type=\"md5\">00d4bd5c43af8043e759a0a1503626d8</oc:checksum>\n        </oc:catalog>\n        <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/series-dublincore.xml</oc:url>\n          <oc:checksum type=\"md5\">686d03d4710cd4e47b2d11d02672d90b</oc:checksum>\n        </oc:catalog>\n        <oc:catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/mpeg-7.xml</oc:url>\n          <oc:checksum type=\"md5\">47d1bf0a527ff6856cf656e32fa0ed99</oc:checksum>\n        </oc:catalog>\n      </oc:metadata>\n      <oc:attachments>\n        <oc:attachment id=\"cover\" type=\"cover/source\">\n          <oc:mimetype>image/png</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/attachments/cover.png</oc:url>\n          <oc:checksum type=\"md5\">1d45997e800d504388b6e031dc82a99b</oc:checksum>\n        </oc:attachment>\n      </oc:attachments>\n    </oc:publication>\n  </oc:publications>\n</oc:mediapackage>\n"
+      },
+      "output": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><mediapackage duration=\"1004400000\" id=\"597d0b42-5af6-450e-ac0b-c2cb619fc2be\" start=\"2007-12-05T13:40:00Z\" xmlns=\"http://mediapackage.opencastproject.org\"><title>I 🖤 Opencast</title><seriestitle>s1</seriestitle><creators><creator>p1</creator></creators><contributors><contributor>sd1</contributor></contributors><subjects><subject>Ökologie</subject></subjects><license>cc</license><media><track id=\"track-1\" type=\"presentation/source\" transport=\"FILE\"><mimetype>video/quicktime</mimetype><tags/><url>tracks/vonly.mov</url><checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</checksum><duration>1004400000</duration><video id=\"66bbc2dc-f906-4e09-89bb-19c0df83dff2\"><device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\"/><encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\"/><bitrate>540520.0</bitrate><resolution>640x480</resolution></video><live>false</live></track><track id=\"track-2\" type=\"presenter/source\" transport=\"FILE\"><mimetype>video/quicktime</mimetype><tags/><url>tracks/aonly.mov</url><checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</checksum><duration>1004400000</duration><audio id=\"0ea78e8e-e80e-42d7-bff7-22b3d0c987af\"><device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\"/><encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\"/><bitdepth>16</bitdepth><channels>2</channels><samplingrate>44100</samplingrate></audio><live>false</live></track><track id=\"track-3\" type=\"caption/source\" transport=\"FILE\"><mimetype>text/vtt</mimetype><tags/><url>tracks/sub.vtt</url><checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</checksum><subtitle id=\"c9d01323-2305-4644-ae0c-929e61484c37\"><device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\"/><encoder type=\"WebVTT\" version=\"1.0\" vendor=\"Example Inc\"/></subtitle><live>false</live></track></media><metadata><catalog id=\"catalog-1\" type=\"dublincore/episode\"><mimetype>text/xml</mimetype><tags/><url>metadata/dublincore.xml</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum></catalog><catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\"><mimetype>text/xml</mimetype><tags/><url>metadata/series-dublincore.xml</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum></catalog><catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\"><mimetype>text/xml</mimetype><tags/><url>metadata/mpeg-7.xml</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum></catalog></metadata><attachments><attachment id=\"cover\" type=\"cover/source\"><mimetype>image/png</mimetype><tags/><url>attachments/cover.png</url><checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</checksum></attachment><attachment id=\"slides\" type=\"attachment/slides\"><mimetype>application/vnd.ms-powerpoint</mimetype><tags/><url>attachments/slides.ppt</url><checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</checksum></attachment></attachments><publications><publication id=\"p-1\" channel=\"engage\"><mimetype>text/html</mimetype><tags/><url>http://engage.opencast.org/engage/ui/player.html?id=597d0b42-5af6-450e-ac0b-c2cb619fc2be</url><media><track id=\"track-1\" type=\"presentation/source\" transport=\"FILE\"><mimetype>video/quicktime</mimetype><tags/><url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/vonly.mov</url><checksum type=\"md5\">100a109f83bc6085bb18473aa6d3efa4</checksum><duration>1004400000</duration><video id=\"8fa74290-9741-4ecc-93b4-f46c9a93b6ef\"><device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\"/><encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\"/><bitrate>540520.0</bitrate><resolution>640x480</resolution></video><live>false</live></track><track id=\"track-2\" type=\"presenter/source\" transport=\"FILE\"><mimetype>video/quicktime</mimetype><tags/><url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/aonly.mov</url><checksum type=\"md5\">19c4fb19650cc816509b428ea6bd77fe</checksum><duration>1004400000</duration><audio id=\"d5499ce4-1663-4573-b81b-3895e362a5b0\"><device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\"/><encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\"/><bitdepth>16</bitdepth><channels>2</channels><samplingrate>44100</samplingrate></audio><live>false</live></track></media><attachments><attachment id=\"cover\" type=\"cover/source\"><mimetype>image/png</mimetype><tags/><url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/attachments/cover.png</url><checksum type=\"md5\">1d45997e800d504388b6e031dc82a99b</checksum></attachment></attachments><metadata><catalog id=\"catalog-1\" type=\"dublincore/episode\"><mimetype>text/xml</mimetype><tags/><url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/dublincore.xml</url><checksum type=\"md5\">00d4bd5c43af8043e759a0a1503626d8</checksum></catalog><catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\"><mimetype>text/xml</mimetype><tags/><url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/series-dublincore.xml</url><checksum type=\"md5\">686d03d4710cd4e47b2d11d02672d90b</checksum></catalog><catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\"><mimetype>text/xml</mimetype><tags/><url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/mpeg-7.xml</url><checksum type=\"md5\">47d1bf0a527ff6856cf656e32fa0ed99</checksum></catalog></metadata></publication></publications></mediapackage>"
+      }
+    },
+    {
+      "id": "manifest-json",
+      "op": "to-json",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"597d0b42-5af6-450e-ac0b-c2cb619fc2be\" start=\"2007-12-05T13:40:00\" duration=\"1004400000\">\n  <oc:title>I &#128420; Opencast</oc:title>\n  <oc:seriestitle>s1</oc:seriestitle>\n  <oc:creators>\n    <oc:creator>p1</oc:creator>\n  </oc:creators>\n  <oc:contributors>\n    <oc:contributor>sd1</oc:contributor>\n  </oc:contributors>\n  <oc:subjects>\n    <oc:subject>Ökologie</oc:subject>\n  </oc:subjects>\n  <oc:license>cc</oc:license>\n  <oc:media>\n    <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/vonly.mov</oc:url>\n      <oc:checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</oc:checksum>\n      <oc:duration>1004400000</oc:duration>\n      <oc:video>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:resolution>640x480</oc:resolution>\n        <oc:scanType type=\"progressive\" />\n        <oc:bitrate>540520</oc:bitrate>\n        <oc:frameRate>2</oc:frameRate>\n      </oc:video>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-2\" type=\"presenter/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/aonly.mov</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:duration>1004400000</oc:duration>\n      <oc:audio>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:channels>2</oc:channels>\n        <oc:bitdepth>16</oc:bitdepth>\n        <oc:samplingrate>44100</oc:samplingrate>\n      </oc:audio>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-3\" type=\"caption/source\">\n      <oc:mimetype>text/vtt</oc:mimetype>\n      <oc:url>tracks/sub.vtt</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:subtitle>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"WebVTT\" version=\"1.0\" vendor=\"Example Inc\" />\n      </oc:subtitle>\n    </oc:track>\n  </oc:media>\n  <oc:metadata>\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/series-dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/mpeg-7.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n  <oc:attachments>\n    <oc:attachment id=\"cover\" type=\"cover/source\">\n      <oc:mimetype>image/png</oc:mimetype>\n      <oc:url>attachments/cover.png</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n    <oc:attachment id=\"slides\" type=\"attachment/slides\">\n      <oc:mimetype>application/vnd.ms-powerpoint</oc:mimetype>\n      <oc:url>attachments/slides.ppt</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n  </oc:attachments>\n  <oc:publications>\n    <oc:publication id=\"p-1\" channel=\"engage\">\n      <oc:mimetype>text/html</oc:mimetype>\n      <oc:url>http://engage.opencast.org/engage/ui/player.html?id=597d0b42-5af6-450e-ac0b-c2cb619fc2be</oc:url>\n      <oc:media>\n        <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n          <oc:mimetype>video/quicktime</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/vonly.mov</oc:url>\n          <oc:checksum type=\"md5\">100a109f83bc6085bb18473aa6d3efa4</oc:checksum>\n          <oc:duration>1004400000</oc:duration>\n          <oc:video>\n            <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n            <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n            <oc:resolution>640x480</oc:resolution>\n            <oc:scanType type=\"progressive\" />\n            <oc:bitrate>540520</oc:bitrate>\n            <oc:frameRate>2</oc:frameRate>\n          </oc:video>\n        </oc:track>\n        <oc:track transport=\"FILE\" id=\"track-2\" type=\"presenter/source\">\n          <oc:mimetype>video/quicktime</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/aonly.mov</oc:url>\n          <oc:checksum type=\"md5\">19c4fb19650cc816509b428ea6bd77fe</oc:checksum>\n          <oc:duration>1004400000</oc:duration>\n          <oc:audio>\n            <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n            <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n            <oc:channels>2</oc:channels>\n            <oc:bitdepth>16</oc:bitdepth>\n            <oc:samplingrate>44100</oc:samplingrate>\n          </oc:audio>\n        </oc:track>\n      </oc:media>\n      <oc:metadata>\n        <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/dublincore.xml</oc:url>\n          <oc:checksum type=\"md5\">00d4bd5c43af8043e759a0a1503626d8</oc:checksum>\n        </oc:catalog>\n        <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/series-dublincore.xml</oc:url>\n          <oc:checksum type=\"md5\">686d03d4710cd4e47b2d11d02672d90b</oc:checksum>\n        </oc:catalog>\n        <oc:catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/mpeg-7.xml</oc:url>\n          <oc:checksum type=\"md5\">47d1bf0a527ff6856cf656e32fa0ed99</oc:checksum>\n        </oc:catalog>\n      </oc:metadata>\n      <oc:attachments>\n        <oc:attachment id=\"cover\" type=\"cover/source\">\n          <oc:mimetype>image/png</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/attachments/cover.png</oc:url>\n          <oc:checksum type=\"md5\">1d45997e800d504388b6e031dc82a99b</oc:checksum>\n        </oc:attachment>\n      </oc:attachments>\n    </oc:publication>\n  </oc:publications>\n</oc:mediapackage>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "mediapackage": {
+            "duration": 1004400000,
+            "id": "597d0b42-5af6-450e-ac0b-c2cb619fc2be",
+            "start": "2007-12-05T13:40:00Z",
+            "title": "I 🖤 Opencast",
+            "seriestitle": "s1",
+            "creators": {
+              "creator": "p1"
+            },
+            "contributors": {
+              "contributor": "sd1"
+            },
+            "subjects": {
+              "subject": "Ökologie"
+            },
+            "license": "cc",
+            "media": {
+              "track": [
+                {
+                  "id": "track-1",
+                  "type": "presentation/source",
+                  "transport": "FILE",
+                  "mimetype": "video/quicktime",
+                  "tags": "",
+                  "url": "tracks/vonly.mov",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "43b7d843b02c4a429b2f547a4f230d31"
+                  },
+                  "duration": 1004400000,
+                  "video": {
+                    "id": "a3b22f14-a3a6-4c42-be12-89ef437e7335",
+                    "device": {
+                      "type": "UFG03",
+                      "version": 30112007,
+                      "vendor": "Unigraf"
+                    },
+                    "encoder": {
+                      "type": "H.264",
+                      "version": 7.4,
+                      "vendor": "Apple Inc"
+                    },
+                    "bitrate": 540520,
+                    "resolution": "640x480"
+                  },
+                  "live": false
+                },
+                {
+                  "id": "track-2",
+                  "type": "presenter/source",
+                  "transport": "FILE",
+                  "mimetype": "video/quicktime",
+                  "tags": "",
+                  "url": "tracks/aonly.mov",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "950f9fa49caa8f1c5bbc36892f6fd062"
+                  },
+                  "duration": 1004400000,
+                  "audio": {
+                    "id": "bc832bd0-b126-4ac8-b741-b54334a94eed",
+                    "device": {
+                      "type": "UFG03",
+                      "version": 30112007,
+                      "vendor": "Unigraf"
+                    },
+                    "encoder": {
+                      "type": "AAC",
+                      "version": 7.4,
+                      "vendor": "Apple Inc"
+                    },
+                    "bitdepth": 16,
+                    "channels": 2,
+                    "samplingrate": 44100
+                  },
+                  "live": false
+                },
+                {
+                  "id": "track-3",
+                  "type": "caption/source",
+                  "transport": "FILE",
+                  "mimetype": "text/vtt",
+                  "tags": "",
+                  "url": "tracks/sub.vtt",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "950f9fa49caa8f1c5bbc36892f6fd062"
+                  },
+                  "subtitle": {
+                    "id": "2e3b2f7e-8cc9-44b8-bafb-9ffeb269c0f6",
+                    "device": {
+                      "type": "UFG03",
+                      "version": 30112007,
+                      "vendor": "Unigraf"
+                    },
+                    "encoder": {
+                      "type": "WebVTT",
+                      "version": 1,
+                      "vendor": "Example Inc"
+                    }
+                  },
+                  "live": false
+                }
+              ]
+            },
+            "metadata": {
+              "catalog": [
+                {
+                  "id": "catalog-1",
+                  "type": "dublincore/episode",
+                  "mimetype": "text/xml",
+                  "tags": "",
+                  "url": "metadata/dublincore.xml",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "2b8a52878c536e64e20e309b5d7c1070"
+                  }
+                },
+                {
+                  "id": "catalog-2",
+                  "type": "dublincore/episode",
+                  "ref": "series:1",
+                  "mimetype": "text/xml",
+                  "tags": "",
+                  "url": "metadata/series-dublincore.xml",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "2b8a52878c536e64e20e309b5d7c1070"
+                  }
+                },
+                {
+                  "id": "catalog-3",
+                  "type": "metadata/mpeg-7",
+                  "ref": "track:track-1",
+                  "mimetype": "text/xml",
+                  "tags": "",
+                  "url": "metadata/mpeg-7.xml",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "2b8a52878c536e64e20e309b5d7c1070"
+                  }
+                }
+              ]
+            },
+            "attachments": {
+              "attachment": [
+                {
+                  "id": "cover",
+                  "type": "cover/source",
+                  "mimetype": "image/png",
+                  "tags": "",
+                  "url": "attachments/cover.png",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "6d535f61a1b31a3edeb01be0951a2b4e"
+                  }
+                },
+                {
+                  "id": "slides",
+                  "type": "attachment/slides",
+                  "mimetype": "application/vnd.ms-powerpoint",
+                  "tags": "",
+                  "url": "attachments/slides.ppt",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "6d535f61a1b31a3edeb01be0951a2b4e"
+                  }
+                }
+              ]
+            },
+            "publications": {
+              "publication": {
+                "id": "p-1",
+                "channel": "engage",
+                "mimetype": "text/html",
+                "tags": "",
+                "url": "http://engage.opencast.org/engage/ui/player.html?id=597d0b42-5af6-450e-ac0b-c2cb619fc2be",
+                "media": {
+                  "track": [
+                    {
+                      "id": "track-1",
+                      "type": "presentation/source",
+                      "transport": "FILE",
+                      "mimetype": "video/quicktime",
+                      "tags": "",
+                      "url": "http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/vonly.mov",
+                      "checksum": {
+                        "type": "md5",
+                        "$": "100a109f83bc6085bb18473aa6d3efa4"
+                      },
+                      "duration": 1004400000,
+                      "video": {
+                        "id": "76a0287e-c244-438a-824d-d89e7e5ba53b",
+                        "device": {
+                          "type": "UFG03",
+                          "version": 30112007,
+                          "vendor": "Unigraf"
+                        },
+                        "encoder": {
+                          "type": "H.264",
+                          "version": 7.4,
+                          "vendor": "Apple Inc"
+                        },
+                        "bitrate": 540520,
+                        "resolution": "640x480"
+                      },
+                      "live": false
+                    },
+                    {
+                      "id": "track-2",
+                      "type": "presenter/source",
+                      "transport": "FILE",
+                      "mimetype": "video/quicktime",
+                      "tags": "",
+                      "url": "http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/aonly.mov",
+                      "checksum": {
+                        "type": "md5",
+                        "$": "19c4fb19650cc816509b428ea6bd77fe"
+                      },
+                      "duration": 1004400000,
+                      "audio": {
+                        "id": "d8c851db-0876-46ed-9586-adecacb84b5a",
+                        "device": {
+                          "type": "UFG03",
+                          "version": 30112007,
+                          "vendor": "Unigraf"
+                        },
+                        "encoder": {
+                          "type": "AAC",
+                          "version": 7.4,
+                          "vendor": "Apple Inc"
+                        },
+                        "bitdepth": 16,
+                        "channels": 2,
+                        "samplingrate": 44100
+                      },
+                      "live": false
+                    }
+                  ]
+                },
+                "attachments": {
+                  "attachment": {
+                    "id": "cover",
+                    "type": "cover/source",
+                    "mimetype": "image/png",
+                    "tags": "",
+                    "url": "http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/attachments/cover.png",
+                    "checksum": {
+                      "type": "md5",
+                      "$": "1d45997e800d504388b6e031dc82a99b"
+                    }
+                  }
+                },
+                "metadata": {
+                  "catalog": [
+                    {
+                      "id": "catalog-1",
+                      "type": "dublincore/episode",
+                      "mimetype": "text/xml",
+                      "tags": "",
+                      "url": "http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/dublincore.xml",
+                      "checksum": {
+                        "type": "md5",
+                        "$": "00d4bd5c43af8043e759a0a1503626d8"
+                      }
+                    },
+                    {
+                      "id": "catalog-2",
+                      "type": "dublincore/episode",
+                      "ref": "series:1",
+                      "mimetype": "text/xml",
+                      "tags": "",
+                      "url": "http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/series-dublincore.xml",
+                      "checksum": {
+                        "type": "md5",
+                        "$": "686d03d4710cd4e47b2d11d02672d90b"
+                      }
+                    },
+                    {
+                      "id": "catalog-3",
+                      "type": "metadata/mpeg-7",
+                      "ref": "track:track-1",
+                      "mimetype": "text/xml",
+                      "tags": "",
+                      "url": "http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/mpeg-7.xml",
+                      "checksum": {
+                        "type": "md5",
+                        "$": "47d1bf0a527ff6856cf656e32fa0ed99"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "manifest-summary",
+      "op": "summary",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"597d0b42-5af6-450e-ac0b-c2cb619fc2be\" start=\"2007-12-05T13:40:00\" duration=\"1004400000\">\n  <oc:title>I &#128420; Opencast</oc:title>\n  <oc:seriestitle>s1</oc:seriestitle>\n  <oc:creators>\n    <oc:creator>p1</oc:creator>\n  </oc:creators>\n  <oc:contributors>\n    <oc:contributor>sd1</oc:contributor>\n  </oc:contributors>\n  <oc:subjects>\n    <oc:subject>Ökologie</oc:subject>\n  </oc:subjects>\n  <oc:license>cc</oc:license>\n  <oc:media>\n    <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/vonly.mov</oc:url>\n      <oc:checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</oc:checksum>\n      <oc:duration>1004400000</oc:duration>\n      <oc:video>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:resolution>640x480</oc:resolution>\n        <oc:scanType type=\"progressive\" />\n        <oc:bitrate>540520</oc:bitrate>\n        <oc:frameRate>2</oc:frameRate>\n      </oc:video>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-2\" type=\"presenter/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/aonly.mov</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:duration>1004400000</oc:duration>\n      <oc:audio>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:channels>2</oc:channels>\n        <oc:bitdepth>16</oc:bitdepth>\n        <oc:samplingrate>44100</oc:samplingrate>\n      </oc:audio>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-3\" type=\"caption/source\">\n      <oc:mimetype>text/vtt</oc:mimetype>\n      <oc:url>tracks/sub.vtt</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:subtitle>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"WebVTT\" version=\"1.0\" vendor=\"Example Inc\" />\n      </oc:subtitle>\n    </oc:track>\n  </oc:media>\n  <oc:metadata>\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/series-dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/mpeg-7.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n  <oc:attachments>\n    <oc:attachment id=\"cover\" type=\"cover/source\">\n      <oc:mimetype>image/png</oc:mimetype>\n      <oc:url>attachments/cover.png</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n    <oc:attachment id=\"slides\" type=\"attachment/slides\">\n      <oc:mimetype>application/vnd.ms-powerpoint</oc:mimetype>\n      <oc:url>attachments/slides.ppt</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n  </oc:attachments>\n  <oc:publications>\n    <oc:publication id=\"p-1\" channel=\"engage\">\n      <oc:mimetype>text/html</oc:mimetype>\n      <oc:url>http://engage.opencast.org/engage/ui/player.html?id=597d0b42-5af6-450e-ac0b-c2cb619fc2be</oc:url>\n      <oc:media>\n        <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n          <oc:mimetype>video/quicktime</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/vonly.mov</oc:url>\n          <oc:checksum type=\"md5\">100a109f83bc6085bb18473aa6d3efa4</oc:checksum>\n          <oc:duration>1004400000</oc:duration>\n          <oc:video>\n            <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n            <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n            <oc:resolution>640x480</oc:resolution>\n            <oc:scanType type=\"progressive\" />\n            <oc:bitrate>540520</oc:bitrate>\n            <oc:frameRate>2</oc:frameRate>\n          </oc:video>\n        </oc:track>\n        <oc:track transport=\"FILE\" id=\"track-2\" type=\"presenter/source\">\n          <oc:mimetype>video/quicktime</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/aonly.mov</oc:url>\n          <oc:checksum type=\"md5\">19c4fb19650cc816509b428ea6bd77fe</oc:checksum>\n          <oc:duration>1004400000</oc:duration>\n          <oc:audio>\n            <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n            <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n            <oc:channels>2</oc:channels>\n            <oc:bitdepth>16</oc:bitdepth>\n            <oc:samplingrate>44100</oc:samplingrate>\n          </oc:audio>\n        </oc:track>\n      </oc:media>\n      <oc:metadata>\n        <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/dublincore.xml</oc:url>\n          <oc:checksum type=\"md5\">00d4bd5c43af8043e759a0a1503626d8</oc:checksum>\n        </oc:catalog>\n        <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/series-dublincore.xml</oc:url>\n          <oc:checksum type=\"md5\">686d03d4710cd4e47b2d11d02672d90b</oc:checksum>\n        </oc:catalog>\n        <oc:catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/mpeg-7.xml</oc:url>\n          <oc:checksum type=\"md5\">47d1bf0a527ff6856cf656e32fa0ed99</oc:checksum>\n        </oc:catalog>\n      </oc:metadata>\n      <oc:attachments>\n        <oc:attachment id=\"cover\" type=\"cover/source\">\n          <oc:mimetype>image/png</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/attachments/cover.png</oc:url>\n          <oc:checksum type=\"md5\">1d45997e800d504388b6e031dc82a99b</oc:checksum>\n        </oc:attachment>\n      </oc:attachments>\n    </oc:publication>\n  </oc:publications>\n</oc:mediapackage>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "id": "597d0b42-5af6-450e-ac0b-c2cb619fc2be",
+          "title": "I 🖤 Opencast",
+          "seriesTitle": "s1",
+          "license": "cc",
+          "date": 1196862000000,
+          "duration": 1004400000,
+          "creators": [
+            "p1"
+          ],
+          "contributors": [
+            "sd1"
+          ],
+          "subjects": [
+            "Ökologie"
+          ],
+          "elements": [
+            {
+              "type": "Track",
+              "id": "track-1",
+              "flavor": "presentation/source",
+              "uri": "tracks/vonly.mov",
+              "mimetype": "video/quicktime",
+              "description": "tracks/vonly.mov",
+              "tags": [],
+              "size": -1,
+              "checksum": "43b7d843b02c4a429b2f547a4f230d31 (md5)",
+              "duration": 1004400000,
+              "live": false
+            },
+            {
+              "type": "Track",
+              "id": "track-2",
+              "flavor": "presenter/source",
+              "uri": "tracks/aonly.mov",
+              "mimetype": "video/quicktime",
+              "description": "tracks/aonly.mov",
+              "tags": [],
+              "size": -1,
+              "checksum": "950f9fa49caa8f1c5bbc36892f6fd062 (md5)",
+              "duration": 1004400000,
+              "live": false
+            },
+            {
+              "type": "Track",
+              "id": "track-3",
+              "flavor": "caption/source",
+              "uri": "tracks/sub.vtt",
+              "mimetype": "text/vtt",
+              "description": "tracks/sub.vtt",
+              "tags": [],
+              "size": -1,
+              "checksum": "950f9fa49caa8f1c5bbc36892f6fd062 (md5)",
+              "live": false
+            },
+            {
+              "type": "Catalog",
+              "id": "catalog-1",
+              "flavor": "dublincore/episode",
+              "uri": "metadata/dublincore.xml",
+              "mimetype": "text/xml",
+              "description": "metadata/dublincore.xml",
+              "tags": [],
+              "size": -1,
+              "checksum": "2b8a52878c536e64e20e309b5d7c1070 (md5)"
+            },
+            {
+              "type": "Catalog",
+              "id": "catalog-2",
+              "flavor": "dublincore/episode",
+              "uri": "metadata/series-dublincore.xml",
+              "mimetype": "text/xml",
+              "description": "metadata/series-dublincore.xml",
+              "tags": [],
+              "size": -1,
+              "checksum": "2b8a52878c536e64e20e309b5d7c1070 (md5)",
+              "reference": "series:1"
+            },
+            {
+              "type": "Catalog",
+              "id": "catalog-3",
+              "flavor": "metadata/mpeg-7",
+              "uri": "metadata/mpeg-7.xml",
+              "mimetype": "text/xml",
+              "description": "metadata/mpeg-7.xml",
+              "tags": [],
+              "size": -1,
+              "checksum": "2b8a52878c536e64e20e309b5d7c1070 (md5)",
+              "reference": "track:track-1"
+            },
+            {
+              "type": "Attachment",
+              "id": "cover",
+              "flavor": "cover/source",
+              "uri": "attachments/cover.png",
+              "mimetype": "image/png",
+              "description": "attachments/cover.png",
+              "tags": [],
+              "size": -1,
+              "checksum": "6d535f61a1b31a3edeb01be0951a2b4e (md5)"
+            },
+            {
+              "type": "Attachment",
+              "id": "slides",
+              "flavor": "attachment/slides",
+              "uri": "attachments/slides.ppt",
+              "mimetype": "application/vnd.ms-powerpoint",
+              "description": "attachments/slides.ppt",
+              "tags": [],
+              "size": -1,
+              "checksum": "6d535f61a1b31a3edeb01be0951a2b4e (md5)"
+            },
+            {
+              "type": "Publication",
+              "id": "p-1",
+              "uri": "http://engage.opencast.org/engage/ui/player.html?id=597d0b42-5af6-450e-ac0b-c2cb619fc2be",
+              "mimetype": "text/html",
+              "description": "http://engage.opencast.org/engage/ui/player.html?id=597d0b42-5af6-450e-ac0b-c2cb619fc2be",
+              "tags": [],
+              "size": -1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "manifest-simple-roundtrip",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"597d0b42-5af6-450e-ac0b-c2cb619fc2ba\" start=\"2007-12-05T13:40:00\" duration=\"1004400000\">\n  <oc:metadata>\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n</oc:mediapackage>\n"
+      },
+      "output": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><mediapackage duration=\"1004400000\" id=\"597d0b42-5af6-450e-ac0b-c2cb619fc2ba\" start=\"2007-12-05T13:40:00Z\" xmlns=\"http://mediapackage.opencastproject.org\"><media/><metadata><catalog id=\"catalog-1\" type=\"dublincore/episode\"><mimetype>text/xml</mimetype><tags/><url>dublincore.xml</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum></catalog></metadata><attachments/><publications/></mediapackage>"
+      }
+    },
+    {
+      "id": "manifest-simple-json",
+      "op": "to-json",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"597d0b42-5af6-450e-ac0b-c2cb619fc2ba\" start=\"2007-12-05T13:40:00\" duration=\"1004400000\">\n  <oc:metadata>\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n</oc:mediapackage>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "mediapackage": {
+            "duration": 1004400000,
+            "id": "597d0b42-5af6-450e-ac0b-c2cb619fc2ba",
+            "start": "2007-12-05T13:40:00Z",
+            "media": "",
+            "metadata": {
+              "catalog": {
+                "id": "catalog-1",
+                "type": "dublincore/episode",
+                "mimetype": "text/xml",
+                "tags": "",
+                "url": "dublincore.xml",
+                "checksum": {
+                  "type": "md5",
+                  "$": "2b8a52878c536e64e20e309b5d7c1070"
+                }
+              }
+            },
+            "attachments": "",
+            "publications": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "manifest-simple-summary",
+      "op": "summary",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"597d0b42-5af6-450e-ac0b-c2cb619fc2ba\" start=\"2007-12-05T13:40:00\" duration=\"1004400000\">\n  <oc:metadata>\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n</oc:mediapackage>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "id": "597d0b42-5af6-450e-ac0b-c2cb619fc2ba",
+          "date": 1196862000000,
+          "duration": 1004400000,
+          "creators": [],
+          "contributors": [],
+          "subjects": [],
+          "elements": [
+            {
+              "type": "Catalog",
+              "id": "catalog-1",
+              "flavor": "dublincore/episode",
+              "uri": "dublincore.xml",
+              "mimetype": "text/xml",
+              "description": "dublincore.xml",
+              "tags": [],
+              "size": -1,
+              "checksum": "2b8a52878c536e64e20e309b5d7c1070 (md5)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "manifest-insane-roundtrip",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "value": "<!-- insane media package, has no id -->\n<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"\" start=\"2007-12-05T13:40:00\" duration=\"1004400000\">\n  <oc:metadata>\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n</oc:mediapackage>\n"
+      },
+      "output": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><mediapackage duration=\"1004400000\" id=\"\" start=\"2007-12-05T13:40:00Z\" xmlns=\"http://mediapackage.opencastproject.org\"><media/><metadata><catalog id=\"catalog-1\" type=\"dublincore/episode\"><mimetype>text/xml</mimetype><tags/><url>dublincore.xml</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum></catalog></metadata><attachments/><publications/></mediapackage>"
+      }
+    },
+    {
+      "id": "manifest-insane-json",
+      "op": "to-json",
+      "input": {
+        "kind": "xml",
+        "value": "<!-- insane media package, has no id -->\n<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"\" start=\"2007-12-05T13:40:00\" duration=\"1004400000\">\n  <oc:metadata>\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n</oc:mediapackage>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "mediapackage": {
+            "duration": 1004400000,
+            "id": "",
+            "start": "2007-12-05T13:40:00Z",
+            "media": "",
+            "metadata": {
+              "catalog": {
+                "id": "catalog-1",
+                "type": "dublincore/episode",
+                "mimetype": "text/xml",
+                "tags": "",
+                "url": "dublincore.xml",
+                "checksum": {
+                  "type": "md5",
+                  "$": "2b8a52878c536e64e20e309b5d7c1070"
+                }
+              }
+            },
+            "attachments": "",
+            "publications": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "manifest-insane-summary",
+      "op": "summary",
+      "input": {
+        "kind": "xml",
+        "value": "<!-- insane media package, has no id -->\n<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"\" start=\"2007-12-05T13:40:00\" duration=\"1004400000\">\n  <oc:metadata>\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n</oc:mediapackage>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "id": "",
+          "date": 1196862000000,
+          "duration": 1004400000,
+          "creators": [],
+          "contributors": [],
+          "subjects": [],
+          "elements": [
+            {
+              "type": "Catalog",
+              "id": "catalog-1",
+              "flavor": "dublincore/episode",
+              "uri": "dublincore.xml",
+              "mimetype": "text/xml",
+              "description": "dublincore.xml",
+              "tags": [],
+              "size": -1,
+              "checksum": "2b8a52878c536e64e20e309b5d7c1070 (md5)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "source-manifest-roundtrip",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"10.0000/2\" start=\"2007-12-05T13:40:00\" duration=\"10044\">\n  <oc:media>\n    <!-- also contained in target by id and urlname -->\n    <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/vonly.mov</oc:url>\n      <oc:checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</oc:checksum>\n      <oc:duration>10044</oc:duration>\n      <oc:video>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:resolution>640x480</oc:resolution>\n        <oc:ScanType type=\"progressive\" />\n        <oc:bitrate>540520</oc:bitrate>\n        <oc:framerate>2</oc:framerate>\n      </oc:video>\n    </oc:track>\n    <!-- not contained in target by id but urlname -->\n    <oc:track transport=\"FILE\" id=\"track-3\" type=\"presenter/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/aonly.mov</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:duration>10044</oc:duration>\n      <oc:audio>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:Channels>2</oc:Channels>\n        <oc:BitDepth>16</oc:BitDepth>\n        <oc:SamplingRate>44100</oc:SamplingRate>\n      </oc:audio>\n    </oc:track>\n  </oc:media>\n  <oc:metadata>\n    <!-- also contained in target by id and urlname -->\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>dublincore/episode.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <!-- also contained in target by id but not urlname -->\n    <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/series-dublincore-new.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <!-- not contained in target by id but urlname -->\n    <oc:catalog id=\"catalog-99\" type=\"dublincore/episode\" ref=\"series:1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/series-dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n  <oc:attachments>\n    <oc:attachment id=\"cover\" type=\"cover/source\">\n      <oc:mimetype>image/png</oc:mimetype>\n      <oc:url>attachments/cover.png</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n    <oc:attachment id=\"series-cover\" type=\"cover/source\">\n      <oc:mimetype>image/png</oc:mimetype>\n      <oc:url>attachments/series-cover.png</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n  </oc:attachments>\n</oc:mediapackage>"
+      },
+      "output": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><mediapackage duration=\"10044\" id=\"10.0000/2\" start=\"2007-12-05T13:40:00Z\" xmlns=\"http://mediapackage.opencastproject.org\"><media><track id=\"track-1\" type=\"presentation/source\" transport=\"FILE\"><mimetype>video/quicktime</mimetype><tags/><url>tracks/vonly.mov</url><checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</checksum><duration>10044</duration><video id=\"62c7bd34-ecc2-4918-bfa3-8315a7c0d2a5\"><device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\"/><encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\"/><bitrate>540520.0</bitrate><framerate>2.0</framerate><resolution>640x480</resolution></video><live>false</live></track><track id=\"track-3\" type=\"presenter/source\" transport=\"FILE\"><mimetype>video/quicktime</mimetype><tags/><url>tracks/aonly.mov</url><checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</checksum><duration>10044</duration><audio id=\"5585152f-1ef6-4774-a1e6-10666639d5ac\"><device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\"/><encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\"/></audio><live>false</live></track></media><metadata><catalog id=\"catalog-1\" type=\"dublincore/episode\"><mimetype>text/xml</mimetype><tags/><url>dublincore/episode.xml</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum></catalog><catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\"><mimetype>text/xml</mimetype><tags/><url>metadata/series-dublincore-new.xml</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum></catalog><catalog id=\"catalog-99\" type=\"dublincore/episode\" ref=\"series:1\"><mimetype>text/xml</mimetype><tags/><url>metadata/series-dublincore.xml</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum></catalog></metadata><attachments><attachment id=\"cover\" type=\"cover/source\"><mimetype>image/png</mimetype><tags/><url>attachments/cover.png</url><checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</checksum></attachment><attachment id=\"series-cover\" type=\"cover/source\"><mimetype>image/png</mimetype><tags/><url>attachments/series-cover.png</url><checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</checksum></attachment></attachments><publications/></mediapackage>"
+      }
+    },
+    {
+      "id": "source-manifest-json",
+      "op": "to-json",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"10.0000/2\" start=\"2007-12-05T13:40:00\" duration=\"10044\">\n  <oc:media>\n    <!-- also contained in target by id and urlname -->\n    <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/vonly.mov</oc:url>\n      <oc:checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</oc:checksum>\n      <oc:duration>10044</oc:duration>\n      <oc:video>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:resolution>640x480</oc:resolution>\n        <oc:ScanType type=\"progressive\" />\n        <oc:bitrate>540520</oc:bitrate>\n        <oc:framerate>2</oc:framerate>\n      </oc:video>\n    </oc:track>\n    <!-- not contained in target by id but urlname -->\n    <oc:track transport=\"FILE\" id=\"track-3\" type=\"presenter/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/aonly.mov</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:duration>10044</oc:duration>\n      <oc:audio>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:Channels>2</oc:Channels>\n        <oc:BitDepth>16</oc:BitDepth>\n        <oc:SamplingRate>44100</oc:SamplingRate>\n      </oc:audio>\n    </oc:track>\n  </oc:media>\n  <oc:metadata>\n    <!-- also contained in target by id and urlname -->\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>dublincore/episode.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <!-- also contained in target by id but not urlname -->\n    <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/series-dublincore-new.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <!-- not contained in target by id but urlname -->\n    <oc:catalog id=\"catalog-99\" type=\"dublincore/episode\" ref=\"series:1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/series-dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n  <oc:attachments>\n    <oc:attachment id=\"cover\" type=\"cover/source\">\n      <oc:mimetype>image/png</oc:mimetype>\n      <oc:url>attachments/cover.png</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n    <oc:attachment id=\"series-cover\" type=\"cover/source\">\n      <oc:mimetype>image/png</oc:mimetype>\n      <oc:url>attachments/series-cover.png</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n  </oc:attachments>\n</oc:mediapackage>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "mediapackage": {
+            "duration": 10044,
+            "id": "10.0000/2",
+            "start": "2007-12-05T13:40:00Z",
+            "media": {
+              "track": [
+                {
+                  "id": "track-1",
+                  "type": "presentation/source",
+                  "transport": "FILE",
+                  "mimetype": "video/quicktime",
+                  "tags": "",
+                  "url": "tracks/vonly.mov",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "43b7d843b02c4a429b2f547a4f230d31"
+                  },
+                  "duration": 10044,
+                  "video": {
+                    "id": "0d30ea2d-9bee-43ec-95f9-a6db67311cb5",
+                    "device": {
+                      "type": "UFG03",
+                      "version": 30112007,
+                      "vendor": "Unigraf"
+                    },
+                    "encoder": {
+                      "type": "H.264",
+                      "version": 7.4,
+                      "vendor": "Apple Inc"
+                    },
+                    "bitrate": 540520,
+                    "framerate": 2,
+                    "resolution": "640x480"
+                  },
+                  "live": false
+                },
+                {
+                  "id": "track-3",
+                  "type": "presenter/source",
+                  "transport": "FILE",
+                  "mimetype": "video/quicktime",
+                  "tags": "",
+                  "url": "tracks/aonly.mov",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "950f9fa49caa8f1c5bbc36892f6fd062"
+                  },
+                  "duration": 10044,
+                  "audio": {
+                    "id": "97642885-1124-49a5-a9f9-752b5f36e25f",
+                    "device": {
+                      "type": "UFG03",
+                      "version": 30112007,
+                      "vendor": "Unigraf"
+                    },
+                    "encoder": {
+                      "type": "AAC",
+                      "version": 7.4,
+                      "vendor": "Apple Inc"
+                    }
+                  },
+                  "live": false
+                }
+              ]
+            },
+            "metadata": {
+              "catalog": [
+                {
+                  "id": "catalog-1",
+                  "type": "dublincore/episode",
+                  "mimetype": "text/xml",
+                  "tags": "",
+                  "url": "dublincore/episode.xml",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "2b8a52878c536e64e20e309b5d7c1070"
+                  }
+                },
+                {
+                  "id": "catalog-2",
+                  "type": "dublincore/episode",
+                  "ref": "series:1",
+                  "mimetype": "text/xml",
+                  "tags": "",
+                  "url": "metadata/series-dublincore-new.xml",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "2b8a52878c536e64e20e309b5d7c1070"
+                  }
+                },
+                {
+                  "id": "catalog-99",
+                  "type": "dublincore/episode",
+                  "ref": "series:1",
+                  "mimetype": "text/xml",
+                  "tags": "",
+                  "url": "metadata/series-dublincore.xml",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "2b8a52878c536e64e20e309b5d7c1070"
+                  }
+                }
+              ]
+            },
+            "attachments": {
+              "attachment": [
+                {
+                  "id": "cover",
+                  "type": "cover/source",
+                  "mimetype": "image/png",
+                  "tags": "",
+                  "url": "attachments/cover.png",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "6d535f61a1b31a3edeb01be0951a2b4e"
+                  }
+                },
+                {
+                  "id": "series-cover",
+                  "type": "cover/source",
+                  "mimetype": "image/png",
+                  "tags": "",
+                  "url": "attachments/series-cover.png",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "6d535f61a1b31a3edeb01be0951a2b4e"
+                  }
+                }
+              ]
+            },
+            "publications": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "source-manifest-summary",
+      "op": "summary",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"10.0000/2\" start=\"2007-12-05T13:40:00\" duration=\"10044\">\n  <oc:media>\n    <!-- also contained in target by id and urlname -->\n    <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/vonly.mov</oc:url>\n      <oc:checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</oc:checksum>\n      <oc:duration>10044</oc:duration>\n      <oc:video>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:resolution>640x480</oc:resolution>\n        <oc:ScanType type=\"progressive\" />\n        <oc:bitrate>540520</oc:bitrate>\n        <oc:framerate>2</oc:framerate>\n      </oc:video>\n    </oc:track>\n    <!-- not contained in target by id but urlname -->\n    <oc:track transport=\"FILE\" id=\"track-3\" type=\"presenter/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/aonly.mov</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:duration>10044</oc:duration>\n      <oc:audio>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:Channels>2</oc:Channels>\n        <oc:BitDepth>16</oc:BitDepth>\n        <oc:SamplingRate>44100</oc:SamplingRate>\n      </oc:audio>\n    </oc:track>\n  </oc:media>\n  <oc:metadata>\n    <!-- also contained in target by id and urlname -->\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>dublincore/episode.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <!-- also contained in target by id but not urlname -->\n    <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/series-dublincore-new.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <!-- not contained in target by id but urlname -->\n    <oc:catalog id=\"catalog-99\" type=\"dublincore/episode\" ref=\"series:1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/series-dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n  <oc:attachments>\n    <oc:attachment id=\"cover\" type=\"cover/source\">\n      <oc:mimetype>image/png</oc:mimetype>\n      <oc:url>attachments/cover.png</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n    <oc:attachment id=\"series-cover\" type=\"cover/source\">\n      <oc:mimetype>image/png</oc:mimetype>\n      <oc:url>attachments/series-cover.png</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n  </oc:attachments>\n</oc:mediapackage>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "id": "10.0000/2",
+          "date": 1196862000000,
+          "duration": 10044,
+          "creators": [],
+          "contributors": [],
+          "subjects": [],
+          "elements": [
+            {
+              "type": "Track",
+              "id": "track-1",
+              "flavor": "presentation/source",
+              "uri": "tracks/vonly.mov",
+              "mimetype": "video/quicktime",
+              "description": "tracks/vonly.mov",
+              "tags": [],
+              "size": -1,
+              "checksum": "43b7d843b02c4a429b2f547a4f230d31 (md5)",
+              "duration": 10044,
+              "live": false
+            },
+            {
+              "type": "Track",
+              "id": "track-3",
+              "flavor": "presenter/source",
+              "uri": "tracks/aonly.mov",
+              "mimetype": "video/quicktime",
+              "description": "tracks/aonly.mov",
+              "tags": [],
+              "size": -1,
+              "checksum": "950f9fa49caa8f1c5bbc36892f6fd062 (md5)",
+              "duration": 10044,
+              "live": false
+            },
+            {
+              "type": "Catalog",
+              "id": "catalog-1",
+              "flavor": "dublincore/episode",
+              "uri": "dublincore/episode.xml",
+              "mimetype": "text/xml",
+              "description": "dublincore/episode.xml",
+              "tags": [],
+              "size": -1,
+              "checksum": "2b8a52878c536e64e20e309b5d7c1070 (md5)"
+            },
+            {
+              "type": "Catalog",
+              "id": "catalog-2",
+              "flavor": "dublincore/episode",
+              "uri": "metadata/series-dublincore-new.xml",
+              "mimetype": "text/xml",
+              "description": "metadata/series-dublincore-new.xml",
+              "tags": [],
+              "size": -1,
+              "checksum": "2b8a52878c536e64e20e309b5d7c1070 (md5)",
+              "reference": "series:1"
+            },
+            {
+              "type": "Catalog",
+              "id": "catalog-99",
+              "flavor": "dublincore/episode",
+              "uri": "metadata/series-dublincore.xml",
+              "mimetype": "text/xml",
+              "description": "metadata/series-dublincore.xml",
+              "tags": [],
+              "size": -1,
+              "checksum": "2b8a52878c536e64e20e309b5d7c1070 (md5)",
+              "reference": "series:1"
+            },
+            {
+              "type": "Attachment",
+              "id": "cover",
+              "flavor": "cover/source",
+              "uri": "attachments/cover.png",
+              "mimetype": "image/png",
+              "description": "attachments/cover.png",
+              "tags": [],
+              "size": -1,
+              "checksum": "6d535f61a1b31a3edeb01be0951a2b4e (md5)"
+            },
+            {
+              "type": "Attachment",
+              "id": "series-cover",
+              "flavor": "cover/source",
+              "uri": "attachments/series-cover.png",
+              "mimetype": "image/png",
+              "description": "attachments/series-cover.png",
+              "tags": [],
+              "size": -1,
+              "checksum": "6d535f61a1b31a3edeb01be0951a2b4e (md5)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "target-manifest-roundtrip",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"10.0000/1\" start=\"2007-12-05T13:40:00\" duration=\"10044\">\n  <oc:media>\n    <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/vonly.mov</oc:url>\n      <oc:checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</oc:checksum>\n      <oc:duration>10044</oc:duration>\n      <oc:video>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:resolution>640x480</oc:resolution>\n        <oc:scantype type=\"progressive\" />\n        <oc:bitrate>540520</oc:bitrate>\n        <oc:Framerate>2</oc:Framerate>\n      </oc:video>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-2\" type=\"presenter/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/aonly.mov</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:duration>10044</oc:duration>\n      <oc:audio>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:channels>2</oc:channels>\n        <oc:bitdepth>16</oc:bitdepth>\n        <oc:samplingrate>44100</oc:samplingrate>\n      </oc:audio>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-4\" type=\"presenter/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/aonly2.mov</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:duration>10044</oc:duration>\n      <oc:audio>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:channels>2</oc:channels>\n        <oc:bitdepth>16</oc:bitdepth>\n        <oc:samplingrate>44100</oc:samplingrate>\n      </oc:audio>\n    </oc:track>\n  </oc:media>\n  <oc:metadata>\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>dublincore/episode.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/series-dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/mpeg-7.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n  <oc:attachments>\n    <oc:attachment id=\"cover\" type=\"cover/source\">\n      <oc:mimetype>image/png</oc:mimetype>\n      <oc:url>attachments/cover.png</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n  </oc:attachments>\n</oc:mediapackage>"
+      },
+      "output": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><mediapackage duration=\"10044\" id=\"10.0000/1\" start=\"2007-12-05T13:40:00Z\" xmlns=\"http://mediapackage.opencastproject.org\"><media><track id=\"track-1\" type=\"presentation/source\" transport=\"FILE\"><mimetype>video/quicktime</mimetype><tags/><url>tracks/vonly.mov</url><checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</checksum><duration>10044</duration><video id=\"2849274c-4568-4f9f-b34e-3d709ec3e1fc\"><device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\"/><encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\"/><bitrate>540520.0</bitrate><resolution>640x480</resolution><scantype/></video><live>false</live></track><track id=\"track-2\" type=\"presenter/source\" transport=\"FILE\"><mimetype>video/quicktime</mimetype><tags/><url>tracks/aonly.mov</url><checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</checksum><duration>10044</duration><audio id=\"0297312b-2906-4113-9cce-063e801b6f07\"><device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\"/><encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\"/><bitdepth>16</bitdepth><channels>2</channels><samplingrate>44100</samplingrate></audio><live>false</live></track><track id=\"track-4\" type=\"presenter/source\" transport=\"FILE\"><mimetype>video/quicktime</mimetype><tags/><url>tracks/aonly2.mov</url><checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</checksum><duration>10044</duration><audio id=\"ae7ca8ff-1273-4f93-a26d-f29be2d2d63e\"><device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\"/><encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\"/><bitdepth>16</bitdepth><channels>2</channels><samplingrate>44100</samplingrate></audio><live>false</live></track></media><metadata><catalog id=\"catalog-1\" type=\"dublincore/episode\"><mimetype>text/xml</mimetype><tags/><url>dublincore/episode.xml</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum></catalog><catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\"><mimetype>text/xml</mimetype><tags/><url>metadata/series-dublincore.xml</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum></catalog><catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\"><mimetype>text/xml</mimetype><tags/><url>metadata/mpeg-7.xml</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum></catalog></metadata><attachments><attachment id=\"cover\" type=\"cover/source\"><mimetype>image/png</mimetype><tags/><url>attachments/cover.png</url><checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</checksum></attachment></attachments><publications/></mediapackage>"
+      }
+    },
+    {
+      "id": "target-manifest-json",
+      "op": "to-json",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"10.0000/1\" start=\"2007-12-05T13:40:00\" duration=\"10044\">\n  <oc:media>\n    <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/vonly.mov</oc:url>\n      <oc:checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</oc:checksum>\n      <oc:duration>10044</oc:duration>\n      <oc:video>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:resolution>640x480</oc:resolution>\n        <oc:scantype type=\"progressive\" />\n        <oc:bitrate>540520</oc:bitrate>\n        <oc:Framerate>2</oc:Framerate>\n      </oc:video>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-2\" type=\"presenter/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/aonly.mov</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:duration>10044</oc:duration>\n      <oc:audio>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:channels>2</oc:channels>\n        <oc:bitdepth>16</oc:bitdepth>\n        <oc:samplingrate>44100</oc:samplingrate>\n      </oc:audio>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-4\" type=\"presenter/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/aonly2.mov</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:duration>10044</oc:duration>\n      <oc:audio>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:channels>2</oc:channels>\n        <oc:bitdepth>16</oc:bitdepth>\n        <oc:samplingrate>44100</oc:samplingrate>\n      </oc:audio>\n    </oc:track>\n  </oc:media>\n  <oc:metadata>\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>dublincore/episode.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/series-dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/mpeg-7.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n  <oc:attachments>\n    <oc:attachment id=\"cover\" type=\"cover/source\">\n      <oc:mimetype>image/png</oc:mimetype>\n      <oc:url>attachments/cover.png</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n  </oc:attachments>\n</oc:mediapackage>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "mediapackage": {
+            "duration": 10044,
+            "id": "10.0000/1",
+            "start": "2007-12-05T13:40:00Z",
+            "media": {
+              "track": [
+                {
+                  "id": "track-1",
+                  "type": "presentation/source",
+                  "transport": "FILE",
+                  "mimetype": "video/quicktime",
+                  "tags": "",
+                  "url": "tracks/vonly.mov",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "43b7d843b02c4a429b2f547a4f230d31"
+                  },
+                  "duration": 10044,
+                  "video": {
+                    "id": "820bf8cd-eb5a-488d-804c-73008304db70",
+                    "device": {
+                      "type": "UFG03",
+                      "version": 30112007,
+                      "vendor": "Unigraf"
+                    },
+                    "encoder": {
+                      "type": "H.264",
+                      "version": 7.4,
+                      "vendor": "Apple Inc"
+                    },
+                    "bitrate": 540520,
+                    "resolution": "640x480",
+                    "scantype": ""
+                  },
+                  "live": false
+                },
+                {
+                  "id": "track-2",
+                  "type": "presenter/source",
+                  "transport": "FILE",
+                  "mimetype": "video/quicktime",
+                  "tags": "",
+                  "url": "tracks/aonly.mov",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "950f9fa49caa8f1c5bbc36892f6fd062"
+                  },
+                  "duration": 10044,
+                  "audio": {
+                    "id": "ff906999-d022-4b69-8fe3-36d7ce41a7bd",
+                    "device": {
+                      "type": "UFG03",
+                      "version": 30112007,
+                      "vendor": "Unigraf"
+                    },
+                    "encoder": {
+                      "type": "AAC",
+                      "version": 7.4,
+                      "vendor": "Apple Inc"
+                    },
+                    "bitdepth": 16,
+                    "channels": 2,
+                    "samplingrate": 44100
+                  },
+                  "live": false
+                },
+                {
+                  "id": "track-4",
+                  "type": "presenter/source",
+                  "transport": "FILE",
+                  "mimetype": "video/quicktime",
+                  "tags": "",
+                  "url": "tracks/aonly2.mov",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "950f9fa49caa8f1c5bbc36892f6fd062"
+                  },
+                  "duration": 10044,
+                  "audio": {
+                    "id": "ad179a3d-6736-4c9b-8fe4-45a918727f9a",
+                    "device": {
+                      "type": "UFG03",
+                      "version": 30112007,
+                      "vendor": "Unigraf"
+                    },
+                    "encoder": {
+                      "type": "AAC",
+                      "version": 7.4,
+                      "vendor": "Apple Inc"
+                    },
+                    "bitdepth": 16,
+                    "channels": 2,
+                    "samplingrate": 44100
+                  },
+                  "live": false
+                }
+              ]
+            },
+            "metadata": {
+              "catalog": [
+                {
+                  "id": "catalog-1",
+                  "type": "dublincore/episode",
+                  "mimetype": "text/xml",
+                  "tags": "",
+                  "url": "dublincore/episode.xml",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "2b8a52878c536e64e20e309b5d7c1070"
+                  }
+                },
+                {
+                  "id": "catalog-2",
+                  "type": "dublincore/episode",
+                  "ref": "series:1",
+                  "mimetype": "text/xml",
+                  "tags": "",
+                  "url": "metadata/series-dublincore.xml",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "2b8a52878c536e64e20e309b5d7c1070"
+                  }
+                },
+                {
+                  "id": "catalog-3",
+                  "type": "metadata/mpeg-7",
+                  "ref": "track:track-1",
+                  "mimetype": "text/xml",
+                  "tags": "",
+                  "url": "metadata/mpeg-7.xml",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "2b8a52878c536e64e20e309b5d7c1070"
+                  }
+                }
+              ]
+            },
+            "attachments": {
+              "attachment": {
+                "id": "cover",
+                "type": "cover/source",
+                "mimetype": "image/png",
+                "tags": "",
+                "url": "attachments/cover.png",
+                "checksum": {
+                  "type": "md5",
+                  "$": "6d535f61a1b31a3edeb01be0951a2b4e"
+                }
+              }
+            },
+            "publications": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "target-manifest-summary",
+      "op": "summary",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"10.0000/1\" start=\"2007-12-05T13:40:00\" duration=\"10044\">\n  <oc:media>\n    <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/vonly.mov</oc:url>\n      <oc:checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</oc:checksum>\n      <oc:duration>10044</oc:duration>\n      <oc:video>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:resolution>640x480</oc:resolution>\n        <oc:scantype type=\"progressive\" />\n        <oc:bitrate>540520</oc:bitrate>\n        <oc:Framerate>2</oc:Framerate>\n      </oc:video>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-2\" type=\"presenter/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/aonly.mov</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:duration>10044</oc:duration>\n      <oc:audio>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:channels>2</oc:channels>\n        <oc:bitdepth>16</oc:bitdepth>\n        <oc:samplingrate>44100</oc:samplingrate>\n      </oc:audio>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-4\" type=\"presenter/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/aonly2.mov</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:duration>10044</oc:duration>\n      <oc:audio>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:channels>2</oc:channels>\n        <oc:bitdepth>16</oc:bitdepth>\n        <oc:samplingrate>44100</oc:samplingrate>\n      </oc:audio>\n    </oc:track>\n  </oc:media>\n  <oc:metadata>\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>dublincore/episode.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/series-dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/mpeg-7.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n  <oc:attachments>\n    <oc:attachment id=\"cover\" type=\"cover/source\">\n      <oc:mimetype>image/png</oc:mimetype>\n      <oc:url>attachments/cover.png</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n  </oc:attachments>\n</oc:mediapackage>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "id": "10.0000/1",
+          "date": 1196862000000,
+          "duration": 10044,
+          "creators": [],
+          "contributors": [],
+          "subjects": [],
+          "elements": [
+            {
+              "type": "Track",
+              "id": "track-1",
+              "flavor": "presentation/source",
+              "uri": "tracks/vonly.mov",
+              "mimetype": "video/quicktime",
+              "description": "tracks/vonly.mov",
+              "tags": [],
+              "size": -1,
+              "checksum": "43b7d843b02c4a429b2f547a4f230d31 (md5)",
+              "duration": 10044,
+              "live": false
+            },
+            {
+              "type": "Track",
+              "id": "track-2",
+              "flavor": "presenter/source",
+              "uri": "tracks/aonly.mov",
+              "mimetype": "video/quicktime",
+              "description": "tracks/aonly.mov",
+              "tags": [],
+              "size": -1,
+              "checksum": "950f9fa49caa8f1c5bbc36892f6fd062 (md5)",
+              "duration": 10044,
+              "live": false
+            },
+            {
+              "type": "Track",
+              "id": "track-4",
+              "flavor": "presenter/source",
+              "uri": "tracks/aonly2.mov",
+              "mimetype": "video/quicktime",
+              "description": "tracks/aonly2.mov",
+              "tags": [],
+              "size": -1,
+              "checksum": "950f9fa49caa8f1c5bbc36892f6fd062 (md5)",
+              "duration": 10044,
+              "live": false
+            },
+            {
+              "type": "Catalog",
+              "id": "catalog-1",
+              "flavor": "dublincore/episode",
+              "uri": "dublincore/episode.xml",
+              "mimetype": "text/xml",
+              "description": "dublincore/episode.xml",
+              "tags": [],
+              "size": -1,
+              "checksum": "2b8a52878c536e64e20e309b5d7c1070 (md5)"
+            },
+            {
+              "type": "Catalog",
+              "id": "catalog-2",
+              "flavor": "dublincore/episode",
+              "uri": "metadata/series-dublincore.xml",
+              "mimetype": "text/xml",
+              "description": "metadata/series-dublincore.xml",
+              "tags": [],
+              "size": -1,
+              "checksum": "2b8a52878c536e64e20e309b5d7c1070 (md5)",
+              "reference": "series:1"
+            },
+            {
+              "type": "Catalog",
+              "id": "catalog-3",
+              "flavor": "metadata/mpeg-7",
+              "uri": "metadata/mpeg-7.xml",
+              "mimetype": "text/xml",
+              "description": "metadata/mpeg-7.xml",
+              "tags": [],
+              "size": -1,
+              "checksum": "2b8a52878c536e64e20e309b5d7c1070 (md5)",
+              "reference": "track:track-1"
+            },
+            {
+              "type": "Attachment",
+              "id": "cover",
+              "flavor": "cover/source",
+              "uri": "attachments/cover.png",
+              "mimetype": "image/png",
+              "description": "attachments/cover.png",
+              "tags": [],
+              "size": -1,
+              "checksum": "6d535f61a1b31a3edeb01be0951a2b4e (md5)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "publication-with-elements-roundtrip",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<publication xmlns=\"http://mediapackage.opencastproject.org\" id=\"p-1\" channel=\"test\">\n  <mimetype>text/html</mimetype>\n  <tags/>\n  <url>http://publications.com/videos/1/index.html</url>\n  <media>\n    <track id=\"t-1\">\n      <mimetype>video/mp4</mimetype>\n      <tags/>\n      <url>http://publications.com/video.mp4</url>\n      <live>false</live>\n    </track>\n  </media>\n  <attachments>\n    <attachment id=\"a-1\">\n      <mimetype>image/png</mimetype>\n      <tags/>\n      <url>http://publications.com/image.png</url>\n      <size>100</size>\n    </attachment>\n  </attachments>\n  <metadata>\n    <catalog id=\"c-1\">\n      <mimetype>text/xml</mimetype>\n      <tags/>\n      <url>http://publications.com/dublincore.xml</url>\n    </catalog>\n  </metadata>\n</publication>\n"
+      },
+      "output": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><mediapackage id=\"p-1\" xmlns=\"http://mediapackage.opencastproject.org\"><media><track id=\"t-1\"><mimetype>video/mp4</mimetype><tags/><url>http://publications.com/video.mp4</url><live>false</live></track></media><metadata><catalog id=\"c-1\"><mimetype>text/xml</mimetype><tags/><url>http://publications.com/dublincore.xml</url></catalog></metadata><attachments><attachment id=\"a-1\"><mimetype>image/png</mimetype><tags/><url>http://publications.com/image.png</url><size>100</size></attachment></attachments><publications/></mediapackage>"
+      }
+    },
+    {
+      "id": "publication-with-elements-json",
+      "op": "to-json",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<publication xmlns=\"http://mediapackage.opencastproject.org\" id=\"p-1\" channel=\"test\">\n  <mimetype>text/html</mimetype>\n  <tags/>\n  <url>http://publications.com/videos/1/index.html</url>\n  <media>\n    <track id=\"t-1\">\n      <mimetype>video/mp4</mimetype>\n      <tags/>\n      <url>http://publications.com/video.mp4</url>\n      <live>false</live>\n    </track>\n  </media>\n  <attachments>\n    <attachment id=\"a-1\">\n      <mimetype>image/png</mimetype>\n      <tags/>\n      <url>http://publications.com/image.png</url>\n      <size>100</size>\n    </attachment>\n  </attachments>\n  <metadata>\n    <catalog id=\"c-1\">\n      <mimetype>text/xml</mimetype>\n      <tags/>\n      <url>http://publications.com/dublincore.xml</url>\n    </catalog>\n  </metadata>\n</publication>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "mediapackage": {
+            "id": "p-1",
+            "media": {
+              "track": {
+                "id": "t-1",
+                "mimetype": "video/mp4",
+                "tags": "",
+                "url": "http://publications.com/video.mp4",
+                "live": false
+              }
+            },
+            "metadata": {
+              "catalog": {
+                "id": "c-1",
+                "mimetype": "text/xml",
+                "tags": "",
+                "url": "http://publications.com/dublincore.xml"
+              }
+            },
+            "attachments": {
+              "attachment": {
+                "id": "a-1",
+                "mimetype": "image/png",
+                "tags": "",
+                "url": "http://publications.com/image.png",
+                "size": 100
+              }
+            },
+            "publications": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "publication-with-elements-summary",
+      "op": "summary",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<publication xmlns=\"http://mediapackage.opencastproject.org\" id=\"p-1\" channel=\"test\">\n  <mimetype>text/html</mimetype>\n  <tags/>\n  <url>http://publications.com/videos/1/index.html</url>\n  <media>\n    <track id=\"t-1\">\n      <mimetype>video/mp4</mimetype>\n      <tags/>\n      <url>http://publications.com/video.mp4</url>\n      <live>false</live>\n    </track>\n  </media>\n  <attachments>\n    <attachment id=\"a-1\">\n      <mimetype>image/png</mimetype>\n      <tags/>\n      <url>http://publications.com/image.png</url>\n      <size>100</size>\n    </attachment>\n  </attachments>\n  <metadata>\n    <catalog id=\"c-1\">\n      <mimetype>text/xml</mimetype>\n      <tags/>\n      <url>http://publications.com/dublincore.xml</url>\n    </catalog>\n  </metadata>\n</publication>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "id": "p-1",
+          "date": 0,
+          "creators": [],
+          "contributors": [],
+          "subjects": [],
+          "elements": [
+            {
+              "type": "Track",
+              "id": "t-1",
+              "uri": "http://publications.com/video.mp4",
+              "mimetype": "video/mp4",
+              "description": "http://publications.com/video.mp4",
+              "tags": [],
+              "size": -1,
+              "live": false
+            },
+            {
+              "type": "Attachment",
+              "id": "a-1",
+              "uri": "http://publications.com/image.png",
+              "mimetype": "image/png",
+              "description": "http://publications.com/image.png",
+              "tags": [],
+              "size": 100
+            },
+            {
+              "type": "Catalog",
+              "id": "c-1",
+              "uri": "http://publications.com/dublincore.xml",
+              "mimetype": "text/xml",
+              "description": "http://publications.com/dublincore.xml",
+              "tags": [],
+              "size": -1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "source-hls-manifest-roundtrip",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"ingested\" start=\"2007-12-05T13:40:00\" duration=\"10044\">\n  <oc:media>\n    <oc:track id=\"track-1\" type=\"hollandaise/sauce\">\n      <oc:mimetype>application/x-mpegURL</oc:mimetype>\n      <oc:url>id1/master.m3u8</oc:url>\n      <oc:description>narwhal</oc:description>\n      <oc:checksum type=\"md5\">deadbeef1</oc:checksum>\n      <oc:duration>1300</oc:duration>\n    </oc:track>\n    <oc:track  id=\"track-2\" type=\"hollandaise/sauce\">\n      <oc:mimetype>application/x-mpegURL</oc:mimetype>\n      <oc:description>narwhal</oc:description>\n      <oc:url>id2/variant_0.m3u8</oc:url>\n      <oc:checksum type=\"md5\">43b7d843b024a429b2f547a4f230d31</oc:checksum>\n      <oc:duration>1300</oc:duration>\n    </oc:track>\n    <oc:track  id=\"track-3\" type=\"hollandaise/sauce\">\n      <oc:mimetype>application/x-mpegURL</oc:mimetype>\n      <oc:description>narwhal</oc:description>\n      <oc:url>id3/variant_1.m3u8</oc:url>\n      <oc:checksum type=\"md5\">43b7d8438b02c4a29b2f547a4f230d31</oc:checksum>\n      <oc:duration>1300</oc:duration>\n    </oc:track>\n    <oc:track  id=\"track-4\" type=\"hollandaise/sauce\">\n      <oc:mimetype>video/mp4</oc:mimetype>\n      <oc:url>id4/file_0.mp4</oc:url>\n      <oc:checksum type=\"md5\">43b7d8453b02c4a29b2f547a4f230d31</oc:checksum>\n      <oc:duration>1300</oc:duration>\n    </oc:track>\n    <oc:track  id=\"track-5\" type=\"hollandaise/sauce\">\n      <oc:mimetype>video/mp4</oc:mimetype>\n      <oc:url>id5/file_1.mp4</oc:url>\n      <oc:checksum type=\"md5\">43b7d0843b02c4a29b2f547a4f230d31</oc:checksum>\n      <oc:duration>1300</oc:duration>\n    </oc:track>\n  </oc:media>\n</oc:mediapackage>\n"
+      },
+      "output": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><mediapackage duration=\"1300\" id=\"ingested\" start=\"2007-12-05T13:40:00Z\" xmlns=\"http://mediapackage.opencastproject.org\"><media><track id=\"track-1\" type=\"hollandaise/sauce\"><mimetype>application/x-mpegURL</mimetype><tags/><url>id1/master.m3u8</url><checksum type=\"md5\">deadbeef1</checksum><duration>1300</duration><live>false</live></track><track id=\"track-2\" type=\"hollandaise/sauce\"><mimetype>application/x-mpegURL</mimetype><tags/><url>id2/variant_0.m3u8</url><checksum type=\"md5\">43b7d843b024a429b2f547a4f230d31</checksum><duration>1300</duration><live>false</live></track><track id=\"track-3\" type=\"hollandaise/sauce\"><mimetype>application/x-mpegURL</mimetype><tags/><url>id3/variant_1.m3u8</url><checksum type=\"md5\">43b7d8438b02c4a29b2f547a4f230d31</checksum><duration>1300</duration><live>false</live></track><track id=\"track-4\" type=\"hollandaise/sauce\"><mimetype>video/mp4</mimetype><tags/><url>id4/file_0.mp4</url><checksum type=\"md5\">43b7d8453b02c4a29b2f547a4f230d31</checksum><duration>1300</duration><live>false</live></track><track id=\"track-5\" type=\"hollandaise/sauce\"><mimetype>video/mp4</mimetype><tags/><url>id5/file_1.mp4</url><checksum type=\"md5\">43b7d0843b02c4a29b2f547a4f230d31</checksum><duration>1300</duration><live>false</live></track></media><metadata/><attachments/><publications/></mediapackage>"
+      }
+    },
+    {
+      "id": "source-hls-manifest-json",
+      "op": "to-json",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"ingested\" start=\"2007-12-05T13:40:00\" duration=\"10044\">\n  <oc:media>\n    <oc:track id=\"track-1\" type=\"hollandaise/sauce\">\n      <oc:mimetype>application/x-mpegURL</oc:mimetype>\n      <oc:url>id1/master.m3u8</oc:url>\n      <oc:description>narwhal</oc:description>\n      <oc:checksum type=\"md5\">deadbeef1</oc:checksum>\n      <oc:duration>1300</oc:duration>\n    </oc:track>\n    <oc:track  id=\"track-2\" type=\"hollandaise/sauce\">\n      <oc:mimetype>application/x-mpegURL</oc:mimetype>\n      <oc:description>narwhal</oc:description>\n      <oc:url>id2/variant_0.m3u8</oc:url>\n      <oc:checksum type=\"md5\">43b7d843b024a429b2f547a4f230d31</oc:checksum>\n      <oc:duration>1300</oc:duration>\n    </oc:track>\n    <oc:track  id=\"track-3\" type=\"hollandaise/sauce\">\n      <oc:mimetype>application/x-mpegURL</oc:mimetype>\n      <oc:description>narwhal</oc:description>\n      <oc:url>id3/variant_1.m3u8</oc:url>\n      <oc:checksum type=\"md5\">43b7d8438b02c4a29b2f547a4f230d31</oc:checksum>\n      <oc:duration>1300</oc:duration>\n    </oc:track>\n    <oc:track  id=\"track-4\" type=\"hollandaise/sauce\">\n      <oc:mimetype>video/mp4</oc:mimetype>\n      <oc:url>id4/file_0.mp4</oc:url>\n      <oc:checksum type=\"md5\">43b7d8453b02c4a29b2f547a4f230d31</oc:checksum>\n      <oc:duration>1300</oc:duration>\n    </oc:track>\n    <oc:track  id=\"track-5\" type=\"hollandaise/sauce\">\n      <oc:mimetype>video/mp4</oc:mimetype>\n      <oc:url>id5/file_1.mp4</oc:url>\n      <oc:checksum type=\"md5\">43b7d0843b02c4a29b2f547a4f230d31</oc:checksum>\n      <oc:duration>1300</oc:duration>\n    </oc:track>\n  </oc:media>\n</oc:mediapackage>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "mediapackage": {
+            "duration": 1300,
+            "id": "ingested",
+            "start": "2007-12-05T13:40:00Z",
+            "media": {
+              "track": [
+                {
+                  "id": "track-1",
+                  "type": "hollandaise/sauce",
+                  "mimetype": "application/x-mpegURL",
+                  "tags": "",
+                  "url": "id1/master.m3u8",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "deadbeef1"
+                  },
+                  "duration": 1300,
+                  "live": false
+                },
+                {
+                  "id": "track-2",
+                  "type": "hollandaise/sauce",
+                  "mimetype": "application/x-mpegURL",
+                  "tags": "",
+                  "url": "id2/variant_0.m3u8",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "43b7d843b024a429b2f547a4f230d31"
+                  },
+                  "duration": 1300,
+                  "live": false
+                },
+                {
+                  "id": "track-3",
+                  "type": "hollandaise/sauce",
+                  "mimetype": "application/x-mpegURL",
+                  "tags": "",
+                  "url": "id3/variant_1.m3u8",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "43b7d8438b02c4a29b2f547a4f230d31"
+                  },
+                  "duration": 1300,
+                  "live": false
+                },
+                {
+                  "id": "track-4",
+                  "type": "hollandaise/sauce",
+                  "mimetype": "video/mp4",
+                  "tags": "",
+                  "url": "id4/file_0.mp4",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "43b7d8453b02c4a29b2f547a4f230d31"
+                  },
+                  "duration": 1300,
+                  "live": false
+                },
+                {
+                  "id": "track-5",
+                  "type": "hollandaise/sauce",
+                  "mimetype": "video/mp4",
+                  "tags": "",
+                  "url": "id5/file_1.mp4",
+                  "checksum": {
+                    "type": "md5",
+                    "$": "43b7d0843b02c4a29b2f547a4f230d31"
+                  },
+                  "duration": 1300,
+                  "live": false
+                }
+              ]
+            },
+            "metadata": "",
+            "attachments": "",
+            "publications": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "source-hls-manifest-summary",
+      "op": "summary",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"ingested\" start=\"2007-12-05T13:40:00\" duration=\"10044\">\n  <oc:media>\n    <oc:track id=\"track-1\" type=\"hollandaise/sauce\">\n      <oc:mimetype>application/x-mpegURL</oc:mimetype>\n      <oc:url>id1/master.m3u8</oc:url>\n      <oc:description>narwhal</oc:description>\n      <oc:checksum type=\"md5\">deadbeef1</oc:checksum>\n      <oc:duration>1300</oc:duration>\n    </oc:track>\n    <oc:track  id=\"track-2\" type=\"hollandaise/sauce\">\n      <oc:mimetype>application/x-mpegURL</oc:mimetype>\n      <oc:description>narwhal</oc:description>\n      <oc:url>id2/variant_0.m3u8</oc:url>\n      <oc:checksum type=\"md5\">43b7d843b024a429b2f547a4f230d31</oc:checksum>\n      <oc:duration>1300</oc:duration>\n    </oc:track>\n    <oc:track  id=\"track-3\" type=\"hollandaise/sauce\">\n      <oc:mimetype>application/x-mpegURL</oc:mimetype>\n      <oc:description>narwhal</oc:description>\n      <oc:url>id3/variant_1.m3u8</oc:url>\n      <oc:checksum type=\"md5\">43b7d8438b02c4a29b2f547a4f230d31</oc:checksum>\n      <oc:duration>1300</oc:duration>\n    </oc:track>\n    <oc:track  id=\"track-4\" type=\"hollandaise/sauce\">\n      <oc:mimetype>video/mp4</oc:mimetype>\n      <oc:url>id4/file_0.mp4</oc:url>\n      <oc:checksum type=\"md5\">43b7d8453b02c4a29b2f547a4f230d31</oc:checksum>\n      <oc:duration>1300</oc:duration>\n    </oc:track>\n    <oc:track  id=\"track-5\" type=\"hollandaise/sauce\">\n      <oc:mimetype>video/mp4</oc:mimetype>\n      <oc:url>id5/file_1.mp4</oc:url>\n      <oc:checksum type=\"md5\">43b7d0843b02c4a29b2f547a4f230d31</oc:checksum>\n      <oc:duration>1300</oc:duration>\n    </oc:track>\n  </oc:media>\n</oc:mediapackage>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "id": "ingested",
+          "date": 1196862000000,
+          "duration": 1300,
+          "creators": [],
+          "contributors": [],
+          "subjects": [],
+          "elements": [
+            {
+              "type": "Track",
+              "id": "track-1",
+              "flavor": "hollandaise/sauce",
+              "uri": "id1/master.m3u8",
+              "mimetype": "application/x-mpegURL",
+              "description": "id1/master.m3u8",
+              "tags": [],
+              "size": -1,
+              "checksum": "deadbeef1 (md5)",
+              "duration": 1300,
+              "live": false
+            },
+            {
+              "type": "Track",
+              "id": "track-2",
+              "flavor": "hollandaise/sauce",
+              "uri": "id2/variant_0.m3u8",
+              "mimetype": "application/x-mpegURL",
+              "description": "id2/variant_0.m3u8",
+              "tags": [],
+              "size": -1,
+              "checksum": "43b7d843b024a429b2f547a4f230d31 (md5)",
+              "duration": 1300,
+              "live": false
+            },
+            {
+              "type": "Track",
+              "id": "track-3",
+              "flavor": "hollandaise/sauce",
+              "uri": "id3/variant_1.m3u8",
+              "mimetype": "application/x-mpegURL",
+              "description": "id3/variant_1.m3u8",
+              "tags": [],
+              "size": -1,
+              "checksum": "43b7d8438b02c4a29b2f547a4f230d31 (md5)",
+              "duration": 1300,
+              "live": false
+            },
+            {
+              "type": "Track",
+              "id": "track-4",
+              "flavor": "hollandaise/sauce",
+              "uri": "id4/file_0.mp4",
+              "mimetype": "video/mp4",
+              "description": "id4/file_0.mp4",
+              "tags": [],
+              "size": -1,
+              "checksum": "43b7d8453b02c4a29b2f547a4f230d31 (md5)",
+              "duration": 1300,
+              "live": false
+            },
+            {
+              "type": "Track",
+              "id": "track-5",
+              "flavor": "hollandaise/sauce",
+              "uri": "id5/file_1.mp4",
+              "mimetype": "video/mp4",
+              "description": "id5/file_1.mp4",
+              "tags": [],
+              "size": -1,
+              "checksum": "43b7d0843b02c4a29b2f547a4f230d31 (md5)",
+              "duration": 1300,
+              "live": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "manifest-array",
+      "op": "array-xml",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"597d0b42-5af6-450e-ac0b-c2cb619fc2be\" start=\"2007-12-05T13:40:00\" duration=\"1004400000\">\n  <oc:title>I &#128420; Opencast</oc:title>\n  <oc:seriestitle>s1</oc:seriestitle>\n  <oc:creators>\n    <oc:creator>p1</oc:creator>\n  </oc:creators>\n  <oc:contributors>\n    <oc:contributor>sd1</oc:contributor>\n  </oc:contributors>\n  <oc:subjects>\n    <oc:subject>Ökologie</oc:subject>\n  </oc:subjects>\n  <oc:license>cc</oc:license>\n  <oc:media>\n    <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/vonly.mov</oc:url>\n      <oc:checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</oc:checksum>\n      <oc:duration>1004400000</oc:duration>\n      <oc:video>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:resolution>640x480</oc:resolution>\n        <oc:scanType type=\"progressive\" />\n        <oc:bitrate>540520</oc:bitrate>\n        <oc:frameRate>2</oc:frameRate>\n      </oc:video>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-2\" type=\"presenter/source\">\n      <oc:mimetype>video/quicktime</oc:mimetype>\n      <oc:url>tracks/aonly.mov</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:duration>1004400000</oc:duration>\n      <oc:audio>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n        <oc:channels>2</oc:channels>\n        <oc:bitdepth>16</oc:bitdepth>\n        <oc:samplingrate>44100</oc:samplingrate>\n      </oc:audio>\n    </oc:track>\n    <oc:track transport=\"FILE\" id=\"track-3\" type=\"caption/source\">\n      <oc:mimetype>text/vtt</oc:mimetype>\n      <oc:url>tracks/sub.vtt</oc:url>\n      <oc:checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</oc:checksum>\n      <oc:subtitle>\n        <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n        <oc:encoder type=\"WebVTT\" version=\"1.0\" vendor=\"Example Inc\" />\n      </oc:subtitle>\n    </oc:track>\n  </oc:media>\n  <oc:metadata>\n    <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/series-dublincore.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n    <oc:catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\">\n      <oc:mimetype>text/xml</oc:mimetype>\n      <oc:url>metadata/mpeg-7.xml</oc:url>\n      <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n    </oc:catalog>\n  </oc:metadata>\n  <oc:attachments>\n    <oc:attachment id=\"cover\" type=\"cover/source\">\n      <oc:mimetype>image/png</oc:mimetype>\n      <oc:url>attachments/cover.png</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n    <oc:attachment id=\"slides\" type=\"attachment/slides\">\n      <oc:mimetype>application/vnd.ms-powerpoint</oc:mimetype>\n      <oc:url>attachments/slides.ppt</oc:url>\n      <oc:checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</oc:checksum>\n    </oc:attachment>\n  </oc:attachments>\n  <oc:publications>\n    <oc:publication id=\"p-1\" channel=\"engage\">\n      <oc:mimetype>text/html</oc:mimetype>\n      <oc:url>http://engage.opencast.org/engage/ui/player.html?id=597d0b42-5af6-450e-ac0b-c2cb619fc2be</oc:url>\n      <oc:media>\n        <oc:track transport=\"FILE\" id=\"track-1\" type=\"presentation/source\">\n          <oc:mimetype>video/quicktime</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/vonly.mov</oc:url>\n          <oc:checksum type=\"md5\">100a109f83bc6085bb18473aa6d3efa4</oc:checksum>\n          <oc:duration>1004400000</oc:duration>\n          <oc:video>\n            <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n            <oc:encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\" />\n            <oc:resolution>640x480</oc:resolution>\n            <oc:scanType type=\"progressive\" />\n            <oc:bitrate>540520</oc:bitrate>\n            <oc:frameRate>2</oc:frameRate>\n          </oc:video>\n        </oc:track>\n        <oc:track transport=\"FILE\" id=\"track-2\" type=\"presenter/source\">\n          <oc:mimetype>video/quicktime</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/aonly.mov</oc:url>\n          <oc:checksum type=\"md5\">19c4fb19650cc816509b428ea6bd77fe</oc:checksum>\n          <oc:duration>1004400000</oc:duration>\n          <oc:audio>\n            <oc:device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\" />\n            <oc:encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\" />\n            <oc:channels>2</oc:channels>\n            <oc:bitdepth>16</oc:bitdepth>\n            <oc:samplingrate>44100</oc:samplingrate>\n          </oc:audio>\n        </oc:track>\n      </oc:media>\n      <oc:metadata>\n        <oc:catalog id=\"catalog-1\" type=\"dublincore/episode\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/dublincore.xml</oc:url>\n          <oc:checksum type=\"md5\">00d4bd5c43af8043e759a0a1503626d8</oc:checksum>\n        </oc:catalog>\n        <oc:catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/series-dublincore.xml</oc:url>\n          <oc:checksum type=\"md5\">686d03d4710cd4e47b2d11d02672d90b</oc:checksum>\n        </oc:catalog>\n        <oc:catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\">\n          <oc:mimetype>text/xml</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/mpeg-7.xml</oc:url>\n          <oc:checksum type=\"md5\">47d1bf0a527ff6856cf656e32fa0ed99</oc:checksum>\n        </oc:catalog>\n      </oc:metadata>\n      <oc:attachments>\n        <oc:attachment id=\"cover\" type=\"cover/source\">\n          <oc:mimetype>image/png</oc:mimetype>\n          <oc:url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/attachments/cover.png</oc:url>\n          <oc:checksum type=\"md5\">1d45997e800d504388b6e031dc82a99b</oc:checksum>\n        </oc:attachment>\n      </oc:attachments>\n    </oc:publication>\n  </oc:publications>\n</oc:mediapackage>\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "count": 2,
+          "first": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><mediapackage duration=\"1004400000\" id=\"597d0b42-5af6-450e-ac0b-c2cb619fc2be\" start=\"2007-12-05T13:40:00Z\" xmlns=\"http://mediapackage.opencastproject.org\"><title>I 🖤 Opencast</title><seriestitle>s1</seriestitle><creators><creator>p1</creator></creators><contributors><contributor>sd1</contributor></contributors><subjects><subject>Ökologie</subject></subjects><license>cc</license><media><track id=\"track-1\" type=\"presentation/source\" transport=\"FILE\"><mimetype>video/quicktime</mimetype><tags/><url>tracks/vonly.mov</url><checksum type=\"md5\">43b7d843b02c4a429b2f547a4f230d31</checksum><duration>1004400000</duration><video id=\"476aeed5-7b5b-4729-8a3d-ceb9d21346bf\"><device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\"/><encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\"/><bitrate>540520.0</bitrate><resolution>640x480</resolution></video><live>false</live></track><track id=\"track-2\" type=\"presenter/source\" transport=\"FILE\"><mimetype>video/quicktime</mimetype><tags/><url>tracks/aonly.mov</url><checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</checksum><duration>1004400000</duration><audio id=\"672f68a6-2cf2-4c33-a1e0-17c1d63087ec\"><device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\"/><encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\"/><bitdepth>16</bitdepth><channels>2</channels><samplingrate>44100</samplingrate></audio><live>false</live></track><track id=\"track-3\" type=\"caption/source\" transport=\"FILE\"><mimetype>text/vtt</mimetype><tags/><url>tracks/sub.vtt</url><checksum type=\"md5\">950f9fa49caa8f1c5bbc36892f6fd062</checksum><subtitle id=\"076afb9a-7925-46be-a0a8-b9ab7b2b9cf2\"><device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\"/><encoder type=\"WebVTT\" version=\"1.0\" vendor=\"Example Inc\"/></subtitle><live>false</live></track></media><metadata><catalog id=\"catalog-1\" type=\"dublincore/episode\"><mimetype>text/xml</mimetype><tags/><url>metadata/dublincore.xml</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum></catalog><catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\"><mimetype>text/xml</mimetype><tags/><url>metadata/series-dublincore.xml</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum></catalog><catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\"><mimetype>text/xml</mimetype><tags/><url>metadata/mpeg-7.xml</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum></catalog></metadata><attachments><attachment id=\"cover\" type=\"cover/source\"><mimetype>image/png</mimetype><tags/><url>attachments/cover.png</url><checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</checksum></attachment><attachment id=\"slides\" type=\"attachment/slides\"><mimetype>application/vnd.ms-powerpoint</mimetype><tags/><url>attachments/slides.ppt</url><checksum type=\"md5\">6d535f61a1b31a3edeb01be0951a2b4e</checksum></attachment></attachments><publications><publication id=\"p-1\" channel=\"engage\"><mimetype>text/html</mimetype><tags/><url>http://engage.opencast.org/engage/ui/player.html?id=597d0b42-5af6-450e-ac0b-c2cb619fc2be</url><media><track id=\"track-1\" type=\"presentation/source\" transport=\"FILE\"><mimetype>video/quicktime</mimetype><tags/><url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/vonly.mov</url><checksum type=\"md5\">100a109f83bc6085bb18473aa6d3efa4</checksum><duration>1004400000</duration><video id=\"c6e6d25c-b216-47a3-903d-5e05088e942d\"><device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\"/><encoder type=\"H.264\" version=\"7.4\" vendor=\"Apple Inc\"/><bitrate>540520.0</bitrate><resolution>640x480</resolution></video><live>false</live></track><track id=\"track-2\" type=\"presenter/source\" transport=\"FILE\"><mimetype>video/quicktime</mimetype><tags/><url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/tracks/aonly.mov</url><checksum type=\"md5\">19c4fb19650cc816509b428ea6bd77fe</checksum><duration>1004400000</duration><audio id=\"c30636af-71aa-430f-b87f-422943edc662\"><device type=\"UFG03\" version=\"30112007\" vendor=\"Unigraf\"/><encoder type=\"AAC\" version=\"7.4\" vendor=\"Apple Inc\"/><bitdepth>16</bitdepth><channels>2</channels><samplingrate>44100</samplingrate></audio><live>false</live></track></media><attachments><attachment id=\"cover\" type=\"cover/source\"><mimetype>image/png</mimetype><tags/><url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/attachments/cover.png</url><checksum type=\"md5\">1d45997e800d504388b6e031dc82a99b</checksum></attachment></attachments><metadata><catalog id=\"catalog-1\" type=\"dublincore/episode\"><mimetype>text/xml</mimetype><tags/><url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/dublincore.xml</url><checksum type=\"md5\">00d4bd5c43af8043e759a0a1503626d8</checksum></catalog><catalog id=\"catalog-2\" type=\"dublincore/episode\" ref=\"series:1\"><mimetype>text/xml</mimetype><tags/><url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/series-dublincore.xml</url><checksum type=\"md5\">686d03d4710cd4e47b2d11d02672d90b</checksum></catalog><catalog id=\"catalog-3\" type=\"metadata/mpeg-7\" ref=\"track:track-1\"><mimetype>text/xml</mimetype><tags/><url>http://download.opencast.org/597d0b42-5af6-450e-ac0b-c2cb619fc2be/metadata/mpeg-7.xml</url><checksum type=\"md5\">47d1bf0a527ff6856cf656e32fa0ed99</checksum></catalog></metadata></publication></publications></mediapackage>"
+        }
+      }
+    },
+    {
+      "id": "publication-element",
+      "op": "element-roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n <oc:publication xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"p-1\" channel=\"engage\">\n   <oc:mimetype>text/html</oc:mimetype>\n   <oc:url>http://localhost/engage.html</oc:url>\n </oc:publication>\n\n"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "type": "Publication",
+          "id": "p-1",
+          "uri": "http://localhost/engage.html",
+          "mimetype": "text/html",
+          "description": "http://localhost/engage.html",
+          "tags": [],
+          "size": -1,
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><publication id=\"p-1\" channel=\"engage\" xmlns=\"http://mediapackage.opencastproject.org\"><mimetype>text/html</mimetype><tags/><url>http://localhost/engage.html</url><media/><attachments/><metadata/></publication>"
+        }
+      }
+    },
+    {
+      "id": "track-element",
+      "op": "element-roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:track xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"track-1\" type=\"presenter/source\" ref=\"track:other\">\n  <oc:tags><oc:tag>archive</oc:tag><oc:tag>rss</oc:tag></oc:tags>\n  <oc:mimetype>video/mp4</oc:mimetype>\n  <oc:url>http://localhost:8080/files/a%20b.mp4</oc:url>\n  <oc:checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</oc:checksum>\n  <oc:duration>60000</oc:duration>\n  <oc:live>false</oc:live>\n  <oc:video id=\"video-1\"><oc:device/><oc:encoder type=\"H.264\"/><oc:framerate>25.0</oc:framerate><oc:resolution>1280x720</oc:resolution></oc:video>\n  <oc:audio id=\"audio-1\"><oc:device/><oc:encoder type=\"AAC\"/><oc:channels>2</oc:channels><oc:samplingrate>44100</oc:samplingrate></oc:audio>\n</oc:track>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "type": "Track",
+          "id": "track-1",
+          "flavor": "presenter/source",
+          "uri": "http://localhost:8080/files/a%20b.mp4",
+          "mimetype": "video/mp4",
+          "description": "http://localhost:8080/files/a%20b.mp4",
+          "tags": [
+            "archive",
+            "rss"
+          ],
+          "size": -1,
+          "checksum": "2b8a52878c536e64e20e309b5d7c1070 (md5)",
+          "reference": "track:other",
+          "duration": 60000,
+          "live": false,
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><track id=\"track-1\" type=\"presenter/source\" ref=\"track:other\" xmlns=\"http://mediapackage.opencastproject.org\"><mimetype>video/mp4</mimetype><tags><tag>archive</tag><tag>rss</tag></tags><url>http://localhost:8080/files/a%20b.mp4</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum><duration>60000</duration><audio id=\"audio-1\"><device/><encoder type=\"AAC\"/><channels>2</channels><samplingrate>44100</samplingrate></audio><video id=\"video-1\"><device/><encoder type=\"H.264\"/><framerate>25.0</framerate><resolution>1280x720</resolution></video><live>false</live></track>"
+        }
+      }
+    },
+    {
+      "id": "catalog-element",
+      "op": "element-roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:catalog xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"catalog-1\" type=\"dublincore/episode\">\n  <oc:mimetype>text/xml</oc:mimetype>\n  <oc:url>http://localhost/dublincore.xml</oc:url>\n</oc:catalog>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "type": "Catalog",
+          "id": "catalog-1",
+          "flavor": "dublincore/episode",
+          "uri": "http://localhost/dublincore.xml",
+          "mimetype": "text/xml",
+          "description": "http://localhost/dublincore.xml",
+          "tags": [],
+          "size": -1,
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><catalog id=\"catalog-1\" type=\"dublincore/episode\" xmlns=\"http://mediapackage.opencastproject.org\"><mimetype>text/xml</mimetype><tags/><url>http://localhost/dublincore.xml</url></catalog>"
+        }
+      }
+    },
+    {
+      "id": "attachment-element",
+      "op": "element-roundtrip",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:attachment xmlns:oc=\"http://mediapackage.opencastproject.org\" id=\"attachment-1\" type=\"presentation/player+preview\">\n  <oc:mimetype>image/jpeg</oc:mimetype>\n  <oc:url>http://localhost/cover.jpg</oc:url>\n</oc:attachment>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "type": "Attachment",
+          "id": "attachment-1",
+          "flavor": "presentation/player+preview",
+          "uri": "http://localhost/cover.jpg",
+          "mimetype": "image/jpeg",
+          "description": "http://localhost/cover.jpg",
+          "tags": [],
+          "size": -1,
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><attachment id=\"attachment-1\" type=\"presentation/player+preview\" xmlns=\"http://mediapackage.opencastproject.org\"><mimetype>image/jpeg</mimetype><tags/><url>http://localhost/cover.jpg</url></attachment>"
+        }
+      }
+    },
+    {
+      "id": "not-a-mediapackage",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "value": "<foo/>"
+      },
+      "output": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><mediapackage id=\"12d6a019-3fe5-45bb-82a4-1d353b8c1b09\" xmlns=\"http://mediapackage.opencastproject.org\"><media/><metadata/><attachments/><publications/></mediapackage>"
+      }
+    },
+    {
+      "id": "broken-xml",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "value": "<oc:mediapackage xmlns:oc=\"http://mediapackage.opencastproject.org\""
+      },
+      "output": {
+        "kind": "exception",
+        "class": "org.opencastproject.mediapackage.MediaPackageException",
+        "message": "Error deserializing paths in media package"
+      }
+    },
+    {
+      "id": "empty",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "value": ""
+      },
+      "output": {
+        "kind": "exception",
+        "class": "org.opencastproject.mediapackage.MediaPackageException",
+        "message": "Error deserializing paths in media package"
+      }
+    },
+    {
+      "id": "unicode-title",
+      "op": "roundtrip-xml",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<mediapackage xmlns=\"http://mediapackage.opencastproject.org\" id=\"mp-ü-1\" start=\"2020-01-02T03:04:05Z\" duration=\"123456\">\n  <title>Vorlesung über Äpfel &amp; Birnen – 日本語</title>\n  <series>series-1</series>\n  <seriestitle>Series \"one\"</seriestitle>\n  <creators><creator>Ä Ö</creator></creators>\n  <media><track id=\"t1\" type=\"presenter/source\"><mimetype>video/mp4</mimetype><url>t1.mp4</url></track></media>\n</mediapackage>"
+      },
+      "output": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><mediapackage id=\"mp-ü-1\" start=\"2020-01-02T03:04:05Z\" xmlns=\"http://mediapackage.opencastproject.org\"><title>Vorlesung über Äpfel &amp; Birnen – 日本語</title><series>series-1</series><seriestitle>Series \"one\"</seriestitle><creators><creator>Ä Ö</creator></creators><media><track id=\"t1\" type=\"presenter/source\"><mimetype>video/mp4</mimetype><tags/><url>t1.mp4</url><live>false</live></track></media><metadata/><attachments/><publications/></mediapackage>"
+      }
+    },
+    {
+      "id": "build-simple",
+      "op": "build",
+      "input": {
+        "kind": "json",
+        "value": {
+          "id": "mp-1",
+          "title": "Built",
+          "series": "s-1",
+          "date": 1577934245000,
+          "elements": [
+            {
+              "type": "Track",
+              "id": "track-1",
+              "uri": "http://localhost/t.mp4",
+              "flavor": "presenter/source",
+              "mimetype": "video/mp4",
+              "tags": [
+                "a",
+                "b"
+              ],
+              "checksum": "2b8a52878c536e64e20e309b5d7c1070"
+            },
+            {
+              "type": "Catalog",
+              "id": "catalog-1",
+              "uri": "http://localhost/dc.xml",
+              "flavor": "dublincore/episode",
+              "mimetype": "text/xml"
+            },
+            {
+              "type": "Attachment",
+              "id": "attachment-1",
+              "uri": "http://localhost/a.png",
+              "flavor": "presenter/search+preview",
+              "mimetype": "image/png"
+            }
+          ]
+        }
+      },
+      "output": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><mediapackage id=\"mp-1\" start=\"2020-01-02T03:04:05Z\" xmlns=\"http://mediapackage.opencastproject.org\"><title>Built</title><series>s-1</series><media><track id=\"track-1\" type=\"presenter/source\"><mimetype>video/mp4</mimetype><tags><tag>a</tag><tag>b</tag></tags><url>http://localhost/t.mp4</url><checksum type=\"md5\">2b8a52878c536e64e20e309b5d7c1070</checksum><live>false</live></track></media><metadata><catalog id=\"catalog-1\" type=\"dublincore/episode\"><mimetype>text/xml</mimetype><tags/><url>http://localhost/dc.xml</url></catalog></metadata><attachments><attachment id=\"attachment-1\" type=\"presenter/search+preview\"><mimetype>image/png</mimetype><tags/><url>http://localhost/a.png</url></attachment></attachments><publications/></mediapackage>"
+      }
+    },
+    {
+      "id": "build-empty",
+      "op": "build",
+      "input": {
+        "kind": "json",
+        "value": {
+          "id": "mp-2",
+          "elements": []
+        }
+      },
+      "output": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><mediapackage id=\"mp-2\" xmlns=\"http://mediapackage.opencastproject.org\"><media/><metadata/><attachments/><publications/></mediapackage>"
+      }
+    },
+    {
+      "id": "flavor-0",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "presenter/source",
+          "matches": [
+            "presenter/source",
+            "*/source",
+            "presenter/*",
+            "*/*",
+            "presentation/source"
+          ]
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "string": "presenter/source",
+          "type": "presenter",
+          "subtype": "source",
+          "matches": {
+            "presenter/source": true,
+            "*/source": true,
+            "presenter/*": true,
+            "*/*": true,
+            "presentation/source": false
+          }
+        }
+      }
+    },
+    {
+      "id": "flavor-1",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "*/source",
+          "matches": [
+            "presenter/source",
+            "*/source",
+            "presenter/*"
+          ]
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "string": "*/source",
+          "type": "*",
+          "subtype": "source",
+          "matches": {
+            "presenter/source": true,
+            "*/source": true,
+            "presenter/*": true
+          }
+        }
+      }
+    },
+    {
+      "id": "flavor-2",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "presenter/*",
+          "matches": [
+            "presenter/source",
+            "presenter/x",
+            "a/b"
+          ]
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "string": "presenter/*",
+          "type": "presenter",
+          "subtype": "*",
+          "matches": {
+            "presenter/source": true,
+            "presenter/x": true,
+            "a/b": false
+          }
+        }
+      }
+    },
+    {
+      "id": "flavor-3",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "a/b+c",
+          "matches": [
+            "a/b",
+            "a/b+c",
+            "a/b+d"
+          ]
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "string": "a/b+c",
+          "type": "a",
+          "subtype": "b+c",
+          "matches": {
+            "a/b": false,
+            "a/b+c": true,
+            "a/b+d": false
+          }
+        }
+      }
+    },
+    {
+      "id": "flavor-4",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "*/*",
+          "matches": [
+            "a/b"
+          ]
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "string": "*/*",
+          "type": "*",
+          "subtype": "*",
+          "matches": {
+            "a/b": true
+          }
+        }
+      }
+    },
+    {
+      "id": "flavor-5",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "no-slash",
+          "matches": [
+            "a/b"
+          ]
+        }
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.lang.IllegalArgumentException",
+        "message": "Unable to create element flavor from \"no-slash\""
+      }
+    },
+    {
+      "id": "flavor-6",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "a/b/c",
+          "matches": [
+            "a/b"
+          ]
+        }
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.lang.IllegalArgumentException",
+        "message": "Unable to create element flavor from \"a/b/c\""
+      }
+    },
+    {
+      "id": "flavor-7",
+      "op": "flavor",
+      "input": {
+        "kind": "json",
+        "value": {
+          "flavor": "",
+          "matches": [
+            "a/b"
+          ]
+        }
+      },
+      "output": {
+        "kind": "exception",
+        "class": "java.lang.IllegalArgumentException",
+        "message": "Unable to create element flavor from \"\""
+      }
+    }
+  ]
+}

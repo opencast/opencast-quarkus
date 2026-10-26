@@ -1,0 +1,12 @@
+# ignore tool data
+.vscode/
+*.iml
+.idea
+.quarkus
+
+# Ignore all temporary editor files
+*.swp
+
+# Ignore build artifacts
+target
+build.log

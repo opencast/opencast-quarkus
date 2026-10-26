@@ -1,0 +1,1227 @@
+{
+  "schema": 1,
+  "level": "L1",
+  "suite": "acl",
+  "subject": "AccessControlParser, AccessControlList#merge / mergeActions, AccessControlUtil",
+  "recorded_from": {
+    "opencast_commit": "6c17574425cfefbcdaccfac8f49b5bdc0b8da52c",
+    "recorder": "org.opencastproject.golden.Recorder"
+  },
+  "cases": [
+    {
+      "id": "json-simple",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": false, \"role\": \"ROLE_USER\", \"action\": \"read\"}]}}"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [
+            {
+              "role": "ROLE_ADMIN",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "ROLE_ADMIN",
+              "action": "write",
+              "allow": true
+            }
+          ],
+          "json": {
+            "acl": {
+              "ace": [
+                {
+                  "allow": true,
+                  "role": "ROLE_ADMIN",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "ROLE_ADMIN",
+                  "action": "write"
+                }
+              ]
+            }
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><action>read</action><allow>true</allow><role>ROLE_ADMIN</role></ace><ace><action>write</action><allow>true</allow><role>ROLE_ADMIN</role></ace></acl>"
+        }
+      }
+    },
+    {
+      "id": "json-single-ace-object",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\":{\"ace\":{\"allow\":true,\"role\":\"ROLE_X\",\"action\":\"read\"}}}"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [
+            {
+              "role": "ROLE_X",
+              "action": "read",
+              "allow": true
+            }
+          ],
+          "json": {
+            "acl": {
+              "ace": [
+                {
+                  "allow": true,
+                  "role": "ROLE_X",
+                  "action": "read"
+                }
+              ]
+            }
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><action>read</action><allow>true</allow><role>ROLE_X</role></ace></acl>"
+        }
+      }
+    },
+    {
+      "id": "json-empty",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\":{}}"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [],
+          "json": {
+            "acl": {}
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"/>"
+        }
+      }
+    },
+    {
+      "id": "json-empty-ace",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\":{\"ace\":[]}}"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [],
+          "json": {
+            "acl": {}
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"/>"
+        }
+      }
+    },
+    {
+      "id": "json-unicode",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_\\u00c4\\u00d6\\u00dc\", \"action\": \"read\"}]}}"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [
+            {
+              "role": "ROLE_ÄÖÜ",
+              "action": "read",
+              "allow": true
+            }
+          ],
+          "json": {
+            "acl": {
+              "ace": [
+                {
+                  "allow": true,
+                  "role": "ROLE_ÄÖÜ",
+                  "action": "read"
+                }
+              ]
+            }
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><action>read</action><allow>true</allow><role>ROLE_ÄÖÜ</role></ace></acl>"
+        }
+      }
+    },
+    {
+      "id": "json-duplicates",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"R\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"R\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"R\", \"action\": \"read\"}]}}"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [
+            {
+              "role": "R",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "R",
+              "action": "read",
+              "allow": true
+            }
+          ],
+          "json": {
+            "acl": {
+              "ace": [
+                {
+                  "allow": true,
+                  "role": "R",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "R",
+                  "action": "read"
+                }
+              ]
+            }
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><action>read</action><allow>true</allow><role>R</role></ace><ace><action>read</action><allow>true</allow><role>R</role></ace></acl>"
+        }
+      }
+    },
+    {
+      "id": "json-invalid",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\":"
+      },
+      "output": {
+        "kind": "exception",
+        "class": "org.opencastproject.security.api.AccessControlParsingException",
+        "message": "Unexpected token END OF FILE at position 7."
+      }
+    },
+    {
+      "id": "json-not-acl",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"foo\":1}"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [],
+          "json": {
+            "acl": {}
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"/>"
+        }
+      }
+    },
+    {
+      "id": "json-missing-fields",
+      "op": "parse",
+      "input": {
+        "kind": "text",
+        "value": "{\"acl\":{\"ace\":[{\"role\":\"R\"}]}}"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": false,
+          "entries": [
+            {
+              "role": "R",
+              "allow": true
+            }
+          ],
+          "json": {
+            "acl": {
+              "ace": [
+                {
+                  "allow": true,
+                  "role": "R"
+                }
+              ]
+            }
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><allow>true</allow><role>R</role></ace></acl>"
+        }
+      }
+    },
+    {
+      "id": "xml-acl1-1",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<acl xmlns=\"http://org.opencastproject.security\">\n  <ace>\n    <role>SERIES_2_STUDENT</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n</acl>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [
+            {
+              "role": "SERIES_2_STUDENT",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_INSTRUCTOR",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_ADMIN",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_INSTRUCTOR",
+              "action": "contribute",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_ADMIN",
+              "action": "contribute",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_INSTRUCTOR",
+              "action": "write",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_ADMIN",
+              "action": "write",
+              "allow": true
+            }
+          ],
+          "json": {
+            "acl": {
+              "ace": [
+                {
+                  "allow": true,
+                  "role": "SERIES_2_STUDENT",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_INSTRUCTOR",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_ADMIN",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_INSTRUCTOR",
+                  "action": "contribute"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_ADMIN",
+                  "action": "contribute"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_INSTRUCTOR",
+                  "action": "write"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_ADMIN",
+                  "action": "write"
+                }
+              ]
+            }
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><action>read</action><allow>true</allow><role>SERIES_2_STUDENT</role></ace><ace><action>read</action><allow>true</allow><role>SERIES_2_INSTRUCTOR</role></ace><ace><action>read</action><allow>true</allow><role>SERIES_2_ADMIN</role></ace><ace><action>contribute</action><allow>true</allow><role>SERIES_2_INSTRUCTOR</role></ace><ace><action>contribute</action><allow>true</allow><role>SERIES_2_ADMIN</role></ace><ace><action>write</action><allow>true</allow><role>SERIES_2_INSTRUCTOR</role></ace><ace><action>write</action><allow>true</allow><role>SERIES_2_ADMIN</role></ace></acl>"
+        }
+      }
+    },
+    {
+      "id": "checksum-acl1-1",
+      "op": "checksum",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<acl xmlns=\"http://org.opencastproject.security\">\n  <ace>\n    <role>SERIES_2_STUDENT</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n</acl>"
+      },
+      "output": {
+        "kind": "text",
+        "value": "a7d12f687ad52955ac8f963a9e8442d5 (md5)"
+      }
+    },
+    {
+      "id": "xml-acl1-2",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<acl xmlns=\"http://org.opencastproject.security\">\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_STUDENT</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n</acl>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [
+            {
+              "role": "SERIES_2_ADMIN",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_INSTRUCTOR",
+              "action": "contribute",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_ADMIN",
+              "action": "contribute",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_INSTRUCTOR",
+              "action": "write",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_ADMIN",
+              "action": "write",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_STUDENT",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_INSTRUCTOR",
+              "action": "read",
+              "allow": true
+            }
+          ],
+          "json": {
+            "acl": {
+              "ace": [
+                {
+                  "allow": true,
+                  "role": "SERIES_2_ADMIN",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_INSTRUCTOR",
+                  "action": "contribute"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_ADMIN",
+                  "action": "contribute"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_INSTRUCTOR",
+                  "action": "write"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_ADMIN",
+                  "action": "write"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_STUDENT",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_INSTRUCTOR",
+                  "action": "read"
+                }
+              ]
+            }
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><action>read</action><allow>true</allow><role>SERIES_2_ADMIN</role></ace><ace><action>contribute</action><allow>true</allow><role>SERIES_2_INSTRUCTOR</role></ace><ace><action>contribute</action><allow>true</allow><role>SERIES_2_ADMIN</role></ace><ace><action>write</action><allow>true</allow><role>SERIES_2_INSTRUCTOR</role></ace><ace><action>write</action><allow>true</allow><role>SERIES_2_ADMIN</role></ace><ace><action>read</action><allow>true</allow><role>SERIES_2_STUDENT</role></ace><ace><action>read</action><allow>true</allow><role>SERIES_2_INSTRUCTOR</role></ace></acl>"
+        }
+      }
+    },
+    {
+      "id": "checksum-acl1-2",
+      "op": "checksum",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<acl xmlns=\"http://org.opencastproject.security\">\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_STUDENT</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n</acl>"
+      },
+      "output": {
+        "kind": "text",
+        "value": "a7d12f687ad52955ac8f963a9e8442d5 (md5)"
+      }
+    },
+    {
+      "id": "xml-acl1-3",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<acl xmlns=\"http://org.opencastproject.security\">\n  <ace>\n    <role>SERIES_2_STUDENT</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n</acl>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [
+            {
+              "role": "SERIES_2_STUDENT",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_INSTRUCTOR",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_ADMIN",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_INSTRUCTOR",
+              "action": "contribute",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_ADMIN",
+              "action": "contribute",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_INSTRUCTOR",
+              "action": "write",
+              "allow": true
+            }
+          ],
+          "json": {
+            "acl": {
+              "ace": [
+                {
+                  "allow": true,
+                  "role": "SERIES_2_STUDENT",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_INSTRUCTOR",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_ADMIN",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_INSTRUCTOR",
+                  "action": "contribute"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_ADMIN",
+                  "action": "contribute"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_INSTRUCTOR",
+                  "action": "write"
+                }
+              ]
+            }
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><action>read</action><allow>true</allow><role>SERIES_2_STUDENT</role></ace><ace><action>read</action><allow>true</allow><role>SERIES_2_INSTRUCTOR</role></ace><ace><action>read</action><allow>true</allow><role>SERIES_2_ADMIN</role></ace><ace><action>contribute</action><allow>true</allow><role>SERIES_2_INSTRUCTOR</role></ace><ace><action>contribute</action><allow>true</allow><role>SERIES_2_ADMIN</role></ace><ace><action>write</action><allow>true</allow><role>SERIES_2_INSTRUCTOR</role></ace></acl>"
+        }
+      }
+    },
+    {
+      "id": "checksum-acl1-3",
+      "op": "checksum",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<acl xmlns=\"http://org.opencastproject.security\">\n  <ace>\n    <role>SERIES_2_STUDENT</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n</acl>"
+      },
+      "output": {
+        "kind": "text",
+        "value": "912b230cb38d3c2704001cfb88ca9d75 (md5)"
+      }
+    },
+    {
+      "id": "xml-acl1-4",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<acl xmlns=\"http://org.opencastproject.security\">\n  <ace>\n    <role>SERIES_2_STUDENT</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>write</action>\n    <allow>false</allow>\n  </ace>\n</acl>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [
+            {
+              "role": "SERIES_2_STUDENT",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_INSTRUCTOR",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_ADMIN",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_INSTRUCTOR",
+              "action": "contribute",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_ADMIN",
+              "action": "contribute",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_INSTRUCTOR",
+              "action": "write",
+              "allow": true
+            }
+          ],
+          "json": {
+            "acl": {
+              "ace": [
+                {
+                  "allow": true,
+                  "role": "SERIES_2_STUDENT",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_INSTRUCTOR",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_ADMIN",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_INSTRUCTOR",
+                  "action": "contribute"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_ADMIN",
+                  "action": "contribute"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_INSTRUCTOR",
+                  "action": "write"
+                }
+              ]
+            }
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><action>read</action><allow>true</allow><role>SERIES_2_STUDENT</role></ace><ace><action>read</action><allow>true</allow><role>SERIES_2_INSTRUCTOR</role></ace><ace><action>read</action><allow>true</allow><role>SERIES_2_ADMIN</role></ace><ace><action>contribute</action><allow>true</allow><role>SERIES_2_INSTRUCTOR</role></ace><ace><action>contribute</action><allow>true</allow><role>SERIES_2_ADMIN</role></ace><ace><action>write</action><allow>true</allow><role>SERIES_2_INSTRUCTOR</role></ace></acl>"
+        }
+      }
+    },
+    {
+      "id": "checksum-acl1-4",
+      "op": "checksum",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<acl xmlns=\"http://org.opencastproject.security\">\n  <ace>\n    <role>SERIES_2_STUDENT</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>write</action>\n    <allow>false</allow>\n  </ace>\n</acl>"
+      },
+      "output": {
+        "kind": "text",
+        "value": "912b230cb38d3c2704001cfb88ca9d75 (md5)"
+      }
+    },
+    {
+      "id": "xml-acl1-5",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<acl xmlns=\"http://org.opencastproject.security\">\n  <ace>\n    <role>SERIES_2_STUDENT</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_3_ADMIN</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n</acl>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [
+            {
+              "role": "SERIES_2_STUDENT",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_INSTRUCTOR",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_ADMIN",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_INSTRUCTOR",
+              "action": "contribute",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_ADMIN",
+              "action": "contribute",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_INSTRUCTOR",
+              "action": "write",
+              "allow": true
+            },
+            {
+              "role": "SERIES_2_ADMIN",
+              "action": "write",
+              "allow": true
+            },
+            {
+              "role": "SERIES_3_ADMIN",
+              "action": "write",
+              "allow": true
+            }
+          ],
+          "json": {
+            "acl": {
+              "ace": [
+                {
+                  "allow": true,
+                  "role": "SERIES_2_STUDENT",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_INSTRUCTOR",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_ADMIN",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_INSTRUCTOR",
+                  "action": "contribute"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_ADMIN",
+                  "action": "contribute"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_INSTRUCTOR",
+                  "action": "write"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_2_ADMIN",
+                  "action": "write"
+                },
+                {
+                  "allow": true,
+                  "role": "SERIES_3_ADMIN",
+                  "action": "write"
+                }
+              ]
+            }
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><action>read</action><allow>true</allow><role>SERIES_2_STUDENT</role></ace><ace><action>read</action><allow>true</allow><role>SERIES_2_INSTRUCTOR</role></ace><ace><action>read</action><allow>true</allow><role>SERIES_2_ADMIN</role></ace><ace><action>contribute</action><allow>true</allow><role>SERIES_2_INSTRUCTOR</role></ace><ace><action>contribute</action><allow>true</allow><role>SERIES_2_ADMIN</role></ace><ace><action>write</action><allow>true</allow><role>SERIES_2_INSTRUCTOR</role></ace><ace><action>write</action><allow>true</allow><role>SERIES_2_ADMIN</role></ace><ace><action>write</action><allow>true</allow><role>SERIES_3_ADMIN</role></ace></acl>"
+        }
+      }
+    },
+    {
+      "id": "checksum-acl1-5",
+      "op": "checksum",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<acl xmlns=\"http://org.opencastproject.security\">\n  <ace>\n    <role>SERIES_2_STUDENT</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>read</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>contribute</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_INSTRUCTOR</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_2_ADMIN</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n  <ace>\n    <role>SERIES_3_ADMIN</role>\n    <action>write</action>\n    <allow>true</allow>\n  </ace>\n</acl>"
+      },
+      "output": {
+        "kind": "text",
+        "value": "7d4be922a7172dd227d457f7ac1452be (md5)"
+      }
+    },
+    {
+      "id": "xml-inline",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><role>ROLE_A</role><action>read</action><allow>false</allow></ace></acl>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [],
+          "json": {
+            "acl": {}
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"/>"
+        }
+      }
+    },
+    {
+      "id": "xml-wrong-namespace",
+      "op": "parse",
+      "input": {
+        "kind": "xml",
+        "value": "<acl xmlns=\"http://example.org\"><ace><role>ROLE_A</role><action>read</action><allow>false</allow></ace></acl>"
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [],
+          "json": {
+            "acl": {}
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"/>"
+        }
+      }
+    },
+    {
+      "id": "merge-roles",
+      "op": "merge",
+      "input": {
+        "kind": "json",
+        "value": {
+          "a": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_A\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_A\", \"action\": \"write\"}, {\"allow\": false, \"role\": \"ROLE_B\", \"action\": \"read\"}]}}",
+          "b": "{\"acl\": {\"ace\": [{\"allow\": false, \"role\": \"ROLE_A\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_C\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_C\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_B\", \"action\": \"write\"}]}}"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [
+            {
+              "role": "ROLE_C",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "ROLE_C",
+              "action": "write",
+              "allow": true
+            },
+            {
+              "role": "ROLE_B",
+              "action": "write",
+              "allow": true
+            },
+            {
+              "role": "ROLE_A",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "ROLE_A",
+              "action": "write",
+              "allow": true
+            }
+          ],
+          "json": {
+            "acl": {
+              "ace": [
+                {
+                  "allow": true,
+                  "role": "ROLE_C",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "ROLE_C",
+                  "action": "write"
+                },
+                {
+                  "allow": true,
+                  "role": "ROLE_B",
+                  "action": "write"
+                },
+                {
+                  "allow": true,
+                  "role": "ROLE_A",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "ROLE_A",
+                  "action": "write"
+                }
+              ]
+            }
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><action>read</action><allow>true</allow><role>ROLE_C</role></ace><ace><action>write</action><allow>true</allow><role>ROLE_C</role></ace><ace><action>write</action><allow>true</allow><role>ROLE_B</role></ace><ace><action>read</action><allow>true</allow><role>ROLE_A</role></ace><ace><action>write</action><allow>true</allow><role>ROLE_A</role></ace></acl>"
+        }
+      }
+    },
+    {
+      "id": "merge-actions",
+      "op": "merge-actions",
+      "input": {
+        "kind": "json",
+        "value": {
+          "a": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_A\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_A\", \"action\": \"write\"}, {\"allow\": false, \"role\": \"ROLE_B\", \"action\": \"read\"}]}}",
+          "b": "{\"acl\": {\"ace\": [{\"allow\": false, \"role\": \"ROLE_A\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_C\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_C\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_B\", \"action\": \"write\"}]}}"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [
+            {
+              "role": "ROLE_A",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "ROLE_C",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "ROLE_C",
+              "action": "write",
+              "allow": true
+            },
+            {
+              "role": "ROLE_B",
+              "action": "write",
+              "allow": true
+            },
+            {
+              "role": "ROLE_A",
+              "action": "write",
+              "allow": true
+            }
+          ],
+          "json": {
+            "acl": {
+              "ace": [
+                {
+                  "allow": true,
+                  "role": "ROLE_A",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "ROLE_C",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "ROLE_C",
+                  "action": "write"
+                },
+                {
+                  "allow": true,
+                  "role": "ROLE_B",
+                  "action": "write"
+                },
+                {
+                  "allow": true,
+                  "role": "ROLE_A",
+                  "action": "write"
+                }
+              ]
+            }
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><action>read</action><allow>true</allow><role>ROLE_A</role></ace><ace><action>read</action><allow>true</allow><role>ROLE_C</role></ace><ace><action>write</action><allow>true</allow><role>ROLE_C</role></ace><ace><action>write</action><allow>true</allow><role>ROLE_B</role></ace><ace><action>write</action><allow>true</allow><role>ROLE_A</role></ace></acl>"
+        }
+      }
+    },
+    {
+      "id": "merge-with-empty",
+      "op": "merge",
+      "input": {
+        "kind": "json",
+        "value": {
+          "a": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_A\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_A\", \"action\": \"write\"}, {\"allow\": false, \"role\": \"ROLE_B\", \"action\": \"read\"}]}}",
+          "b": "{\"acl\": {\"ace\": []}}"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [
+            {
+              "role": "ROLE_A",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "ROLE_A",
+              "action": "write",
+              "allow": true
+            }
+          ],
+          "json": {
+            "acl": {
+              "ace": [
+                {
+                  "allow": true,
+                  "role": "ROLE_A",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "ROLE_A",
+                  "action": "write"
+                }
+              ]
+            }
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><action>read</action><allow>true</allow><role>ROLE_A</role></ace><ace><action>write</action><allow>true</allow><role>ROLE_A</role></ace></acl>"
+        }
+      }
+    },
+    {
+      "id": "merge-actions-with-empty",
+      "op": "merge-actions",
+      "input": {
+        "kind": "json",
+        "value": {
+          "a": "{\"acl\": {\"ace\": []}}",
+          "b": "{\"acl\": {\"ace\": [{\"allow\": false, \"role\": \"ROLE_A\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_C\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_C\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_B\", \"action\": \"write\"}]}}"
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "valid": true,
+          "entries": [
+            {
+              "role": "ROLE_C",
+              "action": "read",
+              "allow": true
+            },
+            {
+              "role": "ROLE_C",
+              "action": "write",
+              "allow": true
+            },
+            {
+              "role": "ROLE_B",
+              "action": "write",
+              "allow": true
+            }
+          ],
+          "json": {
+            "acl": {
+              "ace": [
+                {
+                  "allow": true,
+                  "role": "ROLE_C",
+                  "action": "read"
+                },
+                {
+                  "allow": true,
+                  "role": "ROLE_C",
+                  "action": "write"
+                },
+                {
+                  "allow": true,
+                  "role": "ROLE_B",
+                  "action": "write"
+                }
+              ]
+            }
+          },
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><acl xmlns=\"http://org.opencastproject.security\"><ace><action>read</action><allow>true</allow><role>ROLE_C</role></ace><ace><action>write</action><allow>true</allow><role>ROLE_C</role></ace><ace><action>write</action><allow>true</allow><role>ROLE_B</role></ace></acl>"
+        }
+      }
+    },
+    {
+      "id": "authorized-0",
+      "op": "authorized",
+      "input": {
+        "kind": "json",
+        "value": {
+          "acl": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_STUDENT\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_ORG_ADMIN\", \"action\": \"read\"}]}}",
+          "roles": [
+            "ROLE_ADMIN"
+          ],
+          "actions": [
+            "read",
+            "write",
+            "delete"
+          ]
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "read": true,
+          "write": true,
+          "delete": true
+        }
+      }
+    },
+    {
+      "id": "authorized-1",
+      "op": "authorized",
+      "input": {
+        "kind": "json",
+        "value": {
+          "acl": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_STUDENT\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_ORG_ADMIN\", \"action\": \"read\"}]}}",
+          "roles": [
+            "ROLE_STUDENT"
+          ],
+          "actions": [
+            "read",
+            "write",
+            "delete"
+          ]
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "read": true,
+          "write": false,
+          "delete": false
+        }
+      }
+    },
+    {
+      "id": "authorized-2",
+      "op": "authorized",
+      "input": {
+        "kind": "json",
+        "value": {
+          "acl": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_STUDENT\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_ORG_ADMIN\", \"action\": \"read\"}]}}",
+          "roles": [
+            "ROLE_STUDENT",
+            "ROLE_BANNED"
+          ],
+          "actions": [
+            "read",
+            "write",
+            "delete"
+          ]
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "read": true,
+          "write": false,
+          "delete": false
+        }
+      }
+    },
+    {
+      "id": "authorized-3",
+      "op": "authorized",
+      "input": {
+        "kind": "json",
+        "value": {
+          "acl": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_STUDENT\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_ORG_ADMIN\", \"action\": \"read\"}]}}",
+          "roles": [
+            "ROLE_NOBODY"
+          ],
+          "actions": [
+            "read",
+            "write",
+            "delete"
+          ]
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "read": false,
+          "write": false,
+          "delete": false
+        }
+      }
+    },
+    {
+      "id": "authorized-4",
+      "op": "authorized",
+      "input": {
+        "kind": "json",
+        "value": {
+          "acl": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_STUDENT\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_ORG_ADMIN\", \"action\": \"read\"}]}}",
+          "roles": [],
+          "actions": [
+            "read",
+            "write",
+            "delete"
+          ]
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "read": false,
+          "write": false,
+          "delete": false
+        }
+      }
+    },
+    {
+      "id": "authorized-5",
+      "op": "authorized",
+      "input": {
+        "kind": "json",
+        "value": {
+          "acl": "{\"acl\": {\"ace\": [{\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"read\"}, {\"allow\": true, \"role\": \"ROLE_ADMIN\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_STUDENT\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"read\"}, {\"allow\": false, \"role\": \"ROLE_BANNED\", \"action\": \"write\"}, {\"allow\": true, \"role\": \"ROLE_ORG_ADMIN\", \"action\": \"read\"}]}}",
+          "roles": [
+            "ROLE_ANONYMOUS"
+          ],
+          "actions": [
+            "read",
+            "write",
+            "delete"
+          ]
+        }
+      },
+      "output": {
+        "kind": "json",
+        "value": {
+          "read": false,
+          "write": false,
+          "delete": false
+        }
+      }
+    }
+  ]
+}
