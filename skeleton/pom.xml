@@ -66,12 +66,11 @@
     <module>modules/elasticsearch-api</module>
     <module>modules/workflow-condition-parser</module>
     <module>modules/subtitle-parser</module>
-    <!-- Layer 1 (L1-C). Enable once the modules they need are ported:
-         search-service-api, series-service-api, scheduler-api need dublincore (not ported yet) -->
     <module>modules/smil-api</module>
-    <!-- <module>modules/search-service-api</module> -->
-    <!-- <module>modules/series-service-api</module> -->
-    <!-- <module>modules/scheduler-api</module> -->
+    <module>modules/search-service-api</module>
+    <module>modules/series-service-api</module>
+    <module>modules/scheduler-api</module>
+    <module>modules/ingest-service-api</module>
     <module>modules/publication-service-api</module>
     <module>modules/distribution-service-api</module>
     <module>modules/composer-service-api</module>
