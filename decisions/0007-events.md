@@ -1,6 +1,8 @@
 # ADR-0007: In-process update events
 
-Status: **Proposed**
+Status: **Accepted 2026-10-21**
+
+Rationale from the human: change as little code as possible. Refactoring the events may come later, but not as part of the port.
 
 ## What exists today (read from the code)
 `message-broker-api` is **no longer a message broker** (no JMS / ActiveMQ code is left). It consists of 8 files: three

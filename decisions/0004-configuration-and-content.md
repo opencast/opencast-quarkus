@@ -1,6 +1,6 @@
 # ADR-0004: Configuration and user-authored content
 
-Status: **Proposed** (the separation is agreed; the file layout is still open)
+Status: **Accepted 2026-10-21** (layout and multi-node content as proposed by P0-9, below)
 
 ## Context
 Opencast keeps about 100 files in `etc/`, mixing two different things:
@@ -37,3 +37,12 @@ Today both are loaded by Felix FileInstall (`ArtifactInstaller` implementations 
 - Granularity of operator config files (single file vs per module vs `conf.d`). The mapping layer makes this reversible.
 - Whether content in a multi-node setup is read from shared storage on every node or from the admin node.
   (Today each node has its own `etc/`.)
+
+## Accepted details (P0-9, 2026-10-15)
+Details and alternatives: [../tasks/proposals/config-layout.md](../tasks/proposals/config-layout.md).
+- **Granularity:** a directory of small property files (`conf.d` style, one per service or topic) named by
+  `quarkus.config.locations`, plus environment variables. Keys are always `opencast.<service>.*`.
+- **Multi-node content:** each node reads its own content directory, as today; no cross-node content transport now.
+  A remote `ContentSource` can be added later behind the same interface.
+- Mechanism implemented in `skeleton/modules/content-api`, `content-impl`; conventions in
+  `skeleton/modules/config-conventions.md`; end to end with workflows in `workflow-definition-*`.

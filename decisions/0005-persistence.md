@@ -35,3 +35,44 @@ A spike is deferred until tenancy is picked up; the seam above is the preparatio
   external contract (the external API exposes identifiers).
 - Behaviour differences EclipseLink vs Hibernate for the same JPQL (flush order, lazy loading, date handling). Covered by
   differential tests, tracked per module in the ledger.
+
+## Accepted 2026-10-15 (proposed by P0-8): IDs, time, schema conventions
+
+Accepted by the human in chat on 2026-10-15 (ID strategy, `Instant` time, Flyway placeholders, no `@Lob`).
+Guidance: preserve behaviour where that is easy; where it is not, do not fight for it.
+Implemented and tested for the service registry (`skeleton/modules/persistence`, `serviceregistry-impl`) on H2,
+PostgreSQL and MariaDB. Quarkus 3.40 ships Hibernate ORM 7.4.
+
+- **ID strategy: one database sequence per entity, `BIGINT`, `allocationSize` 50** (`@GeneratedValue(SEQUENCE)` +
+  `@SequenceGenerator`, standard JPA; the Flyway script creates `CREATE SEQUENCE x_seq START WITH 1 INCREMENT BY 50`,
+  the increment must equal the allocation size). Why: identity columns disable insert batching and need a round trip
+  per row; sequences are portable (H2, PostgreSQL, MariaDB 10.3+), multi-node safe, and keep IDs numeric `long`, so
+  IDs exposed through the external contract (job ids, event/series ids are separate, they are UUIDs) keep their shape.
+  Consequences: ids are unique but not gap-free and not strictly ordered across nodes (each node pre-allocates a block
+  of 50) — never order by id, order by a timestamp (the old queries already do). The old EclipseLink `SEQUENCE` table
+  is gone. The migration tool must start each sequence above the old `max(id)`.
+- **Time: `java.time.Instant`**, column `TIMESTAMP WITH TIME ZONE` (H2, PostgreSQL) / `TIMESTAMP(6)` (MariaDB). A
+  zone-less column broke the dispatcher lease on PostgreSQL when JVM and database time zones differed (the HQL
+  `current_timestamp` comparison). `java.util.Date` + `@Temporal` is not used any more.
+- **Vendor differences live in Flyway placeholders**, not in vendor script folders: `ts`, `text_medium`, `text_long`
+  (values per database in the P0-8 test profiles). Operators must set them per database kind; a distribution
+  should provide defaults per kind. Open: whether to switch to vendor script folders if more differences appear.
+- **Large text:** no `@Lob`. Plain `String` with a large `length`; columns `TEXT`/`MEDIUMTEXT`/`LONGTEXT`, `CLOB` on H2
+  (Hibernate validates H2 columns as CLOB).
+- **Schema validation:** tests run `schema-management.strategy=validate` against the Flyway-created schema.
+- **Migration script naming:** `db/migration/<module>/V<module number>.<n>__description.sql`, one Flyway location per
+  module (`quarkus.flyway.locations` lists them); the service registry is `V10.1`. Version numbers must be unique
+  across modules (Flyway orders globally).
+- **JPQL / mapping differences found** (EclipseLink -> Hibernate):
+  1. `x = CURRENT_TIMESTAMP` in an `UPDATE ... SET` does not type-check against an `Instant` attribute; use the HQL
+     `instant` literal.
+  2. `@Basic(fetch = LAZY)` is ignored by EclipseLink but honoured by Hibernate (Quarkus enhances entities):
+     reading `JpaJob.payload` outside the session failed. Kept eager.
+  3. An unannotated `JpaJob parentJob` field was an implicit one-to-one in EclipseLink; it is mapped `@ManyToOne` now
+     (and `rootJob`, formerly `@OneToOne`, too: many jobs share a root).
+  4. `@Lob String` would map to `oid`/CLOB on PostgreSQL; dropped.
+  5. The two named queries that group by organisation (`Job.countByOrganizationAndHost`, `Job.countTypeByOrganization`)
+     and the `organization` column are dropped (no organisation column, above).
+  6. The old code seeded the `oc_dispatch_lock` row lazily; Flyway seeds it now.
+- The second-level cache is unused. `quarkus-hibernate-orm` pulls `javax.cache:cache-api`, which the build rule bans
+  but which the extension needs at runtime: see `tasks/proposals/javax-cache.md`.

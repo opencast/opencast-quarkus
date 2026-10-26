@@ -1,6 +1,9 @@
 # ADR-0003: OSGi DS → CDI conversion rules
 
-Status: **Proposed**
+Status: **Accepted 2026-10-21**
+
+Human note: this is mostly a record of conventions, not an architectural decision. Use the CDI features needed to model what
+Opencast does; if one does not map, ask whether Opencast still needs that feature before asking how to replicate it.
 
 ## Decision
 Conversion rules every module follows (details and examples go into the playbooks in Phase 2):

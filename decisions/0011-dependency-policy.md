@@ -1,6 +1,10 @@
 # ADR-0011: Dependency policy
 
-Status: **Proposed**
+Status: **Accepted 2026-10-21**
+
+Human guidance on rule 9: be pragmatic. A small dependency (or exemption from the ban list) that is needed to make a module work
+is allowed once it is recorded (ledger notes or a proposal file). Only a big addition, or a choice between alternatives with
+real trade-offs, goes to a human. The ban list is a checkpoint, not a wall.
 
 ## Decision
 Details and reasoning are in [../dependency-analysis.md](../dependency-analysis.md). Summary:

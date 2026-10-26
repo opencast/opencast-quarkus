@@ -117,7 +117,18 @@ Design: [harness/README.md](harness/README.md), [reference/README.md](reference/
 3. Original tests ported and passing (or removed with a justification in the ledger).
 4. Differential tests for its external-contract surface pass at the applicable levels.
 5. Ledger row updated (status, notes); deviations from reference behaviour listed.
-6. Reviewed by a human.
+6. Review: **deferred** (decided 2026-10-21). A module that passes 1-5 is `done-unreviewed`; it becomes `done` after the
+   guided review below. Unreviewed status is visible in the ledger so review debt is never hidden.
+
+### Review (decided 2026-10-21)
+Ported code is mostly mechanical edits of existing code and is **not** reviewed line by line. Instead:
+- `tools/port-report.py` generates a port-diff report (unchanged / mechanical / residue per module) so only the residue
+  needs attention; agents include a residue summary in every module report.
+- Human review waits until there is something that runs, then happens as an agent-guided walk through the system and
+  the residue (starting with the modules that carry behaviour risk: serviceregistry, asset-manager-impl,
+  workflow-service-impl, ingest-service-impl), backed by the differential-test results.
+- Decisions listed under "Decisions that stay with humans" are not covered by this deferral: they still go through
+  proposal files first.
 
 ## 8. Migration
 
@@ -189,12 +200,12 @@ All seven questions are now answered; only the details noted in the ADRs remain 
 |---|---|---|
 | [0001](decisions/0001-target-platform.md) | Target platform | Accepted |
 | [0002](decisions/0002-structure-and-distributions.md) | Project structure and distributions | Accepted (enforcement details proposed) |
-| [0003](decisions/0003-dependency-injection.md) | OSGi DS → CDI conversion rules | Proposed |
-| [0004](decisions/0004-configuration-and-content.md) | Configuration and user-authored content | Proposed (direction accepted) |
-| [0005](decisions/0005-persistence.md) | Persistence (database-per-tenant spike deferred) | Accepted (details proposed) |
+| [0003](decisions/0003-dependency-injection.md) | OSGi DS → CDI conversion rules | Accepted (2026-10-21) |
+| [0004](decisions/0004-configuration-and-content.md) | Configuration and user-authored content | Accepted (2026-10-21; layout and multi-node content as proposed by P0-9) |
+| [0005](decisions/0005-persistence.md) | Persistence (database-per-tenant spike deferred) | Accepted, incl. the P0-8 details (IDs, `Instant`, Flyway placeholders, no `@Lob`; accepted 2026-10-15) |
 | [0006](decisions/0006-multi-node.md) | Multi-node coordination and mTLS | Accepted (details proposed) |
-| [0007](decisions/0007-events.md) | In-process update events | Proposed |
+| [0007](decisions/0007-events.md) | In-process update events | Accepted (2026-10-21) |
 | [0008](decisions/0008-security-and-tenancy-seams.md) | Security and tenancy seams | Accepted (details proposed) |
 | [0009](decisions/0009-verification.md) | Verification strategy | Accepted |
 | [0010](decisions/0010-compatibility-and-migration.md) | Compatibility scope and migration | Accepted |
-| [0011](decisions/0011-dependency-policy.md) | Dependency policy | Proposed |
+| [0011](decisions/0011-dependency-policy.md) | Dependency policy | Accepted (2026-10-21) |

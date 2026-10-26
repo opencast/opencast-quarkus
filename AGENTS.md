@@ -19,7 +19,7 @@ asked to do, say so instead of picking one.
 3. Preserve behaviour of the external contract. If you believe a deviation is necessary, stop and write a short
    proposal (what, why, impact on the contract) instead of making it.
 4. Port the existing tests. Add differential tests (harness) for anything on the external contract.
-5. Run the definition of done (SPEC section 7) and update the ledger row: status, notes, deviations.
+5. Run the definition of done (SPEC section 7, steps 1-5) and update the ledger row: status `done-unreviewed`, notes, deviations. Human review is deferred (SPEC section 7, Review).
 
 ## Rules that always apply
 - Banned in finished modules: `org.osgi.*`, `javax.*` (except JDK ones such as `javax.sql`, `javax.crypto`), Spring,
@@ -35,5 +35,5 @@ See SPEC section 9. For these, write a proposal file in `tasks/proposals/` (what
 stop.
 
 ## Reporting
-End each task with: what changed, what was verified (and how), what was not verified, deviations from the reference,
+End each task with: the port-diff residue summary for your module (`python3 tools/port-report.py`, then quote the module's row), what changed, what was verified (and how), what was not verified, deviations from the reference,
 and follow-ups. Do not claim a module is done unless the definition of done was actually run.
