@@ -1,0 +1,5 @@
+# Overlay for hosts where port 9200 is taken (e.g. a developer's own OpenSearch): do not publish OpenSearch on the host.
+# Opencast reaches it over the compose network, so nothing else changes.  Use: REF_OVERLAY=compose.no-osearch-port.yml ./scripts/ref.sh up
+services:
+  opensearch:
+    ports: !reset []

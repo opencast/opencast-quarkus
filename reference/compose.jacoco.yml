@@ -1,0 +1,8 @@
+# Overlay: run the reference under the JaCoCo agent. Execution data goes to work/jacoco/jacoco.exec.
+# The agent jar is fetched by `ref.sh up-jacoco` into work/jacoco/ and mounted read-only.
+services:
+  opencast:
+    environment:
+      EXTRA_JAVA_OPTS: "-javaagent:/jacoco/jacocoagent.jar=destfile=/jacoco/jacoco.exec,output=file,includes=org.opencastproject.*,dumponexit=true"
+    volumes:
+      - ./work/jacoco:/jacoco
