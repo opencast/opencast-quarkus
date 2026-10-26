@@ -49,3 +49,4 @@ module,smil-api,smil-api,,,,
 module,search-service-api,search-service-api,,,,
 module,series-service-api,series-service-api,,,,
 module,scheduler-api,scheduler-api,,,,
+module,mpeg7,mpeg7,,,,golden test added
