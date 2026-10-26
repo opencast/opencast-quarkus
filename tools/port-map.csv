@@ -70,3 +70,5 @@ module,working-file-repository-service-impl,working-file-repository-service-impl
 file,working-file-repository-service-impl,,org/opencastproject/workingfilerepository/impl/WorkingFileRepositoryReadEndpoint.java,working-file-repository-service-impl:org/opencastproject/workingfilerepository/impl/WorkingFileRepositoryRestEndpoint.java,javax.ws.rs=>jakarta.ws.rs,read half of the old endpoint; writes in WorkingFileRepositoryInternalEndpoint
 module,list-providers-impl,list-providers-impl,,,,
 module,smil-impl,smil-impl,,,,
+module,composer-service-impl,composer-ffmpeg,,,,old artifact composer-ffmpeg; named after the API composer-service-api (rule oneImplementationPerApi)
+module,composer-service-remote,composer-service-remote,,,,

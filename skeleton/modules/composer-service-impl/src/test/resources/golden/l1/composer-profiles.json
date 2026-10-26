@@ -1,0 +1,248 @@
+{
+  "adaptive-parallel.http": {
+    "extensions": {
+      "ffmpeg.command": "-i #{in.video.path} -filter:v scale=854:854:force_original_aspect_ratio=decrease:force_divisible_by=2,fps=25 -pix_fmt yuv420p -c:v libx264 -profile:v high -level 4.0  -crf 22 -force_key_frames \"expr:gte(t,n_forced*4)\" -maxrate 800k -bufsize 1600k -c:a aac -b:a 64k -ac 2 -movflags faststart #{out.dir}/#{out.name}#{out.suffix.480p-quality} -filter:v scale=1280:1280:force_original_aspect_ratio=decrease:force_divisible_by=2,fps=25 -pix_fmt yuv420p -c:v libx264 -profile:v high -level 4.0  -crf 22 -force_key_frames \"expr:gte(t,n_forced*4)\" -maxrate 1200k -bufsize 2400k -c:a aac -b:a 96k -ac 2 -movflags faststart #{out.dir}/#{out.name}#{out.suffix.720p-quality} #{if-width-or-height-geq-1600-1600} #{if-width-or-height-geq-2440-2440} #{if-width-or-height-geq-3200-3200}",
+      "ffmpeg.command.if-width-or-height-geq-1600-1600": "-filter:v scale=1920:1920:force_original_aspect_ratio=decrease:force_divisible_by=2,fps=25 -pix_fmt yuv420p -c:v libx264 -profile:v high -level 4.0 -crf 22 -force_key_frames \"expr:gte(t,n_forced*4)\" -maxrate 4000k -bufsize 8000k -c:a aac -b:a 96k -ac 2 -movflags faststart #{out.dir}/#{out.name}#{out.suffix.1080p-quality}",
+      "ffmpeg.command.if-width-or-height-geq-2440-2440": "-filter:v scale=2560:2560:force_original_aspect_ratio=decrease:force_divisible_by=2,fps=25 -pix_fmt yuv420p -c:v libx264 -profile:v high -level 5.0 -crf 22 -force_key_frames \"expr:gte(t,n_forced*4)\" -maxrate 9800k -bufsize 19600k -c:a aac -b:a 96k -ac 2 -movflags faststart #{out.dir}/#{out.name}#{out.suffix.1440p-quality}",
+      "ffmpeg.command.if-width-or-height-geq-3200-3200": "-filter:v scale=3840:3840:force_original_aspect_ratio=decrease:force_divisible_by=2,fps=25 -pix_fmt yuv420p -c:v libx264 -profile:v high -level 5.1 -crf 22 -force_key_frames \"expr:gte(t,n_forced*4)\" -maxrate 14800k -bufsize 29600k -c:a aac -b:a 96k -ac 2 -movflags faststart #{out.dir}/#{out.name}#{out.suffix.2160p-quality}"
+    },
+    "input": "Visual",
+    "jobLoad": 4.0,
+    "name": "parallel encode 480p and 720p and conditionally 1080p, 1440p and 2160p qualities for adaptive streaming",
+    "output": "Visual",
+    "suffixes": {
+      "1080p-quality": "-1080p.mp4",
+      "1440p-quality": "-1440p.mp4",
+      "2160p-quality": "-2160p.mp4",
+      "480p-quality": "-480p.mp4",
+      "720p-quality": "-720p.mp4"
+    }
+  },
+  "audio-only.copy": {
+    "extensions": {
+      "ffmpeg.command": "-i #{in.video.path} -c:a copy -vn #{out.dir}/#{out.name}#{out.suffix}"
+    },
+    "input": "Visual",
+    "jobLoad": 1.5,
+    "name": "audio only",
+    "output": "Audio",
+    "suffix": "-copy.#{in.video.suffix}",
+    "suffixes": {
+      "default": "-copy.#{in.video.suffix}"
+    }
+  },
+  "audio-to-m4a.http": {
+    "extensions": {
+      "ffmpeg.command": "-i #{in.video.path} -vn -map_metadata -1 -sn -c:a aac -b:a 64k -ar 44100  #{out.dir}/#{out.name}#{out.suffix}",
+      "mimetype": "audio/mp4"
+    },
+    "input": "Audio",
+    "jobLoad": 1.5,
+    "name": "audio-to-m4a",
+    "output": "Audio",
+    "suffix": "-audio.m4a",
+    "suffixes": {
+      "default": "-audio.m4a"
+    }
+  },
+  "av.copy": {
+    "extensions": {
+      "ffmpeg.command": "-i #{in.video.path} -shortest -c copy #{out.dir}/#{out.name}#{out.suffix}"
+    },
+    "input": "Stream",
+    "jobLoad": 1.5,
+    "name": "Re-encode audiovisual track",
+    "output": "AudioVisual",
+    "suffix": "-copy.#{in.video.suffix}",
+    "suffixes": {
+      "default": "-copy.#{in.video.suffix}"
+    }
+  },
+  "composite.http": {
+    "extensions": {
+      "ffmpeg.command": "-i #{in.video.path} #{if-single-stream}#{if-dual-stream}#{if-watermark}#{if-no-watermark}#{audioMapping} -c:v libx264 -crf 10 -preset fast -c:a flac #{out.dir}/#{out.name}#{out.suffix}",
+      "ffmpeg.command.if-dual-stream": "-i #{upperFile} -filter_complex [0:v]scale=#{scaleLower},pad=#{padLower}[lower];[1:v]scale=#{scaleUpper}[upper];[lower][upper]overlay=#{upperPosition}",
+      "ffmpeg.command.if-no-watermark": "[out]",
+      "ffmpeg.command.if-single-stream": "-filter:v [in]scale=#{scaleLower},pad=#{padLower}",
+      "ffmpeg.command.if-watermark": "[video];movie=#{watermarkFile}[watermark];[video][watermark]overlay=#{watermarkPosition}[out]"
+    },
+    "input": "Visual",
+    "jobLoad": 1.5,
+    "name": "composite",
+    "output": "Visual",
+    "suffix": "-compound.mkv",
+    "suffixes": {
+      "default": "-compound.mkv"
+    }
+  },
+  "concat.work": {
+    "extensions": {
+      "ffmpeg.command": "#{concatCommand} -c:v libx264 -crf 10 -preset fast -c:a flac #{out.dir}/#{out.name}#{out.suffix}"
+    },
+    "input": "Visual",
+    "jobLoad": 1.5,
+    "name": "concat",
+    "output": "Visual",
+    "suffix": "-concatenated.mkv",
+    "suffixes": {
+      "default": "-concatenated.mkv"
+    }
+  },
+  "editor.tracks.preview": {
+    "extensions": {
+      "ffmpeg.command": "-ss #{time} -i #{in.video.path} -vf \"fps=1,scale=320:180:force_original_aspect_ratio=decrease,pad=320:180:-1:-1 [in]; color=black:s=320x180:r=1:d=1 [bg]; [bg][in] overlay=0:0 [out]\" -frames:v 1 #{out.dir}/#{out.name}#{out.suffix}",
+      "mimetype": "image/jpeg"
+    },
+    "input": "Visual",
+    "jobLoad": 1.5,
+    "name": "Video preview image for video editor",
+    "output": "Image",
+    "suffix": "-preview.jpg",
+    "suffixes": {
+      "default": "-preview.jpg"
+    }
+  },
+  "fast.http": {
+    "extensions": {
+      "ffmpeg.command": "-i #{in.video.path} -filter:v crop=in_w/2*2:in_h/2*2 -c:a aac -c:v libx264 -preset faster -g 30 -pix_fmt yuv420p #{out.dir}/#{out.name}#{out.suffix}"
+    },
+    "input": "Visual",
+    "jobLoad": 1.5,
+    "name": "fast processed mp4",
+    "output": "Visual",
+    "suffix": ".mp4",
+    "suffixes": {
+      "default": ".mp4"
+    }
+  },
+  "image-movie.work": {
+    "extensions": {
+      "ffmpeg.command": "-loop 1 -i #{in.video.path} -vf \"crop=trunc(iw/2)*2:trunc(ih/2)*2\" -c:v libx264 -r 30 -t #{time} -pix_fmt yuv420p #{out.dir}/#{out.name}#{out.suffix}"
+    },
+    "input": "Image",
+    "jobLoad": 1.5,
+    "name": "image to video",
+    "output": "Visual",
+    "suffix": "-image-video.mp4",
+    "suffixes": {
+      "default": "-image-video.mp4"
+    }
+  },
+  "mp4-preview.dual.http": {
+    "extensions": {
+      "ffmpeg.command": "-i #{in.video.path} -i #{upperFile} -filter_complex [0:v]scale=#{scaleLower},pad=#{padLower}[lower];[1:v]scale=#{scaleUpper}[upper];[lower][upper]overlay=#{upperPosition}[out]#{audioMapping} -c:v libx264 -preset veryfast -crf 23 -profile:v baseline -pix_fmt yuv420p -tune film -c:a aac -ar 22050 -ab 64k -movflags faststart  #{out.dir}/#{out.name}#{out.suffix}"
+    },
+    "input": "Visual",
+    "jobLoad": 1.5,
+    "name": "preview video (picture-by-picture)",
+    "output": "Visual",
+    "suffix": "-preview-composite.mp4",
+    "suffixes": {
+      "default": "-preview-composite.mp4"
+    }
+  },
+  "mp4-preview.http": {
+    "extensions": {
+      "ffmpeg.command": "-i #{in.video.path} -filter:v scale=-2:360 -c:v libx264 -preset veryfast -crf 23 -profile:v baseline -pix_fmt yuv420p -tune film -c:a aac -ar 22050 -ab 64k -movflags faststart #{out.dir}/#{out.name}#{out.suffix}"
+    },
+    "input": "Visual",
+    "jobLoad": 1.5,
+    "name": "preview video",
+    "output": "Visual",
+    "suffix": "-preview.mp4",
+    "suffixes": {
+      "default": "-preview.mp4"
+    }
+  },
+  "mux-av.copy": {
+    "extensions": {
+      "ffmpeg.command": "-i #{in.video.path} -i #{in.audio.path} -shortest -c copy -map 0:v:0 -map 1:a:0 #{out.dir}/#{out.name}#{out.suffix}"
+    },
+    "input": "Stream",
+    "jobLoad": 1.5,
+    "name": "mux audio and video",
+    "output": "Visual",
+    "suffix": "-copy.#{in.video.suffix}",
+    "suffixes": {
+      "default": "-copy.#{in.video.suffix}"
+    }
+  },
+  "player-preview.http": {
+    "extensions": {
+      "ffmpeg.command": "-ss #{time} -i #{in.video.path} -vf \"fps=1,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:-1:-1 [in]; color=black:s=1280x720:r=1:d=1 [bg]; [bg][in] overlay=0:0 [out]\" -frames:v 1 #{out.dir}/#{out.name}#{out.suffix}"
+    },
+    "input": "Visual",
+    "jobLoad": 1.5,
+    "name": "cover image for engage",
+    "output": "Image",
+    "suffix": "-player.jpg",
+    "suffixes": {
+      "default": "-player.jpg"
+    }
+  },
+  "player-slides.http": {
+    "extensions": {
+      "ffmpeg.command": "-ss #{time} -i #{in.video.path} -vf \"fps=1,scale=160:90:force_original_aspect_ratio=decrease,pad=160:90:-1:-1 [in]; color=black:s=160x90:r=1:d=1 [bg]; [bg][in] overlay=0:0 [out]\" -frames:v 1 #{out.dir}/#{out.name}#{out.suffix}"
+    },
+    "input": "Visual",
+    "jobLoad": 1.5,
+    "name": "slide preview image for engage",
+    "output": "Image",
+    "suffix": ".#{time}.jpg",
+    "suffixes": {
+      "default": ".#{time}.jpg"
+    }
+  },
+  "scale.fhd.framerate.fix": {
+    "extensions": {
+      "ffmpeg.command": "-i #{in.video.path} -max_muxing_queue_size 1000 -filter:v scale='trunc(min(max(1920\\,in_w)\\,in_w)/2)*2':'trunc(out_w/dar/2)*2',setsar=1,fps=25 -c:a aac -ab 128k -c:v libx264 -crf 21 -movflags +faststart #{out.dir}/#{out.name}#{out.suffix}"
+    },
+    "input": "Stream",
+    "jobLoad": 1.5,
+    "name": "Scale video to maximum resolution of FHD and set framerate to 25",
+    "output": "AudioVisual",
+    "suffix": ".mp4",
+    "suffixes": {
+      "default": ".mp4"
+    }
+  },
+  "search-cover.http": {
+    "extensions": {
+      "ffmpeg.command": "-ss #{time} -i #{in.video.path} -vf \"fps=1,scale=160:90:force_original_aspect_ratio=decrease,pad=160:90:-1:-1 [in]; color=black:s=160x90:r=1:d=1 [bg]; [bg][in] overlay=0:0 [out]\" -frames:v 1 #{out.dir}/#{out.name}#{out.suffix}"
+    },
+    "input": "Visual",
+    "jobLoad": 1.5,
+    "name": "cover image for engage",
+    "output": "Image",
+    "suffix": "-search.jpg",
+    "suffixes": {
+      "default": "-search.jpg"
+    }
+  },
+  "text-analysis.http": {
+    "extensions": {
+      "ffmpeg.command": "-ss #{time} -i #{in.video.path} -vf \"fps=1,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:-1:-1 [in]; color=black:s=1280x720:r=1:d=1 [bg]; [bg][in] overlay=0:0 [mux]; [mux] curves=preset=increase_contrast,format=pix_fmts=gray [out]\" -frames:v 1 #{out.dir}/#{out.name}#{out.suffix}"
+    },
+    "input": "Visual",
+    "jobLoad": 1.5,
+    "name": "still image for text extraction",
+    "output": "Image",
+    "suffix": ".#{time}.png",
+    "suffixes": {
+      "default": ".#{time}.png"
+    }
+  },
+  "video-only.copy": {
+    "extensions": {
+      "ffmpeg.command": "-i #{in.video.path} -c:v copy -an #{out.dir}/#{out.name}#{out.suffix}"
+    },
+    "input": "Visual",
+    "jobLoad": 1.5,
+    "name": "video only",
+    "output": "Visual",
+    "suffix": "-copy.#{in.video.suffix}",
+    "suffixes": {
+      "default": "-copy.#{in.video.suffix}"
+    }
+  }
+}

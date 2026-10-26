@@ -85,6 +85,8 @@
     <module>modules/working-file-repository-service-impl</module>
     <module>modules/list-providers-impl</module>
     <module>modules/smil-impl</module>
+    <module>modules/composer-service-impl</module>
+    <module>modules/composer-service-remote</module>
   </modules>
 
   <profiles>
