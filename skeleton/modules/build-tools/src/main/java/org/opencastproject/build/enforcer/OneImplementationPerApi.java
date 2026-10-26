@@ -27,6 +27,10 @@ import javax.inject.Named;
  *   <li>A distribution must contain, for every {@code X-api} it ends up with, exactly one of {@code X-impl} and
  *       {@code X-remote}.</li>
  * </ul>
+ *
+ * <p>Parameter {@code apiOnly}: comma separated service names (e.g. {@code opencast-workflow-service}) that may be
+ * present without an implementation in a distribution. Meant for APIs that arrive as a transitive dependency of
+ * another subproject while their implementation is not ported yet; remove the entry when it is.</p>
  */
 @Named("oneImplementationPerApi")
 public class OneImplementationPerApi extends AbstractEnforcerRule {
@@ -39,11 +43,18 @@ public class OneImplementationPerApi extends AbstractEnforcerRule {
   @Inject
   private MavenProject project;
 
+  /** Comma separated services that may lack an implementation, see class comment. Set from the enforcer configuration. */
+  private String apiOnly = "";
+
+  public void setApiOnly(String apiOnly) {
+    this.apiOnly = apiOnly == null ? "" : apiOnly;
+  }
+
   @Override
   public void execute() throws EnforcerRuleException {
     List<String> problems = new ArrayList<>();
     if (DISTRIBUTION_PACKAGING.equals(project.getPackaging())) {
-      checkDistribution(project, problems);
+      checkDistribution(project, problems, apiOnly);
     } else {
       checkRegularSubproject(project, problems);
     }
@@ -66,7 +77,13 @@ public class OneImplementationPerApi extends AbstractEnforcerRule {
     }
   }
 
-  private static void checkDistribution(MavenProject project, List<String> problems) {
+  private static void checkDistribution(MavenProject project, List<String> problems, String apiOnly) {
+    Set<String> exempt = new TreeSet<>();
+    for (String name : apiOnly.split("[,\\s]+")) {
+      if (!name.isEmpty()) {
+        exempt.add(name);
+      }
+    }
     Map<String, Set<String>> kindsByService = new TreeMap<>();
     for (Artifact artifact : project.getArtifacts()) {
       if (!project.getGroupId().equals(artifact.getGroupId()) || Artifact.SCOPE_TEST.equals(artifact.getScope())) {
@@ -84,7 +101,7 @@ public class OneImplementationPerApi extends AbstractEnforcerRule {
       if (kinds.contains(IMPL) && kinds.contains(REMOTE)) {
         problems.add("contains both " + service + IMPL + " and " + service + REMOTE
             + "; exactly one implementation per API is allowed");
-      } else if (kinds.contains(API) && !kinds.contains(IMPL) && !kinds.contains(REMOTE)) {
+      } else if (kinds.contains(API) && !exempt.contains(service) && !kinds.contains(IMPL) && !kinds.contains(REMOTE)) {
         problems.add("contains " + service + API + " but neither " + service + IMPL + " nor " + service + REMOTE);
       }
     });

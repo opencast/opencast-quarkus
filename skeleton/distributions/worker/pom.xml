@@ -6,6 +6,8 @@
 
   <artifactId>opencast-distribution-worker</artifactId>
   <packaging>quarkus</packaging>
+  <name>Opencast :: distribution :: worker</name>
+  <description>Worker node: runs the services that do the work (media inspection so far); the service registry, workspace and working file repository are present on every node. Pom structure: see ../README.md.</description>
 
   <parent>
     <groupId>org.opencastproject</groupId>
@@ -15,14 +17,91 @@
   </parent>
 
   <dependencies>
+    <!-- node basics (every distribution) -->
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>opencast-example-impl</artifactId>
+      <artifactId>opencast-node-security</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-node-client</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-security-stub</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-serviceregistry-impl</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-workspace-impl</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-working-file-repository-service-impl</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <!-- services of this node type: add the -impl artifacts of services that run here -->
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-inspection-service-ffmpeg</artifactId>
+      <version>${project.version}</version>
     </dependency>
   </dependencies>
 
+  <profiles>
+    <!-- Development support, on by default, left out of production builds with -Dno-dev: the certificate generator
+         behind -Dopencast.dev-certs.dir=... (see opencast-node-security; needs BouncyCastle) and the /dev resources. -->
+    <profile>
+      <id>dev</id>
+      <activation>
+        <property>
+          <name>!no-dev</name>
+        </property>
+      </activation>
+      <dependencies>
+        <dependency>
+          <groupId>${project.groupId}</groupId>
+          <artifactId>opencast-dev-tools</artifactId>
+          <version>${project.version}</version>
+        </dependency>
+        <dependency>
+          <groupId>org.bouncycastle</groupId>
+          <artifactId>bcpkix-jdk18on</artifactId>
+        </dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+
   <build>
     <plugins>
+      <!-- ADR-0002 exemptions: APIs that arrive transitively (serviceregistry-impl needs the workflow API for its
+           incident tree, the shared filesystem utilities the asset manager API) while their implementation is not
+           ported yet. Remove an entry when its -impl joins the distribution. The ffmpeg-based services (inspection, later
+           composer) are named X-ffmpeg, not X-impl, so the rule does not see them as the implementation of X-api. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>enforce-rules</id>
+            <configuration>
+              <rules>
+                <oneImplementationPerApi>
+                  <apiOnly>opencast-workflow-service,opencast-asset-manager,opencast-inspection-service</apiOnly>
+                </oneImplementationPerApi>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
       <plugin>
         <groupId>io.quarkus</groupId>
         <artifactId>quarkus-maven-plugin</artifactId>

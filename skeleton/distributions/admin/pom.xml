@@ -6,6 +6,8 @@
 
   <artifactId>opencast-distribution-admin</artifactId>
   <packaging>quarkus</packaging>
+  <name>Opencast :: distribution :: admin</name>
+  <description>Admin node: service registry and dispatcher, workspace and working file repository; calls the services of the workers through its -remote proxies. Pom structure: see ../README.md.</description>
 
   <parent>
     <groupId>org.opencastproject</groupId>
@@ -15,14 +17,90 @@
   </parent>
 
   <dependencies>
+    <!-- node basics (every distribution) -->
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>opencast-example-remote</artifactId>
+      <artifactId>opencast-node-security</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-node-client</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-security-stub</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-serviceregistry-impl</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-workspace-impl</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-working-file-repository-service-impl</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <!-- services this node only calls: add the -remote artifacts of services that run on workers -->
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-inspection-service-remote</artifactId>
+      <version>${project.version}</version>
     </dependency>
   </dependencies>
 
+  <profiles>
+    <!-- Development support, on by default, left out of production builds with -Dno-dev: the certificate generator
+         behind -Dopencast.dev-certs.dir=... (see opencast-node-security; needs BouncyCastle) and the /dev resources. -->
+    <profile>
+      <id>dev</id>
+      <activation>
+        <property>
+          <name>!no-dev</name>
+        </property>
+      </activation>
+      <dependencies>
+        <dependency>
+          <groupId>${project.groupId}</groupId>
+          <artifactId>opencast-dev-tools</artifactId>
+          <version>${project.version}</version>
+        </dependency>
+        <dependency>
+          <groupId>org.bouncycastle</groupId>
+          <artifactId>bcpkix-jdk18on</artifactId>
+        </dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+
   <build>
     <plugins>
+      <!-- ADR-0002 exemptions: APIs that arrive transitively (serviceregistry-impl needs the workflow API for its
+           incident tree, the shared filesystem utilities the asset manager API) while their implementation is not
+           ported yet. Remove an entry when its -impl joins the distribution. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>enforce-rules</id>
+            <configuration>
+              <rules>
+                <oneImplementationPerApi>
+                  <apiOnly>opencast-workflow-service,opencast-asset-manager</apiOnly>
+                </oneImplementationPerApi>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
       <plugin>
         <groupId>io.quarkus</groupId>
         <artifactId>quarkus-maven-plugin</artifactId>

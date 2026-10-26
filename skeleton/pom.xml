@@ -87,6 +87,7 @@
     <module>modules/smil-impl</module>
     <module>modules/inspection-service-ffmpeg</module>
     <module>modules/inspection-service-remote</module>
+    <module>modules/dev-tools</module>
   </modules>
 
   <profiles>
@@ -128,6 +129,16 @@
       <id>worker</id>
       <modules>
         <module>distributions/worker</module>
+      </modules>
+    </profile>
+    <!-- The two-node integration test (distributions/ittests): admin and worker as separate processes. Do not combine
+         with -Padmin / -Pworker, this profile has both. -->
+    <profile>
+      <id>two-node</id>
+      <modules>
+        <module>distributions/admin</module>
+        <module>distributions/worker</module>
+        <module>distributions/ittests</module>
       </modules>
     </profile>
     <!-- Builds every distribution -->
