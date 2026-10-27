@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <artifactId>opencast-distribution-service-download</artifactId>
-  <name>Opencast :: distribution-service-download</name>
+  <artifactId>opencast-distribution-service-impl</artifactId>
+  <name>Opencast :: distribution-service-impl</name>
   <description>Ported from modules/distribution-service-download (L4-C): publishes media package elements to the local
     download directory (external contract: downloads/org/channel/mp/element/file) and its job-producer endpoint.
   </description>

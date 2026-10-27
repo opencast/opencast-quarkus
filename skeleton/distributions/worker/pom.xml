@@ -51,7 +51,27 @@
     <!-- services of this node type: add the -impl artifacts of services that run here -->
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>opencast-inspection-service-ffmpeg</artifactId>
+      <artifactId>opencast-inspection-service-impl</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-composer-service-impl</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-distribution-service-impl</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-content-impl</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>opencast-smil-impl</artifactId>
       <version>${project.version}</version>
     </dependency>
   </dependencies>

@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <artifactId>opencast-inspection-service-ffmpeg</artifactId>
-  <name>Opencast :: inspection-service-ffmpeg</name>
+  <artifactId>opencast-inspection-service-impl</artifactId>
+  <name>Opencast :: inspection-service-impl</name>
   <description>Media inspection with ffprobe (the -impl of inspection-service-api), ported from
     modules/inspection-service-ffmpeg. Runs on worker nodes; admin nodes use inspection-service-remote.</description>
 

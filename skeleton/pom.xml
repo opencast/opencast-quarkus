@@ -85,13 +85,13 @@
     <module>modules/working-file-repository-service-impl</module>
     <module>modules/list-providers-impl</module>
     <module>modules/smil-impl</module>
-    <module>modules/inspection-service-ffmpeg</module>
+    <module>modules/inspection-service-impl</module>
     <module>modules/inspection-service-remote</module>
     <module>modules/dev-tools</module>
     <module>modules/composer-service-impl</module>
     <module>modules/composer-service-remote</module>
-    <module>modules/distribution-service-download</module>
-    <module>modules/distribution-service-download-remote</module>
+    <module>modules/distribution-service-impl</module>
+    <module>modules/distribution-service-remote</module>
   </modules>
 
   <profiles>
