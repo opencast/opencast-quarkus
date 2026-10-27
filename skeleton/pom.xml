@@ -90,6 +90,8 @@
     <module>modules/dev-tools</module>
     <module>modules/composer-service-impl</module>
     <module>modules/composer-service-remote</module>
+    <module>modules/distribution-service-download</module>
+    <module>modules/distribution-service-download-remote</module>
   </modules>
 
   <profiles>

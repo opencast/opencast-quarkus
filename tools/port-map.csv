@@ -74,3 +74,6 @@ module,inspection-service-ffmpeg,inspection-service-ffmpeg,,,,
 module,inspection-service-remote,inspection-service-remote,,,,
 module,composer-service-impl,composer-ffmpeg,,,,old artifact composer-ffmpeg; named after the API composer-service-api (rule oneImplementationPerApi)
 module,composer-service-remote,composer-service-remote,,,,
+module,distribution-service-download,distribution-service-download,,,,"OSGi/ManagedService -> CDI + DownloadDistributionConfig; endpoint at /internal alias"
+new,distribution-service-download,,,,,"DownloadDistributionConfig, EndpointContractTest, DownloadDistributionConfigTest, DownloadDistributionQuarkusTest, TestBeans are new"
+module,distribution-service-download-remote,distribution-service-download-remote,,,,"OSGi component properties dropped; RemoteBase CDI setters"
