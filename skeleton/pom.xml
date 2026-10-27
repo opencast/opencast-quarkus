@@ -88,6 +88,8 @@
     <module>modules/inspection-service-ffmpeg</module>
     <module>modules/inspection-service-remote</module>
     <module>modules/dev-tools</module>
+    <module>modules/composer-service-impl</module>
+    <module>modules/composer-service-remote</module>
   </modules>
 
   <profiles>

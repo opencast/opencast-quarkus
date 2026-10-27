@@ -72,3 +72,5 @@ module,list-providers-impl,list-providers-impl,,,,
 module,smil-impl,smil-impl,,,,
 module,inspection-service-ffmpeg,inspection-service-ffmpeg,,,,
 module,inspection-service-remote,inspection-service-remote,,,,
+module,composer-service-impl,composer-ffmpeg,,,,old artifact composer-ffmpeg; named after the API composer-service-api (rule oneImplementationPerApi)
+module,composer-service-remote,composer-service-remote,,,,
