@@ -33,10 +33,3 @@ comes from the HTTP header `Organization-Id`.
 - The ORM module's legacy `X-Tenant` header filter is switched off so `Organization-Id` is the only
   way to select a tenant.
 
-## Things to know
-
-- The header was first called `ORGANIZATION_ID`. Header names with underscores are dropped by some
-  proxies by default (nginx needs `underscores_in_headers on;`), so it was renamed to
-  `Organization-Id` (see 08).
-- `__bootstrap` is a reserved tenant id since quarkus-multitenancy 0.2: it can never be selected by
-  a request and must not be the default tenant.

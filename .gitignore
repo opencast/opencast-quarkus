@@ -9,3 +9,7 @@
 
 # Ignore build artifacts
 target
+
+# ignore claude files
+.claude
+.claude/*

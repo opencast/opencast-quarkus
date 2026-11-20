@@ -1,13 +1,11 @@
 # 08 – `Organization-Id` header, roles from the database
 
-## Tenant header renamed: `ORGANIZATION_ID` → `Organization-Id`
+## Tenant header `Organization-Id`
 
 - `OrganizationIdHeader.NAME`, `quarkus.multi-tenant.http.header-name` (core and tenant-impl test
   config), the SQL comment in `db/tenant-master/01-schema.sql` and the tests (which use the
   constant) all agree. `OrganizationResolver` reads the name from the config.
 - The config key is now `opencast.tenant.organization-id.required`, consistent everywhere.
-- Advantage: no underscore, so proxies such as nginx no longer drop the header by default. Header
-  names are case-insensitive; `organization-id` works too (HTTP/2 always sends lowercase names).
 
 ## Roles from the database
 
