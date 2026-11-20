@@ -1,0 +1,93 @@
+# Local test databases for opencast-security.
+#
+#   Start:  docker compose up -d       (or: podman compose up -d)
+#   Reset:  stop the stack and delete its volumes; the SQL scripts in db/ only run when a
+#           database is created for the first time.
+#
+# | Service       | Port | Database     | User / password           |
+# |---------------|------|--------------|---------------------------|
+# | tenant-master | 5432 | tenantMaster | tenantMaster/tenantMaster |
+# | tenant-a      | 5433 | tenantA      | tenantA/tenantA           |
+# | tenant-b      | 5434 | tenantB      | tenantB/tenantB           |
+# | tenant-c      | 5435 | tenantC      | tenantC/tenantC           |
+#
+# The application connects to tenant-master (see modules/tenant/src/main/resources/
+# application.properties) and reads the connection details of tenantA-C from its "tenant" table.
+# Those URLs use localhost, i.e. they assume the application runs on the host, not in compose.
+#
+# Passwords are plain text for local testing only.
+#
+# The ":z" on the script mounts relabels them for SELinux (Fedora, RHEL), without it the
+# containers get "Permission denied" reading them. Hosts without SELinux ignore it.
+#
+# PostgreSQL 18+ images keep their data in a version-specific directory (/var/lib/postgresql/18/
+# docker), so the volumes are mounted at /var/lib/postgresql, not /var/lib/postgresql/data as for
+# 17 and older. Volumes created by an older major version must be deleted or upgraded first.
+
+x-postgres: &postgres
+  image: docker.io/library/postgres:18
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+    interval: 5s
+    timeout: 5s
+    retries: 10
+
+services:
+  tenant-master:
+    <<: *postgres
+    environment:
+      POSTGRES_DB: tenantMaster
+      POSTGRES_USER: tenantMaster
+      POSTGRES_PASSWORD: tenantMaster
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/tenant-master/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro,z
+      - ./db/tenant-master/02-tenants.sql:/docker-entrypoint-initdb.d/02-tenants.sql:ro,z
+      - tenant-master-data:/var/lib/postgresql
+
+  tenant-a:
+    <<: *postgres
+    environment:
+      POSTGRES_DB: tenantA
+      POSTGRES_USER: tenantA
+      POSTGRES_PASSWORD: tenantA
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./db/tenant/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro,z
+      - ./db/tenantA/02-data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro,z
+      - tenant-a-data:/var/lib/postgresql
+
+  tenant-b:
+    <<: *postgres
+    environment:
+      POSTGRES_DB: tenantB
+      POSTGRES_USER: tenantB
+      POSTGRES_PASSWORD: tenantB
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./db/tenant/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro,z
+      - ./db/tenantB/02-data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro,z
+      - tenant-b-data:/var/lib/postgresql
+
+  tenant-c:
+    <<: *postgres
+    environment:
+      POSTGRES_DB: tenantC
+      POSTGRES_USER: tenantC
+      POSTGRES_PASSWORD: tenantC
+    ports:
+      - "5435:5432"
+    volumes:
+      - ./db/tenant/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro,z
+      - ./db/tenantC/02-data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro,z
+      - tenant-c-data:/var/lib/postgresql
+
+volumes:
+  tenant-master-data:
+  tenant-a-data:
+  tenant-b-data:
+  tenant-c-data:

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Runnable all-in-one distribution: bundles every module into one Quarkus application. -->
+    <artifactId>opencast-quarkus-security-dist-allinone</artifactId>
+
+    <parent>
+        <groupId>org.opencast-quarkus</groupId>
+        <artifactId>opencast-quarkus-security-parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+        <relativePath>../../modules/parent/pom.xml</relativePath>
+    </parent>
+
+    <properties>
+        <!-- A distribution bundles the -impl modules; the parent's "only -api dependencies" rule does not apply. -->
+        <opencast.allow-impl-dependencies>true</opencast.allow-impl-dependencies>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.opencast-quarkus</groupId>
+            <artifactId>opencast-quarkus-security-authentication-impl</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.opencast-quarkus</groupId>
+            <artifactId>opencast-quarkus-security-endpoint</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.opencast-quarkus</groupId>
+            <artifactId>opencast-quarkus-security-tenant-impl</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.opencast-quarkus</groupId>
+            <artifactId>opencast-quarkus-security-database</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-junit5</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <!--
+                    Compiles the shared core folder (core/ in the project root) into this
+                    distribution. Configured once in the parent's pluginManagement.
+                -->
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <!-- Version and settings come from the parent's pluginManagement. -->
+                <groupId>io.quarkus</groupId>
+                <artifactId>quarkus-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>build</goal>
+                            <goal>generate-code</goal>
+                            <goal>generate-code-tests</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <artifactId>maven-compiler-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <artifactId>maven-surefire-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
