@@ -79,6 +79,17 @@
         "**.current_acl"
       ],
       "doc": "Database ids of the default managed ACLs (private / public / authenticated) and the id of the managed ACL that matches an event's or series' ACL. Sequence values: 551-553 on one start, 601-603 on the next."
+    },
+    {
+      "id": "charset-utf8-suffix",
+      "type": "regex",
+      "pattern": ";\\s*charset=UTF-8",
+      "replace": "",
+      "flags": "i",
+      "fields": [
+        "$header"
+      ],
+      "doc": "Quarkus REST appends ';charset=UTF-8' to JSON, XML and text Content-Types and has no setting to turn that off (deviation D-09). The charset of a UTF-8 body is not part of the contract clients depend on, so it is removed on both sides."
     }
   ]
 }
