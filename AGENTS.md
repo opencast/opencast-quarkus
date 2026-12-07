@@ -41,27 +41,20 @@ asked to do, say so instead of picking one.
   message). A false history is worse than an untidy one: do not rewrite to hide what happened.
 
 ## Merging a session (orchestrator checklist)
-The ledger and the README drifted by a whole phase once, because the merge routine lived only in the orchestrator's head and
-nothing checked it. Now a commit hook enforces the core of it: on a `phase-*` branch, a commit that changes
-`skeleton/pom.xml` (a module enters the reactor, which is what a merge does) is refused unless the ledger matches the
-reactor (`tools/check-ledger.py`) and `README.md` is part of the commit (`tools/check-progress.sh`, run by
-`.githooks/pre-commit` and `.githooks/pre-merge-commit`). Turn the hooks on once per clone with
-`git config core.hooksPath .githooks` (worktrees share it). Merge with `git merge --no-ff --no-commit <branch>`, do the
-steps below in the working tree, then `git commit`. At **every** merge:
+The ledger and the README drifted by a whole phase once, because the merge routine lived only in the orchestrator's
+head. **A merge is not finished until steps 4-6 are done**; do not start the next session or layer before. At every merge:
 1. Merge the session branch (conflicts in `skeleton/pom.xml` and `tools/port-map.csv` are line unions), enable the module
    in the reactor.
 2. Build and test: `cd skeleton && ./mvnw -B -Pall-distributions verify`, then `-Pits verify` and
    `-Ptwo-node,all-distributions verify`. Do not claim a module is done on a build that was not run.
 3. `python3 -I tools/port-report.py` (port-diff report) and note the residue of the new modules.
-4. **`python3 -I tools/check-ledger.py --write`**, then run it again without `--write`: it must report no drift (the hook
-   insists). Add notes
-   (deviations, old config keys) to the ledger rows from the session's report.
-5. **Update "Where we are" in `README.md`** (phase, layers, next step, verified numbers, date).
-6. **Record the report's revisit candidates** in `decisions/REVISIT.md`; update the status of proposals that were decided
-   (`tasks/proposals/*.md`, "Decisions" section).
-7. Commit: the merge commit carries the ledger and README updates (the hook checks them); the register and proposal
-   updates may follow as separate commits on `phase-N`. They belong to the merge, unlike other docs changes (see
-   "Branches and commits").
+4. **Ledger:** `python3 -I tools/check-ledger.py --write`, then run it again without `--write`: it must report no drift.
+   Add notes (deviations, old config keys) to the ledger rows from the session's report.
+5. **README:** update "Where we are" in `README.md` (phase, layers, next step, verified numbers, date).
+6. **Register and proposals:** record the report's revisit candidates in `decisions/REVISIT.md`; update the status of
+   proposals that were decided (`tasks/proposals/*.md`, "Decisions" section).
+7. Commit these on `phase-N` right after the merge commit, one concern each. They belong to the merge, unlike other docs
+   changes (see "Branches and commits").
 
 ## Rules that always apply
 - Banned in finished modules: `org.osgi.*`, `javax.*` (except JDK ones such as `javax.sql`, `javax.crypto`), Spring,
