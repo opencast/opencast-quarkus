@@ -166,7 +166,8 @@ Started 2026-11-03, filled retroactively from ADRs, proposals and the work of Ph
 ## R16 Intermittent dispatcher test
 - **What:** `ServiceRegistryJpaImplTestPostgresTest.testIgnoreHostsInPriorityList` (line 252) failed once in a full `-Pits`
   run under load and passed three times alone and on re-run (2026-11-03).
-- **Open:** probably a timing race in the test; find out before it hides a real dispatcher issue.
+- **Open:** probably a timing race in the test; find out before it hides a real dispatcher issue. Did not recur in the
+  three full runs of 2026-12-07 (reactor twice, `-Pits` once), so it stays a watch item.
 
 ## R17 Unverified parts of the multi-node core
 - **Checked 2026-12-07** (`skeleton/scripts/check-two-nodes.sh`, run against the real nodes): distributions on **PostgreSQL 18
