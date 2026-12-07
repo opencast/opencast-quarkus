@@ -6,7 +6,8 @@ asked to do, say so instead of picking one.
 ## Basics
 - One task = one module (or one concern). Work in your own git worktree/branch; never edit files another running agent
   owns. Check the ledger's `owner` column first and set it when you start.
-- Old code is in `opencast/` (read-only for this project). New code goes to the `opencast-quarkus` repository.
+- Old code is in `../opencast` (read-only for this project). New code goes to `skeleton/` of this repository (it is not
+  connected to the community repository `opencast-quarkus`).
 - Build old Opencast only with `./mvnw` from `opencast/` (see `opencast/CLAUDE.md`). Use the Maven wrapper for the
   new project too, from its root, with `-pl` for single subprojects.
 - Do not push, open pull requests or file issues without asking. Keep changes small and reviewable. Do not commit
@@ -20,6 +21,39 @@ asked to do, say so instead of picking one.
    proposal (what, why, impact on the contract) instead of making it.
 4. Port the existing tests. Add differential tests (harness) for anything on the external contract.
 5. Run the definition of done (SPEC section 7, steps 1-5) and update the ledger row: status `done-unreviewed`, notes, deviations. Human review is deferred (SPEC section 7, Review).
+
+## Branches and commits
+- **`phase-N` is the integration branch** of a phase (`phase-1` now). It starts from `main`. `main` only moves when a
+  phase ends: it is fast-forwarded to `phase-N`, and `phase-N+1` starts from it. Nothing is pushed unless the human says so.
+- **A porting session works on its own branch in its own worktree**: branch `layerN-x`, worktree
+  `../ai-rewrite-wt/<short-name>`, created from the current `phase-N` tip (`session-brief-port.md`). It commits only there.
+  **Sessions never commit to `phase-N`.**
+- **The orchestrator merges** a session branch into `phase-N` with a merge commit ("Merge layerN-x into phase-N"), only
+  after the human's yes (see "Merging a session"). Merged session branches and their worktrees are deleted at the end of the
+  phase, with the human's yes.
+- **Docs, ledger and process changes** that are not part of a module port (this file, the README, the ledger, the
+  register, ADRs) go on their own branch (`docs-...`, `review-...`) cut from `phase-N`, and are merged by the
+  orchestrator. A review or investigation with its own artifacts gets a branch the same way.
+- **Commits:** one concern per commit, imperative subject that says what changes and, if it fixes something found, how it
+  was found ("File repository: 404 responses carry the body of the old REST publisher (found by the corpus replay)"). Do not
+  commit untracked helper files or IDE folders (`.idea/` is ignored globally on the user's machine).
+- **History is rewritten only on branches that were never pushed**, and only when the human asks (for example to reword a
+  message). A false history is worse than an untidy one: do not rewrite to hide what happened.
+
+## Merging a session (orchestrator checklist)
+The ledger and the README drifted by a whole phase once because nothing forced an update at merge time. At **every** merge:
+1. Merge the session branch (conflicts in `skeleton/pom.xml` and `tools/port-map.csv` are line unions), enable the module
+   in the reactor.
+2. Build and test: `cd skeleton && ./mvnw -B -Pall-distributions verify`, then `-Pits verify` and
+   `-Ptwo-node,all-distributions verify`. Do not claim a module is done on a build that was not run.
+3. `python3 -I tools/port-report.py` (port-diff report) and note the residue of the new modules.
+4. **`python3 -I tools/check-ledger.py --write`**, then run it again without `--write`: it must report no drift. Add notes
+   (deviations, old config keys) to the ledger rows from the session's report.
+5. **Update "Where we are" in `README.md`** (phase, layers, next step, verified numbers, date).
+6. **Record the report's revisit candidates** in `decisions/REVISIT.md`; update the status of proposals that were decided
+   (`tasks/proposals/*.md`, "Decisions" section).
+7. Commit these on `phase-N` right after the merge commit, one concern each: they belong to the merge, unlike other docs
+   changes (see "Branches and commits").
 
 ## Rules that always apply
 - Banned in finished modules: `org.osgi.*`, `javax.*` (except JDK ones such as `javax.sql`, `javax.crypto`), Spring,
