@@ -197,7 +197,8 @@ class WorkingFileRepositoryEndpointsTest {
   @Test
   void externalReadsAreOpen() {
     given().when().get(EXT + "/baseUri").then().statusCode(200);
-    given().when().get(EXT + "/mediapackage/none/none").then().statusCode(404);
+    given().when().get(EXT + "/mediapackage/none/none").then().statusCode(404)
+        .body(equalTo("The resource you requested does not exist."));
     // the corpus scenario misc-small-services probes these
     given().when().get(EXT + "/list/nope.json").then().statusCode(404);
     given().when().get(EXT + "/collection/c/f.txt").then().statusCode(404);
