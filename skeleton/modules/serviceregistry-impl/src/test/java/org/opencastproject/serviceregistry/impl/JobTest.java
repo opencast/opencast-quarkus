@@ -53,6 +53,12 @@ import org.junit.jupiter.api.Test;
 import java.net.URI;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -576,6 +582,79 @@ public class JobTest {
       JUnit4Asserts.fail();
     } catch (Exception e) {
       // do nothinng
+    }
+  }
+
+  /** A stale update is refused for the right reason and does not touch what the winner stored. */
+  @Test
+  public void testStaleUpdateIsRefusedAndKeepsTheWinner() throws Exception {
+    serviceRegistry.setMaintenanceStatus(LOCALHOST, true);
+    serviceRegistry.setMaintenanceStatus(REMOTEHOST, true);
+    Job created = serviceRegistry.createJob(JOB_TYPE_1, "some_operation", null, null, false);
+    Job stale = serviceRegistry.getJob(created.getId());
+
+    Job winner = serviceRegistry.getJob(created.getId());
+    winner.setPayload("winner");
+    serviceRegistry.updateJob(winner);
+
+    stale.setPayload("loser");
+    Throwable failure = null;
+    try {
+      serviceRegistry.updateJob(stale);
+    } catch (Exception e) {
+      failure = e;
+    }
+    org.junit.jupiter.api.Assertions.assertNotNull(failure, "the stale update must be refused");
+    boolean lockFailure = false;
+    for (Throwable t = failure; t != null; t = t.getCause()) {
+      lockFailure |= t instanceof jakarta.persistence.OptimisticLockException;
+    }
+    assertTrue("expected an optimistic lock failure, got " + failure, lockFailure);
+    org.junit.jupiter.api.Assertions.assertEquals("winner", serviceRegistry.getJob(created.getId()).getPayload());
+  }
+
+  /** Several registries update the same job from the same snapshot at the same time: exactly one succeeds. */
+  @Test
+  public void testConcurrentUpdatesOnlyOneWins() throws Exception {
+    serviceRegistry.setMaintenanceStatus(LOCALHOST, true);
+    serviceRegistry.setMaintenanceStatus(REMOTEHOST, true);
+    Job created = serviceRegistry.createJob(JOB_TYPE_1, "some_operation", null, null, false);
+    long versionBefore = serviceRegistry.getJob(created.getId()).getVersion();
+
+    int updaters = 8;
+    CyclicBarrier start = new CyclicBarrier(updaters);
+    AtomicInteger succeeded = new AtomicInteger();
+    ExecutorService pool = Executors.newFixedThreadPool(updaters);
+    try {
+      List<Future<String>> results = new java.util.ArrayList<>();
+      for (int i = 0; i < updaters; i++) {
+        final String payload = "updater-" + i;
+        results.add(pool.submit(() -> {
+          Job snapshot = serviceRegistry.getJob(created.getId());
+          snapshot.setPayload(payload);
+          start.await(30, TimeUnit.SECONDS);
+          try {
+            serviceRegistry.updateJob(snapshot);
+            succeeded.incrementAndGet();
+            return payload;
+          } catch (Exception e) {
+            return null;
+          }
+        }));
+      }
+      String winner = null;
+      for (Future<String> f : results) {
+        String r = f.get(60, TimeUnit.SECONDS);
+        if (r != null) {
+          winner = r;
+        }
+      }
+      org.junit.jupiter.api.Assertions.assertEquals(1, succeeded.get(), "exactly one concurrent update may succeed");
+      Job stored = serviceRegistry.getJob(created.getId());
+      org.junit.jupiter.api.Assertions.assertEquals(winner, stored.getPayload());
+      org.junit.jupiter.api.Assertions.assertEquals(versionBefore + 1, stored.getVersion());
+    } finally {
+      pool.shutdownNow();
     }
   }
 
