@@ -25,6 +25,9 @@ import org.opencastproject.inspection.api.MediaInspectionService;
 import org.opencastproject.inspection.api.util.Options;
 import org.opencastproject.job.api.JaxbJob;
 import org.opencastproject.job.api.Job;
+import org.opencastproject.mediapackage.MediaPackageElement;
+import org.opencastproject.mediapackage.MediaPackageElementBuilderFactory;
+import org.opencastproject.mediapackage.MediaPackageElements;
 import org.opencastproject.serviceregistry.api.ServiceRegistry;
 
 import java.net.URI;
@@ -64,6 +67,20 @@ public class DevResource {
       throw new WebApplicationException("parameter uri is required", Response.Status.BAD_REQUEST);
     }
     Job job = inspectionService.inspect(uri, Options.NO_OPTION);
+    return Response.ok(new JaxbJob(job)).build();
+  }
+
+  /** Submit an enrich job for a track at the given URI: the remote proxy posts the element to a worker. */
+  @GET
+  @Path("enrich")
+  @Produces(MediaType.TEXT_XML)
+  public Response enrich(@QueryParam("uri") URI uri, @QueryParam("override") boolean override) throws Exception {
+    if (uri == null) {
+      throw new WebApplicationException("parameter uri is required", Response.Status.BAD_REQUEST);
+    }
+    MediaPackageElement element = MediaPackageElementBuilderFactory.newInstance().newElementBuilder()
+        .elementFromURI(uri, MediaPackageElement.Type.Track, MediaPackageElements.PRESENTER_SOURCE);
+    Job job = inspectionService.enrich(element, override);
     return Response.ok(new JaxbJob(job)).build();
   }
 

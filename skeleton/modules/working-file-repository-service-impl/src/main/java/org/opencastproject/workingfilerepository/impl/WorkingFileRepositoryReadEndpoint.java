@@ -64,9 +64,13 @@ public abstract class WorkingFileRepositoryReadEndpoint {
   @Inject
   WorkingFileRepositoryImpl repo;
 
-  /** Maps {@link NotFoundException} to 404; declared in each concrete resource class (a mapper cannot live here). */
+  /**
+   * Maps {@link NotFoundException} to 404 with the body of the old REST publisher ("The resource you requested does not
+   * exist.", recorded from the reference); declared in each concrete resource class (a mapper cannot live here).
+   */
   static Response notFoundResponse() {
-    return Response.status(Response.Status.NOT_FOUND).build();
+    return Response.status(Response.Status.NOT_FOUND).entity("The resource you requested does not exist.")
+        .type(MediaType.TEXT_PLAIN).build();
   }
 
   @GET

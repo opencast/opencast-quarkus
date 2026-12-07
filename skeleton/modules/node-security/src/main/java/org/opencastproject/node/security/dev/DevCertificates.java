@@ -45,12 +45,24 @@ public final class DevCertificates {
   /** PEM files of one node: certificate (server and client usage), private key (PKCS#8) and the CA certificate. */
   public record NodeFiles(Path cert, Path key, Path ca) { }
 
+  /** Validity of generated certificates. */
+  static final Duration VALIDITY = Duration.ofDays(30);
+
+  /** Certificates that expire within this time are replaced. */
+  static final Duration RENEW_BEFORE = Duration.ofDays(1);
+
   /**
    * Creates the CA {@code ca} and the certificate of {@code node} (CN = node name, SAN localhost / 127.0.0.1) below
-   * {@code dir/ca}, unless they exist. Different CA names give independent CAs (used for negative tests).
-   * Safe to call from several processes at once.
+   * {@code dir/ca}, unless they exist and are still valid: a CA or certificate that has expired (or expires within a
+   * day) is generated again, and a new CA takes the certificates of all nodes of that CA with it (they are signed by
+   * the old one). Different CA names give independent CAs (used for negative tests). Safe to call from several
+   * processes at once.
    */
   public static NodeFiles ensure(Path dir, String ca, String node) {
+    return ensure(dir, ca, node, VALIDITY);
+  }
+
+  static NodeFiles ensure(Path dir, String ca, String node, Duration validity) {
     Path root = dir.resolve(ca);
     try {
       Files.createDirectories(root);
@@ -58,10 +70,18 @@ public final class DevCertificates {
           StandardOpenOption.WRITE); var lock = channel.lock()) {
         Path caCert = root.resolve("ca.crt");
         Path caKey = root.resolve("ca.key");
-        if (!Files.exists(caCert)) {
+        if (!usable(caCert)) {
+          // certificates signed by an old CA are useless with the new one
+          try (var files = Files.list(root)) {
+            for (Path file : files.filter(f -> f.getFileName().toString().matches(".*\\.(crt|key)")).toList()) {
+              Files.delete(file);
+            }
+          }
           KeyPair keys = newKeyPair();
           var name = new X500Name("CN=opencast-dev-" + ca);
-          var builder = builder(name, name, keys);
+          var builder = builder(name, name, keys, validity);
+          builder.addExtension(Extension.subjectKeyIdentifier, false,
+              new JcaX509ExtensionUtils().createSubjectKeyIdentifier(keys.getPublic()));
           builder.addExtension(Extension.basicConstraints, true, new BasicConstraints(true));
           builder.addExtension(Extension.keyUsage, true, new KeyUsage(KeyUsage.keyCertSign | KeyUsage.cRLSign));
           writePrivateKey(caKey, keys.getPrivate());
@@ -69,9 +89,9 @@ public final class DevCertificates {
         }
         Path cert = root.resolve(node + ".crt");
         Path key = root.resolve(node + ".key");
-        if (!Files.exists(cert)) {
+        if (!usable(cert)) {
           KeyPair keys = newKeyPair();
-          var builder = builder(new X500Name("CN=opencast-dev-" + ca), new X500Name("CN=" + node), keys);
+          var builder = builder(new X500Name("CN=opencast-dev-" + ca), new X500Name("CN=" + node), keys, validity);
           builder.addExtension(Extension.basicConstraints, true, new BasicConstraints(false));
           builder.addExtension(Extension.keyUsage, true, new KeyUsage(KeyUsage.digitalSignature));
           builder.addExtension(Extension.extendedKeyUsage, false, new ExtendedKeyUsage(
@@ -97,9 +117,23 @@ public final class DevCertificates {
     return generator.generateKeyPair();
   }
 
-  private static JcaX509v3CertificateBuilder builder(X500Name issuer, X500Name subject, KeyPair keys) {
+  /** The file exists and the certificate in it is valid for at least {@link #RENEW_BEFORE} more. */
+  private static boolean usable(Path certFile) {
+    if (!Files.exists(certFile)) {
+      return false;
+    }
+    try {
+      return readCertificate(certFile).getNotAfter().after(new Date(System.currentTimeMillis()
+          + RENEW_BEFORE.toMillis()));
+    } catch (Exception e) {
+      return false; // unreadable: generate it again
+    }
+  }
+
+  private static JcaX509v3CertificateBuilder builder(X500Name issuer, X500Name subject, KeyPair keys,
+      Duration validity) {
     Date from = new Date(System.currentTimeMillis() - Duration.ofMinutes(5).toMillis());
-    Date to = new Date(System.currentTimeMillis() + Duration.ofDays(30).toMillis());
+    Date to = new Date(System.currentTimeMillis() + validity.toMillis());
     return new JcaX509v3CertificateBuilder(issuer, new BigInteger(64, new SecureRandom()), from, to, subject,
         keys.getPublic());
   }

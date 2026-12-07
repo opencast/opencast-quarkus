@@ -9,7 +9,8 @@
 #   scripts/run-two-nodes.sh clean     remove data (database, files, certificates) of the run directory
 #
 # Options for start:  -d  detach (nodes keep running, stop with "stop");  --build  always rebuild the distributions
-# Environment: OC_RUN_DIR (default skeleton/target/two-nodes), ADMIN_PORT (8443), WORKER_PORT (8444)
+# Environment: OC_RUN_DIR (default skeleton/target/two-nodes), ADMIN_PORT (8443), WORKER_PORT (8444),
+#   OC_NODE_OPTS (extra JVM options for both nodes, e.g. -Dquarkus.profile=postgresql -Dquarkus.datasource.jdbc.url=...)
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -53,7 +54,8 @@ stop_nodes() {
 start_node() { # name port jar
   local name="$1" port="$2" jar="$3"
   mkdir -p "$run/nodes/$name"
-  java -Dquarkus.http.ssl-port="$port" \
+  # shellcheck disable=SC2086  (OC_NODE_OPTS is meant to word-split)
+  java ${OC_NODE_OPTS:-} -Dquarkus.http.ssl-port="$port" \
     -Dopencast.node.name="$name" \
     -Dopencast.dev-certs.dir="$run/certs" \
     -Dopencast.storage.dir="$run/storage" \
