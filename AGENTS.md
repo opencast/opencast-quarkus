@@ -36,4 +36,5 @@ stop.
 
 ## Reporting
 End each task with: the port-diff residue summary for your module (`python3 tools/port-report.py`, then quote the module's row), what changed, what was verified (and how), what was not verified, deviations from the reference,
-and follow-ups. Do not claim a module is done unless the definition of done was actually run.
+follow-ups, and revisit candidates (pragmatic shortcuts we would want to look at again; the orchestrator records them in
+[decisions/REVISIT.md](decisions/REVISIT.md)). Do not claim a module is done unless the definition of done was actually run.

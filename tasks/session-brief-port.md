@@ -42,5 +42,6 @@ each (other sessions add lines too; the merge conflict is trivial). Add mapping 
 ## Finish
 Commit on your branch in your worktree when the module builds and its tests pass (`git -C <worktree> ...`); do not push
 and do not merge. Report per `AGENTS.md`: what changed, verification (command and result), what was not verified,
-deviations from the reference, the port-diff residue summary for your modules, follow-ups. Say clearly which modules are
+deviations from the reference, the port-diff residue summary for your modules, follow-ups, and **revisit candidates**
+(pragmatic shortcuts you took that we would want to look at again, with context: they go into `decisions/REVISIT.md`). Say clearly which modules are
 not in the reactor and why.
