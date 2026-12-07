@@ -32,7 +32,6 @@ Started 2026-11-03, filled retroactively from ADRs, proposals and the work of Ph
 | R17 | Unverified parts of the multi-node core | watch | what is left of the list in R17 |
 | R18 | Review of ported code deferred | open | after Phase 1, or when the user asks |
 | R19 | Quarkus defaults differ from the old Jetty | open | next time an HTTP behaviour differs, and before the first real recording |
-| R20 | Progress documents drift | watch | a merge without the checklist, or when there is a remote with CI |
 
 ---
 
@@ -201,16 +200,3 @@ Started 2026-11-03, filled retroactively from ADRs, proposals and the work of Ph
   defaults probably differ as well (header size 20 KB, idle and request timeouts, HTTP/2, compression, CORS, proxy
   headers): compare with the old `org.ops4j.pax.web.cfg` and `etc/` settings when a distribution is first deployed behind
   a proxy, and before the first real recording is ingested.
-
-## R20 Progress documents drift
-- **What happened:** by 2026-12-07 the ledger still showed 225 of 229 modules as `todo` and the README said "Phase 0 not
-  started", although Layers 1-4 were merged, and `AGENTS.md` pointed to the wrong repository for new code.
-- **Why:** (1) porting sessions are told not to edit the ledger, so the update fell to the orchestrator, but no step of
-  the merge routine said so and the routine lived only in the orchestrator's conversation context; (2) nothing checked the
-  ledger against the code; (3) the state was written down in several places (README, ledger, AGENTS, phase notes) with no
-  single owner; (4) the layers followed each other quickly, so each merge looked too small to stop for.
-- **Done 2026-12-07:** merge checklist in `AGENTS.md` ("Merging a session"), `tools/check-ledger.py` (ledger against the
-  reactor; `--write` fixes), one place for progress (`README.md`, "Where we are", with a date), branching conventions
-  written down.
-- **Remaining risk:** the checklist still depends on someone following it. With a remote, run `check-ledger.py` in CI;
-  until then it is a manual step at every merge. Related: R18.
