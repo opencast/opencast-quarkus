@@ -1,6 +1,6 @@
 # Review of the multi-node core (plan and handoff)
 
-**Work in progress.** Started 2026-11-03 at the user's request ("a first potential review with the thing you wrote").
+**Layer 1-4 checks finished 2026-12-07; the code reading (step 4) is deferred.** Started 2026-11-03 at the user's request ("a first potential review with the thing you wrote").
 This file is the plan and the handoff for that review. It is ephemeral: when the review is finished, promote the findings
 to `decisions/REVISIT.md` and the proposals, then drop this file. Branch: `review-multinode-core` (cut from `phase-1` at
 `ac8247d`).
@@ -23,30 +23,35 @@ is reviewed agent-guided, once something runs, backed by the port-diff report an
   in `skeleton/README.md`, "Two nodes on one machine". Needs Java 21 and ffmpeg/ffprobe.
 
 ## Steps
+Direction change 2026-12-07 (user): forget the human review for now; the orchestrator finishes the layer, checks
+everything it wanted to check, and decides the remaining questions on its own judgement (anything uncertain goes into
+`decisions/REVISIT.md`). Human review of the code comes later (R18).
+
 | # | Step | Status |
 |---|---|---|
 | 1 | Run the system and watch a job go admin -> worker | done 2026-11-03 |
-| 2a | Decide the registry proposals (`tasks/proposals/l3a-serviceregistry.md` §1-§5) | done: §2, §3, §4, §5 accepted; §1 accepted for now with follow-ups (below) |
-| 2b | Check the JSON/XML providers against the golden file | done: shape and fields match; differs in `Content-Type` charset and service list |
-| 2c | Decide `tasks/proposals/workflow-service-mapping.md` (workflow types, persistence mapping) | **open**, blocks Layer 5 |
-| 3 | Read the port-diff residue of `serviceregistry-impl` (1,184 lines) and `node-client` (91) with the agent | **open** |
-| 4 | Go through the known gaps (list below) | **open** |
-| 5 | Record findings in `decisions/REVISIT.md` and close the review | in progress (R1-R18 exist) |
+| 2a | Registry proposals (`tasks/proposals/l3a-serviceregistry.md` §1-§5) | done, recorded in the proposal file |
+| 2b | JSON/XML providers against the golden file | done: same shape; charset suffix accepted as deviation D-09 |
+| 2c | Workflow-service mapping (`tasks/proposals/workflow-service-mapping.md`) | done 2026-12-07: accepted, verified on PostgreSQL and MariaDB |
+| 3 | Known gaps (below) | done 2026-12-07 except what R17 still lists |
+| 4 | Read the port-diff residue of `serviceregistry-impl` and `node-client` | **deferred to the human review** (R18) |
+| 5 | Record findings | done: R1, R6, R13, R17, R19 updated or added |
 
-## Known gaps (step 4)
-Not verified so far: PostgreSQL and MariaDB profiles of the distributions; the remote `enrich` call; the `/files` corpus
-replay; JSON/XML fidelity of the other registry endpoints against golden files; CDI wiring in a long-running node beyond
-the tests; incident texts in a packaged application (§5). The agreed concurrency test for two updaters of the same job
-(§2) is not written yet.
-
-## Follow-ups from the decisions
-- §1: try replacing the JSON writer by a Jackson `ObjectMapperCustomizer`; fix the `;charset=UTF-8` suffix; keep the XML
-  side as it is (see R1, R2).
-- §2: write the concurrency test.
+## Known gaps: what was checked on 2026-12-07
+- Distributions on PostgreSQL 18 and MariaDB 11: `skeleton/scripts/check-two-nodes.sh` passes (jobs, enrich, registry
+  endpoints, upload); the node is started with `OC_NODE_OPTS="-Dquarkus.profile=postgresql|mariadb -Dquarkus.datasource.jdbc.url=..."`
+  (build with `-Dquarkus.profile=...` first).
+- Remote enrich call: works (new `/dev/enrich` in `dev-tools`).
+- `/files` and registry scenarios of the corpus replayed against the node: match, after fixing the 404 body of the file
+  repository.
+- Concurrency test for stale job updates: written (`JobTest`), passes on H2, PostgreSQL and MariaDB.
+- Incident texts in the packaged application: work.
+- Found and fixed on the way: Quarkus default body and form limits (HTTP 413 for uploads above 10 MB, R19).
+- Still open: see R17 (extended script on PostgreSQL/MariaDB, a long-running node under load).
 
 ## After the review
 1. Layer 5 per `tasks/proposals/phase1-slice.md`: asset-manager-impl, workflow-service-impl, elasticsearch-impl/-index,
-   search-service-impl, ingest-service-impl, the workflow operation modules (needs 2c).
+   search-service-impl, ingest-service-impl, the workflow operation modules (the workflow mapping is decided).
 2. Housekeeping: delete the 16 merged `layerN-x` branches and their worktrees under `ai-rewrite-wt/`; at the end of
    Phase 1 fast-forward `main` to `phase-1` and start `phase-2` from it (the Phase 0 pattern).
 3. Decide what the leftover `opencast-quarkus-skeleton` worktree (the P0-4 branch of the community repo) should become.

@@ -29,8 +29,9 @@ Started 2026-11-03, filled retroactively from ADRs, proposals and the work of Ph
 | R14 | Two dispatch HTTP clients | open | next cleanup of `serviceregistry-impl` |
 | R15 | Harness in Python | watch | the harness should run in the Maven build |
 | R16 | Intermittent dispatcher test | open | next time the test fails, or now |
-| R17 | Unverified parts of the multi-node core | open | before Layer 5 |
-| R18 | Review of ported code deferred | open | see the review walkthrough |
+| R17 | Unverified parts of the multi-node core | watch | what is left of the list in R17 |
+| R18 | Review of ported code deferred | open | after Phase 1, or when the user asks |
+| R19 | Quarkus defaults differ from the old Jetty | open | next time an HTTP behaviour differs, and before the first real recording |
 
 ---
 
@@ -51,6 +52,12 @@ Started 2026-11-03, filled retroactively from ADRs, proposals and the work of Ph
   reference does not (fix in Quarkus REST config or the providers).
 - **Verified:** 5 steps of `info-service-registry` replayed against the running admin node: same shape, only the charset
   and the service list differ (2026-11-03).
+- **Decided 2026-12-07 (orchestrator's judgement):** the charset suffix is an accepted deviation (D-09 in
+  `contract/deviations.md`): Quarkus REST has no setting to turn it off (the only charset option in its config is for
+  multipart input), and the harness ignores it (rule `charset-utf8-suffix`). The Jackson-customizer trial for the JSON
+  writer was **not** done on purpose: the old Jettison-style provider has subtle rules (for example how a one-element
+  list is written) that the registry golden file does not cover, so replacing the writer would trade known-good output
+  for savings of about 100 lines. Do it together with the format question in R2, when more golden files exist.
 
 ## R2 JSON and XML both served
 - **What:** many Opencast resources offer `.json` and `.xml` variants of the same data; the port keeps both.
@@ -84,8 +91,12 @@ Started 2026-11-03, filled retroactively from ADRs, proposals and the work of Ph
 - **What:** `JpaJob.version` starts at 1 because it is visible in the job XML and a ported test expects it. A stale
   `updateJob` is refused by an explicit version comparison in `ServiceRegistryJpaImpl.updateInternal`, since Hibernate
   ignores the version copied from the client (EclipseLink compared it). Accepted 2026-11-03.
-- **Open:** add the agreed concurrency test (two updaters of the same job). Better: use Hibernate's own locking
-  (`LockModeType.OPTIMISTIC`) once the version in the XML is not part of the contract.
+- **Done 2026-12-07:** two tests in `JobTest` (run on H2, PostgreSQL and MariaDB): a stale update is refused with an
+  optimistic-lock failure and leaves the winner's data; with 8 concurrent updaters from the same snapshot exactly one
+  succeeds. The hand-written comparison covers sequential staleness; Hibernate's own `@Version` check in the UPDATE
+  covers true concurrency.
+- **Better would be:** use Hibernate's own locking (`LockModeType.OPTIMISTIC`) once the version in the XML is not part
+  of the contract.
 
 ## R7 Config entities kept in sync between nodes
 - **What:** user's note (2026-10-15): "some configuration entities need to be in sync between nodes, workflows for
@@ -95,9 +106,18 @@ Started 2026-11-03, filled retroactively from ADRs, proposals and the work of Ph
   one-node-per-role setup, will matter with several admin nodes. To be looked at when Layer 5 (workflow-service-impl) runs.
 
 ## R8 Dev CA and Python TLS strictness
-- **What:** the development CA of the nodes has no Subject Key Identifier; Python 3.13 (the harness) rejects it. Worked
-  around by `OC_CA_FILE` in `harness/ocharness/httpclient.py`, which relaxes only the strict-X.509 flag (2026-11-03).
-- **Better would be:** add the extension to the dev CA generator and drop the relaxation.
+- **What:** the development CA of the nodes had no Subject Key Identifier; Python 3.13 (the harness) rejects such a CA.
+  Worked around by `OC_CA_FILE` in `harness/ocharness/httpclient.py`, which relaxes only the strict-X.509 flag
+  (2026-11-03).
+- **Done 2026-12-07:** `DevCertificates` now gives the CA a Subject Key Identifier, so newly generated certificates pass
+  strict validators. The relaxation stays in the harness for run directories that still hold an older CA (30 days);
+  remove it after that.
+- **Found 2026-12-07:** dev certificates are valid for 30 days and `ensure` reused existing ones even when expired, so
+  `InternalPathMtlsTest` failed on a `target/test-certs` directory from 26 October ("validity check failed"), and a
+  restarted node from an old run directory would have failed the same way. Fixed: a CA or certificate that expires
+  within a day is generated again, and a new CA replaces the node certificates signed by the old one
+  (`DevCertificatesExpiryTest`). The same applies to anyone keeping certificates around for development; production
+  certificates are not generated by this code.
 
 ## R9 Own XACML reader/writer
 - **What:** `authorization-xacml` is a rewrite (about 150 lines of plain JDK XML, no JAXB) instead of `jboss-xacml`
@@ -125,8 +145,13 @@ Started 2026-11-03, filled retroactively from ADRs, proposals and the work of Ph
 ## R13 workflow-service-api owns all workflow types
 - **What:** the P0-9 stand-in records in `workflow-definition-api` were replaced by the original types in
   `workflow-service-api`; `workflow-definition-*` remains as the source of definitions only
-  (`tasks/proposals/workflow-service-mapping.md`, awaiting sign-off, persistence mapping change).
+  (`tasks/proposals/workflow-service-mapping.md`, accepted 2026-12-07 on the orchestrator's judgement, persistence mapping
+  change; PostgreSQL/MariaDB run of the nullable `:state` query still to verify).
 - **Better would be:** merge the three modules if the split proves useless after Layer 5.
+- **Finding 2026-12-07:** Hibernate logs `HHH160246` at startup: `WorkflowInstance.operations` is `mappedBy` another
+  entity and also has `@OrderColumn` (Hibernate wants `@OrderBy`). The persistence tests (H2, PostgreSQL, MariaDB) read
+  the operations back in order, so it works today, but reordering or inserting operations in the middle should be tested
+  in `workflow-service-impl` before relying on it.
 
 ## R14 Two dispatch HTTP clients
 - **What:** `JdkDispatchHttpClient` (`@DefaultBean`, plain JDK) still exists next to `NodeDispatchHttpClient` (mTLS client
@@ -144,9 +169,17 @@ Started 2026-11-03, filled retroactively from ADRs, proposals and the work of Ph
 - **Open:** probably a timing race in the test; find out before it hides a real dispatcher issue.
 
 ## R17 Unverified parts of the multi-node core
-- **What (2026-11-03):** PostgreSQL and MariaDB profiles of the distributions, the remote `enrich` call, the `/files`
-  corpus replay, CDI wiring in a long-running node beyond the tests, JSON/XML fidelity of the other registry endpoints.
-- **Open:** cover before Layer 5 builds on it.
+- **Checked 2026-12-07** (`skeleton/scripts/check-two-nodes.sh`, run against the real nodes): distributions on **PostgreSQL 18
+  and MariaDB 11** (jobs, enrich, registry endpoints, file upload; the workflow tables and the nullable `:state` query
+  also in `WorkflowPersistence*Test`); the remote **enrich** call; `/files` and registry corpus steps replayed against
+  the node (found and fixed: the 404 body of the file repository); **incident texts** in the packaged application
+  (directory entries are present in the jars); CDI wiring: no unsatisfied or ambiguous beans at build, all services
+  registered in the running nodes, the two uses of the bean manager (`ServiceRegistrar`, `ChainingMediaPackageSerializer`)
+  see their beans.
+- **Not covered:** the extended script (large upload, incident texts) ran on H2 only, the earlier version of it on
+  PostgreSQL and MariaDB; registry endpoints without a golden file (`hosts`, `statistics`, `job`) are only checked to
+  answer; a long-running node under load; `ChainingMediaPackageSerializer` is not instantiated in the two nodes, so its
+  bean-manager lookup has only unit-test coverage.
 
 ## R18 Review of ported code deferred
 - **What:** user decision: no line-by-line human review of ported code; review starts when something runs, as an
@@ -155,3 +188,14 @@ Started 2026-11-03, filled retroactively from ADRs, proposals and the work of Ph
   `node-client` residue follows).
 - **Residue at last run:** 94% unchanged, 2% mechanical, 4% residue (64,688 code lines); biggest: serviceregistry-impl
   (1,184 lines), workspace-impl (369), authorization-xacml (214, intentional rewrite).
+
+## R19 Quarkus defaults differ from the old Jetty
+- **What:** found 2026-12-07 by uploading 12 MB to the file repository: Quarkus refuses request bodies above 10 MB and
+  form attributes above 2 KB (HTTP 413). Opencast sends recordings (GBs) through the file repository and whole job and
+  media package XML in form fields; the old Jetty only limited form content (1.5 MB, `setenv`: `maxFormContentSize`).
+  Fixed in the admin and worker distributions (`quarkus.http.limits.max-body-size=1T`, `max-form-attribute-size=10M`);
+  `check-two-nodes.sh` uploads 30 MB and posts a job XML as a form field.
+- **Open:** the other four distributions have no HTTP configuration yet; copy the limits when they get one. Other
+  defaults probably differ as well (header size 20 KB, idle and request timeouts, HTTP/2, compression, CORS, proxy
+  headers): compare with the old `org.ops4j.pax.web.cfg` and `etc/` settings when a distribution is first deployed behind
+  a proxy, and before the first real recording is ingested.

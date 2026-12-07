@@ -69,3 +69,12 @@ drop `organization_id`; start `oc_workflow_operation_seq` above `max(id)`.
 ## 4. Open for review
 Whether the version number 20 for the Flyway script is acceptable (no registry of module numbers exists), and whether
 organisation should instead be restored later as a transient value filled by a tenant resolver (current assumption).
+
+## Decisions (2026-12-07)
+Accepted as implemented, on the orchestrator's judgement (the human delegated the remaining review decisions):
+* `workflow-service-api` owns all workflow types; `workflow-definition-*` stays as the source of definitions.
+* Persistence mapping as in section 2, including the dropped `organization_id` column (transient value from the security stub).
+* Flyway version 20 for this module is fine; module numbers are not registered anywhere, so the number is recorded here
+  (10: service registry, 20: workflow service).
+* To verify: the `(:state is null or w.state = :state)` parameter on PostgreSQL and MariaDB (see section 2). If it fails,
+  split the query in `workflow-service-impl`.
