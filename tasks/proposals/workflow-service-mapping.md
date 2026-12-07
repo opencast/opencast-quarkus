@@ -1,6 +1,6 @@
 # Proposal: workflow-service-api against workflow-definition-* (D5) and the workflow table mapping
 
-Status: **implemented on branch `layer2-c`, awaiting human review** (persistence mapping change, SPEC section 9).
+Status: **accepted 2026-12-07** (implemented in Layer 2 and merged; persistence mapping change, SPEC section 9; see "Decisions" at the end).
 Decision owner: session L2-C (delegated by phase1-slice.md D5).
 
 ## 1. What was decided

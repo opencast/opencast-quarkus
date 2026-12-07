@@ -2,8 +2,7 @@
 
 **Layer 1-4 checks finished 2026-12-07; the code reading (step 4) is deferred.** Started 2026-11-03 at the user's request ("a first potential review with the thing you wrote").
 This file is the plan and the handoff for that review. It is ephemeral: when the review is finished, promote the findings
-to `decisions/REVISIT.md` and the proposals, then drop this file. Branch: `review-multinode-core` (cut from `phase-1` at
-`ac8247d`).
+to `decisions/REVISIT.md` and the proposals, then drop this file. Merged into `phase-1` on 2026-12-07.
 
 ## What is being reviewed
 The multi-node core of Phase 1, Layers 1-4: service registry and dispatcher, node security and node client (mTLS),
@@ -52,9 +51,8 @@ everything it wanted to check, and decides the remaining questions on its own ju
 ## After the review
 1. Layer 5 per `tasks/proposals/phase1-slice.md`: asset-manager-impl, workflow-service-impl, elasticsearch-impl/-index,
    search-service-impl, ingest-service-impl, the workflow operation modules (the workflow mapping is decided).
-2. Housekeeping: delete the 16 merged `layerN-x` branches and their worktrees under `ai-rewrite-wt/`; at the end of
-   Phase 1 fast-forward `main` to `phase-1` and start `phase-2` from it (the Phase 0 pattern).
-3. Decide what the leftover `opencast-quarkus-skeleton` worktree (the P0-4 branch of the community repo) should become.
+2. At the end of Phase 1 fast-forward `main` to `phase-1` and start `phase-2` from it (the Phase 0 pattern).
+3. Decide what the leftover `../opencast-quarkus-skeleton` worktree (the P0-4 branch of the community repo) should become.
 
 ## Standing rules
 - The user decides merges, commits to `phase-1`, and anything outward-facing. Nothing is pushed.

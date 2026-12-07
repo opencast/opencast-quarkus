@@ -39,8 +39,9 @@ Reference Opencast checkout: `opencast/` at commit `6c17574425` (2026-10-14, ver
   `ledger/phase1.md`, `tasks/proposals/phase1-slice.md`). All its prerequisites are decided.
 - **Deferred on purpose:** the human code review (until something runs end to end; `decisions/REVISIT.md` R18), the
   Admin UI and the rest of the API surface (Phase 3).
-- **Housekeeping not done yet:** 16 merged session branches and worktrees (`../ai-rewrite-wt/`) can go; `main` is still
-  at the end of Phase 0 and is fast-forwarded when Phase 1 ends.
+- **Open questions:** `main` is still at the end of Phase 0 and is fast-forwarded when Phase 1 ends; what to do with the
+  leftover worktree `../opencast-quarkus-skeleton` (the first skeleton attempt, a branch of the community repository, no
+  longer used).
 
 **New here?** Read, in this order: [AGENTS.md](AGENTS.md) (rules, branches, merging), [SPEC.md](SPEC.md) sections 1-7,
 [ledger/phase1.md](ledger/phase1.md), [decisions/REVISIT.md](decisions/REVISIT.md), `skeleton/README.md`. Then pick a
