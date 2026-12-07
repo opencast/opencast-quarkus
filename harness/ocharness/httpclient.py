@@ -3,8 +3,19 @@ import base64
 import http.client
 import json
 import os
+import ssl
 import uuid
 import urllib.parse
+
+
+def _tls_context():
+    """OC_CA_FILE: trust this CA (the dev CA of the Quarkus nodes). Python 3.13 insists on a Subject Key Identifier
+    that the dev CA lacks, so the strict flag is relaxed; the chain and host name are still verified."""
+    ca = os.environ.get("OC_CA_FILE")
+    ctx = ssl.create_default_context(cafile=ca) if ca else ssl.create_default_context()
+    if ca and hasattr(ssl, "VERIFY_X509_STRICT"):
+        ctx.verify_flags &= ~ssl.VERIFY_X509_STRICT
+    return ctx
 
 
 class Response:
@@ -59,8 +70,10 @@ def send(base_url, method, path, query=None, headers=None, content_type=None, bo
         hdrs["Content-Type"] = content_type
     if auth:
         hdrs["Authorization"] = "Basic " + base64.b64encode(auth.encode()).decode()
-    cls = http.client.HTTPSConnection if u.scheme == "https" else http.client.HTTPConnection
-    conn = cls(u.hostname, u.port, timeout=timeout)
+    if u.scheme == "https":
+        conn = http.client.HTTPSConnection(u.hostname, u.port, timeout=timeout, context=_tls_context())
+    else:
+        conn = http.client.HTTPConnection(u.hostname, u.port, timeout=timeout)
     t0 = time.time()
     try:
         conn.request(method, full, body=body, headers=hdrs)
