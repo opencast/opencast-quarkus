@@ -72,6 +72,12 @@ oc  "$A/dev/inspect?uri=$URI"                  # submit the inspection job on th
 oc  $A/dev/job/1                               # a few seconds later: FINISHED, processingHost = the worker, payload = the track
 ocn $A/internal/services/job/1.xml             # the same job through the registry's own endpoint
 
+# the same checks as a script (hosts, registry endpoints, upload, inspect and enrich jobs, incident texts):
+scripts/check-two-nodes.sh
+# PostgreSQL or MariaDB instead of H2: build with -Dquarkus.profile=postgresql (or mariadb), start a database container,
+# then OC_NODE_OPTS="-Dquarkus.profile=postgresql -Dquarkus.datasource.jdbc.url=jdbc:postgresql://localhost:5432/opencast \
+#   -Dquarkus.datasource.username=... -Dquarkus.datasource.password=..." scripts/run-two-nodes.sh -d
+
 curl -sI --cacert "$C/ca.crt" $W/internal/inspection/dispatch | head -1    # 401: no client certificate
 ocn -I $W/internal/inspection/dispatch | head -1                          # 200: with a node certificate
 ```
