@@ -61,3 +61,12 @@ missed heartbeats put a service offline. Real alternatives, for the record:
 It does not see resources in a jar without directory entries or in a custom class loader. Alternative: a build step
 that collects the files (Jandex-like index), or the modules listing their texts explicitly. Recommended only if the scan
 turns out to fail in the packaged application (not checked: no distribution yet).
+
+## Decisions (2026-11-03)
+* §2 accepted as implemented; a concurrency test for two updaters of the same job is to be added.
+* §4 accepted: keep push dispatch with the lease (ADR-0006 unchanged). Pull stays a possible later refactor.
+* §1: checked against `harness/golden/l2/info-service-registry` on the running admin node (`OC_CA_FILE=<ca.crt> oc-harness
+  replay --no-auth`). JSON wrapper, field names and types, XML namespace and element order, and the health and
+  missing-type responses match. Differences: `Content-Type` carries `;charset=UTF-8` (golden: none), and the service
+  list and counts differ because other services are not ported yet. Sign-off pending.
+* §3 accepted. §5 accepted; verify the scan in the packaged application.
