@@ -16,6 +16,8 @@ folder (module,phase,slice_layer,order,dist); meaning of the values and the Phas
   layer, later), `drop` (replaced by Quarkus), `ui-assets` (packaging, not a code port). A trailing `?` means the value
   is a **seeded proposal that no human has reviewed yet**; remove the `?` when reviewed.
 - `status`: `todo` → `in-progress` → `done-unreviewed` → `done`, or `blocked`. (`in-review` is used while the guided review of SPEC section 7 is under way; review is deferred until something runs, decided 2026-10-21.)
+  `python3 -I tools/check-ledger.py` compares the rows with the modules of the reactor (`--write` fixes ported rows); the
+  orchestrator runs it at every merge (AGENTS.md, "Merging a session").
 - `owner`: the agent / person working on it, to avoid duplicate work.
 - `notes`: decisions, deviations from the reference, OSGi dynamics found, links to proposals.
 

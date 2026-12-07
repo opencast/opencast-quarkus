@@ -1,7 +1,8 @@
 # Opencast → Quarkus rewrite: specification
 
 Status: **draft v0.2** (2026-10-15). Written from the planning discussion; the seven open questions of section 11 were
-answered on the same day. ADRs marked *Proposed* still need a human decision. Background analysis: [dependency-analysis.md](dependency-analysis.md).
+answered on the same day. ADRs marked *Proposed* still need a human decision. **Progress** is not tracked here: see
+"Where we are" in [README.md](README.md) and the ledger. Background analysis: [dependency-analysis.md](dependency-analysis.md).
 
 ## 1. Goal
 

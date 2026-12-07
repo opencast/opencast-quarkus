@@ -1,6 +1,6 @@
 module,kind,layer,phase,slice_layer,order,dist,loc,main_files,test_files,ds_files,osgi_api_files,config_files,javax_files,rest_resources,rest_contract,jpa_entities,internal_deps,action,status,owner,notes
 adopter-registration-api,api,0,,,,,65,1,0,0,0,0,1,0,,1,,copy?,todo,,no OSGi usage: jakarta rename only
-common,other,0,1,L0,0,A+W,37646,259,59,7,6,1,95,1,abstract-base (endpoints counted under subclasses),0,,adapt?,in-review,p0-7-common,"ported as ONE subproject with CDI wiring, TrueZIP replaced; 291+ tests, 165 L1 golden cases vs reference recordings, package graph in PACKAGES.md (skeleton/modules/common/README.md lists the deviations) | phase1: ported in Phase 0 (P0-7); stays in the reactor for the slice"
+common,other,0,1,L0,0,A+W,37646,259,59,7,6,1,95,1,abstract-base (endpoints counted under subclasses),0,,adapt?,done-unreviewed,,"ported as ONE subproject with CDI wiring, TrueZIP replaced; 291+ tests, 165 L1 golden cases vs reference recordings, package graph in PACKAGES.md (skeleton/modules/common/README.md lists the deviations) | phase1: ported in Phase 0 (P0-7); stays in the reactor for the slice"
 db,other,0,,,,,267,1,0,0,1,0,0,0,,0,,drop?,todo,,replaced by Quarkus datasource (Agroal)
 engage-paella-player-8,other,0,,,,,0,0,0,0,0,0,0,0,,0,,ui-assets?,todo,,"packaging/serving decision, not a code port"
 graphql-ui,other,0,,,,,0,0,0,0,0,0,0,0,,0,,ui-assets?,todo,,"packaging/serving decision, not a code port"
@@ -11,27 +11,27 @@ runtime-info-ui,other,0,,,,,100,1,1,1,0,0,1,1,external=2,0,,ui-assets?,todo,,"pa
 security-cas-client-wrapper,other,0,,,,,0,0,0,0,0,0,0,0,,0,,defer?,todo,,"auth/identity layer, rewritten later"
 security-ldap,other,0,,,,,57,1,0,0,0,0,0,0,,0,,defer?,todo,,"auth/identity layer, rewritten later"
 statistics-service-api,api,0,,,,,645,11,1,0,0,0,0,0,,0,,copy?,todo,,no OSGi usage: jakarta rename only
-subtitle-parser,other,0,1,L1,1,A+W,691,9,1,0,0,0,0,0,,0,,copy?,todo,,no OSGi usage: jakarta rename only
-urlsigning-common,other,0,1,L1,1,A+W,964,7,3,0,0,0,0,0,,0,,copy?,todo,,no OSGi usage: jakarta rename only
-workflow-condition-parser,other,0,1,L1,1,A+W,502,5,2,0,0,0,0,0,,0,,copy?,todo,,no OSGi usage: jakarta rename only
-asset-manager-api,api,1,1,L1,1,A+W,2007,21,4,0,0,0,8,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
+subtitle-parser,other,0,1,L1,1,A+W,691,9,1,0,0,0,0,0,,0,,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
+urlsigning-common,other,0,1,L1,1,A+W,964,7,3,0,0,0,0,0,,0,,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
+workflow-condition-parser,other,0,1,L1,1,A+W,502,5,2,0,0,0,0,0,,0,,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
+asset-manager-api,api,1,1,L1,1,A+W,2007,21,4,0,0,0,8,0,,0,common,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
 asset-manager-static-file-authorization,other,1,,,,,190,1,0,1,1,0,1,0,,0,common,adapt?,todo,,"keep logic, replace OSGi wiring"
 caption-api,api,1,,,,,403,7,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
-common-jpa-impl,impl,1,1,L0,0,A+W,2731,9,1,0,0,0,9,0,,9,common,copy?,in-review,p0-7-common,"jakarta rename + JpaJob parent/root mapping fix (@ManyToOne); persistence.xml moved to test; overlaps serviceregistry-impl, see tasks/proposals/common-port.md | phase1: ported in Phase 0 (P0-7)"
+common-jpa-impl,impl,1,1,L0,0,A+W,2731,9,1,0,0,0,9,0,,9,common,copy?,done-unreviewed,,"jakarta rename + JpaJob parent/root mapping fix (@ManyToOne); persistence.xml moved to test; overlaps serviceregistry-impl, see tasks/proposals/common-port.md | phase1: ported in Phase 0 (P0-7)"
 cover-image-api,api,1,,,,,119,2,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
 crop-api,api,1,,,,,102,2,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
 editor-service-api,api,1,,,,,956,12,1,0,0,0,1,1,abstract-base (endpoints counted under subclasses),0,common,copy?,todo,,no OSGi usage: jakarta rename only
-elasticsearch-api,api,1,1,L1,1,A+W,747,8,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
+elasticsearch-api,api,1,1,L1,1,A+W,747,8,0,0,0,0,0,0,,0,common,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
 engage-ui,other,1,,,,,117,1,1,1,0,0,1,1,external=1,0,common,ui-assets?,todo,,"packaging/serving decision, not a code port"
 execute-api,api,1,,,,,199,2,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
 hello-world-impl,impl,1,,,,,243,2,2,2,0,0,1,1,internal=3,0,common hello-world-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 ingest-download-service-api,api,1,,,,,53,1,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
-inspection-service-api,api,1,1,L1,1,A+W,300,4,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
-list-providers-api,api,1,1,L1,1,A+W,899,11,1,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
+inspection-service-api,api,1,1,L1,1,A+W,300,4,0,0,0,0,0,0,,0,common,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
+list-providers-api,api,1,1,L1,1,A+W,899,11,1,0,0,0,0,0,,0,common,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
 lti-service-api,api,1,,,,,206,3,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
-metadata-api,api,1,1,L1,1,A+W,933,12,1,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
+metadata-api,api,1,1,L1,1,A+W,933,12,1,0,0,0,0,0,,0,common,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
 oaipmh-api,api,1,,,,,71,2,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
-publication-service-api,api,1,1,L1,1,A+W,387,4,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
+publication-service-api,api,1,1,L1,1,A+W,387,4,0,0,0,0,0,0,,0,common,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
 redirect,other,1,,,,,115,1,1,1,0,0,1,1,external=1,0,common,ui-assets?,todo,,"packaging/serving decision, not a code port"
 rest-test-environment,other,1,,,,,208,2,0,0,0,0,1,0,,0,common,drop?,todo,,replaced by @QuarkusTest
 security-cas,other,1,,,,,0,0,0,0,0,0,0,0,,0,security-cas-client-wrapper,defer?,todo,,"auth/identity layer, rewritten later"
@@ -51,7 +51,7 @@ textanalyzer-api,api,1,,,,,231,4,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage
 timelinepreviews-api,api,1,,,,,119,2,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
 transcription-service-api,api,1,,,,,129,2,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
 transcription-service-persistence,other,1,,,,,902,7,1,1,1,0,3,0,,2,common,adapt?,todo,,"keep logic, replace OSGi wiring"
-urlsigning-service-api,api,1,1,L1,1,A+W,330,4,0,0,0,0,0,0,,0,urlsigning-common,copy?,todo,,no OSGi usage: jakarta rename only
+urlsigning-service-api,api,1,1,L1,1,A+W,330,4,0,0,0,0,0,0,,0,urlsigning-common,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
 user-interface-configuration,other,1,,,,,202,1,1,1,1,0,1,1,external=1,0,common,adapt?,todo,,"keep logic, replace OSGi wiring"
 userdirectory-brightspace,other,1,,,,,1254,14,0,1,1,1,0,0,,0,common,defer?,todo,,"auth/identity layer, rewritten later"
 userdirectory-canvas,other,1,,,,,458,1,0,1,1,1,0,0,,0,common,defer?,todo,,"auth/identity layer, rewritten later"
@@ -62,38 +62,38 @@ usertracking-api,api,1,,,,,789,11,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usag
 videogrid-service-api,api,1,,,,,121,2,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
 videosegmenter-api,api,1,,,,,116,2,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
 waveform-api,api,1,,,,,110,2,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
-working-file-repository-service-api,api,1,1,L1,1,A+W,287,2,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
-workspace-api,api,1,1,L1,1,A+W,289,2,0,0,0,0,0,0,,0,common,copy?,todo,,no OSGi usage: jakarta rename only
+working-file-repository-service-api,api,1,1,L1,1,A+W,287,2,0,0,0,0,0,0,,0,common,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
+workspace-api,api,1,1,L1,1,A+W,289,2,0,0,0,0,0,0,,0,common,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
 asset-manager-storage-fs,other,2,1,L5b,8,A,611,2,1,1,1,0,0,0,,0,asset-manager-api common workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
-authorization-xacml,other,2,1,L2,2,A,695,3,2,1,1,0,2,0,,0,common workspace-api,adapt?,todo,,"phase1: replace jboss-xacml by own XACMLUtils (tasks/proposals/xacml.md, accepted 2026-10-15); ACL XML format unchanged"
+authorization-xacml,other,2,1,L2,2,A,695,3,2,1,1,0,2,0,,0,common workspace-api,adapt?,done-unreviewed,,"phase1: replace jboss-xacml by own XACMLUtils (tasks/proposals/xacml.md, accepted 2026-10-15); ACL XML format unchanged"
 caption-remote,remote,2,,,,,170,1,0,1,0,0,0,0,,0,caption-api common,adapt?,todo,,"keep logic, replace OSGi wiring"
 capture-admin-service-api,api,2,,,,,606,7,0,0,0,0,2,0,,0,common list-providers-api,copy?,todo,,no OSGi usage: jakarta rename only
 cover-image-impl,impl,2,,,,,702,4,2,2,2,0,1,1,internal=3,0,common cover-image-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 cover-image-remote,remote,2,,,,,111,1,0,1,0,0,0,0,,0,common cover-image-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 crop-ffmpeg,ffmpeg,2,,,,,714,2,1,2,1,1,1,1,internal=4,0,common crop-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 crop-remote,remote,2,,,,,105,1,0,1,0,0,0,0,,0,common crop-api,adapt?,todo,,"keep logic, replace OSGi wiring"
-distribution-service-api,api,2,1,L1,1,A+W,517,6,0,0,0,0,0,0,,0,common workspace-api,copy?,todo,,no OSGi usage: jakarta rename only
-dublincore,other,2,1,L2,2,A+W,6201,26,8,2,0,0,8,0,,0,common list-providers-api metadata-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
+distribution-service-api,api,2,1,L1,1,A+W,517,6,0,0,0,0,0,0,,0,common workspace-api,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
+dublincore,other,2,1,L2,2,A+W,6201,26,8,2,0,0,8,0,,0,common list-providers-api metadata-api workspace-api,adapt?,done-unreviewed,,"keep logic, replace OSGi wiring"
 editor-service-remote,remote,2,,,,,285,2,0,2,0,0,1,1,external=5,0,common editor-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 elasticsearch-impl,impl,2,1,L5a,6,A,2878,11,0,1,1,0,0,0,,0,common elasticsearch-api,adapt?,todo,,"phase1 D1: real OpenSearch (opensearch-java), client confined to this module"
 execute-impl,impl,2,,,,,932,2,1,2,1,1,1,1,internal=3,0,common execute-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 execute-remote,remote,2,,,,,187,1,0,1,0,0,0,0,,0,common execute-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 ingest-download-service-impl,impl,2,,,,,529,2,2,2,0,0,1,1,internal=3,0,common ingest-download-service-api working-file-repository-service-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 ingest-download-service-remote,remote,2,,,,,131,1,0,1,0,0,0,0,,0,common ingest-download-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
-inspection-service-ffmpeg,ffmpeg,2,1,L4,4,W,2767,13,1,2,2,0,1,1,internal=4,0,common inspection-service-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
-inspection-service-remote,remote,2,1,L4,4,A,179,1,0,1,0,0,0,0,,0,common inspection-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
-list-providers-impl,impl,2,1,L3,3,A+W,471,2,2,2,0,0,0,0,,0,common list-providers-api,adapt?,todo,,"keep logic, replace OSGi wiring"
+inspection-service-ffmpeg,ffmpeg,2,1,L4,4,W,2767,13,1,2,2,0,1,1,internal=4,0,common inspection-service-api workspace-api,adapt?,done-unreviewed,,"keep logic, replace OSGi wiring"
+inspection-service-remote,remote,2,1,L4,4,A,179,1,0,1,0,0,0,0,,0,common inspection-service-api,adapt?,done-unreviewed,,"keep logic, replace OSGi wiring"
+list-providers-impl,impl,2,1,L3,3,A+W,471,2,2,2,0,0,0,0,,0,common list-providers-api,adapt?,done-unreviewed,,"keep logic, replace OSGi wiring"
 lti,other,2,,,,,618,2,0,2,0,0,2,1,external=7,0,common lti-service-api,ui-assets?,todo,,"packaging/serving decision, not a code port"
 lti-service-remote,remote,2,,,,,205,1,0,1,0,0,1,0,,0,common lti-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 metadata,other,2,,,,,232,1,0,1,0,0,0,0,,0,common metadata-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 metrics-exporter,other,2,,,,,295,1,1,1,1,0,1,1,external=1,0,asset-manager-api common,drop?,todo,,replaced by Micrometer/Prometheus
-mpeg7,other,2,1,L2,2,A+W,5894,45,1,1,0,0,1,0,,0,common metadata-api,adapt?,todo,,"keep logic, replace OSGi wiring"
+mpeg7,other,2,1,L2,2,A+W,5894,45,1,1,0,0,1,0,,0,common metadata-api,adapt?,done-unreviewed,,"keep logic, replace OSGi wiring"
 oaipmh-remote,remote,2,,,,,100,1,0,1,0,0,0,0,,0,common oaipmh-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 publication-service-configurable-remote,remote,2,,,,,163,1,0,1,0,0,0,0,,0,common publication-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 publication-service-oaipmh-remote,remote,2,,,,,292,1,2,1,0,0,0,0,,0,common publication-service-api urlsigning-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 publication-service-youtube-remote,remote,2,,,,,139,1,0,1,0,0,0,0,,0,common publication-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 silencedetection-remote,remote,2,,,,,123,1,0,1,0,0,0,0,,0,common silencedetection-api,adapt?,todo,,"keep logic, replace OSGi wiring"
-smil-api,api,2,1,L1,1,A+W,1019,14,1,0,0,0,2,0,,0,common workspace-api,copy?,todo,,no OSGi usage: jakarta rename only
+smil-api,api,2,1,L1,1,A+W,1019,14,1,0,0,0,2,0,,0,common workspace-api,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
 speech-to-text-impl,impl,2,,,,,1547,6,1,5,4,0,1,1,internal=3,0,common speech-to-text-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 speech-to-text-remote,remote,2,,,,,110,1,0,1,0,0,0,0,,0,common speech-to-text-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 static-file-service-impl,impl,2,,,,,332,1,1,1,1,0,0,0,,0,common static-file-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
@@ -112,17 +112,17 @@ videogrid-service-impl,impl,2,,,,,513,2,1,2,1,1,1,1,internal=3,0,common videogri
 videosegmenter-remote,remote,2,,,,,103,1,0,1,0,0,0,0,,0,common videosegmenter-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 waveform-ffmpeg,ffmpeg,2,,,,,693,2,1,2,1,1,1,1,internal=2,0,common waveform-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 waveform-remote,remote,2,,,,,131,1,0,1,0,0,0,0,,0,common waveform-api,adapt?,todo,,"keep logic, replace OSGi wiring"
-workflow-service-api,api,2,1,L2,2,A+W,6893,42,0,2,2,0,19,0,,3,common workspace-api,adapt?,todo,,"phase1 D5: one owner session decides the mapping against skeleton workflow-definition-api/-impl (Phase 0, P0-9); human reviews the mapping"
-working-file-repository-service-impl,impl,2,1,L3,3,A+W,1925,3,2,2,2,0,1,1,external=9 internal=9,0,common working-file-repository-service-api,adapt?,todo,,phase1 D8: cleanup/snapshot jobs on quarkus-quartz
+workflow-service-api,api,2,1,L2,2,A+W,6893,42,0,2,2,0,19,0,,3,common workspace-api,adapt?,done-unreviewed,,"phase1 D5: one owner session decides the mapping against skeleton workflow-definition-api/-impl (Phase 0, P0-9); human reviews the mapping"
+working-file-repository-service-impl,impl,2,1,L3,3,A+W,1925,3,2,2,2,0,1,1,external=9 internal=9,0,common working-file-repository-service-api,adapt?,done-unreviewed,,phase1 D8: cleanup/snapshot jobs on quarkus-quartz
 analyze-mediapackage-workflowoperation,workflowoperation,3,1,L5c,5,A,127,1,1,1,1,0,0,0,,0,common workflow-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 caption-impl,impl,3,,,,,2720,11,7,8,3,1,2,1,internal=4,0,caption-api common mpeg7 workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
-composer-service-api,api,3,1,L1,1,A+W,2550,23,2,0,0,0,5,0,,0,common smil-api,copy?,todo,,no OSGi usage: jakarta rename only
+composer-service-api,api,3,1,L1,1,A+W,2550,23,2,0,0,0,5,0,,0,common smil-api,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
 cover-image-workflowoperation,workflowoperation,3,,,,,551,2,1,1,1,0,0,0,,0,common cover-image-api dublincore metadata-api workflow-service-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 crop-workflowoperation,workflowoperation,3,,,,,207,1,1,1,0,0,0,0,,0,common crop-api workflow-service-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 dictionary-api,api,3,,,,,40,1,0,0,0,0,0,0,,0,mpeg7,copy?,todo,,no OSGi usage: jakarta rename only
 distribution-service-aws-s3-api,api,3,,,,,26,1,0,0,0,0,0,0,,0,distribution-service-api,copy?,todo,,no OSGi usage: jakarta rename only
-distribution-service-download,other,3,1,L4,5,W,1317,3,1,2,2,1,3,1,internal=6,0,common distribution-service-api workspace-api,adapt?,todo,,"phase1 D3: runs on the worker in the slice (differs from Karaf topology), see contract/deviations.md"
-distribution-service-download-remote,remote,3,1,L4,5,A,229,1,0,1,1,0,0,0,,0,common distribution-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
+distribution-service-download,other,3,1,L4,5,W,1317,3,1,2,2,1,3,1,internal=6,0,common distribution-service-api workspace-api,adapt?,done-unreviewed,,"phase1 D3: runs on the worker in the slice (differs from Karaf topology), see contract/deviations.md"
+distribution-service-download-remote,remote,3,1,L4,5,A,229,1,0,1,1,0,0,0,,0,common distribution-service-api,adapt?,done-unreviewed,,"keep logic, replace OSGi wiring"
 distribution-service-streaming-remote,remote,3,,,,,230,1,0,1,1,0,0,0,,0,common distribution-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 distribution-service-streaming-wowza,other,3,,,,,1620,2,1,2,2,1,2,1,internal=7,0,common distribution-service-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 email-template-service-api,api,3,,,,,55,1,0,0,0,0,0,0,,0,workflow-service-api,copy?,todo,,no OSGi usage: jakarta rename only
@@ -136,23 +136,23 @@ live-schedule-api,api,3,,,,,70,2,0,0,0,0,0,0,,0,common dublincore,copy?,todo,,no
 logging-workflowoperation,workflowoperation,3,,,,,156,1,1,1,0,0,0,0,,0,common workflow-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 matrix-notification-workflowoperation,workflowoperation,3,,,,,266,1,0,1,1,0,0,0,,0,common workflow-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 mattermost-notification-workflowoperation,workflowoperation,3,,,,,311,1,0,1,0,0,0,0,,0,common workflow-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
-message-broker-api,api,3,1,L0,0,A+W,1003,8,0,0,0,0,1,0,,0,common dublincore workspace-api,copy?,blocked,p0-7-common,"ported (jakarta rename), NOT in the reactor: waits for the unported modules dublincore (which itself needs metadata-api and list-providers-api) and workspace-api; add <module> to the root pom after them; see tasks/proposals/common-port.md | phase1: Phase 0 port, must join the reactor once dublincore and workspace-api are ported (L1/L2 of the slice); in-memory MessageBroker only, check no slice module calls it"
+message-broker-api,api,3,1,L0,0,A+W,1003,8,0,0,0,0,1,0,,0,common dublincore workspace-api,copy?,done-unreviewed,,"ported (jakarta rename), NOT in the reactor: waits for the unported modules dublincore (which itself needs metadata-api and list-providers-api) and workspace-api; add <module> to the root pom after them; see tasks/proposals/common-port.md | phase1: Phase 0 port, must join the reactor once dublincore and workspace-api are ported (L1/L2 of the slice); in-memory MessageBroker only, check no slice module calls it"
 metadata-to-acl-workflowoperation,workflowoperation,3,,,,,164,1,1,1,0,0,0,0,,0,common dublincore userdirectory workflow-service-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 oaipmh-persistence,other,3,,,,,2136,18,2,1,1,0,4,0,,2,authorization-xacml common dublincore workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 publication-service-configurable,other,3,,,,,561,2,0,2,1,0,1,1,internal=4,0,common distribution-service-api publication-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 publication-service-youtube-v3,other,3,,,,,2366,13,5,2,1,1,1,1,internal=4,0,common dublincore publication-service-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 rename-files-workflowoperation,workflowoperation,3,,,,,223,1,0,1,1,0,0,0,,0,common dublincore workflow-service-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 runtime-info,other,3,,,,,2575,9,2,2,2,0,5,1,external=3,0,common userdirectory,adapt?,todo,,"keep logic, replace OSGi wiring"
-scheduler-api,api,3,1,L1,1,A+W,1498,11,1,0,0,0,1,0,,0,common dublincore,copy?,todo,,no OSGi usage: jakarta rename only
+scheduler-api,api,3,1,L1,1,A+W,1498,11,1,0,0,0,1,0,,0,common dublincore,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
 schema,other,3,,,,,1844,6,2,0,0,0,2,0,,0,common dublincore,copy?,todo,,no OSGi usage: jakarta rename only
-search-service-api,api,3,1,L1,1,A+W,578,4,0,0,0,0,0,0,,0,common dublincore,copy?,todo,,no OSGi usage: jakarta rename only
+search-service-api,api,3,1,L1,1,A+W,578,4,0,0,0,0,0,0,,0,common dublincore,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
 security-aai,other,3,,,,,1088,3,1,0,1,1,3,0,,0,common common-jpa-impl security-shibboleth userdirectory,defer?,todo,,"auth/identity layer, rewritten later"
 security-jwt,other,3,,,,,1453,9,6,1,0,0,3,0,,0,common common-jpa-impl userdirectory,defer?,todo,,"auth/identity layer, rewritten later"
-series-service-api,api,3,1,L1,1,A+W,570,5,0,0,0,0,0,0,,0,common dublincore,copy?,todo,,no OSGi usage: jakarta rename only
-serviceregistry,other,3,1,L3,3,A+W,6166,16,6,9,6,2,9,3,external=8 internal=33,2,common common-jpa-impl workflow-service-api,rewrite?,in-progress,p0-8-persistence,"phase1 L3, rewrite (ADR-0006: annotation registration replaces RestServiceTracker, mTLS client replaces RemoteBase/TrustedHttpClient, job dispatcher). Skeleton module serviceregistry-impl PARTIAL (P0-8): entities (JpaJob, ServiceRegistrationJpaImpl, HostRegistrationJpaImpl, DispatchLockJpaImpl, IncidentDto/TextDto), ServiceRegistryRepository, DispatchLeaseManager, Flyway V10.1; ServiceRegistryPersistence*Test pass on H2, PostgreSQL, MariaDB. Not ported: service registry impl, dispatcher, REST endpoints, remote base, incidents service. Open: cycle with WorkflowService/IncidentService (see tasks/proposals/phase1-slice.md section 7)"
-shared-filesystem-utils,other,3,1,L3,3,A+W,520,4,0,2,2,0,0,0,,0,asset-manager-api common workflow-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
+series-service-api,api,3,1,L1,1,A+W,570,5,0,0,0,0,0,0,,0,common dublincore,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
+serviceregistry,other,3,1,L3,3,A+W,6166,16,6,9,6,2,9,3,external=8 internal=33,2,common common-jpa-impl workflow-service-api,rewrite?,done-unreviewed,,"phase1 L3, rewrite (ADR-0006: annotation registration replaces RestServiceTracker, mTLS client replaces RemoteBase/TrustedHttpClient, job dispatcher). Skeleton module serviceregistry-impl PARTIAL (P0-8): entities (JpaJob, ServiceRegistrationJpaImpl, HostRegistrationJpaImpl, DispatchLockJpaImpl, IncidentDto/TextDto), ServiceRegistryRepository, DispatchLeaseManager, Flyway V10.1; ServiceRegistryPersistence*Test pass on H2, PostgreSQL, MariaDB. Not ported: service registry impl, dispatcher, REST endpoints, remote base, incidents service. Open: cycle with WorkflowService/IncidentService (see tasks/proposals/phase1-slice.md section 7)"
+shared-filesystem-utils,other,3,1,L3,3,A+W,520,4,0,2,2,0,0,0,,0,asset-manager-api common workflow-service-api,adapt?,done-unreviewed,,"keep logic, replace OSGi wiring"
 silencedetection-impl,impl,3,,,,,749,4,1,2,2,0,1,1,internal=3,0,common silencedetection-api smil-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
-smil-impl,impl,3,1,L3,3,A+W,3581,24,2,2,0,0,24,1,internal=7,0,common smil-api,adapt?,todo,,"keep logic, replace OSGi wiring"
+smil-impl,impl,3,1,L3,3,A+W,3581,24,2,2,0,0,24,1,internal=7,0,common smil-api,adapt?,done-unreviewed,,"keep logic, replace OSGi wiring"
 smil-workflowoperation,workflowoperation,3,,,,,310,1,1,1,0,0,1,0,,0,common smil-api workflow-service-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 speech-to-text-workflowoperation,workflowoperation,3,,,,,817,2,0,2,2,0,0,0,,0,common dublincore inspection-service-api metadata-api speech-to-text-api speech-to-text-async-api workflow-service-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 statistics-writer-workflowoperation,workflowoperation,3,,,,,129,1,0,1,0,0,0,0,,0,common statistics-service-api workflow-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
@@ -167,8 +167,8 @@ waveform-workflowoperation,workflowoperation,3,,,,,272,1,1,1,1,0,0,0,,0,common w
 workflow-service-remote,remote,3,,,,,676,1,2,1,0,0,0,0,,0,common workflow-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 adopter-registration-impl,impl,4,,,,,1954,8,0,2,1,0,3,1,external=8,1,adopter-registration-api asset-manager-api capture-admin-service-api common dublincore search-service-api series-service-api userdirectory,adapt?,todo,,"keep logic, replace OSGi wiring"
 capture-admin-service-impl,impl,4,,,,,2127,10,4,4,3,1,6,1,external=11,1,capture-admin-service-api common list-providers-api scheduler-api,adapt?,todo,,"keep logic, replace OSGi wiring"
-composer-ffmpeg,ffmpeg,4,1,L4,5,W,5580,4,6,3,3,1,2,1,internal=18,0,common composer-service-api inspection-service-api smil-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
-composer-service-remote,remote,4,1,L4,5,A,754,1,0,1,0,0,0,0,,0,common composer-service-api smil-api,adapt?,todo,,"keep logic, replace OSGi wiring"
+composer-ffmpeg,ffmpeg,4,1,L4,5,W,5580,4,6,3,3,1,2,1,internal=18,0,common composer-service-api inspection-service-api smil-api workspace-api,adapt?,done-unreviewed,,"keep logic, replace OSGi wiring"
+composer-service-remote,remote,4,1,L4,5,A,754,1,0,1,0,0,0,0,,0,common composer-service-api smil-api,adapt?,done-unreviewed,,"keep logic, replace OSGi wiring"
 composer-workflowoperation,workflowoperation,4,1,L5c,5,A,7299,15,10,15,2,0,0,0,,0,common composer-service-api mpeg7 smil-api workflow-service-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 dictionary-none,other,4,,,,,77,1,1,1,1,0,0,0,,0,common dictionary-api mpeg7,adapt?,todo,,"keep logic, replace OSGi wiring"
 dictionary-regexp,other,4,,,,,134,1,1,1,1,1,0,0,,0,common dictionary-api mpeg7,adapt?,todo,,"keep logic, replace OSGi wiring"
@@ -176,7 +176,7 @@ distribution-service-aws-s3,other,4,,,,,1558,3,1,3,2,0,2,1,internal=6,0,common d
 distribution-service-aws-s3-remote,remote,4,,,,,232,1,0,1,1,0,0,0,,0,common distribution-service-api distribution-service-aws-s3-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 distribution-workflowoperation,workflowoperation,4,1,L5c,5,A,3619,20,3,16,10,0,0,0,,0,common distribution-service-api dublincore publication-service-api search-service-api workflow-service-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 elasticsearch-index,other,4,1,L5a,7,A,8752,25,4,2,2,0,9,1,internal=6,0,common dublincore elasticsearch-api elasticsearch-impl list-providers-api scheduler-api workflow-service-api,adapt?,todo,,"phase1 D1: concrete class injected by workflow-service-impl, asset-manager-impl, search-service-impl; registries become @All List<>"
-ingest-service-api,api,4,1,L1,1,A+W,503,2,0,0,0,0,0,0,,0,common scheduler-api workflow-service-api,copy?,todo,,no OSGi usage: jakarta rename only
+ingest-service-api,api,4,1,L1,1,A+W,503,2,0,0,0,0,0,0,,0,common scheduler-api workflow-service-api,copy?,done-unreviewed,,no OSGi usage: jakarta rename only
 live-schedule-impl,impl,4,,,,,1273,4,1,4,4,0,0,0,,0,asset-manager-api capture-admin-service-api common distribution-service-api dublincore live-schedule-api message-broker-api scheduler-api search-service-api series-service-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 notification-workflowoperation,workflowoperation,4,,,,,848,3,3,3,1,0,1,0,,0,common email-template-service-api kernel search-service-api workflow-service-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 oaipmh,other,4,,,,,3028,23,6,4,3,4,3,2,internal=2 abstract-base (endpoints counted under subclasses),0,common dublincore oaipmh-api oaipmh-persistence,adapt?,todo,,"keep logic, replace OSGi wiring"
@@ -194,7 +194,7 @@ transcription-service-workflowoperation,workflowoperation,4,,,,,1532,8,4,8,8,0,0
 videoeditor-ffmpeg-impl,impl,4,,,,,1259,5,2,2,2,1,2,1,internal=3,0,common inspection-service-api smil-api subtitle-parser videoeditor-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 videoeditor-remote,remote,4,,,,,116,1,0,1,0,0,0,0,,0,common smil-api videoeditor-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 videogrid-workflowoperation,workflowoperation,4,,,,,1050,1,1,1,0,0,0,0,,0,common composer-service-api inspection-service-api smil-api videogrid-service-api workflow-service-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
-workspace-impl,impl,4,1,L3,3,A+W,1130,2,2,1,1,0,1,0,,0,common shared-filesystem-utils working-file-repository-service-api workspace-api,adapt?,todo,,phase1 D8: cleanup/snapshot jobs on quarkus-quartz
+workspace-impl,impl,4,1,L3,3,A+W,1130,2,2,1,1,0,1,0,,0,common shared-filesystem-utils working-file-repository-service-api workspace-api,adapt?,done-unreviewed,,phase1 D8: cleanup/snapshot jobs on quarkus-quartz
 authorization-manager,other,5,stub,,,,2223,17,7,5,3,0,4,2,external=1 internal=7 abstract-base (endpoints counted under subclasses),1,asset-manager-api common elasticsearch-api elasticsearch-impl elasticsearch-index list-providers-api,adapt?,todo,,"phase1: stubbed in the slice (D4), not ported; behaviour dropped: see contract/deviations.md. Real port in a later phase"
 conductor,other,5,,,,,1012,5,1,5,5,1,0,0,,0,asset-manager-api common distribution-service-api distribution-workflowoperation dublincore message-broker-api oaipmh-persistence publication-service-api search-service-api workspace-api,adapt?,todo,,"keep logic, replace OSGi wiring"
 event-comment,other,5,,,,,2581,12,2,3,2,0,3,0,,2,common common-jpa-impl elasticsearch-api elasticsearch-index list-providers-api,adapt?,todo,,"keep logic, replace OSGi wiring"

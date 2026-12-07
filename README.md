@@ -1,25 +1,47 @@
 # ai-rewrite
 
-Planning and process material for rewriting Opencast on Quarkus with AI agents doing most of the work and humans
-steering. Nothing here is Opencast or Quarkus code; the code lives in the `opencast-quarkus` repository (and the old
-code in `opencast/`).
+Rewriting Opencast on Quarkus with AI agents doing most of the work and humans steering: the plan and process material,
+and the new code (`skeleton/`, one Maven project). The old Opencast is `../opencast` (read-only, the porting source).
+This repository is local and has no connection to the community repository `opencast/opencast-quarkus` except that its
+prototype was the starting point of `skeleton/`.
 
 | Path | What |
 |---|---|
 | [SPEC.md](SPEC.md) | The specification: goals, scope, external contract, verification, phases, definition of done, open questions |
 | [decisions/](decisions/) | Architecture decision records (ADR-0001 … 0011), with status Accepted / Proposed |
 | [AGENTS.md](AGENTS.md) | Working rules for AI agents on this project |
-| [tasks/PHASE-0.md](tasks/PHASE-0.md) | Concrete Phase 0 tasks with outputs and acceptance criteria |
+| [skeleton/](skeleton/README.md) | **The new code**: Maven project (`./mvnw`), modules, the six distributions, how to run two nodes |
+| [tasks/](tasks/) | `PHASE-0.md` (done), `session-brief-port.md` (brief of every porting session), `proposals/` (decisions that need a human, with their outcome), `review-multinode-core.md` (state of the first review) |
+| [decisions/REVISIT.md](decisions/REVISIT.md) | The register of pragmatic shortcuts to look at again (R1, R2, ...), with context |
 | [ledger/](ledger/README.md) | `modules.csv`: one row per Opencast module (generated, then edited by humans and agents) |
-| [contract/](contract/README.md) | The external contract inventory (to be produced in Phase 0) |
-| [harness/](harness/README.md) | Differential-testing harness design and its (empty) folders |
+| [contract/](contract/README.md) | The external contract inventory (endpoints, access matrix, formats, accepted deviations) |
+| [harness/](harness/README.md) | The differential-testing harness, its corpus (46 scenarios) and the recorded golden files |
 | [reference/](reference/README.md) | The frozen reference build of the old system |
 | [playbooks/](playbooks/README.md) | Per-module-kind conversion recipes (written in Phase 2) |
-| [tools/](tools/) | `make-ledger.py`, regenerates the measured ledger columns from the Opencast sources |
+| [tools/](tools/) | `make-ledger.py` (regenerates the measured ledger columns), `check-ledger.py` (ledger against the reactor), `port-report.py` (port-diff report) and the generators of the contract files |
 | [dependency-analysis.md](dependency-analysis.md) | Background: dependency overview, outdated libraries, Quarkus extension check, 3.40 vs 4.0 |
 
 Reference Opencast checkout: `opencast/` at commit `6c17574425` (2026-10-14, version 22-SNAPSHOT).
 
-## Status
+## Where we are
 
-Spec draft v0.2 (open questions answered 2026-10-15). Phase 0 not started. The ledger was seeded with **proposed** actions; none is reviewed yet.
+*Last updated 2026-12-07. Update this section at every merge (AGENTS.md, "Merging a session").*
+
+- **Phase 0 (foundations): done** (2026-10-26): reference build, contract inventory, harness and corpus, skeleton,
+  persistence/config/mTLS foundations.
+- **Phase 1 (vertical slice), Layers 1-4: done and merged into `phase-1`** (38 ledger modules, status
+  `done-unreviewed`): APIs, data and format libraries, the platform services (service registry with dispatcher, node
+  security and client over mTLS, workspace, file repository) and the worker services with their remote proxies
+  (inspection, composer, distribution). An admin node and a worker node run as two processes and dispatch jobs over mTLS.
+- **Verified 2026-12-07:** reactor build 62 modules / 1,952 tests, integration and two-node tests pass, the two nodes
+  also run on PostgreSQL and MariaDB (`skeleton/scripts/check-two-nodes.sh`).
+- **Next: Layer 5** (asset manager, workflow service, OpenSearch client and index, search, ingest, workflow operations;
+  `ledger/phase1.md`, `tasks/proposals/phase1-slice.md`). All its prerequisites are decided.
+- **Deferred on purpose:** the human code review (until something runs end to end; `decisions/REVISIT.md` R18), the
+  Admin UI and the rest of the API surface (Phase 3).
+- **Housekeeping not done yet:** 16 merged session branches and worktrees (`../ai-rewrite-wt/`) can go; `main` is still
+  at the end of Phase 0 and is fast-forwarded when Phase 1 ends.
+
+**New here?** Read, in this order: [AGENTS.md](AGENTS.md) (rules, branches, merging), [SPEC.md](SPEC.md) sections 1-7,
+[ledger/phase1.md](ledger/phase1.md), [decisions/REVISIT.md](decisions/REVISIT.md), `skeleton/README.md`. Then pick a
+`todo` row of the ledger in the current layer and follow AGENTS.md ("Porting a module").
