@@ -1,7 +1,7 @@
 # ai-rewrite
 
 Rewriting Opencast on Quarkus with AI agents doing most of the work and humans steering: the plan and process material,
-and the new code (`skeleton/`, one Maven project). The old Opencast is `../opencast` (read-only, the porting source).
+and the new code (`skeleton/`, one Maven project). The old Opencast (the porting source, read-only) is fetched into `old-opencast/` by `tools/fetch-opencast.sh`.
 This repository is local and has no connection to the community repository `opencast/opencast-quarkus` except that its
 prototype was the starting point of `skeleton/`.
 
@@ -22,6 +22,15 @@ prototype was the starting point of `skeleton/`.
 | [dependency-analysis.md](dependency-analysis.md) | Background: dependency overview, outdated libraries, Quarkus extension check, 3.40 vs 4.0 |
 
 Reference Opencast checkout: `opencast/` at commit `6c17574425` (2026-10-14, version 22-SNAPSHOT).
+
+## Workspace
+This repository is self-contained: it assumes nothing about the folder it sits in.
+- **Needed on the machine:** Java 21, Docker (the database tests and the reference build), `ffmpeg`, `python3`, `git`.
+- **The old Opencast:** run `tools/fetch-opencast.sh` once. It fetches exactly the commit the project is pinned to
+  (`OC_COMMIT` in `reference/versions.env`, nothing to choose or type) into `old-opencast/` (git-ignored, read-only). The tools
+  that read the old sources (`tools/make-*.py`, `tools/port-report.py`, `harness/corpus-src`) look only there and stop with
+  a message if it is missing or at another commit. A worktree uses the one of the main checkout.
+- **Worktrees** for porting sessions are temporary; they live wherever the session starts them, and no file records where.
 
 ## Where we are
 

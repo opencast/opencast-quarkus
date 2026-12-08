@@ -10,19 +10,21 @@ the decisions D1-D8), `contract/endpoints.yaml` (external/internal classificatio
 (`common`, `persistence`, `serviceregistry-impl`, `workflow-service-api`).
 
 ## Setup
-Work in your own git worktree, branched off the current `phase-1` tip:
+Work in your own git worktree, branched off the current `phase-1` tip. It is temporary: put it anywhere outside the
+repository folder (the orchestrator may name a place) and never write its path into a file:
 
-    git -C /Users/elan/Projects/quarkus/ai-rewrite worktree add /Users/elan/Projects/quarkus/ai-rewrite-wt/<name> -b <branch>
+    git worktree add <path-of-your-choice> -b <branch>      # from the main checkout, on phase-1
 
 Build only from `<worktree>/skeleton`, with `./mvnw -B -pl modules/<module> -am verify`. Use `verify`, never `install`
 (`~/.m2` is shared between sessions). Add each new subproject to the `<modules>` list in `skeleton/pom.xml`, one line
 each (other sessions add lines too; the merge conflict is trivial). Add mapping rows for your modules to
-`tools/port-map.csv` and run `python3 tools/port-report.py` from the worktree's `ai-rewrite` root.
+`tools/port-map.csv` and run `python3 tools/port-report.py` from the root of your worktree (the tools find the old Opencast of the main checkout themselves).
 
 ## Porting rules
 - Reuse first: keep logic, change wiring (jakarta, no OSGi, CDI per ADR-0003, `@ConfigMapping` per ADR-0004,
   `ContentSource` for user-authored content). Rewrites need a reason in the report.
-- The old code is read-only: `/Users/elan/Projects/quarkus/opencast/modules`.
+- The old code is read-only: `old-opencast/modules` of the main checkout (fetch it with `tools/fetch-opencast.sh` if it
+  is missing; do not copy it into your worktree).
 - Port the existing unit tests and test resources. Add golden/L1 cases for format logic where cheap; add L2 corpus
   scenarios (`harness/corpus-src`) only if your module serves external endpoints and the corpus lacks them.
 - Endpoints: external paths stay unchanged; node-to-node calls use the `/internal/<path>` alias recorded as

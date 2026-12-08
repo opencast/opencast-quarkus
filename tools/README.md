@@ -1,6 +1,6 @@
 # tools/
 
-Python 3, standard library only. Run from `ai-rewrite/`.
+Python 3, standard library only. Run from the repository root. Tools that read the old Opencast use `old-opencast/` (`tools/fetch-opencast.sh`).
 
 | tool | purpose |
 |---|---|

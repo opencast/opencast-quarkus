@@ -1,6 +1,6 @@
 # access-matrix.yaml: notes for spot checks
 
-Regenerate: `python3 -I tools/make-access-matrix.py ../opencast` (from `ai-rewrite/`; run twice, output is byte-identical).
+Regenerate: `python3 -I tools/make-access-matrix.py` (from the repository root, reads `old-opencast/`; run twice, output is byte-identical).
 The script prints XML vs. YAML rule counts and exits non-zero if they differ. Current: XML 303, YAML 303.
 
 ## Oddities found (also listed in the YAML header under `oddities`)
