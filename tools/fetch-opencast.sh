@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
-# Fetches the old Opencast at the commit this project is pinned to (OC_REPO and OC_COMMIT in reference/versions.env)
-# into old-opencast/ of the main checkout of this repository (git-ignored, read-only: nobody edits it). Run it once;
-# running it again checks the commit and repairs a checkout that is at a different one. The tools and tests that read
-# the old sources look only there (worktrees use the one of the main checkout).
+# The one place that knows where the old Opencast is and which version it must be (OC_REPO and OC_COMMIT in
+# reference/versions.env). The checkout is old-opencast/ of the main checkout of this repository (git-ignored, read-only:
+# nobody edits it); a worktree shares the one of the main checkout.
+#
+#   tools/fetch-opencast.sh          fetches the pinned commit into old-opencast/ (one commit, no history), or repairs a
+#                                    checkout that is at another one; running it again changes nothing
+#   tools/fetch-opencast.sh --path   checks the checkout and prints its path; fails with a message that says what to do
+#                                    if it is missing or at another commit. Never downloads. The Python tools use this
+#                                    (tools/oldopencast.py).
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -15,6 +20,17 @@ case "$common" in */.git) main="$(dirname "$common")" ;; *) main="$root" ;; esac
 dir="$main/old-opencast"
 
 head_of() { git -C "$1" rev-parse HEAD 2>/dev/null || true; }
+
+if [ "${1:-}" = "--path" ]; then
+  [ -d "$dir" ] || { echo "The old Opencast checkout is missing (expected at $dir). Run tools/fetch-opencast.sh" >&2; exit 1; }
+  head="$(head_of "$dir")"
+  [ "$head" = "$OC_COMMIT" ] || {
+    echo "The old Opencast checkout $dir is at ${head:-unknown}, the project pins $OC_COMMIT. Run tools/fetch-opencast.sh" >&2
+    exit 1
+  }
+  echo "$dir"
+  exit 0
+fi
 
 if [ -L "$dir" ]; then   # someone linked an existing checkout: never modify it, only check it
   if [ "$(head_of "$dir")" = "$OC_COMMIT" ]; then echo "old-opencast/ is a link and is at $OC_COMMIT"; exit 0; fi
