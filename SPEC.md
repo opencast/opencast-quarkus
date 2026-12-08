@@ -145,8 +145,8 @@ write a short proposal instead of deciding anything listed under "Decisions that
 
 ### Decisions that stay with humans
 Changes to the external contract; any wire-format change; persistence mapping changes; splitting up `common`; the
-node-to-node dispatch design; dropping behaviour; anything that adds a dependency not in the BOM or the dependency
-analysis.
+node-to-node dispatch design; dropping behaviour; a big dependency addition or a real trade-off between alternatives (small
+dependencies that are needed to make a module work are recorded, not decided: ADR-0011).
 
 ## 10. Risks
 

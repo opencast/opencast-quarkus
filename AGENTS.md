@@ -12,13 +12,20 @@ asked to do, say so instead of picking one.
   new project too, from its root, with `-pl` for single subprojects.
 - Do not push, open pull requests or file issues without asking. Keep changes small and reviewable. Do not commit
   untracked helper files.
+- Never run two Maven builds in the same `skeleton/` at once: the `target/` directories collide. Sessions build in their
+  own worktree.
+- When you find a gap in the process (a stale document, a missing step), fix it right away in these written
+  instructions and check the other documents for the same stale fact. Do not add hooks, gates or other enforcement
+  tooling unless the human asks for it. `decisions/REVISIT.md` is for deliberate shortcuts, not for defects.
 
 ## Porting a module
 1. Read its ledger row (`ledger/modules.csv`): action (`copy` / `adapt` / `rewrite` / `defer` / `drop` /
    `ui-assets`; a trailing `?` means proposed and unreviewed, ask before relying on it).
 2. Keep logic; change wiring. Apply the conversion rules of ADR-0003 and the relevant playbook, if one exists.
 3. Preserve behaviour of the external contract. If you believe a deviation is necessary, stop and write a short
-   proposal (what, why, impact on the contract) instead of making it.
+   proposal (what, why, impact on the contract) instead of making it. Behaviour outside the external contract: parity is
+   pragmatic. Keep it when that is cheap; otherwise take the simpler route and record the deviation (ledger notes or
+   `contract/deviations.md`).
 4. Port the existing tests. Add differential tests (harness) for anything on the external contract.
 5. Run the definition of done (SPEC section 7, steps 1-5) and update the ledger row: status `done-unreviewed`, notes, deviations. Human review is deferred (SPEC section 7, Review).
 
@@ -61,15 +68,23 @@ head. **A merge is not finished until steps 4-6 are done**; do not start the nex
   slf4j bindings, commons-lang 2, commons-collections 3, Felix, Karaf, CXF, Jersey, c3p0, EclipseLink (ADR-0011).
 - Do not delete security or tenancy interfaces; use the stubs (ADR-0008).
 - Read configuration through `@ConfigMapping`; read user content through `ContentSource` (ADR-0004).
-- No new dependencies without a human decision. Do not pin versions the Quarkus BOM manages.
+- Dependencies are pragmatic (ADR-0011): a small dependency or ban-list exemption that is needed to make a module work
+  is fine, record it in the report and the ledger notes. Only a big addition or a real trade-off between alternatives goes
+  into a proposal. Do not pin versions the Quarkus BOM manages.
 - Do not weaken or delete a failing test to make a build pass. Report it.
 - Record anything operators will have to change (config keys, paths, formats) in the migration notes as you go.
 
 ## Decisions that stay with humans
-See SPEC section 9. For these, write a proposal file in `tasks/proposals/` (what, options, recommendation, impact) and
-stop.
+See SPEC section 9. For these, write a proposal file in `tasks/proposals/` (what, options, recommendation, impact),
+implement your recommendation so that the work can continue (unless it is expensive to undo: then stop), and say so in
+your report. The outcome is written into the proposal's "Decisions" section when it is decided.
 
 ## Reporting
 End each task with: the port-diff residue summary for your module (`python3 tools/port-report.py`, then quote the module's row), what changed, what was verified (and how), what was not verified, deviations from the reference,
 follow-ups, and revisit candidates (pragmatic shortcuts we would want to look at again; the orchestrator records them in
 [decisions/REVISIT.md](decisions/REVISIT.md)). Do not claim a module is done unless the definition of done was actually run.
+
+Write reports and status answers for a reader who was away for weeks: say what a thing is, not only its id (spell out
+`R7`, `§4`, branch and module names the first time), check the real state (`git status`, the files, the processes)
+before stating it, and say plainly whether work is still in flight. "Nothing uncommitted" and "nothing in progress" are
+different statements.
