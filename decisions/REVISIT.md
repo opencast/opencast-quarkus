@@ -32,6 +32,7 @@ Started 2026-11-03, filled retroactively from ADRs, proposals and the work of Ph
 | R17 | Unverified parts of the multi-node core | watch | what is left of the list in R17 |
 | R18 | Review of ported code deferred | open | after Phase 1, or when the user asks |
 | R19 | Quarkus defaults differ from the old Jetty | open | next time an HTTP behaviour differs, and before the first real recording |
+| R20 | Shipped workflow files copied into test resources | watch | the pin changes, or the fixture approach is reviewed |
 
 ---
 
@@ -200,3 +201,16 @@ Started 2026-11-03, filled retroactively from ADRs, proposals and the work of Ph
   defaults probably differ as well (header size 20 KB, idle and request timeouts, HTTP/2, compression, CORS, proxy
   headers): compare with the old `org.ops4j.pax.web.cfg` and `etc/` settings when a distribution is first deployed behind
   a proxy, and before the first real recording is ingested.
+
+## R20 Shipped workflow files copied into test resources
+- **What:** the 20 workflow YAML files of the old Opencast (`etc/workflows`, 100 KB) are a verbatim copy in
+  `workflow-definition-impl/src/test/resources/shipped-workflows`, and `YamlWorkflowParserTest.shippedWorkflowsParse` parses
+  them.
+- **Why:** the test used to read them from the old checkout and skipped itself silently when it was missing (always, in a
+  worktree), so a green build did not prove it had run. The Java build should not need Python, Git or the network. Copying
+  matches how the other ported test resources are kept (155 of 180 are verbatim copies from the old repo).
+- **Cost:** the copy goes stale if the pin (`OC_COMMIT`) changes; the test javadoc says to copy the folder again. Nothing
+  checks that the copy equals the pinned checkout.
+- **Revisit:** the user wants the fixture approach reviewed at some point (2026-12-08). Alternatives: a check that the copy
+  equals `old-opencast/etc/workflows` when that exists, or reading from the old checkout in a build step that fails, not
+  skips, when it is missing.
