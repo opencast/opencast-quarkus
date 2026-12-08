@@ -15,7 +15,7 @@ Source: `tasks/proposals/phase1-slice.md` (module list, order, effort). Decision
 
 Counts: 48 modules to port (L1 19, L2 4, L3 6, L4 6, L5 13), 3 already ported (`common`, `common-jpa-impl`,
 `message-broker-api`), 8 stubbed. Query example: `awk -F, '$4==1' ledger/modules.csv`, or load the CSV and filter on `phase`.
-Edit `phases.csv` to change membership, then run `python3 -I tools/make-ledger.py ../opencast` from `ai-rewrite/`.
+Edit `phases.csv` to change membership, then run `python3 -I tools/make-ledger.py` from the repository root.
 
 ## Decisions D1-D8 (approved 2026-10-21)
 | # | Decision | Ledger / consequence |

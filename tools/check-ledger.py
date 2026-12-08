@@ -8,7 +8,7 @@ rows); a module that is not listed there stands for the old module of the same n
     python3 -I tools/check-ledger.py            report drift, exit 1 if there is any
     python3 -I tools/check-ledger.py --write    set the status of ported rows to done-unreviewed and clear their owner
 
-Run it from ai-rewrite/ (the orchestrator does so at every merge, see AGENTS.md "Merging a session").
+Run it from the repository root (the orchestrator does so at every merge, see AGENTS.md "Merging a session").
 """
 import csv
 import re

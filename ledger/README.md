@@ -2,7 +2,7 @@
 
 `modules.csv` has one row per Opencast module (229). It is the shared plan and progress record for humans and agents.
 
-**Generated columns** (refreshed by `python3 -I tools/make-ledger.py ../opencast` from `ai-rewrite/`):
+**Generated columns** (refreshed by `python3 -I tools/make-ledger.py` from the repository root; it reads `old-opencast/`):
 `module`, `kind` (api / impl / remote / workflowoperation / ffmpeg / other), `layer` (dependency depth; layer 0 has no
 internal dependencies), `loc`, `main_files`, `test_files`, `ds_files` (files using OSGi DS), `osgi_api_files`
 (`BundleContext` / `ServiceTracker` / …), `config_files` (ConfigAdmin / `@Designate`), `javax_files`, `rest_resources`, `rest_contract` (endpoint counts per classification from `contract/endpoints.yaml`),

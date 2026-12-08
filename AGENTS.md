@@ -6,9 +6,10 @@ asked to do, say so instead of picking one.
 ## Basics
 - One task = one module (or one concern). Work in your own git worktree/branch; never edit files another running agent
   owns. Check the ledger's `owner` column first and set it when you start.
-- Old code is in `../opencast` (read-only for this project). New code goes to `skeleton/` of this repository (it is not
-  connected to the community repository `opencast-quarkus`).
-- Build old Opencast only with `./mvnw` from `opencast/` (see `opencast/CLAUDE.md`). Use the Maven wrapper for the
+- The old code is in `old-opencast/` (read-only, fetched at the pinned commit by `tools/fetch-opencast.sh`, see the README,
+  "Workspace"). New code goes to `skeleton/` of this repository (it is not connected to the community repository
+  `opencast-quarkus`). Never write an absolute path or a path outside this repository into a file.
+- Build old Opencast only with `./mvnw` from `old-opencast/` (see `old-opencast/CLAUDE.md`). Use the Maven wrapper for the
   new project too, from its root, with `-pl` for single subprojects.
 - Do not push, open pull requests or file issues without asking. Keep changes small and reviewable. Do not commit
   untracked helper files.
@@ -32,8 +33,8 @@ asked to do, say so instead of picking one.
 ## Branches and commits
 - **`phase-N` is the integration branch** of a phase (`phase-1` now). It starts from `main`. `main` only moves when a
   phase ends: it is fast-forwarded to `phase-N`, and `phase-N+1` starts from it. Nothing is pushed unless the human says so.
-- **A porting session works on its own branch in its own worktree**: branch `layerN-x`, worktree
-  `../ai-rewrite-wt/<short-name>`, created from the current `phase-N` tip (`session-brief-port.md`). It commits only there.
+- **A porting session works on its own branch in its own worktree**: branch `layerN-x`, a temporary worktree created from
+  the current `phase-N` tip (`session-brief-port.md`); where it lives does not matter and is not recorded. It commits only there.
   **Sessions never commit to `phase-N`.**
 - **The orchestrator merges** a session branch into `phase-N` with a merge commit ("Merge layerN-x into phase-N"), only
   after the human's yes (see "Merging a session"). Merged session branches and their worktrees are deleted at the end of the

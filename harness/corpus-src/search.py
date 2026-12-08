@@ -1,9 +1,13 @@
 """Area search: OAI-PMH protocol, search service without data, shipped UI configuration files served under /ui/config."""
 import glob
 import os
+import sys
 from lib import S, obs, JSON, part
 
-OC = "/Users/elan/Projects/quarkus/opencast"
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+import oldopencast
+
+OC = oldopencast.path()
 XML = {"headers": ["Content-Type"], "body": "xml"}
 
 
