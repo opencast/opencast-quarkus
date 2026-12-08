@@ -74,6 +74,14 @@ head. **A merge is not finished until steps 4-6 are done**; do not start the nex
 - Do not weaken or delete a failing test to make a build pass. Report it.
 - Record anything operators will have to change (config keys, paths, formats) in the migration notes as you go.
 
+## Who decides what
+- **The orchestrator decides** small and obvious things, and proposals that are not about the external contract or the
+  architecture, on its own judgement; it says what it decided. If it is unsure, it decides anyway and records the
+  shortcut with its context in `decisions/REVISIT.md`.
+- **The human is asked before:** merging a porting session's branch into the phase branch, pushing anything, rewriting
+  history, deleting branches or worktrees, and anything that leaves this machine. Real contract or architecture
+  trade-offs go to the human as proposals (next section).
+
 ## Decisions that stay with humans
 See SPEC section 9. For these, write a proposal file in `tasks/proposals/` (what, options, recommendation, impact),
 implement your recommendation so that the work can continue (unless it is expensive to undo: then stop), and say so in
@@ -87,4 +95,5 @@ follow-ups, and revisit candidates (pragmatic shortcuts we would want to look at
 Write reports and status answers for a reader who was away for weeks: say what a thing is, not only its id (spell out
 `R7`, `§4`, branch and module names the first time), check the real state (`git status`, the files, the processes)
 before stating it, and say plainly whether work is still in flight. "Nothing uncommitted" and "nothing in progress" are
-different statements.
+different statements. When the human asks where things stand or what something is, answer that first, briefly and in
+plain words, from the written state (`README.md`, "Where we are"), before proposing anything.
