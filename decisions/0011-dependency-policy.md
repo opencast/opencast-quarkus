@@ -22,4 +22,5 @@ Details and reasoning are in [../dependency-analysis.md](../dependency-analysis.
    ical4j, Saxon, ANTLR, Batik, Lucene, Freemarker (user-edited email templates), Apache HttpClient 4.5 (for now).
 7. **Needs a spike before its module is ported:** `jboss-xacml` (javax-JAXB, unmaintained).
 8. **Deferred with the auth layer:** Spring Security, spring-ldap, CAS, nimbus / tink (JWT), LTI OAuth.
-9. New dependencies need a human decision (spec section 9).
+9. New dependencies: a small one that is needed to make a module work is allowed once it is recorded (see the guidance at
+   the top); a big addition or a real trade-off between alternatives needs a human decision (spec section 9).
