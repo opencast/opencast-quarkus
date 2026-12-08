@@ -1,2 +1,3 @@
 tools/out/
 old-opencast/
+__pycache__/
