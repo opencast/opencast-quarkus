@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate contract/access-matrix.yaml from Opencast's Spring Security configuration.
 
-Usage: python3 -I tools/make-access-matrix.py <path-to-opencast> [access-matrix.yaml]
+Usage: python3 -I tools/make-access-matrix.py [access-matrix.yaml]   (reads old-opencast/, see tools/fetch-opencast.sh)
 
 Reads <opencast>/etc/security/mh_default_org.xml and writes every <sec:intercept-url> in document order (first match
 wins in Spring Security, so `order` is significant). Nothing is enforced (ADR-0008). The output is deterministic, so
@@ -13,8 +13,10 @@ all methods), access (original expression), roles (list), mode: permit-all | any
 """
 import json, os, re, sys
 
-root = sys.argv[1]
-out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'contract', 'access-matrix.yaml')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import oldopencast
+root = oldopencast.path()
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'contract', 'access-matrix.yaml')
 src = os.path.join(root, 'etc', 'security', 'mh_default_org.xml')
 
 

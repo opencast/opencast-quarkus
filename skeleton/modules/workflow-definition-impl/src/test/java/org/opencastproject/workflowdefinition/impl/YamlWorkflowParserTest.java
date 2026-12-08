@@ -75,8 +75,7 @@ class YamlWorkflowParserTest {
   /** Corpus: every workflow shipped with Opencast must still parse. Skipped when the reference checkout is absent. */
   @Test
   void shippedWorkflowsParse() throws IOException, WorkflowParsingException {
-    Path etc = Path.of(System.getProperty("opencast.reference.workflows", "../../../../opencast/etc/workflows"))
-        .toAbsolutePath().normalize();
+    Path etc = Path.of("../../../old-opencast/etc/workflows").toAbsolutePath().normalize();
     assumeTrue(Files.isDirectory(etc), "reference checkout not found at " + etc);
     try (Stream<Path> files = Files.list(etc)) {
       List<Path> yaml = files.filter(p -> p.toString().endsWith(".yaml")).toList();

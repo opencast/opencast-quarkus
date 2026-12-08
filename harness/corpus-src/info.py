@@ -1,8 +1,13 @@
 """Area info: system, version, service-registry and organization endpoints (read-only)."""
+import os
 import re
+import sys
 from lib import S, obs, JSON
 
-OC = "/Users/elan/Projects/quarkus/opencast"
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+import oldopencast
+
+OC = oldopencast.path()
 
 
 def shipped_workflow_ids():

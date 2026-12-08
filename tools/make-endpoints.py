@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate contract/endpoints.yaml from the JAX-RS / servlet annotations of the Opencast source tree.
 
-Usage: python3 -I tools/make-endpoints.py <path-to-opencast> [classification.csv] [endpoints.yaml]
+Usage: python3 -I tools/make-endpoints.py [classification.csv] [endpoints.yaml]   (reads old-opencast/, see tools/fetch-opencast.sh)
 
 The endpoint list (class, paths, verbs, service registration properties) is extracted from the sources and is
 regenerated every run. The classification (external / internal / unknown) is NOT derived: it comes from the
@@ -21,10 +21,12 @@ Only the Python 3 standard library is used.
 import csv, json, os, re, sys
 from collections import OrderedDict
 
-root = sys.argv[1]
 here = os.path.dirname(os.path.abspath(__file__))
-cls_csv = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, '..', 'contract', 'classification.csv')
-out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(here, '..', 'contract', 'endpoints.yaml')
+sys.path.insert(0, here)
+import oldopencast
+root = oldopencast.path()
+cls_csv = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, '..', 'contract', 'classification.csv')
+out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, '..', 'contract', 'endpoints.yaml')
 mods_dir = os.path.join(root, 'modules')
 
 VERBS = ('GET', 'POST', 'PUT', 'DELETE', 'HEAD', 'OPTIONS', 'PATCH')

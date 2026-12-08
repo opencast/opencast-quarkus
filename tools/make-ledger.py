@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate ledger/modules.csv from the Opencast source tree.
 
-Usage: python3 -I tools/make-ledger.py <path-to-opencast> [ledger.csv]
+Usage: python3 -I tools/make-ledger.py [ledger.csv]   (reads old-opencast/, see tools/fetch-opencast.sh)
 
 Re-running keeps the human-edited columns (action, status, owner, notes) of
 modules that already exist in the ledger; the measured columns are refreshed.
@@ -13,8 +13,10 @@ never the generated columns. Meaning of the values: ledger/README.md.
 import csv, os, re, sys, xml.etree.ElementTree as ET
 
 NS = {'m': 'http://maven.apache.org/POM/4.0.0'}
-root = sys.argv[1]
-out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), '..', 'ledger', 'modules.csv')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import oldopencast
+root = oldopencast.path()
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'ledger', 'modules.csv')
 mods_dir = os.path.join(root, 'modules')
 
 # Initial, PROPOSED actions. Humans review and edit the CSV; this only seeds it.

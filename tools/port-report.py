@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
 """Port-diff report: what a human has to look at in a ported Opencast module.
 
-Usage (from ai-rewrite/):
+Usage (from the repository root):
     python3 -I tools/port-report.py [--modules a,b] [--out tools/out] [--max-hunk-lines 80]
-                                    [--opencast ../opencast] [--skeleton skeleton/modules]
+                                    [--skeleton skeleton/modules]
                                     [--rules tools/port-rules.json] [--map tools/port-map.csv]
 
-For every Java file of a new subproject it finds the original in opencast/modules (tools/port-map.csv, else the same
+For every Java file of a new subproject it finds the original in old-opencast/modules (tools/port-map.csv, else the same
 package path), predicts the port by applying the mechanical rules of tools/port-rules.json to the OLD file, and diffs
 that prediction against the NEW file. Whatever differs is "residue" and the only part that needs human attention.
 Comments, imports and code are compared separately; whitespace, wrapping, import order and the licence header are
 ignored. Output: <out>/port-report.md (summary), <out>/modules/<module>.md (details) and <out>/port-report.json.
-Python 3 standard library only. Reads opencast/ and skeleton/ only, writes only below --out.
+Python 3 standard library only. Reads old-opencast/ (tools/fetch-opencast.sh) and skeleton/ only, writes only below --out.
 """
 import argparse, collections, csv, datetime, difflib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import oldopencast
 SRC_KINDS = (('main', 'src/main/java/'), ('test', 'src/test/java/'))
 KEYWORDS = {'if', 'for', 'while', 'switch', 'catch', 'synchronized', 'return', 'throw', 'new', 'else', 'try', 'do',
             'super', 'this', 'assert', 'case', 'yield'}
@@ -422,7 +424,6 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--modules', help='comma separated new subprojects (default: all with Java sources)')
     ap.add_argument('--out', default=os.path.join(HERE, 'out'))
-    ap.add_argument('--opencast', default=os.path.join(os.path.dirname(ROOT), 'opencast'))
     ap.add_argument('--skeleton', default=os.path.join(ROOT, 'skeleton', 'modules'))
     ap.add_argument('--rules', default=os.path.join(HERE, 'port-rules.json'))
     ap.add_argument('--map', default=os.path.join(HERE, 'port-map.csv'))
@@ -431,7 +432,7 @@ def main():
     a = ap.parse_args()
 
     rules = Rules(a.rules)
-    idx = OldIndex(os.path.join(a.opencast, 'modules'))
+    idx = OldIndex(os.path.join(oldopencast.path(), 'modules'))
     mmap, fmap, newmods = read_map(a.map)
     ledger = {}
     if os.path.exists(a.ledger):
