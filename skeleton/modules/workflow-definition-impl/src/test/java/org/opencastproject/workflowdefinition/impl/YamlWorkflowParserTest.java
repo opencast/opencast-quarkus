@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import org.opencastproject.workflow.api.RetryStrategy;
 import org.opencastproject.workflow.api.WorkflowDefinition;
@@ -72,11 +71,15 @@ class YamlWorkflowParserTest {
     assertThrows(WorkflowParsingException.class, () -> fixture("broken.yaml"));
   }
 
-  /** Corpus: every workflow shipped with Opencast must still parse. Skipped when the reference checkout is absent. */
+  /**
+   * Corpus: every workflow shipped with Opencast must still parse. The files are a verbatim copy of {@code etc/workflows}
+   * of the pinned old Opencast (reference/versions.env) in src/test/resources/shipped-workflows, so the test needs no
+   * checkout and always runs. When the pin changes, copy the folder again.
+   */
   @Test
   void shippedWorkflowsParse() throws IOException, WorkflowParsingException {
-    Path etc = Path.of("../../../old-opencast/etc/workflows").toAbsolutePath().normalize();
-    assumeTrue(Files.isDirectory(etc), "reference checkout not found at " + etc);
+    Path etc = Path.of("src/test/resources/shipped-workflows").toAbsolutePath().normalize();
+    assertTrue(Files.isDirectory(etc), "shipped workflows not found at " + etc);
     try (Stream<Path> files = Files.list(etc)) {
       List<Path> yaml = files.filter(p -> p.toString().endsWith(".yaml")).toList();
       assertFalse(yaml.isEmpty());
