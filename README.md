@@ -2,8 +2,10 @@
 
 Rewriting Opencast on Quarkus with AI agents doing most of the work and humans steering: the plan and process material,
 and the new code (`skeleton/`, one Maven project). The old Opencast (the porting source, read-only) is fetched into `old-opencast/` by `tools/fetch-opencast.sh`.
-This repository is local and has no connection to the community repository `opencast/opencast-quarkus` except that its
-prototype was the starting point of `skeleton/`.
+The history is on the community repository `opencast/opencast-quarkus` as the branches `ai-rewrite/main` (end of
+Phase 0) and `ai-rewrite/phase-1`, pushed on 2026-12-08 with an unrelated history (our remote is called `community`);
+their `main` and their other branches are untouched, and nothing is merged into them. The prototype of that repository
+was the starting point of `skeleton/`.
 
 | Path | What |
 |---|---|

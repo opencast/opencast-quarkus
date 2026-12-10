@@ -32,7 +32,7 @@ asked to do, say so instead of picking one.
 
 ## Branches and commits
 - **`phase-N` is the integration branch** of a phase (`phase-1` now). It starts from `main`. `main` only moves when a
-  phase ends: it is fast-forwarded to `phase-N`, and `phase-N+1` starts from it. Nothing is pushed unless the human says so.
+  phase ends: it is fast-forwarded to `phase-N`, and `phase-N+1` starts from it. Nothing is pushed unless the human says so; a push goes to the remote `community` as `ai-rewrite/<local branch name>`.
 - **A porting session works on its own branch in its own worktree**: branch `layerN-x`, a temporary worktree created from
   the current `phase-N` tip (`session-brief-port.md`); where it lives does not matter and is not recorded. It commits only there.
   **Sessions never commit to `phase-N`.**
@@ -46,7 +46,7 @@ asked to do, say so instead of picking one.
   was found ("File repository: 404 responses carry the body of the old REST publisher (found by the corpus replay)"). Do not
   commit untracked helper files or IDE folders (`.idea/` is ignored globally on the user's machine).
 - **History is rewritten only on branches that were never pushed**, and only when the human asks (for example to reword a
-  message). A false history is worse than an untidy one: do not rewrite to hide what happened.
+  message). `main` and `phase-1` were pushed on 2026-12-08: do not rewrite them any more. A false history is worse than an untidy one: do not rewrite to hide what happened.
 
 ## Merging a session (orchestrator checklist)
 The ledger and the README drifted by a whole phase once, because the merge routine lived only in the orchestrator's
