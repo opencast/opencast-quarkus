@@ -1,6 +1,74 @@
 [
  {
-  "route": "/play/5d1f94a4-ba9b-461f-926f-59a3420ad8dc",
+  "route": "/play/smoke-1796915334",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/play/smoke-1796915334",
+    "type": "Document",
+    "status": 307,
+    "contentType": ""
+   },
+   {
+    "method": "GET",
+    "url": "/paella8/ui/assets/watch-BsY3y4_c.js",
+    "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/paella8/ui/assets/modulepreload-polyfill-P2Xu9kJm.js",
+    "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/paella8/ui/assets/watch-BTbc3w8U.css",
+    "type": "Stylesheet",
+    "status": 200,
+    "contentType": "text/css"
+   },
+   {
+    "method": "GET",
+    "url": "/ui/config/paella8/config.json",
+    "type": "Fetch",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/ui/config/paella8/custom_theme/theme.json",
+    "type": "Fetch",
+    "status": 404,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/ui/config/paella8/config.json",
+    "type": "Fetch",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/search/episode.json?id=smoke-1796915334&limit=1",
+    "type": "Fetch",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/static/mh_default_org/engage-player/smoke-1796915334/da7360b6-c1b0-4777-aa2d-89aa9732db8e/smoke_1.000s-player.jpg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/jpeg"
+   }
+  ]
+ },
+ {
+  "route": "/paella8/ui/watch.html?id=smoke-1796915334",
   "calls": [
    {
     "method": "GET",
@@ -13,60 +81,62 @@
     "method": "GET",
     "url": "/paella8/ui/assets/modulepreload-polyfill-P2Xu9kJm.js",
     "type": "Script",
-    "status": 500,
-    "contentType": "text/html"
-   },
-   {
-    "method": "GET",
-    "url": "/paella8/ui/assets/watch-BTbc3w8U.css",
-    "type": "Stylesheet",
-    "status": 200,
-    "contentType": "text/css"
-   },
-   {
-    "method": "GET",
-    "url": "/paella8/ui/favicon.svg",
-    "type": "Other",
-    "status": 200,
-    "contentType": "image/svg+xml"
-   }
-  ]
- },
- {
-  "route": "/paella8/ui/watch.html?id=5d1f94a4-ba9b-461f-926f-59a3420ad8dc",
-  "calls": [
-   {
-    "method": "GET",
-    "url": "/paella8/ui/assets/watch-BsY3y4_c.js",
-    "type": "Script",
     "status": 200,
     "contentType": "application/javascript"
    },
    {
     "method": "GET",
-    "url": "/paella8/ui/assets/modulepreload-polyfill-P2Xu9kJm.js",
-    "type": "Script",
-    "status": 500,
-    "contentType": "text/html"
-   },
-   {
-    "method": "GET",
     "url": "/paella8/ui/assets/watch-BTbc3w8U.css",
     "type": "Stylesheet",
     "status": 200,
     "contentType": "text/css"
+   },
+   {
+    "method": "GET",
+    "url": "/ui/config/paella8/config.json",
+    "type": "Fetch",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/ui/config/paella8/custom_theme/theme.json",
+    "type": "Fetch",
+    "status": 404,
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/ui/config/paella8/config.json",
+    "type": "Fetch",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/search/episode.json?id=smoke-1796915334&limit=1",
+    "type": "Fetch",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/static/mh_default_org/engage-player/smoke-1796915334/da7360b6-c1b0-4777-aa2d-89aa9732db8e/smoke_1.000s-player.jpg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/jpeg"
    }
   ]
  },
  {
-  "route": "/engage/ui/watch.html?id=5d1f94a4-ba9b-461f-926f-59a3420ad8dc",
+  "route": "/engage/ui/watch.html?id=smoke-1796915334",
   "calls": [
    {
     "method": "GET",
     "url": "/engage/ui/js/lib/jquery.js",
     "type": "Script",
-    "status": 500,
-    "contentType": "text/html"
+    "status": 200,
+    "contentType": "application/javascript"
    },
    {
     "method": "GET",
@@ -74,25 +144,18 @@
     "type": "Script",
     "status": 200,
     "contentType": "application/javascript"
-   },
-   {
-    "method": "GET",
-    "url": "/favicon.ico",
-    "type": "Other",
-    "status": 404,
-    "contentType": "text/plain"
    }
   ]
  },
  {
-  "route": "/editor-ui/index.html?id=5d1f94a4-ba9b-461f-926f-59a3420ad8dc",
+  "route": "/editor-ui/index.html?id=smoke-1796915334",
   "calls": [
    {
     "method": "GET",
     "url": "/editor-ui/assets/index-Lo_62z8o.js",
     "type": "Script",
-    "status": 500,
-    "contentType": "text/html"
+    "status": 200,
+    "contentType": "application/javascript"
    },
    {
     "method": "GET",
@@ -103,17 +166,24 @@
    },
    {
     "method": "GET",
-    "url": "/editor-ui/manifest.json",
-    "type": "Manifest",
+    "url": "/ui/config/editor/editor-settings.toml",
+    "type": "Fetch",
     "status": 200,
-    "contentType": "application/json"
+    "contentType": "application/octet-stream"
    },
    {
     "method": "GET",
-    "url": "/editor-ui/favicon.ico",
-    "type": "Other",
+    "url": "/editor-ui/assets/en-US-Cr8VIdMq.js",
+    "type": "Script",
+    "status": 500,
+    "contentType": "text/html"
+   },
+   {
+    "method": "GET",
+    "url": "/editor-ui/assets/roboto-flex-latin-wght-normal-n-dP9qr2.woff2",
+    "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
+    "contentType": ""
    }
   ]
  },
@@ -131,15 +201,43 @@
     "method": "GET",
     "url": "/studio/main.bundle.js",
     "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/studio/631.bundle.js",
+    "type": "Script",
+    "status": 200,
+    "contentType": "application/javascript"
+   },
+   {
+    "method": "GET",
+    "url": "/studio/963.bundle.js",
+    "type": "Script",
     "status": 500,
     "contentType": "text/html"
    },
    {
     "method": "GET",
-    "url": "/studio/favicon.ico",
-    "type": "Other",
+    "url": "/ui/config/studio/settings.toml",
+    "type": "Fetch",
     "status": 200,
-    "contentType": "text/plain"
+    "contentType": "application/octet-stream"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "Fetch",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/lti",
+    "type": "Fetch",
+    "status": 200,
+    "contentType": "application/json"
    }
   ]
  },
@@ -166,13 +264,6 @@
     "type": "Stylesheet",
     "status": 200,
     "contentType": "text/css"
-   },
-   {
-    "method": "GET",
-    "url": "/ltitools/favicon.ico",
-    "type": "Other",
-    "status": 200,
-    "contentType": "text/plain"
    }
   ]
  }

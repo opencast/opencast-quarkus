@@ -6,8 +6,8 @@
     "method": "GET",
     "url": "/admin-ui/assets/index-B2754hsT.js",
     "type": "Script",
-    "status": 500,
-    "contentType": "text/html"
+    "status": 200,
+    "contentType": "application/javascript"
    },
    {
     "method": "GET",
@@ -18,36 +18,121 @@
    },
    {
     "method": "GET",
-    "url": "/admin-ui/manifest.json",
-    "type": "Manifest",
+    "url": "/services/health.json",
+    "type": "XHR",
     "status": 200,
     "contentType": "application/json"
    },
    {
     "method": "GET",
-    "url": "/admin-ui/favicon.ico",
-    "type": "Other",
+    "url": "/admin-ng/adopter/registration",
+    "type": "XHR",
+    "status": 500,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/latestToU",
+    "type": "XHR",
     "status": 200,
     "contentType": "text/plain"
    },
    {
     "method": "GET",
-    "url": "/admin-ui/icons/icon-144x144.png",
-    "type": "Other",
+    "url": "/admin-ng/adopter/isUpToDate",
+    "type": "XHR",
     "status": 200,
-    "contentType": "image/png"
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/groups/filters.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/groups/groups.json?limit=10&offset=0&sort=name:ASC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/sysinfo/bundles/version?prefix=opencast",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/opencast-white-B3KJ3o-a.svg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/svg+xml"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
+    "type": "Font",
+    "status": 500,
+    "contentType": "text/html"
    },
    {
     "method": "GET",
     "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
     "type": "Font",
+    "status": 500,
+    "contentType": "text/html"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Light-webfont-C9yKWo4s.woff",
+    "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
+    "contentType": ""
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-7s9KL9Bb.ttf",
+    "type": "Font",
+    "status": 200,
+    "contentType": ""
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Semibold-webfont-gN-3ccKH.ttf",
+    "type": "Font",
+    "status": 200,
+    "contentType": ""
    }
   ]
  },
  {
-  "route": "/admin-ui/index.html#/users/groups click:css:tbody tr:first-child .action-cell-button -> false",
-  "calls": []
+  "route": "/admin-ui/index.html#/users/groups click:css:tbody tr:first-child .action-cell-button -> true",
+  "calls": [
+   {
+    "method": "GET",
+    "url": "/admin-ng/groups/MH_DEFAULT_ORG_SYSTEM_ADMINS",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Bold-webfont-DU1hfznt.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": ""
+   }
+  ]
  }
 ]

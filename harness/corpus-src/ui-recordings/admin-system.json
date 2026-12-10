@@ -6,8 +6,8 @@
     "method": "GET",
     "url": "/admin-ui/assets/index-B2754hsT.js",
     "type": "Script",
-    "status": 500,
-    "contentType": "text/html"
+    "status": 200,
+    "contentType": "application/javascript"
    },
    {
     "method": "GET",
@@ -18,31 +18,94 @@
    },
    {
     "method": "GET",
-    "url": "/admin-ui/manifest.json",
-    "type": "Manifest",
-    "status": 200,
+    "url": "/services/health.json",
+    "type": "XHR",
+    "status": 500,
     "contentType": "application/json"
    },
    {
     "method": "GET",
-    "url": "/admin-ui/favicon.ico",
-    "type": "Other",
+    "url": "/admin-ng/adopter/registration",
+    "type": "XHR",
+    "status": 404,
+    "contentType": ""
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/adopter/latestToU",
+    "type": "XHR",
     "status": 200,
     "contentType": "text/plain"
    },
    {
     "method": "GET",
-    "url": "/admin-ui/icons/icon-144x144.png",
-    "type": "Other",
+    "url": "/admin-ng/adopter/isUpToDate",
+    "type": "XHR",
     "status": 200,
-    "contentType": "image/png"
+    "contentType": "text/plain"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/resources/jobs/filters.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/job/jobs.json?&limit=10&offset=0&sort=id:ASC",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/info/me.json",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/sysinfo/bundles/version?prefix=opencast",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/opencast-white-B3KJ3o-a.svg",
+    "type": "Image",
+    "status": 200,
+    "contentType": "image/svg+xml"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
+    "type": "Font",
+    "status": 500,
+    "contentType": "text/html"
    },
    {
     "method": "GET",
     "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
     "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
+    "contentType": ""
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Light-webfont-C9yKWo4s.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": ""
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Semibold-webfont-gN-3ccKH.ttf",
+    "type": "Font",
+    "status": 200,
+    "contentType": ""
    }
   ]
  },
@@ -65,24 +128,17 @@
    },
    {
     "method": "GET",
-    "url": "/admin-ui/manifest.json",
-    "type": "Manifest",
-    "status": 200,
-    "contentType": "application/json"
-   },
-   {
-    "method": "GET",
     "url": "/services/health.json",
     "type": "XHR",
-    "status": 200,
+    "status": 500,
     "contentType": "application/json"
    },
    {
     "method": "GET",
     "url": "/admin-ng/adopter/registration",
     "type": "XHR",
-    "status": 500,
-    "contentType": "application/json"
+    "status": 404,
+    "contentType": ""
    },
    {
     "method": "GET",
@@ -138,28 +194,21 @@
     "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
     "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
+    "contentType": ""
    },
    {
     "method": "GET",
     "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
     "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
+    "contentType": ""
    },
    {
     "method": "GET",
     "url": "/admin-ui/assets/OpenSans-Light-webfont-C9yKWo4s.woff",
     "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
-   },
-   {
-    "method": "GET",
-    "url": "/admin-ui/icons/icon-144x144.png",
-    "type": "Other",
-    "status": 200,
-    "contentType": "image/png"
+    "contentType": ""
    }
   ]
  },
@@ -182,13 +231,6 @@
    },
    {
     "method": "GET",
-    "url": "/admin-ui/manifest.json",
-    "type": "Manifest",
-    "status": 200,
-    "contentType": "application/json"
-   },
-   {
-    "method": "GET",
     "url": "/services/health.json",
     "type": "XHR",
     "status": 500,
@@ -199,7 +241,7 @@
     "url": "/admin-ng/adopter/registration",
     "type": "XHR",
     "status": 404,
-    "contentType": "text/plain"
+    "contentType": ""
    },
    {
     "method": "GET",
@@ -255,28 +297,21 @@
     "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
     "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
+    "contentType": ""
    },
    {
     "method": "GET",
     "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
     "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
+    "contentType": ""
    },
    {
     "method": "GET",
     "url": "/admin-ui/assets/OpenSans-Light-webfont-C9yKWo4s.woff",
     "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
-   },
-   {
-    "method": "GET",
-    "url": "/admin-ui/icons/icon-144x144.png",
-    "type": "Other",
-    "status": 200,
-    "contentType": "image/png"
+    "contentType": ""
    }
   ]
  },
@@ -299,24 +334,17 @@
    },
    {
     "method": "GET",
-    "url": "/admin-ui/manifest.json",
-    "type": "Manifest",
-    "status": 200,
-    "contentType": "application/json"
-   },
-   {
-    "method": "GET",
     "url": "/services/health.json",
     "type": "XHR",
-    "status": 200,
+    "status": 500,
     "contentType": "application/json"
    },
    {
     "method": "GET",
     "url": "/admin-ng/adopter/registration",
     "type": "XHR",
-    "status": 500,
-    "contentType": "application/json"
+    "status": 404,
+    "contentType": ""
    },
    {
     "method": "GET",
@@ -372,28 +400,28 @@
     "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
     "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
+    "contentType": ""
    },
    {
     "method": "GET",
     "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
     "type": "Font",
-    "status": 200,
-    "contentType": "text/plain"
+    "status": 500,
+    "contentType": "text/html"
    },
    {
     "method": "GET",
     "url": "/admin-ui/assets/OpenSans-Light-webfont-C9yKWo4s.woff",
     "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
+    "contentType": ""
    },
    {
     "method": "GET",
-    "url": "/admin-ui/icons/icon-144x144.png",
-    "type": "Other",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-7s9KL9Bb.ttf",
+    "type": "Font",
     "status": 200,
-    "contentType": "image/png"
+    "contentType": ""
    }
   ]
  },
@@ -411,15 +439,8 @@
     "method": "GET",
     "url": "/admin-ui/assets/index-BtbMH76T.css",
     "type": "Stylesheet",
-    "status": 500,
-    "contentType": "text/html"
-   },
-   {
-    "method": "GET",
-    "url": "/admin-ui/manifest.json",
-    "type": "Manifest",
     "status": 200,
-    "contentType": "application/json"
+    "contentType": "text/css"
    },
    {
     "method": "GET",
@@ -439,8 +460,8 @@
     "method": "GET",
     "url": "/admin-ng/adopter/latestToU",
     "type": "XHR",
-    "status": 500,
-    "contentType": "application/json"
+    "status": 200,
+    "contentType": "text/plain"
    },
    {
     "method": "GET",
@@ -486,17 +507,17 @@
    },
    {
     "method": "GET",
-    "url": "/admin-ui/icons/icon-144x144.png",
-    "type": "Other",
+    "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
+    "type": "Font",
     "status": 200,
-    "contentType": "image/png"
+    "contentType": ""
    },
    {
     "method": "GET",
-    "url": "/admin-ng/statistics/providers.json?resourceType=organization",
-    "type": "XHR",
+    "url": "/admin-ui/assets/OpenSans-Light-webfont-C9yKWo4s.woff",
+    "type": "Font",
     "status": 200,
-    "contentType": "application/json"
+    "contentType": ""
    },
    {
     "method": "POST",
@@ -506,6 +527,20 @@
     "ct": "application/x-www-form-urlencoded",
     "status": 200,
     "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ng/statistics/providers.json?resourceType=organization",
+    "type": "XHR",
+    "status": 200,
+    "contentType": "application/json"
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": ""
    },
    {
     "method": "POST",
@@ -537,13 +572,6 @@
    },
    {
     "method": "GET",
-    "url": "/admin-ui/manifest.json",
-    "type": "Manifest",
-    "status": 200,
-    "contentType": "application/json"
-   },
-   {
-    "method": "GET",
     "url": "/services/health.json",
     "type": "XHR",
     "status": 500,
@@ -554,14 +582,14 @@
     "url": "/admin-ng/adopter/registration",
     "type": "XHR",
     "status": 404,
-    "contentType": "text/plain"
+    "contentType": ""
    },
    {
     "method": "GET",
     "url": "/admin-ng/adopter/latestToU",
     "type": "XHR",
-    "status": 500,
-    "contentType": "application/json"
+    "status": 200,
+    "contentType": "text/plain"
    },
    {
     "method": "GET",
@@ -603,28 +631,21 @@
     "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
     "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
-   },
-   {
-    "method": "GET",
-    "url": "/admin-ui/icons/icon-144x144.png",
-    "type": "Other",
-    "status": 200,
-    "contentType": "image/png"
-   },
-   {
-    "method": "GET",
-    "url": "/admin-ui/assets/OpenSans-Bold-webfont-DU1hfznt.woff",
-    "type": "Font",
-    "status": 200,
-    "contentType": "text/plain"
+    "contentType": ""
    },
    {
     "method": "GET",
     "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
     "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
+    "contentType": ""
+   },
+   {
+    "method": "GET",
+    "url": "/admin-ui/assets/OpenSans-Bold-webfont-DU1hfznt.woff",
+    "type": "Font",
+    "status": 200,
+    "contentType": ""
    }
   ]
  },
@@ -647,31 +668,24 @@
    },
    {
     "method": "GET",
-    "url": "/admin-ui/manifest.json",
-    "type": "Manifest",
-    "status": 200,
-    "contentType": "application/json"
-   },
-   {
-    "method": "GET",
     "url": "/services/health.json",
     "type": "XHR",
-    "status": 500,
+    "status": 200,
     "contentType": "application/json"
    },
    {
     "method": "GET",
     "url": "/admin-ng/adopter/registration",
     "type": "XHR",
-    "status": 404,
-    "contentType": "text/plain"
+    "status": 500,
+    "contentType": "application/json"
    },
    {
     "method": "GET",
     "url": "/admin-ng/adopter/latestToU",
     "type": "XHR",
-    "status": 500,
-    "contentType": "application/json"
+    "status": 200,
+    "contentType": "text/plain"
    },
    {
     "method": "GET",
@@ -713,28 +727,21 @@
     "url": "/admin-ui/assets/OpenSans-Regular-webfont-Ww_IiyWR.woff",
     "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
-   },
-   {
-    "method": "GET",
-    "url": "/admin-ui/icons/icon-144x144.png",
-    "type": "Other",
-    "status": 200,
-    "contentType": "image/png"
+    "contentType": ""
    },
    {
     "method": "GET",
     "url": "/admin-ui/assets/OpenSans-Bold-webfont-DU1hfznt.woff",
     "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
+    "contentType": ""
    },
    {
     "method": "GET",
     "url": "/admin-ui/assets/OpenSans-Semibold-webfont-Clqnqc7J.woff",
     "type": "Font",
     "status": 200,
-    "contentType": "text/plain"
+    "contentType": ""
    }
   ]
  }

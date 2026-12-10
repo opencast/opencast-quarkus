@@ -269,6 +269,99 @@
       "body": []
     },
     {
+      "step": "series-01",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "series-02",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "APRIL_2022"
+      ]
+    },
+    {
+      "step": "series-03",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "false"
+      ]
+    },
+    {
+      "step": "series-04",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "series-05",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "series-06",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "org": {
+          "adminRole": "ROLE_ADMIN",
+          "anonymousRole": "ROLE_ANONYMOUS",
+          "id": "mh_default_org",
+          "name": "Opencast Project",
+          "properties": {
+            "org.opencastproject.admin.help.documentation.url": "https://docs.opencast.org",
+            "org.opencastproject.admin.help.restdocs.url": "/rest_docs.html",
+            "org.opencastproject.admin.mediamodule.url": "/engage/ui",
+            "org.opencastproject.oaipmh.server.hosturl": ""
+          }
+        },
+        "roles": [
+          "ROLE_USER",
+          "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+          "ROLE_ADMIN",
+          "ROLE_SUDO",
+          "ROLE_USER_ADMIN",
+          "ROLE_ANONYMOUS",
+          "ROLE_OAUTH_USER"
+        ],
+        "user": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "provider": "opencast",
+          "username": "admin"
+        },
+        "userRole": "ROLE_USER_ADMIN"
+      }
+    },
+    {
+      "step": "series-07",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "buildNumber": "6c17574",
+        "consistent": true,
+        "last-modified": 0,
+        "version": "22.0.0.SNAPSHOT"
+      }
+    },
+    {
       "step": "series-wizard-01",
       "status": 404,
       "body_kind": "empty"
@@ -523,6 +616,263 @@
       "body": [
         "Tobira is not configured (correctly)"
       ]
+    },
+    {
+      "step": "users-01",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "users-02",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "APRIL_2022"
+      ]
+    },
+    {
+      "step": "users-03",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "false"
+      ]
+    },
+    {
+      "step": "users-04",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "users-05",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "users-06",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "org": {
+          "adminRole": "ROLE_ADMIN",
+          "anonymousRole": "ROLE_ANONYMOUS",
+          "id": "mh_default_org",
+          "name": "Opencast Project",
+          "properties": {
+            "org.opencastproject.admin.help.documentation.url": "https://docs.opencast.org",
+            "org.opencastproject.admin.help.restdocs.url": "/rest_docs.html",
+            "org.opencastproject.admin.mediamodule.url": "/engage/ui",
+            "org.opencastproject.oaipmh.server.hosturl": ""
+          }
+        },
+        "roles": [
+          "ROLE_USER",
+          "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+          "ROLE_ADMIN",
+          "ROLE_SUDO",
+          "ROLE_USER_ADMIN",
+          "ROLE_ANONYMOUS",
+          "ROLE_OAUTH_USER"
+        ],
+        "user": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "provider": "opencast",
+          "username": "admin"
+        },
+        "userRole": "ROLE_USER_ADMIN"
+      }
+    },
+    {
+      "step": "users-07",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "buildNumber": "6c17574",
+        "consistent": true,
+        "last-modified": 0,
+        "version": "22.0.0.SNAPSHOT"
+      }
+    },
+    {
+      "step": "users-08",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "email": "example@opencast.org",
+        "manageable": false,
+        "name": "Administrator",
+        "provider": "opencast",
+        "roles": [
+          {
+            "name": "ROLE_ADMIN",
+            "type": "INTERNAL"
+          },
+          {
+            "name": "ROLE_ANONYMOUS",
+            "type": "DERIVED"
+          },
+          {
+            "name": "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+            "type": "GROUP"
+          },
+          {
+            "name": "ROLE_OAUTH_USER",
+            "type": "INTERNAL"
+          },
+          {
+            "name": "ROLE_SUDO",
+            "type": "DERIVED"
+          },
+          {
+            "name": "ROLE_USER",
+            "type": "SYSTEM"
+          },
+          {
+            "name": "ROLE_USER_ADMIN",
+            "type": "SYSTEM"
+          }
+        ],
+        "username": "admin"
+      }
+    },
+    {
+      "step": "groups-01",
+      "status": 404,
+      "body_kind": "empty"
+    },
+    {
+      "step": "groups-02",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "APRIL_2022"
+      ]
+    },
+    {
+      "step": "groups-03",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body_kind": "text",
+      "body": [
+        "false"
+      ]
+    },
+    {
+      "step": "groups-04",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "groups-05",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "groups-06",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "org": {
+          "adminRole": "ROLE_ADMIN",
+          "anonymousRole": "ROLE_ANONYMOUS",
+          "id": "mh_default_org",
+          "name": "Opencast Project",
+          "properties": {
+            "org.opencastproject.admin.help.documentation.url": "https://docs.opencast.org",
+            "org.opencastproject.admin.help.restdocs.url": "/rest_docs.html",
+            "org.opencastproject.admin.mediamodule.url": "/engage/ui",
+            "org.opencastproject.oaipmh.server.hosturl": ""
+          }
+        },
+        "roles": [
+          "ROLE_USER",
+          "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+          "ROLE_ADMIN",
+          "ROLE_SUDO",
+          "ROLE_USER_ADMIN",
+          "ROLE_ANONYMOUS",
+          "ROLE_OAUTH_USER"
+        ],
+        "user": {
+          "email": "example@opencast.org",
+          "name": "Administrator",
+          "provider": "opencast",
+          "username": "admin"
+        },
+        "userRole": "ROLE_USER_ADMIN"
+      }
+    },
+    {
+      "step": "groups-07",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "buildNumber": "6c17574",
+        "consistent": true,
+        "last-modified": 0,
+        "version": "22.0.0.SNAPSHOT"
+      }
+    },
+    {
+      "step": "groups-08",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": {
+        "description": "System administrators of 'Opencast Project'",
+        "id": "MH_DEFAULT_ORG_SYSTEM_ADMINS",
+        "name": "Opencast Project System Administrators",
+        "role": "ROLE_GROUP_MH_DEFAULT_ORG_SYSTEM_ADMINS",
+        "roles": [
+          "ROLE_SUDO",
+          "ROLE_OAUTH_USER",
+          "ROLE_ADMIN",
+          "ROLE_ANONYMOUS"
+        ],
+        "users": [
+          {
+            "name": "Administrator",
+            "username": "admin"
+          }
+        ]
+      }
     },
     {
       "step": "acls-01",
@@ -998,12 +1348,17 @@
       "status": 200,
       "headers": {
         "content-type": "application/json"
-      },
-      "body_kind": "json",
-      "body": []
+      }
     },
     {
       "step": "system-13",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      }
+    },
+    {
+      "step": "system-14",
       "status": 200,
       "headers": {
         "content-type": "application/json"
@@ -1012,7 +1367,16 @@
       "body": []
     },
     {
-      "step": "system-14",
+      "step": "system-15",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body_kind": "json",
+      "body": []
+    },
+    {
+      "step": "system-16",
       "status": 200,
       "headers": {
         "content-type": "text/html"
@@ -1032,7 +1396,7 @@
       ]
     },
     {
-      "step": "system-15",
+      "step": "system-17",
       "status": 200,
       "headers": {
         "content-type": "text/html"
