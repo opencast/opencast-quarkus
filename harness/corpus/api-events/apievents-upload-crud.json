@@ -930,6 +930,16 @@
         "by": "role"
       },
       {
+        "id": "start-date-default",
+        "type": "regex",
+        "doc": "The 'startDate' metadata field of an event without scheduling is the creation date (yyyy-MM-dd); like the time of day it changes every day.",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "replace": "<date>",
+        "fields": [
+          "value"
+        ]
+      },
+      {
         "id": "workflow-operation-ids",
         "type": "json-epoch",
         "doc": "Numeric operation instance ids of a workflow (database sequence); string ids are not touched.",

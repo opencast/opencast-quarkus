@@ -31,7 +31,9 @@ def build():
                  ("api-org-engageui", "/api/info/organization/properties/engageuiurl"),
                  ("admin-ng-version", "/admin-ng/oc-version/version.json"), ("tobira-version", "/tobira/version"),
                  ("files-baseuri", "/files/baseUri")]:
-        s.get(i, p, accept="*/*" if p.endswith(("baseUri", "health")) else "application/json")
+        # the latest release number is read from api.github.com by the reference: it changes with every release, so only status and type are compared
+        extra = {"observe": {"headers": ["Content-Type"], "body": "none"}} if i == "admin-ng-version" else {}
+        s.get(i, p, accept="*/*" if p.endswith(("baseUri", "health")) else "application/json", **extra)
     s.get("api-wrong-version", "/api/version", headers={"Accept": "application/v9.9.9+json"}, accept=None, expect=[200, 400, 404, 406])
     s.get("api-versioned-accept", "/api/events", headers={"Accept": "application/v1.0.0+json"}, accept=None, expect=[200, 400, 404, 406],
           observe={"headers": ["Content-Type"], "body": "none"}, query={"limit": "1"})

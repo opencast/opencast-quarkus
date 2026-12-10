@@ -817,9 +817,7 @@
       "status": 200,
       "headers": {
         "content-type": "application/json"
-      },
-      "body_kind": "json",
-      "body": "20.4"
+      }
     },
     {
       "step": "tobira-version",

@@ -254,7 +254,7 @@
         "headers": [
           "Content-Type"
         ],
-        "body": "auto"
+        "body": "none"
       }
     },
     {

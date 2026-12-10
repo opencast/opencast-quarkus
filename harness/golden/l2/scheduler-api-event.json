@@ -541,14 +541,14 @@
       "step": "calendar-ical",
       "status": 200,
       "headers": {
-        "content-type": "text/calendar;charset=UTF-8"
+        "content-type": "text/calendar"
       }
     },
     {
       "step": "calendar-ical-far",
       "status": 200,
       "headers": {
-        "content-type": "text/calendar;charset=UTF-8"
+        "content-type": "text/calendar"
       },
       "body_kind": "text",
       "body": [
@@ -564,7 +564,7 @@
       "step": "calendar-ical-series",
       "status": 200,
       "headers": {
-        "content-type": "text/calendar;charset=UTF-8"
+        "content-type": "text/calendar"
       },
       "body_kind": "text",
       "body": [

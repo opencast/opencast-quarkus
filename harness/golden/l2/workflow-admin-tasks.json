@@ -76,7 +76,7 @@
             "event_status": "EVENTS.EVENTS.STATUS.PROCESSED",
             "has_comments": false,
             "has_open_comments": false,
-            "has_preview": false,
+            "has_preview": true,
             "id": "<id:dup1>",
             "language": "",
             "language_translation_key": "",
@@ -84,14 +84,20 @@
             "managedAcl": "",
             "needs_cutting": false,
             "presenters": [],
-            "publications": [],
+            "publications": [
+              {
+                "id": "engage-player",
+                "name": "EVENTS.EVENTS.DETAILS.PUBLICATIONS.ENGAGE",
+                "url": "<base>/play/<id:dup1>"
+              }
+            ],
             "source": "ARCHIVE",
             "start_date": "<timestamp>",
             "technical_end": "<timestamp>",
             "technical_presenters": [],
             "technical_start": "<timestamp>",
             "title": "Dup ocharness-tasks (copy 1)",
-            "workflow_state": ""
+            "workflow_state": "SUCCEEDED"
           },
           {
             "agent_id": "",
@@ -100,7 +106,7 @@
             "event_status": "EVENTS.EVENTS.STATUS.PROCESSED",
             "has_comments": false,
             "has_open_comments": false,
-            "has_preview": false,
+            "has_preview": true,
             "id": "<id:dup2>",
             "language": "",
             "language_translation_key": "",
@@ -108,14 +114,20 @@
             "managedAcl": "",
             "needs_cutting": false,
             "presenters": [],
-            "publications": [],
+            "publications": [
+              {
+                "id": "engage-player",
+                "name": "EVENTS.EVENTS.DETAILS.PUBLICATIONS.ENGAGE",
+                "url": "<base>/play/<id:dup2>"
+              }
+            ],
             "source": "ARCHIVE",
             "start_date": "<timestamp>",
             "technical_end": "<timestamp>",
             "technical_presenters": [],
             "technical_start": "<timestamp>",
             "title": "Dup ocharness-tasks (copy 2)",
-            "workflow_state": ""
+            "workflow_state": "SUCCEEDED"
           }
         ],
         "total": "<epoch-ms>"

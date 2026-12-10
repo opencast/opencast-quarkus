@@ -26,6 +26,8 @@ def events_crud():
     s = S("api-events", "apievents-upload-crud", "External API events: create with a presenter track and the publish-uploaded-assets workflow, read with every with* option, list with filters/sort/paging, "
           "metadata (read, update by type and as a whole, delete type), ACL (read, replace, add, remove), media, publications, delete.", ["external-api", "crud", "upload", "workflow"])
     ev_rules(s)
+    s.rule("start-date-default", "regex", "The 'startDate' metadata field of an event without scheduling is the creation date (yyyy-MM-dd); like the time of day it "
+           "changes every day.", pattern="^\\d{4}-\\d{2}-\\d{2}$", replace="<date>", fields=["value"])
     from publish import encode_rules
     encode_rules(s)
     s.var("tag", "ocharness-api-event")

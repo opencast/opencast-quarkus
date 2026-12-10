@@ -27,11 +27,12 @@ def utility_tasks():
            expect=[200, 201, 204], observe=obs())
     s.step("wait-duplicates", "GET", "/admin-ng/event/events.json", headers=JSON, query={"filter": "textFilter:Dup ${tag}"},
            poll={"until": {"json": "count", "equals": 2}, "timeout_s": 180, "interval_s": 3}, observe=None)
-    s.get("duplicates", "/admin-ng/event/events.json", query={"filter": "textFilter:Dup ${tag}", "sort": "title:ASC"})
     s.step("duplicate-ids", "GET", "/admin-ng/event/events.json", headers=JSON, query={"filter": "textFilter:Dup ${tag}", "sort": "title:ASC"},
            capture={"dup1": {"json": "results[0].id", "kind": "id"}, "dup2": {"json": "results[1].id", "kind": "id"}}, observe=None)
     wait_event(s, "wait-dup1", "${dup1}")
     wait_event(s, "wait-dup2", "${dup2}")
+    # compared only now: the listing shows PROCESSED / ARCHIVE once the duplicates' own workflows have finished (right after they appear it is still PENDING)
+    s.get("duplicates", "/admin-ng/event/events.json", query={"filter": "textFilter:Dup ${tag}", "sort": "title:ASC"})
     s.step("wait-duplicate-workflow", "GET", "/workflow/mediaPackage/${event_id}/hasActiveWorkflows", headers={"Accept": "*/*"}, desc="The duplicate workflow instance on the source event must have finished before the next one can start (internal endpoint, used only as a wait condition).",
            poll={"until": {"regex": "^\\s*(false)\\s*$", "group": 1, "equals": "false"}, "timeout_s": 180, "interval_s": 3}, observe=None)
     s.step("copy-to-series", "POST", "/admin-ng/tasks/new", form={"metadata": json.dumps({"workflow": "copy-event-to-series", "configuration": {"${event_id}": {"numberOfEvents": "1", "noSuffix": "true", "setSeriesId": "${series_id}"}}})},

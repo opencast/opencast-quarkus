@@ -12,7 +12,7 @@
       "step": "oaipmh-identify",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -35,7 +35,7 @@
       "step": "oaipmh-formats",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -66,7 +66,7 @@
       "step": "oaipmh-sets",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -81,7 +81,7 @@
       "step": "oaipmh-identifiers",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -96,7 +96,7 @@
       "step": "oaipmh-records-dc",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -111,7 +111,7 @@
       "step": "oaipmh-records-matterhorn",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -126,7 +126,7 @@
       "step": "oaipmh-records-inlined",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -141,7 +141,7 @@
       "step": "oaipmh-record-missing",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -156,7 +156,7 @@
       "step": "oaipmh-record-no-id",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -171,7 +171,7 @@
       "step": "oaipmh-bad-verb",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -186,7 +186,7 @@
       "step": "oaipmh-no-verb",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -239,7 +239,7 @@
       "step": "oaipmh-from-until",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -292,7 +292,7 @@
       "step": "oaipmh-bad-token",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -307,7 +307,7 @@
       "step": "oaipmh-illegal-arg",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -330,7 +330,7 @@
       "step": "oaipmh-default-identify",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -353,7 +353,7 @@
       "step": "oaipmh-default-formats",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -384,7 +384,7 @@
       "step": "oaipmh-default-sets",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -399,7 +399,7 @@
       "step": "oaipmh-default-identifiers",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -414,7 +414,7 @@
       "step": "oaipmh-default-records-dc",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -429,7 +429,7 @@
       "step": "oaipmh-default-records-matterhorn",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -444,7 +444,7 @@
       "step": "oaipmh-default-records-inlined",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -459,7 +459,7 @@
       "step": "oaipmh-default-record-missing",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -474,7 +474,7 @@
       "step": "oaipmh-default-record-no-id",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -489,7 +489,7 @@
       "step": "oaipmh-default-bad-verb",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -504,7 +504,7 @@
       "step": "oaipmh-default-no-verb",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -557,7 +557,7 @@
       "step": "oaipmh-default-from-until",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -610,7 +610,7 @@
       "step": "oaipmh-default-bad-token",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -625,7 +625,7 @@
       "step": "oaipmh-default-illegal-arg",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [
@@ -648,7 +648,7 @@
       "step": "post-identify",
       "status": 200,
       "headers": {
-        "content-type": "text/xml;charset=utf-8"
+        "content-type": "text/xml"
       },
       "body_kind": "xml",
       "body": [

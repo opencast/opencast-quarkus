@@ -316,7 +316,7 @@
       "step": "welcome-script",
       "status": 200,
       "headers": {
-        "content-type": "text/javascript;charset=UTF-8"
+        "content-type": "text/javascript"
       }
     },
     {

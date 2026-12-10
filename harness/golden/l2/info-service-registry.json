@@ -2382,7 +2382,7 @@
       "step": "metrics",
       "status": 200,
       "headers": {
-        "content-type": "application/openmetrics-text;charset=utf-8;version=1.0.0"
+        "content-type": "application/openmetrics-text;version=1.0.0"
       }
     },
     {
