@@ -34,10 +34,10 @@ Scenario names are unique across areas (the golden file is named after the scena
 - **(b) repository test resources / sample media:** the opencast repository's sample media are large; the corpus instead *generates* small media with ffmpeg (`testsrc` + sine, 2–6 s, 160x120–320x240, audio-only m4a, video-only)
   and keeps a few small hand-made files in `media/` (png, vtt, txt, DC xml) plus a 25 KB zipped media package built from a generated clip. Ingest and External API formats follow the docs and the unit-test payloads.
 - **(c) endpoint inventory:** `ENDPOINT-MATCH.md` lists what is addressed and what is not (and why, see below).
-- **(d) browser-recorded flows:** `../tools/ui-record.mjs` drives headless Google Chrome (DevTools protocol, node 22+, no dependencies) against the reference and records the XHR/fetch calls of every
+- **(d) browser-recorded flows:** `../tools/ui-record.mjs` drives a headless browser through Playwright (chromium by default, `BROWSER=firefox` or `webkit` work too; node 22+; one-time setup in `harness/tools`: `npm ci && npx playwright install chromium`; no other dependencies) against the reference and records the XHR/fetch calls of every
   Admin UI page and of the clicks that open dialogs (event details with all tabs, new-event wizard, series wizard, themes/ACL/user details, ...) and of the player/editor/studio pages. The recordings are kept in
   `../corpus-src/ui-recordings/`; `ui_routes.py` turns them into the scenarios `ui-admin-event-details` and `ui-admin-routes`, replacing the ids the UI happened to show with ids the scenario creates.
-  The built-in browser pane refused `localhost` in this session (navigation denied), hence the Chrome driver; see "Browser-recorded flows" below.
+  The built-in browser pane refused `localhost` in this session (navigation denied), hence a scripted browser; see "Browser-recorded flows" below.
 
 ## Results of corpus v0 (2026-10-21)
 - 46 scenarios, about 1100 steps; recorded on a fresh reference (46 pass), replayed on the same, used system (empty diff after the normaliser fixes described in INDEX.md / normalizers/README.md) and once more on a fresh system.
@@ -69,7 +69,7 @@ cd ../harness
 ./oc-harness replay corpus --report-md reports/replay.md      # diff with golden/l2 (empty on a deterministic reference)
 python3 -I corpus-src/build.py                                 # regenerate corpus/ from corpus-src/
 python3 -I tools/corpus-index.py                               # regenerate INDEX.md and ENDPOINT-MATCH.md
-tools/ui-record-all.sh <published-event-id>                    # re-record the browser flows (needs Chrome + node)
+tools/ui-record-all.sh <published-event-id>                    # re-record the browser flows (needs node and Playwright, see above)
 ```
 A full run takes about 22 minutes on an Apple-silicon laptop (the long ones are the encoding workflows: `workflow-publish-engage-oaipmh` ≈ 6 min, `ingest-studio-flow` ≈ 5 min, `workflow-admin-tasks` ≈ 4 min).
 Start a fresh reference for recordings and wait: `adminng-00-wait-for-startup` (first scenario) waits for the default ACLs, which appear about 45 s after `/info/me.json` first answers.

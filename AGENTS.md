@@ -32,7 +32,7 @@ asked to do, say so instead of picking one.
 
 ## Branches and commits
 - **`phase-N` is the integration branch** of a phase (`phase-1` now). It starts from `main`. `main` only moves when a
-  phase ends: it is fast-forwarded to `phase-N`, and `phase-N+1` starts from it. Nothing is pushed unless the human says so; a push goes to the remote `community` as `ai-rewrite/<local branch name>`.
+  phase ends: it is fast-forwarded to `phase-N`, and `phase-N+1` starts from it. Nothing is pushed unless the human says so.
 - **A porting session works on its own branch in its own worktree**: branch `layerN-x`, a temporary worktree created from
   the current `phase-N` tip (`session-brief-port.md`); where it lives does not matter and is not recorded. It commits only there.
   **Sessions never commit to `phase-N`.**
@@ -44,7 +44,7 @@ asked to do, say so instead of picking one.
   orchestrator. A review or investigation with its own artifacts gets a branch the same way.
 - **Commits:** one concern per commit, imperative subject that says what changes and, if it fixes something found, how it
   was found ("File repository: 404 responses carry the body of the old REST publisher (found by the corpus replay)"). Do not
-  commit untracked helper files or IDE folders (`.idea/` is ignored globally on the user's machine).
+  commit untracked helper files.
 - **History is rewritten only on branches that were never pushed**, and only when the human asks (for example to reword a
   message). `main` and `phase-1` were pushed on 2026-12-08: do not rewrite them any more. A false history is worse than an untidy one: do not rewrite to hide what happened.
 

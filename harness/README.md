@@ -9,7 +9,7 @@ observations, per-endpoint / per-module pass-rate aggregation. Corpus v0 (P0-6) 
 harness/
   oc-harness      CLI (python3, standard library only)       ocharness/   its code
   corpus/<area>/  scenarios (declarative JSON, generated from corpus-src/), README / INDEX    docs/scenario-format.md
-  corpus-src/     Python sources of the corpus (build.py), browser recordings, try/sum helpers   tools/  ui-record.mjs (Chrome recorder), corpus-index.py
+  corpus-src/     Python sources of the corpus (build.py), browser recordings, try/sum helpers   tools/  ui-record.mjs (browser recorder, Playwright), corpus-index.py
   normalizers/    rules that make two runs comparable (rules.json + README)
   golden/l2/      recorded L2 results, golden/l1/  L1 golden files
   docs/           scenario format, L1 golden design        tests/  offline unit tests
@@ -22,7 +22,7 @@ Python 3 (standard library only, no pip, no build step) instead of Java. Reasons
 and no YAML parser, so a Java harness would need Jackson or SnakeYAML as a dependency outside the Quarkus BOM (a human
 decision, ADR-0011); the runner is an HTTP client, a diff and a few regexes, for which Python is quicker to evolve and to
 read. The Java parts, where Java is unavoidable (calling old classes for L1), only have to read and write the plain
-JSON golden format, using whatever JSON library the module under test already has. Python 3.9 is the lowest supported version (macOS system Python).
+JSON golden format, using whatever JSON library the module under test already has. Python 3.9 or newer (standard library only) is required.
 
 ## Quick start
 ```bash
