@@ -1,5 +1,5 @@
 #!/bin/sh
-# Re-record the Admin UI / player flows of the corpus into corpus-src/ui-recordings/ (needs Google Chrome, node, a running reference with some data).
+# Re-record the Admin UI / player flows of the corpus into corpus-src/ui-recordings/ (needs node with the one-time Playwright setup of tools/ui-record.mjs, and a running reference with some data).
 # Usage: tools/ui-record-all.sh [EVENT_ID]   (EVENT_ID: a published event for the player pages)
 cd "$(dirname "$0")/.." || exit 1
 R=/admin-ui/index.html; D=corpus-src/ui-recordings; B="http://localhost:8080 admin:opencast"; E="${1:-none}"

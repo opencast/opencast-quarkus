@@ -1,0 +1,9 @@
+{
+  "name": "opencast-rewrite-harness-tools",
+  "private": true,
+  "type": "module",
+  "description": "Browser recorder of the harness (ui-record.mjs). The one dependency is exact on purpose.",
+  "dependencies": {
+    "playwright": "1.65.2"
+  }
+}
