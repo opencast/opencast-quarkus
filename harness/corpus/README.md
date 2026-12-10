@@ -53,6 +53,18 @@ Per endpoint with reasons: [COVERAGE.md](COVERAGE.md) section 2 (53 external han
 4. **Needs reference configuration** (human decision, the reference stays unpatched otherwise): OAI-PMH record contents (a workflow with `publish-oaipmh`), Tobira configured (the Admin UI's Tobira page lookups answer 503 now), usertracking / lifecycle management / graphql / transcription plugins enabled, URL signing keys.
 5. **Needs other node types** (7 remote-proxy handlers): a multi-node reference (Phase 1).
 
+### Limits of the browser recordings (`corpus-src/ui-recordings/`)
+The recorder clicks first-row buttons and tabs; a click finds nothing when the screen has no such element, and the recording then holds no calls for it
+(`... -> false` in the step label). On a fresh reference (it starts empty, apart from the admin user, the default group and ACLs) this affects:
+- **Series details** (`admin-series.json`, 4 of 4 clicks): no series exists, so the first-row details and the three tabs behind it are not recorded. To close it:
+  create a series before recording and let `ui_routes.py` replace its id, as it does for events, ACLs and themes (`ui-admin-routes` already creates a series).
+- **Theme details** (`admin-themes.json`): the committed recording was made while a theme existed (the details calls are in it); a fresh reference has none,
+  so re-recording that flow without creating a theme first would lose them.
+- **The two wizards** (`admin-event-wizard.json` 4 of 5, `admin-series-wizard.json` 2 of 3): "Next step" stays disabled until the required fields are filled, so only the
+  first step of each wizard is recorded.
+- **Event details, Statistics tab** (`admin-events.json`, 1 of 8): the tab was not found; the cause has not been investigated.
+Re-record only on a fresh reference that holds an event (`ref.sh smoke` creates one), and check the `-> false` steps afterwards.
+
 ## Design rules for scenarios
 - **Self contained and clean:** each scenario creates what it needs with its own generated ids/tags, observes only its own entities (filters by tag / id) and deletes them at the end, so recording and replay on a used system give the
   same result. Global lists are observed only through filters or by status/type (`"body": "none"`).
