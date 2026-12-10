@@ -52,7 +52,6 @@ everything it wanted to check, and decides the remaining questions on its own ju
 1. Layer 5 per `tasks/proposals/phase1-slice.md`: asset-manager-impl, workflow-service-impl, elasticsearch-impl/-index,
    search-service-impl, ingest-service-impl, the workflow operation modules (the workflow mapping is decided).
 2. At the end of Phase 1 fast-forward `main` to `phase-1` and start `phase-2` from it (the Phase 0 pattern).
-3. Decide what the leftover `../opencast-quarkus-skeleton` worktree (the P0-4 branch of the community repo) should become.
 
 ## Standing rules
 - The user decides merges, commits to `phase-1`, and anything outward-facing. Nothing is pushed.

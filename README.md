@@ -36,7 +36,7 @@ This repository is self-contained: it assumes nothing about the folder it sits i
 
 ## Where we are
 
-*Last updated 2026-12-07. Update this section at every merge (AGENTS.md, "Merging a session").*
+*Last updated 2026-12-10. Update this section at every merge (AGENTS.md, "Merging a session").*
 
 - **Phase 0 (foundations): done** (2026-10-26): reference build, contract inventory, harness and corpus, skeleton,
   persistence/config/mTLS foundations.
@@ -46,13 +46,14 @@ This repository is self-contained: it assumes nothing about the folder it sits i
   (inspection, composer, distribution). An admin node and a worker node run as two processes and dispatch jobs over mTLS.
 - **Verified 2026-12-07:** reactor build 62 modules / 1,952 tests, integration and two-node tests pass, the two nodes
   also run on PostgreSQL and MariaDB (`skeleton/scripts/check-two-nodes.sh`).
+- **Corpus (2026-12-10):** replayed on a fresh reference, 45 of 46 scenarios passed in a full run; the 46th (a race in
+  `workflow-admin-tasks`) was fixed afterwards and passes in single replays, a full re-run is still to do. The browser
+  recorder runs on Playwright; what the recordings do not capture is in `harness/corpus/README.md`.
 - **Next: Layer 5** (asset manager, workflow service, OpenSearch client and index, search, ingest, workflow operations;
   `ledger/phase1.md`, `tasks/proposals/phase1-slice.md`). All its prerequisites are decided.
 - **Deferred on purpose:** the human code review (until something runs end to end; `decisions/REVISIT.md` R18), the
   Admin UI and the rest of the API surface (Phase 3).
-- **Open questions:** `main` is still at the end of Phase 0 and is fast-forwarded when Phase 1 ends; what to do with the
-  leftover worktree `../opencast-quarkus-skeleton` (the first skeleton attempt, a branch of the community repository, no
-  longer used).
+- **Not done yet:** `main` is still at the end of Phase 0 and is fast-forwarded when Phase 1 ends.
 
 **New here?** Read, in this order: [AGENTS.md](AGENTS.md) (rules, branches, merging), [SPEC.md](SPEC.md) sections 1-7,
 [ledger/phase1.md](ledger/phase1.md), [decisions/REVISIT.md](decisions/REVISIT.md), `skeleton/README.md`. Then pick a
