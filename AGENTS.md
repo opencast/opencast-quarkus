@@ -31,6 +31,11 @@ asked to do, say so instead of picking one.
 5. Run the definition of done (SPEC section 7, steps 1-5) and update the ledger row: status `done-unreviewed`, notes, deviations. Human review is deferred (SPEC section 7, Review).
 
 ## Branches and commits
+**Changed 2026-12-14:** there are no phase branches any more. `main` is the only integration branch, ticket work goes on
+branches `t-NNNN-slug` cut from `main`, and the end of a milestone is a tag (`phase-0-done`); see `tickets/README.md`. The
+rest of this section and the merge checklist below still say `phase-N`: read it as `main` until ticket T-0006 rewrites
+them.
+
 - **`phase-N` is the integration branch** of a phase (`phase-1` now). It starts from `main`. `main` only moves when a
   phase ends: it is fast-forwarded to `phase-N`, and `phase-N+1` starts from it. Nothing is pushed unless the human says so.
 - **A porting session works on its own branch in its own worktree**: branch `layerN-x`, a temporary worktree created from
