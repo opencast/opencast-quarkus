@@ -28,7 +28,9 @@ ticket makes it cheap to follow.
 3. **`AGENTS.md`, `README.md` and `tasks/session-brief-port.md`** point to `tickets/README.md` and resolve the
    conflicts:
    - the single orchestrator session against one session per ticket;
-   - "sessions never commit to phase-N" against ticket-only commits on the phase branch;
+   - phase branches and "sessions never commit to phase-N" against the model decided on 2026-12-14: one integration
+     branch `main`, ticket branches `t-NNNN-slug`, tags for milestones, and human sessions committing ticket-only
+     changes directly on `main`; the merge checklist is rewritten for `main` as well;
    - where reports go: the ticket's outcome.
 
    Keep `AGENTS.md` short: a rule that a check enforces is not repeated in prose.

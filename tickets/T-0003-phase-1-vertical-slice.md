@@ -11,7 +11,7 @@ Ingest, workflow, inspect and compose, asset manager, search and publishing, on 
 including a job dispatched over mTLS. The plan with module list, order and decisions D1-D8 is in
 [`tasks/proposals/phase1-slice.md`](../tasks/proposals/phase1-slice.md) and [`ledger/phase1.md`](../ledger/phase1.md).
 
-At the end of Phase 1, `main` is fast-forwarded to `phase-1` (`AGENTS.md`, "Branches and commits").
+The end of Phase 1 is marked with the tag `phase-1-done` on `main`. There are no phase branches since 2026-12-14.
 
 ## Done when
 - `SPEC.md` section 7: the slice passes the differential tests at L1-L3 against the reference; the hard decisions

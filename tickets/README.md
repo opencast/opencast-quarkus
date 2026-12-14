@@ -77,7 +77,7 @@ with `decides: human`. When in doubt, take the stricter tier.
 |---|---|---|
 | **agent** | the agent decides and mentions it in the outcome | naming, structure inside a module, fixing a broken build or test setup, creating `proposed` tickets and difference entries |
 | **agent+log** | the agent decides and goes on, but marks it **decided by agent** in the outcome or as a difference entry, so a human sees it at the next "what's next" | small dependencies (ADR-0011), internal design choices that are cheap to undo, normaliser rules that only make the reference stable against itself (generated ids, timestamps) |
-| **human** | the agent stops that part, writes a `decision` ticket, and continues with other parts or other tickets meanwhile | anything clients can see (paths, formats, status codes, accepting a deviation); database schema and persistence mapping; node-to-node and security design; dropping behaviour; big dependencies or a real trade-off between alternatives; changing or replacing an ADR; changing this process; merging into the phase branch, pushing, deleting branches, rewriting history, anything that leaves the machine |
+| **human** | the agent stops that part, writes a `decision` ticket, and continues with other parts or other tickets meanwhile | anything clients can see (paths, formats, status codes, accepting a deviation); database schema and persistence mapping; node-to-node and security design; dropping behaviour; big dependencies or a real trade-off between alternatives; changing or replacing an ADR; changing this process; merging into `main`, pushing, deleting branches, rewriting history, anything that leaves the machine |
 
 **Anything that makes a difference between old and new disappear from the tests is tier human**: a normaliser rule, a
 golden file, a changed test expectation. A golden file must say where it came from (`recorded_from`); if the old
@@ -86,16 +86,18 @@ difference. It is never presented as parity.
 
 ## Sessions
 **Starting:** read this file, the ticket, and its parents up to the root. For code work, create a worktree and a branch
-`t-0042-short-slug` from the phase branch (build rules: `AGENTS.md`). Set `status: in-progress` and `owner`.
+`t-0042-short-slug` from `main` (build rules: `AGENTS.md`). Set `status: in-progress` and `owner`.
 
 **Finishing:** fill in the outcome. Create `proposed` tickets for follow-ups, and difference entries for anything that
 now differs from Opencast or that you noticed about Opencast. Commit the ticket file together with the work.
 
-**Where ticket changes are committed:** code work goes on the ticket's branch and is merged after a human's yes.
-Changes that touch only `tickets/` or `differences/` and are made in a session with a human (a decision, a triage, a new
-ticket) are committed directly on the phase branch: they are records, and the next session has to see them. Mark such
-commits with the trailer `Session: human`. (`AGENTS.md` still says that sessions never commit to the phase branch;
-T-0006 reconciles the two.)
+**Branches:** `main` is the only integration branch; there are no phase branches (since 2026-12-14). The end of a
+milestone is a tag on `main`, for example `phase-0-done`.
+
+**Where ticket changes are committed:** code work goes on the ticket's branch and is merged into `main` after a human's
+yes. Changes that touch only `tickets/` or `differences/` and are made in a session with a human (a decision, a triage,
+a new ticket) are committed directly on `main`: they are records, and the next session has to see them. Mark such
+commits with the trailer `Session: human`. (`AGENTS.md` still describes phase branches; T-0006 rewrites that part.)
 
 **Background agents** take `ready` tickets of kind `work` that have no owner and whose `depends-on` tickets are done.
 Whoever starts a background agent sets `owner` on the ticket first, so that two agents never take the same one.
