@@ -32,7 +32,7 @@ asked to do, say so instead of picking one.
 
 ## Branches and commits
 **Changed 2026-12-14:** there are no phase branches any more. `main` is the only integration branch, ticket work goes on
-branches `t-NNNN-slug` cut from `main`, and the end of a milestone is a tag (`phase-0-done`); see `tickets/README.md`. The
+branches `t-NNNN-slug` cut from `main`, and the end of a milestone is a tag (`ai-rewrite/phase-0-done`); see `tickets/README.md`. The
 rest of this section and the merge checklist below still say `phase-N`: read it as `main` until ticket T-0006 rewrites
 them.
 

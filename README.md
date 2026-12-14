@@ -2,9 +2,10 @@
 
 Rewriting Opencast on Quarkus with AI agents doing most of the work and humans steering: the plan and process material,
 and the new code (`skeleton/`, one Maven project). The old Opencast (the porting source, read-only) is fetched into `old-opencast/` by `tools/fetch-opencast.sh`.
-The history is on the community repository `opencast/opencast-quarkus` as the branches `ai-rewrite/main` (end of
-Phase 0) and `ai-rewrite/phase-1`, pushed on 2026-12-08 with an unrelated history;
-their `main` and their other branches are untouched, and nothing is merged into them. The prototype of that repository
+The history is on the community repository `opencast/opencast-quarkus` as the branch `ai-rewrite/main` (first pushed
+on 2026-12-08 with an unrelated history) and the milestone tags `ai-rewrite/*` (for example `ai-rewrite/phase-0-done`);
+the branch `ai-rewrite/phase-1` was removed on 2026-12-14, when phase branches were given up. The repository's `main`
+and its other branches are untouched, and nothing is merged into them. The prototype of that repository
 was the starting point of `skeleton/`.
 
 | Path | What |
@@ -56,7 +57,7 @@ This repository is self-contained: it assumes nothing about the folder it sits i
 - **Deferred on purpose:** the human code review (until something runs end to end; `decisions/REVISIT.md` R18), the
   Admin UI and the rest of the API surface (Phase 3).
 - **Branches (since 2026-12-14):** no phase branches any more. `main` is the only integration branch, ticket work goes on
-  branches `t-NNNN-slug`, and milestones are tags (`phase-0-done` marks the end of Phase 0).
+  branches `t-NNNN-slug`, and milestones are tags (`ai-rewrite/phase-0-done` marks the end of Phase 0).
 
 **New here?** Read, in this order: [AGENTS.md](AGENTS.md) (rules, branches, merging), [SPEC.md](SPEC.md) sections 1-7,
 [ledger/phase1.md](ledger/phase1.md), [decisions/REVISIT.md](decisions/REVISIT.md), `skeleton/README.md`. Then pick a

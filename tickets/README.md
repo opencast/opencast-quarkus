@@ -92,7 +92,7 @@ difference. It is never presented as parity.
 now differs from Opencast or that you noticed about Opencast. Commit the ticket file together with the work.
 
 **Branches:** `main` is the only integration branch; there are no phase branches (since 2026-12-14). The end of a
-milestone is a tag on `main`, for example `phase-0-done`.
+milestone is a tag on `main`, for example `ai-rewrite/phase-0-done`.
 
 **Where ticket changes are committed:** code work goes on the ticket's branch and is merged into `main` after a human's
 yes. Changes that touch only `tickets/` or `differences/` and are made in a session with a human (a decision, a triage,
