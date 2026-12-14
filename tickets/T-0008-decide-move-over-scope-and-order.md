@@ -15,6 +15,7 @@ The candidate sources, with their sizes on 2026-12-14:
 | [`decisions/REVISIT.md`](../decisions/REVISIT.md) | shortcuts to look at again | 20 entries (R1-R20) |
 | [`contract/deviations.md`](../contract/deviations.md) | accepted deviations from the reference | 9 entries (D-01 to D-09) |
 | [`tasks/proposals/`](../tasks/proposals/) | decisions that were proposed to humans | 10 files; several headers still say "needs a human decision" while later sections or ADRs record a decision |
+| [`tasks/`](../tasks/), the other files | `PHASE-0.md` (the Phase 0 task list, done); `review-multinode-core.md` (plan and handoff of the first review, with its open gaps); `session-brief-port.md` (the porting brief, rewritten by T-0006) | 3 files |
 | [`ledger/phase1.md`](../ledger/phase1.md) | the Phase 1 decisions D1-D8 and the fate of `kernel` | 8 decisions, 1 table |
 | [`decisions/`](../decisions/) | the ADRs | 11; could be a map ticket of its own, with one session per ADR |
 | [`harness/corpus/README.md`](../harness/corpus/README.md) | behaviour of the reference that the corpus records as it is | 12 rows |
