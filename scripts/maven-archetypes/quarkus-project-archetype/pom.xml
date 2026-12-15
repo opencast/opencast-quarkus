@@ -19,8 +19,8 @@
         </extensions>
 
         <plugins>
-            <!-- Ship the repository's Maven wrapper with generated projects,
-                 so we don't have to keep a copy of it in the template. -->
+            <!-- Ship the repository's Maven wrapper, and the .gitattributes for it, with generated projects,
+                 so we don't have to keep a copy of them in the template. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
@@ -42,6 +42,7 @@
                                         <include>mvnw</include>
                                         <include>mvnw.cmd</include>
                                         <include>.mvn/wrapper/**</include>
+                                        <include>.gitattributes</include>
                                     </includes>
                                 </resource>
                             </resources>
