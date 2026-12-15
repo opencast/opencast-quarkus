@@ -10,5 +10,18 @@
         <fileSet filtered="true" packaged="false">
             <directory>modules/runner</directory>
         </fileSet>
+        <!-- Maven wrapper, plus the .gitattributes that pins its line endings;
+             not filtered, since the scripts contain shell `${...}` expressions -->
+        <fileSet filtered="false" packaged="false">
+            <directory></directory>
+            <includes>
+                <include>mvnw</include>
+                <include>mvnw.cmd</include>
+                <include>.gitattributes</include>
+            </includes>
+        </fileSet>
+        <fileSet filtered="false" packaged="false">
+            <directory>.mvn/wrapper</directory>
+        </fileSet>
     </fileSets>
 </archetype-descriptor>

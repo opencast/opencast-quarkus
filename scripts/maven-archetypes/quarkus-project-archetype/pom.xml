@@ -17,5 +17,39 @@
                 <version>3.4.1</version>
             </extension>
         </extensions>
+
+        <plugins>
+            <!-- Ship the repository's Maven wrapper, and the .gitattributes for it, with generated projects,
+                 so we don't have to keep a copy of them in the template. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-maven-wrapper</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.outputDirectory}/archetype-resources</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>${project.basedir}/../../..</directory>
+                                    <filtering>false</filtering>
+                                    <includes>
+                                        <include>mvnw</include>
+                                        <include>mvnw.cmd</include>
+                                        <include>.mvn/wrapper/**</include>
+                                        <include>.gitattributes</include>
+                                    </includes>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
     </build>
 </project>

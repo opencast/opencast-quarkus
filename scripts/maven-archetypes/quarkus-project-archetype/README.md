@@ -19,3 +19,6 @@ mvn archetype:generate                                          \
   -DartifactId=quarkus-demo                                     \
   -Dversion=1.0-SNAPSHOT
 ```
+
+The generated project includes the [Maven wrapper](https://maven.apache.org/tools/wrapper/) of this repository,
+so you can build it with `./mvnw` without installing Maven yourself.
