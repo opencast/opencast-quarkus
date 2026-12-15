@@ -10,5 +10,16 @@
         <fileSet filtered="true" packaged="false">
             <directory>modules/runner</directory>
         </fileSet>
+        <!-- Maven wrapper; not filtered, since the scripts contain shell `${...}` expressions -->
+        <fileSet filtered="false" packaged="false">
+            <directory></directory>
+            <includes>
+                <include>mvnw</include>
+                <include>mvnw.cmd</include>
+            </includes>
+        </fileSet>
+        <fileSet filtered="false" packaged="false">
+            <directory>.mvn/wrapper</directory>
+        </fileSet>
     </fileSets>
 </archetype-descriptor>
