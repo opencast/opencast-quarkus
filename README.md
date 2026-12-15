@@ -33,3 +33,11 @@ Disadvantages:
 
 
 There has already been a Quarkus Workshop: [Opencast Explore Quarkus Workshop](https://explore.opencast.org/webinars/v/D2c05bkb7EJ)
+
+## Building
+
+This repository contains several independent Maven projects (the code samples and the Maven archetypes).
+They all share the [Maven wrapper](https://maven.apache.org/tools/wrapper/) in the repository root,
+which downloads and uses the Maven version this repository is built with,
+so you don't need to install Maven yourself.
+From within one of the code samples, run it as `../../mvnw`, e.g. `../../mvnw verify`.

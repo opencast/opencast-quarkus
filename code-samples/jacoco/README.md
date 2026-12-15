@@ -16,7 +16,7 @@ See `modules/hello/pom.xml` for the plugin configuration.
 Run the build (which executes tests with the JaCoCo agent):
 
 ```sh
-mvn verify
+../../mvnw verify
 ```
 
 Every build starts with fresh coverage data.
@@ -26,7 +26,7 @@ pass `-Dcoverage.reset.skip=true`.
 After that, you generate the report:
 
 ```sh
-mvn -pl modules/hello jacoco:report
+../../mvnw -pl modules/hello jacoco:report
 ```
 
 The HTML report will be at `modules/hello/target/site/jacoco/index.html`.
