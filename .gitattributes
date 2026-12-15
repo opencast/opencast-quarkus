@@ -1,0 +1,5 @@
+# Keep the Maven wrapper scripts runnable regardless of the local Git line ending settings:
+# `mvnw` must have LF line endings to run in a POSIX shell (also on Windows, e.g. in Git Bash or WSL),
+# and `cmd.exe` expects CRLF in `mvnw.cmd`.
+/mvnw   text eol=lf
+*.cmd   text eol=crlf
